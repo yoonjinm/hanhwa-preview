@@ -1211,11 +1211,57 @@ button.btn { font-family: inherit; }
 .p-mark__word { font-family: var(--font-sans); font-weight: 800; font-size: 0.88rem; line-height: 1; letter-spacing: -0.03em; }
 .p-mark__word--sm { font-size: 0.76rem; letter-spacing: -0.02em; }
 
-/* ---------- 메인 '하는 일' 2열 (2026-12-02 메인 축소) ---------- */
+/* ---------- 메인 '하는 일' 3단 버튼 카드 (2026-12-02 개편: 라벨 + 카드 + 버튼 3개) ---------- */
 .works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 26px); align-items: stretch; }
-@media (max-width: 760px) { .works-grid { grid-template-columns: 1fr; } }
-.works-note { margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
-.works-note a { color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
+.works-card { display: flex; flex-direction: column; min-width: 0; }
+.works-card__label {
+  margin: 0 0 14px; font-family: var(--font-serif); font-weight: 700;
+  font-size: clamp(1.02rem, 1.35vw, 1.16rem); line-height: 1.4;
+  color: var(--navy); letter-spacing: -0.01em; word-break: keep-all;
+}
+.works-card__panel {
+  flex: 1; display: flex; flex-direction: column; min-width: 0;
+  padding: clamp(22px, 2.4vw, 30px);
+  background: linear-gradient(180deg, #fffefb 0%, #fdfaf3 100%);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 22px 46px -38px rgba(12, 24, 42, 0.55);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.works-card:hover .works-card__panel {
+  border-color: var(--gold-2);
+  box-shadow: 0 26px 50px -36px rgba(12, 24, 42, 0.55);
+}
+.works-card__title {
+  margin: 0 0 8px; font-size: clamp(1.22rem, 1.75vw, 1.5rem);
+  line-height: 1.38; color: var(--navy); word-break: keep-all;
+}
+.works-card__sub {
+  margin: 0 0 clamp(18px, 2vw, 24px); font-size: 0.92rem;
+  color: var(--muted); letter-spacing: 0.01em; word-break: keep-all;
+}
+.works-card__actions { margin-top: auto; display: grid; gap: 10px; }
+.works-card__btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 14px 16px;
+  border: 1px solid var(--line-strong); border-radius: 10px; background: #fff;
+  color: var(--navy); font-size: 0.98rem; font-weight: 600; line-height: 1.35;
+  text-align: center; word-break: keep-all;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.works-card__btn:hover, .works-card__btn:focus-visible {
+  border-color: var(--gold); background: #fbf7ef; color: var(--gold);
+}
+.works-card__arrow { flex: none; font-size: 0.95em; transition: transform 0.2s ease; }
+.works-card__btn:hover .works-card__arrow,
+.works-card__btn:focus-visible .works-card__arrow { transform: translateX(3px); }
+@media (max-width: 760px) {
+  .works-grid { grid-template-columns: 1fr; }
+  .works-card__btn { min-height: 52px; font-size: 0.95rem; }
+}
+@media (max-width: 420px) {
+  .works-card__panel { padding: 20px 16px; }
+  .works-card__label { margin-bottom: 12px; }
+}
 
 /* ---------- 메인 고객 후기 · 성공 사례 (2026-12-02 신설) ---------- */
 .review-grid {
