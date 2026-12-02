@@ -1189,3 +1189,297 @@
     show(dx > 0 ? cur - 1 : cur + 1);
   }, { passive: true });
 })();
+
+/* ==========================================================================
+   v7 (2026-12-03) — 계약 전 체크: 4대 계산기(탭 전환) · 대출 상환 · 취득비용
+   계산은 브라우저에서만 하고 입력값은 어디에도 저장·전송하지 않습니다.
+   ========================================================================== */
+(function () {
+  function digits(v) { return String(v === undefined || v === null ? '' : v).replace(/[^0-9.]/g, ''); }
+  function num(el) {
+    if (!el) { return NaN; }
+    var v = digits(el.value);
+    return v ? parseFloat(v) : NaN;
+  }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function eokMan(wonValue) {
+    var m = Math.round(wonValue / 10000);
+    if (m >= 10000) {
+      var eok = Math.floor(m / 10000);
+      var rest = m % 10000;
+      return eok + '억' + (rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
+    return m.toLocaleString('ko-KR') + '만 원';
+  }
+  function commaOnBlur(el) {
+    if (!el) { return; }
+    el.addEventListener('blur', function () {
+      var v = digits(el.value);
+      if (!v) { return; }
+      var f = parseFloat(v);
+      if (!isNaN(f)) { el.value = f.toLocaleString('ko-KR'); }
+    });
+    el.addEventListener('focus', function () {
+      try { el.select(); } catch (e) {}
+    });
+  }
+
+  /* ---------- 1) 계산기 선택 (중개보수 · 대출 · 취득비용) ---------------- */
+  var pickBtns = document.querySelectorAll('[data-calc-tab]');
+  var calcPanels = document.querySelectorAll('[data-calc-panel]');
+  if (pickBtns.length && calcPanels.length) {
+    var pickCalc = function (key) {
+      for (var i = 0; i < pickBtns.length; i++) {
+        var on = pickBtns[i].getAttribute('data-calc-tab') === key;
+        pickBtns[i].classList.toggle('is-active', on);
+        pickBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      for (var j = 0; j < calcPanels.length; j++) {
+        calcPanels[j].hidden = calcPanels[j].getAttribute('data-calc-panel') !== key;
+      }
+    };
+    for (var p = 0; p < pickBtns.length; p++) {
+      pickBtns[p].addEventListener('click', function () {
+        pickCalc(this.getAttribute('data-calc-tab'));
+      });
+    }
+    var calcHash = {
+      '#calcpanel-fee': 'fee', '#calcpanel-loan': 'loan', '#calcpanel-tax': 'tax',
+      '#calculators': 'fee', '#calc-loan': 'loan', '#calc-tax': 'tax'
+    };
+    if (calcHash[location.hash]) { pickCalc(calcHash[location.hash]); }
+  }
+
+  /* ---------- 2) 중개보수: 금액 쉼표 · 상가 임대차 환산보증금 안내 ------ */
+  var feeIns = document.querySelectorAll('[data-fee-in]');
+  for (var fi = 0; fi < feeIns.length; fi++) { commaOnBlur(feeIns[fi]); }
+
+  var feeTypeBtns = document.querySelectorAll('[data-fee-type]');
+  for (var fb = 0; fb < feeTypeBtns.length; fb++) {
+    feeTypeBtns[fb].addEventListener('click', function () {
+      var k = this.getAttribute('data-fee-type');
+      var card = this.parentNode ? this.parentNode.closest('[data-fee]') : null;
+      var hint = card ? card.querySelector('[data-fee-hint]') : null;
+      if (hint) { hint.hidden = !(k === 'sangsale' || k === 'sanglea'); }
+    });
+  }
+
+  /* ---------- 3) 대출 상환 계산 ----------------------------------------- */
+  var loanCards = document.querySelectorAll('[data-loan]');
+  for (var lc = 0; lc < loanCards.length; lc++) {
+    (function (card) {
+      var amountEl = card.querySelector('[data-loan-in="amount"]');
+      var rateEl = card.querySelector('[data-loan-in="rate"]');
+      var yearsEl = card.querySelector('[data-loan-in="years"]');
+      var typeBtns = card.querySelectorAll('[data-loan-type]');
+      var presets = card.querySelectorAll('[data-loan-preset]');
+      var box = card.querySelector('[data-loan-result]');
+      var outFirst = card.querySelector('[data-out="loan-first"]');
+      var outAvg = card.querySelector('[data-out="loan-avg"]');
+      var outInt = card.querySelector('[data-out="loan-interest"]');
+      var outTotal = card.querySelector('[data-out="loan-total"]');
+      var outMix = card.querySelector('[data-out="loan-mix"]');
+      var runBtn = card.querySelector('[data-loan-run]');
+      var kind = 'equal';
+
+      commaOnBlur(amountEl);
+
+      function setType(next) {
+        kind = next;
+        for (var i = 0; i < typeBtns.length; i++) {
+          typeBtns[i].setAttribute('aria-pressed', typeBtns[i].getAttribute('data-loan-type') === kind ? 'true' : 'false');
+        }
+      }
+
+      function hide() { if (box) { box.hidden = true; } }
+
+      function run() {
+        var man = num(amountEl);
+        var rate = num(rateEl);
+        var years = yearsEl ? parseFloat(yearsEl.value) : 30;
+        if (isNaN(man) || man <= 0 || isNaN(rate) || rate < 0 || !years) { hide(); return; }
+
+        var principal = man * 10000;
+        var i = rate / 100 / 12;
+        var n = Math.round(years * 12);
+        var first, avg, total, interest, firstPrincipal, firstInterest;
+
+        if (i === 0) {
+          firstPrincipal = principal / n; firstInterest = 0;
+          first = firstPrincipal; avg = first;
+          interest = 0; total = principal;
+        } else if (kind === 'principal') {
+          firstPrincipal = principal / n; firstInterest = principal * i;
+          first = firstPrincipal + firstInterest;
+          interest = principal * i * (n + 1) / 2;
+          total = principal + interest;
+          avg = total / n;
+        } else if (kind === 'interest') {
+          firstPrincipal = 0; firstInterest = principal * i;
+          first = firstInterest;
+          interest = principal * i * n;
+          total = principal + interest;
+          avg = total / n;
+        } else {
+          var pow = Math.pow(1 + i, n);
+          var monthly = principal * i * pow / (pow - 1);
+          firstInterest = principal * i;
+          firstPrincipal = monthly - firstInterest;
+          first = monthly; avg = monthly;
+          total = monthly * n; interest = total - principal;
+        }
+
+        if (box) { box.hidden = false; }
+        if (outFirst) { outFirst.textContent = won(first); }
+        if (outAvg) { outAvg.textContent = won(avg); }
+        if (outInt) { outInt.textContent = eokMan(interest); }
+        if (outTotal) { outTotal.textContent = eokMan(total); }
+        if (outMix) {
+          if (kind === 'interest') {
+            outMix.textContent = '매월 이자 ' + won(principal * i) + ' · 만기에 원금 ' + won(principal) + ' 상환 · 총 상환 ' + won(total);
+          } else {
+            var pct = first ? Math.round(firstPrincipal / first * 100) : 0;
+            outMix.textContent = '1회차 원금 ' + won(firstPrincipal) + '(' + pct + '%) · 이자 ' + won(firstInterest) + '(' + (100 - pct) + '%) · 총 상환 ' + won(total);
+          }
+        }
+      }
+
+      function clearPreset() {
+        for (var q = 0; q < presets.length; q++) { presets[q].setAttribute('aria-pressed', 'false'); }
+      }
+
+      for (var t = 0; t < typeBtns.length; t++) {
+        typeBtns[t].addEventListener('click', function () {
+          setType(this.getAttribute('data-loan-type'));
+          run();
+        });
+      }
+      for (var px = 0; px < presets.length; px++) {
+        presets[px].addEventListener('click', function () {
+          var v = parseFloat(this.getAttribute('data-loan-preset'));
+          if (amountEl) { amountEl.value = v.toLocaleString('ko-KR'); }
+          clearPreset();
+          this.setAttribute('aria-pressed', 'true');
+          run();
+        });
+      }
+      card.addEventListener('input', function (e) {
+        if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-loan-preset')) { return; }
+        clearPreset();
+        run();
+      });
+      card.addEventListener('change', run);
+      if (runBtn) {
+        runBtn.addEventListener('click', function () {
+          run();
+          if (box && !box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        });
+      }
+      setType('equal');
+    })(loanCards[lc]);
+  }
+
+  /* ---------- 4) 취득비용(취득세) 계산 ---------------------------------- */
+  var taxCards = document.querySelectorAll('[data-tax]');
+  for (var tc = 0; tc < taxCards.length; tc++) {
+    (function (card) {
+      var priceEl = card.querySelector('[data-tax-in="price"]');
+      var typeBtns = card.querySelectorAll('[data-tax-type]');
+      var areaBtns = card.querySelectorAll('[data-tax-area]');
+      var areaGroup = card.querySelector('[data-tax-area-group]');
+      var box = card.querySelector('[data-tax-result]');
+      var outMain = card.querySelector('[data-out="tax-main"]');
+      var outEdu = card.querySelector('[data-out="tax-edu"]');
+      var outRural = card.querySelector('[data-out="tax-rural"]');
+      var outTotal = card.querySelector('[data-out="tax-total"]');
+      var outRate = card.querySelector('[data-out="tax-rate"]');
+      var outTag = card.querySelector('[data-out="tax-tag"]');
+      var runBtn = card.querySelector('[data-tax-run]');
+      var kind = 'home';
+      var area = 'small';
+
+      commaOnBlur(priceEl);
+
+      function press(nodes, attr, value) {
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute(attr) === value ? 'true' : 'false');
+        }
+      }
+
+      function setKind(next) {
+        kind = next;
+        press(typeBtns, 'data-tax-type', kind);
+        if (areaGroup) { areaGroup.hidden = kind !== 'home'; }
+      }
+
+      function hide() { if (box) { box.hidden = true; } }
+
+      function run() {
+        var man = num(priceEl);
+        if (isNaN(man) || man <= 0) { hide(); return; }
+
+        var price = man * 10000;
+        var eok = man / 10000;
+        var main = 0, edu = 0, rural = 0, ratePct = 0, tag = '';
+
+        if (kind === 'home') {
+          if (eok <= 6) { ratePct = 1; tag = '6억 이하 1% 구간'; }
+          else if (eok <= 9) { ratePct = eok * 2 / 3 - 3; tag = '6억 초과~9억 이하 누진 구간'; }
+          else { ratePct = 3; tag = '9억 초과 3% 구간'; }
+          main = price * ratePct / 100;
+          edu = main * 0.1;
+          rural = area === 'large' ? price * 0.002 : 0;
+          if (area === 'large' && rural > 0) { tag += ' · 85㎡ 초과 농특세 0.2%'; }
+        } else if (kind === 'home8') {
+          main = price * 0.08; edu = price * 0.004; rural = price * 0.006;
+          ratePct = 8; tag = '조정지역 2주택 · 농특세는 면적과 관계없이 0.6%';
+        } else if (kind === 'home12') {
+          main = price * 0.12; edu = price * 0.004; rural = price * 0.01;
+          ratePct = 12; tag = '3주택 이상 · 농특세는 면적과 관계없이 1.0%';
+        } else {
+          main = price * 0.04; edu = price * 0.004; rural = price * 0.002;
+          ratePct = 4; tag = '상가·오피스·건물 · 취득세 4.0% + 교육세 0.4% + 농특세 0.2%';
+        }
+
+        var total = main + edu + rural;
+        var eff = total / price * 100;
+
+        if (box) { box.hidden = false; }
+        if (outMain) { outMain.textContent = won(main); }
+        if (outEdu) { outEdu.textContent = won(edu); }
+        if (outRural) { outRural.textContent = won(rural); }
+        if (outTotal) { outTotal.textContent = won(total); }
+        if (outRate) { outRate.textContent = eff.toFixed(2) + '%'; }
+        if (outTag) {
+          var shown = kind === 'home' ? ratePct.toFixed(2).replace(/\.?0+$/, '') : String(ratePct);
+          outTag.textContent = tag + ' · 적용 취득세율 ' + shown + '%';
+        }
+      }
+
+      for (var t = 0; t < typeBtns.length; t++) {
+        typeBtns[t].addEventListener('click', function () {
+          setKind(this.getAttribute('data-tax-type'));
+          run();
+        });
+      }
+      for (var a = 0; a < areaBtns.length; a++) {
+        areaBtns[a].addEventListener('click', function () {
+          area = this.getAttribute('data-tax-area');
+          press(areaBtns, 'data-tax-area', area);
+          run();
+        });
+      }
+      card.addEventListener('input', function (e) {
+        if (e.target === priceEl) { run(); }
+      });
+      if (runBtn) {
+        runBtn.addEventListener('click', function () {
+          run();
+          if (box && !box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        });
+      }
+      setKind('home');
+      press(areaBtns, 'data-tax-area', area);
+    })(taxCards[tc]);
+  }
+})();
