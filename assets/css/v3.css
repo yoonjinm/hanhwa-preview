@@ -1425,7 +1425,8 @@ button.btn { font-family: inherit; }
   border-radius: 4px; padding: 9px 14px; margin-bottom: 0; cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
 }
-.card--route .route-pick { margin-top: 16px; }
+.card--route .route-pick { margin-top: auto; }
+.card--route .route-ready { margin-bottom: 14px; }
 .card--route .route-pick:hover { border-color: var(--gold); color: var(--gold); background: #fffdf8; }
 .card--route.is-picked { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(165, 128, 79, 0.1); }
 .card--route.is-picked .route-pick { background: var(--navy); border-color: var(--navy); color: #f7f3ea; }
