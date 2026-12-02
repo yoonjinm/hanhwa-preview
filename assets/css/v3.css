@@ -2292,29 +2292,55 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 }
 .thanks__desc { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.7; word-break: keep-all; }
 .thanks__hint { display: block; margin-top: 6px; font-size: 0.8rem; color: #9a9384; }
+/* 카드/폴라로이드를 탁자 위에 살짝 기울여 포개 둔 듯한 배치 (2026-12-03 개편) */
 .thanks__grid {
-  list-style: none; margin: 0; padding: 0;
+  list-style: none; margin: 0; padding: 6px clamp(8px, 1.2vw, 16px);
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 18px);
+  gap: 0 clamp(2px, 0.45vw, 6px);
+  align-items: start;
 }
-.thanks__item { min-width: 0; }
+.thanks__item { min-width: 0; margin: -5px 0; }
 .thanks__item[hidden] { display: none; }
 .thanks__card {
-  display: block; width: 100%; margin: 0; padding: 9px; aspect-ratio: 1 / 1;
-  background: #fbf8f2; border: 1px solid var(--line-strong); cursor: zoom-in;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  --rot: 0deg; --lift: 0px;
+  display: block; width: 100%; margin: 0; padding: 8px; aspect-ratio: 1 / 1;
+  background: #fff; border: 1px solid rgba(165, 128, 79, 0.28); cursor: zoom-in;
+  position: relative; z-index: 0;
+  box-shadow: 0 6px 18px rgba(17, 25, 39, 0.1);
+  transform: rotate(var(--rot)) translateY(var(--lift));
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
 }
-.thanks__card:hover { border-color: var(--gold-2); background: #fff; }
-.thanks__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.thanks__item:nth-child(6n+1) .thanks__card { --rot: -2.5deg; --lift: 2px; }
+.thanks__item:nth-child(6n+2) .thanks__card { --rot: 1.8deg; --lift: -2px; }
+.thanks__item:nth-child(6n+3) .thanks__card { --rot: -1.5deg; --lift: 3px; }
+.thanks__item:nth-child(6n+4) .thanks__card { --rot: 2.4deg; --lift: -1px; }
+.thanks__item:nth-child(6n+5) .thanks__card { --rot: -1.2deg; --lift: 2px; }
+.thanks__item:nth-child(6n+6) .thanks__card { --rot: 2.0deg; --lift: -2px; }
+.thanks__card:hover,
+.thanks__card:focus-visible,
+.thanks__card:active {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
+  z-index: 5;
+  background: #fff;
+  border-color: rgba(165, 128, 79, 0.5);
+  box-shadow: 0 16px 32px rgba(17, 25, 39, 0.18);
+}
+.thanks__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .thanks__card img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .thanks__item.is-in { animation: thanksIn 0.5s ease both; }
 @keyframes thanksIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .thanks__item.is-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .thanks__item.is-in { animation: none; }
+  .thanks__card { transition: none; }
+  .thanks__card:hover, .thanks__card:focus-visible, .thanks__card:active {
+    transform: rotate(0deg); box-shadow: 0 6px 18px rgba(17, 25, 39, 0.1);
+  }
+}
 .thanks__more { display: flex; justify-content: center; margin-top: clamp(20px, 2.4vw, 28px); }
 .thanks__toggle { min-width: 250px; }
 @media (max-width: 760px) {
-  .thanks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .thanks__card { padding: 6px; }
+  .thanks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; padding: 4px 6px; }
+  .thanks__item { margin: -4px 0; }
   .thanks__desc { font-size: 0.86rem; }
   .thanks__toggle { width: 100%; min-width: 0; }
 }
