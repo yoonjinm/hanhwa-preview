@@ -2185,3 +2185,51 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   .media-shots { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
   .media-shot { padding: 4px; }
 }
+
+/* ---------- 동탄상가 대형상가 추천매물 (2026-12-02 신설) ---------- */
+.listings {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px); align-items: stretch;
+}
+.listing {
+  position: relative; display: flex; flex-direction: column;
+  padding: clamp(20px, 2.1vw, 26px);
+  background: var(--paper); border: 1px solid var(--line);
+}
+.listing::before {
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
+  background: var(--gold-soft);
+}
+.listing--lead { border-color: var(--gold-2); box-shadow: 0 14px 34px rgba(15, 28, 46, 0.07); }
+.listing--lead::before { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+.listing--quiet { background: #fbf9f3; }
+.listing__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+.listing__badge {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.02em; line-height: 1.5;
+  padding: 3px 9px; color: #7a5a24; background: #f6efe1; border: 1px solid var(--gold-soft);
+}
+.listing__badge--strong { color: #f7f3ea; background: var(--navy); border-color: var(--navy); font-weight: 600; }
+.listing__badge--quiet { color: var(--muted); background: transparent; border-color: var(--line-strong); }
+.listing h3 {
+  margin: 0; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(1.06rem, 1.35vw, 1.2rem); line-height: 1.45; color: var(--navy);
+  word-break: keep-all;
+}
+.listing__lead { margin: 10px 0 0; font-size: 0.9rem; line-height: 1.72; color: var(--body); word-break: keep-all; }
+.listing__specs { display: grid; gap: 9px; margin: 16px 0 20px; padding-top: 15px; border-top: 1px solid var(--line); }
+.listing__specs > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; align-items: start; }
+.listing__specs dt { font-size: 0.76rem; letter-spacing: 0.02em; color: var(--muted); padding-top: 2px; }
+.listing__specs dd { margin: 0; font-size: 0.88rem; line-height: 1.62; color: var(--ink); word-break: keep-all; }
+.listing__list { margin: 0 0 20px; font-size: 0.88rem; line-height: 1.7; }
+.listing__foot { margin-top: auto; padding-top: 2px; }
+.listing__foot .btn { width: 100%; font-size: 0.88rem; padding: 12px 16px; }
+@media (max-width: 900px) {
+  .listings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .listing--lead { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .listings { grid-template-columns: 1fr; }
+  .listing { padding: 20px 18px; }
+  .listing__specs > div { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .listing__specs dd { font-size: 0.86rem; }
+}
