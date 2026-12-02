@@ -1610,3 +1610,42 @@ button.btn { font-family: inherit; }
   .navi-note { padding: 12px 13px; gap: 10px; }
   .navi-note__txt strong { font-size: 0.92rem; }
 }
+
+/* ---------- 계약 전 필수 서류 (계약전체크 · 아파트/상가 탭) ---------- */
+.ck-card--docs { grid-column: 1 / -1; }
+.ck-docs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 30px; margin: 0; padding: 0; list-style: none;
+}
+.ck-docs li {
+  display: flex; gap: 12px; min-width: 0;
+  padding: 12px 0; border-top: 1px dashed var(--line);
+}
+.ck-docs li:nth-child(1), .ck-docs li:nth-child(2) { border-top: 0; padding-top: 2px; }
+.ck-docs__no {
+  flex: none; padding-top: 2px;
+  font-family: var(--font-serif); font-size: 0.84rem; color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.ck-docs__body { min-width: 0; }
+.ck-docs__body strong {
+  display: block; font-size: 0.93rem; font-weight: 700; line-height: 1.5;
+  color: var(--navy); letter-spacing: -0.01em;
+}
+.ck-docs__body span {
+  display: block; margin-top: 3px;
+  font-size: 0.82rem; line-height: 1.6; color: var(--muted);
+}
+.ck-docs-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.ck-docs-foot .ck-note { margin: 0; flex: 1 1 320px; }
+.ck-docs-foot .ck-btn { margin: 0; flex: none; }
+@media (max-width: 940px) {
+  .ck-docs { grid-template-columns: 1fr; }
+  .ck-docs li:nth-child(2) { border-top: 1px dashed var(--line); padding-top: 12px; }
+}
+@media (max-width: 560px) {
+  .ck-docs-foot { flex-direction: column; align-items: stretch; }
+}
