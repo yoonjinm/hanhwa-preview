@@ -606,17 +606,8 @@ button.btn { font-family: inherit; }
    원칙은 그대로: 네이비·골드·웜그레이. 원색은 채널 아이콘의 상표색만 씁니다.
    ========================================================================== */
 
-/* ---------- 상단 메뉴 6개(공식 채널 추가) ---------- */
-@media (min-width: 961px) {
-  .nav { gap: 19px; }
-  .nav a { font-size: 0.865rem; }
-}
-@media (min-width: 961px) and (max-width: 1160px) {
-  .brand-text span { display: none; }
-  .nav { gap: 13px; }
-  .nav a { font-size: 0.815rem; }
-  .header-tel { padding: 8px 12px; font-size: 0.85rem; }
-}
+/* ---------- 상단 헤더(2026-12-02 시안 반영) ----------
+   헤더 스타일은 assets/css/site.css 의 header 블록에서만 관리합니다. */
 
 /* ---------- 영업 상태 배지 ---------- */
 .status-badge {
