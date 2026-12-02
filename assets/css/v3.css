@@ -1246,6 +1246,21 @@ button.btn { font-family: inherit; }
 .case-grid-3 .case-card { padding: clamp(20px, 2.2vw, 28px); }
 .case-grid-3 .case-card p { font-size: 0.92rem; }
 .case-grid-3 .case-card h3 { font-size: clamp(1.02rem, 1.3vw, 1.14rem); }
+/* 성공 사례 카드 — 실제 계약 스토리(결과줄 + 게시판 직결 링크) */
+.case-grid-3 .case-card { display: flex; flex-direction: column; }
+.case-grid-3 .case-card p { word-break: keep-all; }
+.case-result {
+  margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 0.82rem; font-weight: 600; color: #7a5a24; line-height: 1.6;
+  word-break: keep-all;
+}
+.case-link {
+  margin-top: 8px; align-self: flex-start;
+  font-size: 0.84rem; color: var(--gold); border-bottom: 1px solid var(--gold-soft);
+  padding-bottom: 1px; word-break: keep-all;
+}
+.case-link:hover { color: var(--navy); border-bottom-color: var(--navy); }
+.case-note { margin: 14px 0 0; text-align: center; }
 
 /* ---------- 주차 사진 두 장 ---------- */
 .parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
