@@ -1781,6 +1781,8 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 .ck-card--docs { grid-column: 1 / -1; }
 /* 계약 전 체크 상가 탭: 상가 예상 수익률 점검 패널(계산기 + 계산 방식)은 한 줄 전체 폭 */
 .ck-wide { grid-column: 1 / -1; }
+#commercial { scroll-margin-top: 96px; }
+@media (max-width: 640px) { #commercial { scroll-margin-top: 84px; } }
 .ck-docs {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px 30px; margin: 0; padding: 0; list-style: none;
