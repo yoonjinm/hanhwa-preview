@@ -109,3 +109,10 @@
 - 문구별 줄 수: `.works-note` 1줄 · 폼 안내 2줄 · 카드 본문 2줄 · 계산기 제목 1줄 · 설명 2줄 · 계산기 카드 설명 2줄 · 버튼 1줄.
 - 상가 6단계: 제목 1줄, 부제 2줄. 04 설명은 문장이 길어 6열(카드 폭 162px)에서 3줄, 05 제목은 `계약 준비`가 둘째 줄로 넘어갑니다 — 대표님 문구 그대로라 임의로 줄이지 않았습니다.
 - 스크린샷: `deploy/preview-shots/60-live-index-main-sidebar-1440.png` · `61-live-index-sidebar-1440.png` · `62-live-sangga-process-1440.png`.
+
+## 7. 사무소 위치 표기 수정 (2026-12-02 17:20) — 대표님 지시
+
+- 메인 `사무소 요약`(facts band) 두 번째 항목의 보조 문구를 `1,817세대 25개동 · 상가 104호` → **`근린시설 1동 상가 104호`** 로 바꿨습니다. 앞의 `한화꿈에그린 단지 내`는 그대로입니다.
+- 전 HTML(`index`·`hanhwa`·`apartments`·`sangga`·`trades`·`consult`·`channels`·`apt-*`·`404`)을 전수 확인한 결과, `1,817세대 25개동`이 사무소 위치처럼 적힌 곳은 위 facts band 한 곳뿐이었습니다. 나머지는 단지 규모 소개(`hanhwa.html` 단지 개요·표·FAQ, `apartments.html` 단지 카드, `apt-woonam.html` 링크, `llms.txt` 단지 정보)라 그대로 두었습니다.
+- 배포 커밋 `5e8bb05` (yoonjinm/hanhwa-preview main) → Pages `built` → 라이브 확인. `noindex, nofollow`·`robots.txt Disallow: /` 유지.
+- 스크린샷: `deploy/preview-shots/20-index-facts-office-location-desktop.png` · `20-index-facts-office-location-mobile.png`.
