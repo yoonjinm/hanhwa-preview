@@ -199,56 +199,6 @@
     </div>
   </section>
 
-  <!-- 2열: 매물 의뢰 · 간편 상담 -->
-  <section class="action-band" id="request">
-    <div class="wrap">
-      <div class="action-grid">
-        <a class="request-card" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매물 접수 폼 열기 (새 창)">
-          <span class="request-card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>
-          </span>
-          <span class="request-card__eyebrow">REQUEST</span>
-          <h3>매물 의뢰하기</h3>
-          <p>팔거나 내놓으실 집·상가·건물이 있으시면 온라인으로 바로 접수됩니다. 주소와 면적, 희망 가격만 있으면 됩니다.</p>
-          <ul class="request-card__list">
-            <li>아파트 매도·전세·월세 의뢰</li>
-            <li>상가·상가건물 임대·매매 의뢰</li>
-            <li>접수 후 조건 확인해 연락드립니다</li>
-          </ul>
-          <span class="go">매물 접수 폼 열기 →</span>
-        </a>
-
-        <div class="inquiry-card">
-          <h3>간편 상담 문의</h3>
-          <p class="tool-sub">보다 쉽고 빠르게 문의를 남겨보세요!</p>
-          <form class="inquiry-form" data-inquiry novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="inq-name">이름</label>
-                <input id="inq-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해주세요">
-              </div>
-              <div class="field">
-                <label for="inq-tel">연락처</label>
-                <input id="inq-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락처를 입력해주세요">
-              </div>
-            </div>
-            <div class="field">
-              <label for="inq-msg">내용</label>
-              <textarea id="inq-msg" name="message" placeholder="상담 내용을 입력해주세요"></textarea>
-            </div>
-            <div class="consent-row">
-              <input id="inq-agree" name="agree" type="checkbox">
-              <label for="inq-agree">개인정보 수집·이용 동의</label>
-              <button class="link-btn" type="button" data-consent-open>내용 보기</button>
-            </div>
-            <button class="inquiry-submit" type="submit">상담문의 남기기</button>
-            <p class="inquiry-toast" data-inquiry-toast aria-live="polite"></p>
-            <p class="inquiry-note">버튼을 누르면 입력하신 내용이 복사되고 카톡 대화창이 열립니다. 그 대화창에 붙여넣어 보내 주세요.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <dialog class="modal" data-consent-modal aria-labelledby="consent-title">
     <div class="modal__head">
@@ -284,6 +234,9 @@
   </dialog>
 
   <!-- 하는 일 (2026-12-02 메인 축소: 2열 핵심만) -->
+  <div class="split wrap">
+    <div class="split__main">
+
   <section class="section" id="works">
     <div class="wrap">
       <div class="head head--wide">
@@ -494,6 +447,54 @@
       </div>
     </div>
   </section>
+
+    </div>
+
+    <aside class="split__aside" id="request" aria-label="상담 신청과 매물 의뢰">
+        <div class="request-set">
+          <div class="request-set__head">
+            <p class="request-set__label">대표번호 <span>CALL CENTER</span></p>
+            <a class="request-set__tel" href="tel:0313787171">031-378-7171</a>
+            <p class="request-set__hours">예약제 · 월~토 09:00~20:00</p>
+          </div>
+          <div class="request-set__body">
+          <div class="inquiry-card">
+            <h3>상담 신청</h3>
+            <form class="inquiry-form" data-inquiry novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="inq-name">이름</label>
+                  <input id="inq-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해주세요">
+                </div>
+                <div class="field">
+                  <label for="inq-tel">연락처</label>
+                  <input id="inq-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락처를 입력해주세요">
+                </div>
+              </div>
+              <div class="field">
+                <label for="inq-msg">내용</label>
+                <textarea id="inq-msg" name="message" placeholder="상담 내용을 입력해주세요"></textarea>
+              </div>
+              <div class="consent-row">
+                <input id="inq-agree" name="agree" type="checkbox">
+                <label for="inq-agree">개인정보 수집·이용 동의</label>
+                <button class="link-btn" type="button" data-consent-open>내용 보기</button>
+              </div>
+              <button class="inquiry-submit" type="submit">상담문의 남기기</button>
+              <p class="inquiry-toast" data-inquiry-toast aria-live="polite"></p>
+              <p class="inquiry-note">버튼을 누르면 입력 내용이 복사되고 카톡 대화창이 열립니다.</p>
+            </form>
+          </div>
+
+          <a class="request-card" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매물 접수 폼 열기 (새 창)">
+            <h3>쉽고 빠른<br>매물 의뢰</h3>
+            <p class="request-card__sub">동탄역 한화명성부동산은 보다 차별화된 중개 서비스를 제공합니다.</p>
+            <span class="request-card__btn">매물 의뢰하기<span aria-hidden="true">→</span></span>
+          </a>
+          </div>
+        </div>
+    </aside>
+  </div>
 
 </main>
 
