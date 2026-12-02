@@ -1286,15 +1286,13 @@ button.btn { font-family: inherit; }
 /* ---------- 사무소 소개: 위치·길찾기·주차 ---------- */
 /* 2026-12-02 재정렬: 사무소 정면 사진(왼쪽 크게) + 주소 카드(오른쪽) 2단,
    바로 아래 길찾기 박스를 위 2단과 같은 폭으로 맞춰 위아래를 반듯하게 */
-.about-way {
-  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  align-items: stretch; overflow: hidden;
-  border: 1px solid var(--line); background: var(--paper);
-}
+.about-way { display: block; }
+/* 2026-12-02: 주소 카드 삭제 — 사무소 정면 사진만 단독, 가운데 정렬 */
 .about-way__photo {
-  position: relative; margin: 0; overflow: hidden;
-  border-right: 1px solid var(--line); background: #e9e3d7;
-  min-height: clamp(300px, 32vw, 460px);
+  position: relative; margin: 0 auto; overflow: hidden;
+  width: 100%; max-width: 920px;
+  border: 1px solid var(--line); background: #e9e3d7;
+  aspect-ratio: 3 / 2;
 }
 .about-way__photo img {
   position: absolute; inset: 0;
@@ -1307,20 +1305,8 @@ button.btn { font-family: inherit; }
   background: linear-gradient(180deg, rgba(11, 22, 38, 0) 0%, rgba(11, 22, 38, 0.74) 62%, rgba(11, 22, 38, 0.86) 100%);
 }
 @media (max-width: 900px) {
-  .about-way { grid-template-columns: 1fr; }
-  .about-way__photo { min-height: 0; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid var(--line); }
+  .about-way__photo { aspect-ratio: 4 / 3; }
 }
-.about-addr {
-  padding: clamp(24px, 2.8vw, 40px);
-  display: flex; flex-direction: column; justify-content: center;
-}
-.about-addr__label { margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.16em; color: var(--gold); }
-.about-addr__text {
-  margin: 0 0 12px; font-family: var(--font-serif);
-  font-size: clamp(1.14rem, 1.9vw, 1.46rem); line-height: 1.58; color: var(--navy);
-  word-break: keep-all; text-wrap: pretty;
-}
-.about-addr__desc { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
 .map-cta {
   border: 1px solid var(--line); background: linear-gradient(180deg, #fffdf8 0%, #f7f1e6 100%);
   padding: clamp(22px, 2.6vw, 32px);
@@ -1352,7 +1338,7 @@ button.btn { font-family: inherit; }
 .map-btn__txt small { font-size: 0.76rem; font-weight: 400; color: rgba(255, 255, 255, 0.8); }
 .map-cta__hint { margin: 12px 0 0; color: var(--muted); }
 /* 길찾기 1박스 통합 (2026-12-02): 큰 카카오·네이버 버튼 + 출발지 입력 + 네비 안내 */
-.way-route { margin: clamp(16px, 2vw, 24px) auto 0; }
+.way-route { max-width: 920px; margin: clamp(16px, 2vw, 24px) auto 0; }
 .route-box--way { margin-top: 0; padding: clamp(18px, 2vw, 24px); }
 .route-box--way .route-box__title { font-size: clamp(1.1rem, 1.6vw, 1.24rem); margin-bottom: 2px; }
 /* 2026-12-02: 길찾기 박스를 납작하게 — 안쪽 여백·버튼·입력창 간격 축소 */
@@ -1379,7 +1365,7 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 }
 .way-notes {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px; margin: 14px auto 0;
+  gap: 14px 20px; max-width: 920px; margin: 14px auto 0;
 }
 @media (max-width: 900px) {
   .way-notes { grid-template-columns: 1fr; }
@@ -1721,11 +1707,6 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 }
 .feature-link__btn { margin-top: 10px; font-size: 0.84rem; padding: 10px 16px; align-self: flex-start; }
 .feature-link__btn:hover { color: #fff; }
-.about-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
-.about-chips li {
-  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
-  background: #fffdf9; font-size: 0.78rem; color: var(--body); letter-spacing: 0.01em;
-}
 .complex-list__head { margin: clamp(26px, 3vw, 34px) 0 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--navy); }
 
 /* ---------- 모든 네비게이션 검색 안내 (소개 페이지 길찾기 버튼 아래) ---------- */
