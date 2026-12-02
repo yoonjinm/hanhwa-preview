@@ -1583,3 +1583,30 @@ button.btn { font-family: inherit; }
   background: #fffdf9; font-size: 0.78rem; color: var(--body); letter-spacing: 0.01em;
 }
 .complex-list__head { margin: clamp(26px, 3vw, 34px) 0 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--navy); }
+
+/* ---------- 모든 네비게이션 검색 안내 (소개 페이지 길찾기 버튼 아래) ---------- */
+.navi-note {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-top: 14px; padding: 14px 16px;
+  border: 1px solid var(--gold-soft); border-left: 3px solid var(--gold);
+  background: linear-gradient(180deg, #fffdf5 0%, #f8f1e3 100%);
+}
+.navi-note__ico {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: #f3e3c3;
+}
+.navi-note__txt { margin: 0; min-width: 0; }
+.navi-note__txt strong {
+  display: block; font-family: var(--font-sans);
+  font-size: 0.97rem; font-weight: 700; line-height: 1.5;
+  color: var(--navy); letter-spacing: -0.01em;
+}
+.navi-note__txt span {
+  display: block; margin-top: 3px;
+  font-size: 0.82rem; line-height: 1.6; color: var(--muted);
+}
+@media (max-width: 420px) {
+  .navi-note { padding: 12px 13px; gap: 10px; }
+  .navi-note__txt strong { font-size: 0.92rem; }
+}

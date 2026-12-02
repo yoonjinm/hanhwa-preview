@@ -138,9 +138,10 @@
    ========================================================================== */
 (function () {
   /* ---------- 1) 영업 상태 배지 ----------------------------------------
-     월~토 09:00~20:00 (한국시간). 일요일과 매월 둘째 주 월요일 휴무.
-     대표님이 2026-11-30에 휴무일을 '일요일 · 매월 둘째 주 월요일'로 확정해 주셨습니다. */
+     월~토 09:00~20:00 (한국시간). 일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일 휴무.
+     대표님이 2026-12-02에 휴무일을 '일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일'로 확정해 주셨습니다. */
   var CLOSED_MONDAY_NTH = 2;
+  var CLOSED_SATURDAY_NTH = 4;
 
   function seoulParts(now) {
     var fmt = new Intl.DateTimeFormat('en-US', {
@@ -161,6 +162,7 @@
     var nth = Math.ceil(p.dayNum / 7);
     if (p.weekday === 'Sun') { return false; }
     if (p.weekday === 'Mon' && nth === CLOSED_MONDAY_NTH) { return false; }
+    if (p.weekday === 'Sat' && nth === CLOSED_SATURDAY_NTH) { return false; }
     var mins = p.hour * 60 + p.minute;
     return mins >= 9 * 60 && mins < 20 * 60;
   }
@@ -177,7 +179,7 @@
       if (txt) { txt.textContent = open ? '지금 상담 가능' : '24시간 예약 접수 중'; }
       el.setAttribute('title', open
         ? '월~토 09:00~20:00 상담 중입니다. 예약은 24시간 접수합니다.'
-        : '지금은 상담 시간이 아닙니다. 예약은 24시간 접수하고, 확인하는 대로 연락드립니다.');
+        : '지금은 상담 시간이 아닙니다(일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일 휴무). 예약은 24시간 접수하고, 확인하는 대로 연락드립니다.');
     }
   }
   paintStatus();
