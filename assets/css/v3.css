@@ -789,6 +789,8 @@ button.btn { font-family: inherit; }
 }
 .channel-badge svg { display: block; }
 .channel-badge--naver { background: #03c75a; color: #fff; }
+/* 네이버 블로그(2026 새 아이콘): 검정 타일 + 초록 b| */
+.channel-badge--blog { background: #0b0b0b; color: #03c75a; }
 .channel-badge--kakao { background: #fee500; color: #3a1d1f; }
 .channel-badge--youtube { background: #ff0000; color: #fff; }
 .channel-badge--place { background: #03c75a; color: #fff; }
@@ -828,18 +830,44 @@ button.btn { font-family: inherit; }
 .public-links__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; }
 .public-links__title { margin: 0; font-family: var(--font-serif); font-size: 1rem; color: var(--navy); }
 .public-links__sub { margin: 0; font-size: 0.79rem; color: var(--muted); }
-.public-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 1000px) { .public-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .public-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.public-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 860px) { .public-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .public-grid a {
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 12px 11px; background: var(--paper); border: 1px solid var(--line); color: inherit;
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; background: var(--paper); border: 1px solid var(--line); color: inherit;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .public-grid a:hover { border-color: var(--gold-2); background: #fffdf9; color: inherit; }
-.public-grid .p-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); line-height: 1.4; }
-.public-grid .p-org { font-size: 0.67rem; color: var(--muted); line-height: 1.45; word-break: keep-all; }
-.public-grid .p-go { margin-top: 3px; font-size: 0.67rem; color: var(--gold); }
+.public-grid .p-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.public-grid .p-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); line-height: 1.35; }
+.public-grid .p-org { font-size: 0.67rem; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+.public-grid .p-go { margin-top: 2px; font-size: 0.67rem; color: var(--gold); }
+/* 공공 사이트 로고 표식 */
+.p-mark {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  display: grid; place-items: center; color: #fff; overflow: hidden;
+}
+.p-mark svg { display: block; width: 18px; height: 18px; }
+.p-mark--molit { background: #fff; border: 1px solid var(--line-strong); }
+.p-mark--wetax { background: #0b7a4b; }
+.p-mark--hometax { background: #1667c4; }
+.p-mark--iros { background: #21386b; }
+.p-mark--eum { background: #2f7d4f; }
+.p-mark--eais { background: #0e6f83; }
+.p-mark--gov24 { background: #123c8c; }
+.p-mark--hug { background: #0d5aa7; }
+.p-mark__word { font-family: var(--font-sans); font-weight: 800; font-size: 0.95rem; line-height: 1; letter-spacing: -0.03em; }
+.p-mark__word--sm { font-size: 0.82rem; letter-spacing: -0.02em; }
+
+/* ---------- 메인 '하는 일' 2열 (2026-12-02 메인 축소) ---------- */
+.works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 26px); align-items: stretch; }
+@media (max-width: 760px) { .works-grid { grid-template-columns: 1fr; } }
+.works-note { margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
+.works-note a { color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
+.office-info { margin-top: clamp(24px, 2.8vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 3vw, 40px); }
+@media (max-width: 760px) { .office-info { grid-template-columns: 1fr; } }
+.office-info > div:nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 760px) { .office-info > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); } .office-info > div:last-child { border-bottom: 0; } }
 .public-note { margin: 12px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.6; }
 
 /* ---------- 주차 사진 두 장 ---------- */
