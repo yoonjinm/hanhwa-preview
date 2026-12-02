@@ -1174,6 +1174,39 @@ button.btn { font-family: inherit; }
 .works-note { margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
 .works-note a { color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
 
+/* ---------- 메인 고객 후기 · 성공 사례 (2026-12-02 신설) ---------- */
+.review-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px); margin-top: clamp(22px, 2.4vw, 30px);
+}
+.review-item {
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  background: var(--paper); border: 1px solid var(--line);
+  border-top: 2px solid var(--gold-soft);
+  padding: clamp(20px, 2.2vw, 26px);
+}
+.review-item__stars { margin: 0; color: var(--gold); font-size: 0.9rem; letter-spacing: 0.16em; line-height: 1; }
+.review-item__stars span { margin-left: 8px; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.02em; }
+.review-item__stars--txt { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.02em; }
+.review-item__text {
+  margin: 0; font-size: 0.92rem; line-height: 1.78; color: var(--body);
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.review-item__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.review-item__deal { font-size: 0.72rem; letter-spacing: 0.02em; color: #7a5a24; background: #f6efe1; border: 1px solid var(--gold-soft); padding: 3px 9px; }
+.review-item__meta { margin: 0; font-size: 0.76rem; color: var(--muted); }
+.review-more { margin: clamp(20px, 2.4vw, 28px) 0 0; }
+.case-grid-3 {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px); margin-top: clamp(22px, 2.4vw, 30px);
+}
+.case-grid-3 .case-card { padding: clamp(20px, 2.2vw, 28px); }
+.case-grid-3 .case-card p { font-size: 0.92rem; }
+.case-grid-3 .case-card h3 { font-size: clamp(1.02rem, 1.3vw, 1.14rem); }
+@media (max-width: 960px) {
+  .review-grid, .case-grid-3 { grid-template-columns: 1fr; }
+}
+
 /* ---------- 주차 사진 두 장 ---------- */
 .parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
 .parking-shots > * { min-width: 0; }
