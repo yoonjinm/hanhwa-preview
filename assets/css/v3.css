@@ -1441,7 +1441,7 @@ button.btn { font-family: inherit; }
 .route-box--way .route-box__bigbtns { gap: 9px; }
 .route-box--way .map-btn { padding: 11px 14px; }
 .route-box--way .map-btn__ico { width: 32px; height: 32px; }
-.route-box--way .map-btn__ico svg { width: 18px; height: 18px; }
+.route-box--way .map-btn__ico svg { width: 20px; height: 20px; }
 .route-box--way .map-btn__txt strong { font-size: 0.98rem; }
 .route-box--way .map-btn__txt small { font-size: 0.74rem; }
 .route-box--way .route-box__from { margin-top: 12px; padding-top: 12px; }
@@ -1955,7 +1955,7 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 32px; height: 32px; border: 1px solid var(--gold-soft); background: var(--ivory); color: var(--gold);
 }
-.yield-brief__ico svg { width: 18px; height: 18px; }
+.yield-brief__ico svg { width: 20px; height: 20px; }
 .yield-brief__list { display: grid; gap: 7px; }
 .yield-brief__list li { position: relative; padding-left: 14px; font-size: 0.88rem; line-height: 1.6; color: var(--body); }
 .yield-brief__list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 6px; height: 1px; background: var(--gold); }
@@ -2339,7 +2339,7 @@ body.thanks-lb-open { overflow: hidden; }
   animation: btn-sheen 2.8s cubic-bezier(0.42, 0, 0.28, 1) infinite;
 }
 .btn--motion .btn-arrow { display: inline-flex; align-items: center; animation: btn-arrow 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
-.btn--motion .btn-arrow__svg { display: block; width: 18px; height: 18px; }
+.btn--motion .btn-arrow__svg { display: block; width: 20px; height: 20px; }
 .btn--motion:hover,
 .btn--motion:focus-visible {
   background-color: #97744a;
