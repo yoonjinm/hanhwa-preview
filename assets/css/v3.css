@@ -169,17 +169,17 @@
 .hero .eyebrow { margin-bottom: 38px; }
 .hero h1 { line-height: 1.6; margin-bottom: 0.85em; }
 .hero-copy { font-size: 1.01rem; line-height: 1.92; }
-.hero-copy p.hero-copy__motto { margin: 0 0 34px; line-height: 1.9; }
-.hero-copy p.hero-copy__line { margin: 38px 0 30px; }
-.hero-copy p.hero-copy__tel { margin-top: 10px; line-height: 1.9; }
-.hero-main .btn-row { margin-top: 62px; gap: 15px; }
+.hero-copy p.hero-copy__motto { margin: 0 0 58px; line-height: 1.9; }
+.hero-copy p.hero-copy__line { margin: 44px 0 32px; }
+.hero-copy p.hero-copy__tel { margin-top: 14px; line-height: 1.9; }
+.hero-main .btn-row { margin-top: 66px; gap: 15px; }
 .hero-main .btn { padding: 15px 28px; font-size: 0.95rem; }
 @media (max-width: 640px) {
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { line-height: 1.46; margin-bottom: 0.62em; }
-  .hero-copy p.hero-copy__motto { margin-bottom: 20px; }
-  .hero-copy p.hero-copy__line { margin: 24px 0 18px; }
-  .hero-main .btn-row { margin-top: 34px; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 30px; }
+  .hero-copy p.hero-copy__line { margin: 30px 0 22px; }
+  .hero-main .btn-row { margin-top: 40px; }
   .hero-main .btn { padding: 14px 24px; }
 }
 
