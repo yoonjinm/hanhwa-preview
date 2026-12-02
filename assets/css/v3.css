@@ -223,6 +223,11 @@
   margin: 0; font-size: 0.82rem; line-height: 1.6; color: #b3ab9c; letter-spacing: -0.01em;
   word-break: keep-all;
 }
+/* 아파트 항목 아래 강조줄 — 설명과 같은 크기, 한 단계 두껍게 (2026-12-02 대표님 지시) */
+.hero-panel p.panel-track__note {
+  margin: 5px 0 0; font-size: 0.82rem; line-height: 1.6; font-weight: 600;
+  color: #ded7c7; letter-spacing: -0.01em; word-break: keep-all; text-align: left;
+}
 .hero-panel p.panel-book { color: #ece5d6; }
 .panel-book__em {
   display: inline-block; color: var(--gold-2); font-weight: 700;
@@ -239,6 +244,7 @@
   .panel-track__icon { width: 26px; height: 26px; }
   .hero-panel p.panel-track__head { font-size: 0.88rem; }
   .hero-panel p.panel-track__sub { font-size: 0.79rem; line-height: 1.55; }
+  .hero-panel p.panel-track__note { font-size: 0.79rem; line-height: 1.55; }
 }
 
 /* 핵심 문구: 샴페인 골드 밑줄 하이라이트 (어두운 히어로 배경용) ---------- */
