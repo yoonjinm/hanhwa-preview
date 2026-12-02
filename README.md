@@ -363,3 +363,21 @@
 - **스타일** — 기존 `.ck-closing`(가위 아이콘 + 문단 좌우 배치)·`.ck-closing__text strong`(네이비 굵게) 그대로. 줄만 3줄로 늘었고 1440px 상자 높이 145px, 360px 120px로 잘림·넘침 없음.
 - **검증(라이브 `https://yoonjinm.github.io/hanhwa-preview/check.html`, 커밋 `413a0a9` · Pages `built`)** — 1440·360에서 문구 3줄 그대로(개행 유지) · 가로 넘침 0 · 콘솔 오류 0 · 13쪽 200 · 푸터 `.footer-col` 0개 유지 · `noindex, nofollow` 유지.
 - 스크린샷: `deploy/preview-shots/158-live-check-closing-1440.png` · `159-live-check-closing-360.png`
+
+## 16. 메인 4칸 요약 밴드 제거 · 후기/성공사례 CTA 제목 아래로 · 감사 갤러리 제목 변경 (2026-12-02 23:4x~)
+
+대표님 지시 4건을 한 번에 반영했습니다. 배포 커밋 `8ab91f8` · Pages `built` · 라이브 검증 완료.
+
+1. **히어로 아래 4칸 요약 밴드(`.facts`) 삭제** — `중개등록 41590-2023-20149` · `한화꿈에그린 단지 내` · `예약제 상담` · `실거래·시세 안내`. 바로 아래 사업자 정보·푸터와 반복되던 부분이라 섹션과 CSS(`.facts` 6규칙 + 미디어쿼리 2개)를 함께 지웠습니다. 대신 `.split` 위 여백을 모바일에서 24→32px로 올려 히어로(네이비)와 상담 신청 카드가 붙어 보이지 않게 했습니다(PC는 그대로 44px).
+2. **`#review` `네이버 플레이스 리뷰 전체 보기` → 제목 바로 아래** — `.head` 안 `.sub` 아래 16px. 카드 아래에 있던 버튼 자리는 비웠고 `리뷰 원문은 네이버 플레이스에서…` 안내 한 줄은 그대로 남겼습니다.
+3. **`#cases` `동탄상가블로그 성공사례 바로가기` → 제목 바로 아래** — 같은 방식(16px). 카드 아래 `동탄상가블로그(myeongseong23)… 새 창으로 열립니다` 안내는 유지.
+4. **두 버튼 모션(`assets/css/v3.css`)** — `btn--motion`·`btn-arrow` 클래스로 ① 샴페인 골드 shimmer가 3.8초 주기로 대각선으로 스쳐 지나가고(0→50% 구간에 통과, 나머지는 쉼) ② 화살표(`→`)가 2.4초 주기로 오른쪽 4px 왕복 ③ hover·focus 시 `translateY(-1px)` + 골드 링과 그림자, `:active`는 제자리 ④ `prefers-reduced-motion: reduce`에서 셋 다 정지(shimmer는 `display:none`). 화살표는 `<span class="btn-arrow" aria-hidden="true">→</span>`로 감싸 텍스트 낭독에는 영향 없음.
+5. **감사 갤러리 제목** — `.thanks__title` `고객이 전해온 감사 메시지` → **`대표님 보물창고`**, `.thanks__desc` → **`고객님들과 주고받은 카톡과 문자, 주신 선물들`**. `사진을 누르면 크게 볼 수 있습니다.`는 아래 작은 줄(`.thanks__hint`)로 내렸고, 갤러리 펼치기 토글 `감사 메시지 전체 보기 (59건)`은 그대로입니다.
+
+### 검증 (라이브, 1440×900 · 360×780 × 13쪽)
+- 전부 200(Http) · 가로 넘침 0 · 콘솔 오류 0 · `.footer-col` 0 · `.facts` 0 · 푸터 높이 307/657 · `noindex, nofollow` 유지.
+- 히어로와 `#works` 제목 사이 104px(PC) · 히어로와 상담 카드 사이 32px(모바일).
+- 두 CTA 모두 `.head` 안에서 `.sub` 아래 16px, 버튼 높이 54px, 360px에서 폭 320px(한 줄).
+- 모션: `#review .btn--motion::after` → `btn-sheen 3.8s` · `.btn-arrow` → `btn-arrow 2.4s` · `prefers-reduced-motion: reduce`에서 둘 다 `none`.
+- 스크린샷: `160/161-live-index-hero-works-*.png` · `162/163-live-index-review-head-*.png` · `164/165-live-index-cases-head-*.png` · `166-live-index-thanks-head-1440.png` · `166-live-index-thanks-head-360.png` · `167-live-index-cta-motion-frame-1440.png`(shimmer 정지 프레임)
+- 실패 요청은 `index.html`의 `assets/media/seolhwayusu-interview.mp4` `ERR_ABORTED` 1건(기존과 동일, `preload=metadata` 특성).
