@@ -228,6 +228,7 @@
   margin: 5px 0 0; font-size: 0.82rem; line-height: 1.6; font-weight: 600;
   color: #ded7c7; letter-spacing: -0.01em; word-break: keep-all; text-align: left;
 }
+.hero-panel p.panel-track__note .note-tail { white-space: nowrap; }
 .hero-panel p.panel-book { color: #ece5d6; }
 .panel-book__em {
   display: inline-block; color: var(--gold-2); font-weight: 700;
