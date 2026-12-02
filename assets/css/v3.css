@@ -1641,7 +1641,7 @@ button.btn { font-family: inherit; }
   gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
 }
 .ck-docs-foot .ck-note { margin: 0; flex: 1 1 320px; }
-.ck-docs-foot .ck-btn { margin: 0; flex: none; }
+.ck-docs-foot .ck-btn { margin: 0; flex: 0 0 auto; width: auto; min-width: 168px; padding: 12px 20px; font-size: 0.9rem; }
 @media (max-width: 940px) {
   .ck-docs { grid-template-columns: 1fr; }
   .ck-docs li:nth-child(2) { border-top: 1px dashed var(--line); padding-top: 12px; }
