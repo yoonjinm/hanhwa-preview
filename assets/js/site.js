@@ -121,7 +121,10 @@
             from = here;
           }
 
-          window.open(routeUrl(kind, from), '_blank', 'noopener');
+          // 'noopener'를 세 번째 인자로 넘기면 Chrome이 null을 돌려줍니다.
+          // 창을 먼저 연 뒤 opener만 끊습니다(현재 탭 유지).
+          var routeWin = window.open(routeUrl(kind, from), '_blank');
+          if (routeWin) { routeWin.opener = null; }
         });
       }
     })(routeBoxes[r]);
@@ -404,7 +407,10 @@
         + '내용 : ' + msg;
 
       // 팝업 차단을 피하려고 클릭 처리 안에서 먼저 창을 엽니다.
-      var win = window.open('https://pf.kakao.com/_CGJZG', '_blank', 'noopener');
+      // 'noopener'를 세 번째 인자로 넘기면 Chrome이 null을 돌려주며 현재 탭까지 이동하므로,
+      // 창을 연 뒤 opener만 끊습니다.
+      var win = window.open('https://pf.kakao.com/_CGJZG', '_blank');
+      if (win) { win.opener = null; }
       var copied = copyText(body);
 
       if (toast) {
@@ -413,8 +419,8 @@
           ? '입력하신 내용을 복사했습니다. 열린 카카오톡 채널에서 붙여넣어 보내 주세요.'
           : '카카오톡 채널을 열었습니다. 아래 내용을 복사해 채널에 붙여넣어 보내 주세요.';
       }
-      if (!win) {
-        window.location.href = 'https://pf.kakao.com/_CGJZG';
+      if (!win && toast) {
+        toast.textContent = '팝업이 막혀 카카오톡 채널을 열지 못했습니다. 내용은 복사해 두었으니 카톡 채널에서 붙여넣어 주세요.';
       }
     });
 
@@ -458,6 +464,329 @@
         clearTimeout(favTimer);
         favTimer = setTimeout(function () { favToast.className = 'fav-toast'; }, 6500);
       });
+    }
+  }
+})();
+
+/* ==========================================================================
+   v6 (2026-12-02) — 계약 전 체크 페이지(탭·중개보수·안전도 게이지)
+   · 상담예약 페이지의 상담 유형 선택 + 간편 문의 폼
+   계산은 브라우저에서만 하고 입력값은 어디에도 저장·전송하지 않습니다.
+   ========================================================================== */
+(function () {
+  function copyText(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text); ok = true; } catch (e2) { ok = false; }
+    }
+    return ok;
+  }
+
+  function man(n) {
+    n = Math.round(n);
+    if (n >= 10000) {
+      var eok = Math.floor(n / 10000);
+      var rest = n % 10000;
+      return eok + '억' + (rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
+    return n.toLocaleString('ko-KR') + '만 원';
+  }
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  function num(el) {
+    if (!el) { return NaN; }
+    var v = String(el.value).replace(/[^0-9.]/g, '');
+    if (!v) { return NaN; }
+    return parseFloat(v);
+  }
+
+  /* ---------- 1) 계약 전 체크: 아파트 / 상가 탭 ------------------------ */
+  var tabBtns = document.querySelectorAll('[data-ck-tab]');
+  if (tabBtns.length) {
+    var panels = document.querySelectorAll('[data-ck-panel]');
+    var pickTab = function (key) {
+      for (var i = 0; i < tabBtns.length; i++) {
+        var on = tabBtns[i].getAttribute('data-ck-tab') === key;
+        tabBtns[i].classList.toggle('is-active', on);
+        tabBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        tabBtns[i].tabIndex = on ? 0 : -1;
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].hidden = panels[j].getAttribute('data-ck-panel') !== key;
+      }
+    };
+    for (var t = 0; t < tabBtns.length; t++) {
+      tabBtns[t].addEventListener('click', function () {
+        pickTab(this.getAttribute('data-ck-tab'));
+      });
+      tabBtns[t].addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+        e.preventDefault();
+        var idx = Array.prototype.indexOf.call(tabBtns, this);
+        var next = e.key === 'ArrowRight' ? (idx + 1) % tabBtns.length : (idx - 1 + tabBtns.length) % tabBtns.length;
+        tabBtns[next].focus();
+        pickTab(tabBtns[next].getAttribute('data-ck-tab'));
+      });
+    }
+  }
+
+  /* ---------- 2) 중개보수(복비) 계산 ----------------------------------
+     경기도 주택 중개보수 조례 상한요율 · 주택 외(상가·건물) 0.9% 이내. */
+  var RATE = {
+    sale: [[0, 5000, 0.006, 25], [5000, 20000, 0.005, 80], [20000, 90000, 0.004, null],
+           [90000, 120000, 0.005, null], [120000, 150000, 0.006, null], [150000, Infinity, 0.007, null]],
+    rent: [[0, 5000, 0.005, 20], [5000, 10000, 0.004, 30], [10000, 60000, 0.003, null],
+           [60000, 120000, 0.004, null], [120000, 150000, 0.005, null], [150000, Infinity, 0.006, null]]
+  };
+
+  function pickRate(table, amountMan) {
+    for (var i = 0; i < table.length; i++) {
+      if (amountMan >= table[i][0] && amountMan < table[i][1]) { return table[i]; }
+    }
+    return table[table.length - 1];
+  }
+
+  var feeCards = document.querySelectorAll('[data-fee]');
+  for (var fc = 0; fc < feeCards.length; fc++) {
+    (function (card) {
+      var kind = card.querySelector('[data-fee-type][aria-pressed="true"]').getAttribute('data-fee-type');
+      var segBtns = card.querySelectorAll('[data-fee-type]');
+      var fieldAmount = card.querySelector('[data-fee-field="amount"]');
+      var fieldMonthly = card.querySelector('[data-fee-field="monthly"]');
+      var result = card.querySelector('[data-fee-result]');
+      var outAmount = card.querySelector('[data-out="amount"]');
+      var outRate = card.querySelector('[data-out="rate"]');
+      var outFee = card.querySelector('[data-out="fee"]');
+      var outVat = card.querySelector('[data-out="vat"]');
+      var outTag = card.querySelector('[data-out="tag"]');
+
+      function setKind(next) {
+        kind = next;
+        for (var i = 0; i < segBtns.length; i++) {
+          segBtns[i].setAttribute('aria-pressed', segBtns[i].getAttribute('data-fee-type') === kind ? 'true' : 'false');
+        }
+        var monthly = kind === 'wolse';
+        if (fieldAmount) { fieldAmount.hidden = monthly; }
+        if (fieldMonthly) { fieldMonthly.hidden = !monthly; }
+        run();
+      }
+
+      function run() {
+        var amountMan = NaN;
+        var note = '';
+        var sangga = kind === 'sangsale' || kind === 'sanglea';
+
+        if (kind === 'wolse') {
+          var dep = num(card.querySelector('[data-fee-in="deposit"]'));
+          var mon = num(card.querySelector('[data-fee-in="monthly"]'));
+          if (isNaN(dep) && isNaN(mon)) { hide(); return; }
+          dep = isNaN(dep) ? 0 : dep;
+          mon = isNaN(mon) ? 0 : mon;
+          amountMan = dep + mon * 100;
+          if (amountMan > 0 && amountMan < 5000) {
+            amountMan = dep + mon * 70;
+            note = ' · 5천만 원 미만이라 월세 × 70으로 환산';
+          }
+        } else {
+          amountMan = num(card.querySelector('[data-fee-in="amount"]'));
+          if (isNaN(amountMan) || amountMan <= 0) { hide(); return; }
+        }
+
+        var rate, cap = null;
+        if (sangga) {
+          rate = 0.009;
+        } else {
+          var row = pickRate(kind === 'sale' ? RATE.sale : RATE.rent, amountMan);
+          rate = row[2];
+          cap = row[3];
+        }
+
+        var fee = amountMan * rate;
+        var capped = false;
+        if (cap !== null && fee > cap) { fee = cap; capped = true; }
+
+        if (result) { result.hidden = false; }
+        if (outAmount) { outAmount.textContent = man(amountMan) + note; }
+        if (outRate) { outRate.textContent = (rate * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+        if (outFee) { outFee.textContent = won(fee * 10000); }
+        if (outVat) { outVat.textContent = won(fee * 10000 * 1.1); }
+        if (outTag) {
+          outTag.textContent = sangga ? '상가·건물은 0.9% 이내에서 협의합니다.'
+            : (capped ? '한도액이 적용된 금액입니다.' : '경기도 조례 상한요율 기준입니다.');
+        }
+      }
+
+      function hide() {
+        if (result) { result.hidden = true; }
+      }
+
+      for (var i = 0; i < segBtns.length; i++) {
+        segBtns[i].addEventListener('click', function () {
+          setKind(this.getAttribute('data-fee-type'));
+        });
+      }
+      card.addEventListener('input', run);
+      var runBtn = card.querySelector('[data-fee-run]');
+      if (runBtn) {
+        runBtn.addEventListener('click', function () {
+          run();
+          if (result && !result.hidden) {
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+    })(feeCards[fc]);
+  }
+
+  /* ---------- 3) 전세·임차보증금 안전도 게이지 ------------------------ */
+  var riskCards = document.querySelectorAll('[data-risk]');
+  for (var rc = 0; rc < riskCards.length; rc++) {
+    (function (card) {
+      var kind = card.getAttribute('data-risk-kind') || 'apt';
+      var price = card.querySelector('[data-risk-in="price"]');
+      var loan = card.querySelector('[data-risk-in="loan"]');
+      var dep = card.querySelector('[data-risk-in="deposit"]');
+      var verdict = card.querySelector('[data-risk-verdict]');
+      var room = card.querySelector('[data-risk-room]');
+      var pin = card.querySelector('[data-risk-pin]');
+      var idle = verdict ? verdict.textContent : '';
+
+      function runRisk() {
+        var p = num(price), l = num(loan), d = num(dep);
+        l = isNaN(l) ? 0 : l;
+        if (isNaN(p) || p <= 0 || isNaN(d)) {
+          if (pin) { pin.classList.remove('is-on'); }
+          if (verdict) { verdict.textContent = idle; verdict.className = 'ck-verdict'; }
+          if (room) { room.textContent = ''; }
+          return;
+        }
+        var ratio = (d + l) / p * 100;
+        var left = p - d - l;
+        var grade, text;
+        if (ratio <= 70) { grade = 0; text = '안전 구간입니다'; }
+        else if (ratio <= 80) { grade = 1; text = '주의 구간입니다'; }
+        else if (ratio <= 90) { grade = 2; text = '위험 구간입니다'; }
+        else { grade = 3; text = '위험 90% 초과 · 매우 위험한 구간입니다'; }
+
+        if (pin) {
+          pin.style.left = Math.max(0, Math.min(100, ratio / 110 * 100)) + '%';
+          pin.classList.add('is-on');
+        }
+        if (verdict) {
+          verdict.textContent = (kind === 'sng' ? '보증금 비율 ' : '전세가율 ') + ratio.toFixed(1) + '% · ' + text;
+          verdict.className = 'ck-verdict g' + grade;
+        }
+        if (room) {
+          room.textContent = left >= 0
+            ? '시세에서 보증금과 선순위를 빼면 ' + man(left) + '이 남습니다'
+            : '시세보다 ' + man(Math.abs(left)) + '이 더 잡혀 있습니다';
+        }
+      }
+
+      card.addEventListener('input', runRisk);
+      runRisk();
+    })(riskCards[rc]);
+  }
+
+  /* ---------- 4) 상담예약: 상담 유형 선택 + 간편 문의 ----------------- */
+  var cform = document.querySelector('[data-consult-form]');
+  if (cform) {
+    var typeSel = cform.querySelector('[name="type"]');
+    var ctoast = cform.querySelector('[data-consult-toast]');
+    var picks = document.querySelectorAll('[data-consult-pick]');
+    var applyBox = document.getElementById('apply');
+
+    function warn(text) {
+      if (!ctoast) { return; }
+      ctoast.textContent = text;
+      ctoast.className = 'inquiry-toast is-visible is-error';
+    }
+
+    for (var pk = 0; pk < picks.length; pk++) {
+      picks[pk].addEventListener('click', function () {
+        var val = this.getAttribute('data-consult-pick');
+        if (typeSel) { typeSel.value = val; }
+        for (var k = 0; k < picks.length; k++) {
+          var card = picks[k].parentNode;
+          while (card && !(card.classList && card.classList.contains('card--route'))) { card = card.parentNode; }
+          if (card) { card.classList.toggle('is-picked', picks[k] === this); }
+        }
+        if (applyBox) { applyBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        var nameField = cform.querySelector('[name="name"]');
+        if (nameField) { setTimeout(function () { nameField.focus({ preventScroll: true }); }, 420); }
+      });
+    }
+
+    if (typeSel) {
+      typeSel.addEventListener('change', function () {
+        for (var k = 0; k < picks.length; k++) {
+          var card2 = picks[k].parentNode;
+          while (card2 && !(card2.classList && card2.classList.contains('card--route'))) { card2 = card2.parentNode; }
+          if (card2) { card2.classList.toggle('is-picked', picks[k].getAttribute('data-consult-pick') === typeSel.value); }
+        }
+      });
+    }
+
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = cform.querySelector('[name="name"]');
+      var telEl = cform.querySelector('[name="tel"]');
+      var msgEl = cform.querySelector('[name="message"]');
+      var agreeEl = cform.querySelector('[name="agree"]');
+      var name = (nameEl.value || '').trim();
+      var tel = (telEl.value || '').trim();
+      var msg = (msgEl.value || '').trim();
+      var type = typeSel ? typeSel.value : '';
+      var digits = tel.replace(/[^0-9]/g, '');
+
+      if (!name) { warn('이름을 적어 주세요.'); nameEl.focus(); return; }
+      if (digits.length < 9) { warn('연락처를 정확히 적어 주세요. (예: 010-0000-0000)'); telEl.focus(); return; }
+      if (!msg) { warn('상담 내용을 한 줄만 적어 주세요. 단지·상가 이름이나 궁금한 점이면 됩니다.'); msgEl.focus(); return; }
+      if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.'); agreeEl.focus(); return; }
+
+      var body = '[동탄역한화명성부동산 상담 예약 문의]\n'
+        + '상담 유형 : ' + type + '\n'
+        + '이름 : ' + name + '\n'
+        + '연락처 : ' + tel + '\n'
+        + '내용 : ' + msg;
+
+      var win = window.open('https://pf.kakao.com/_CGJZG', '_blank');
+      if (win) { win.opener = null; }
+      var copied = copyText(body);
+
+      if (ctoast) {
+        ctoast.className = 'inquiry-toast is-visible';
+        ctoast.textContent = copied
+          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 채널에서 붙여넣어 보내 주세요.'
+          : '카카오톡 채널을 열었습니다. 적어 주신 내용을 채널에 붙여넣어 보내 주세요.';
+      }
+    });
+
+    var openBtn2 = cform.querySelector('[data-consent-open]');
+    if (openBtn2 && document.querySelector('[data-consent-modal]')) {
+      var modal2 = document.querySelector('[data-consent-modal]');
+      openBtn2.addEventListener('click', function () {
+        if (modal2.showModal) { modal2.showModal(); } else { modal2.setAttribute('open', 'open'); }
+      });
+      var closes2 = modal2.querySelectorAll('[data-consent-close]');
+      for (var c2 = 0; c2 < closes2.length; c2++) {
+        closes2[c2].addEventListener('click', function () {
+          if (modal2.close) { modal2.close(); } else { modal2.removeAttribute('open'); }
+        });
+      }
     }
   }
 })();

@@ -203,11 +203,11 @@
     </a>
     <span class="header-rule" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="hanhwa.html">한화꿈에그린</a>
-      <a href="apartments.html">동탄역 아파트</a>
-      <a href="sangga.html">동탄 상가</a>
-      <a href="trades.html">실거래·시세</a>
-      <a href="consult.html" aria-current="page">상담·예약</a>
+      <a href="about.html">소개</a>
+      <a href="sangga.html">동탄상가</a>
+      <a href="apartments.html">동탄역아파트</a>
+      <a href="check.html">계약전체크</a>
+      <a href="consult.html" aria-current="page">상담예약</a>
     </nav>
     <div class="header-cta">
       <button class="fav-btn" type="button" data-fav-add aria-label="즐겨찾기 추가 방법 안내">
@@ -233,37 +233,42 @@
     <div class="wrap">
       <div class="head head--wide">
         <p class="eyebrow">무엇을 도와드릴까요</p>
-        <h2>목적에 맞는 다섯 가지 중개 상담</h2>
-        <p class="sub">사는 일과 파는 일, 사업할 자리를 찾는 일은 준비해야 할 것이 서로 다릅니다. 고객님의 목적에 맞춰 상담합니다.</p>
+        <h2>상담 유형은 다섯 가지입니다</h2>
+        <p class="sub">고르시면 아래 간편 문의에 그대로 담깁니다. 사는 일, 파는 일, 계약 전 확인 — 준비할 것이 서로 다릅니다.</p>
       </div>
       <div class="routes-5">
         <article class="card card--route" id="buy">
-          <h3><span class="route-no">01.</span> <span class="route-hl">아파트 매수·갈아타기</span></h3>
-          <p>희망 단지와 예산, 입주 시기에 맞춰 매물을 찾아드립니다. 기존 주택의 매도부터 새로운 집의 잔금 일정까지 함께 살펴드립니다.</p>
+          <h3><span class="route-no">01.</span> <span class="route-hl">아파트 매수·임차 상담</span></h3>
+          <p>살 단지를 정하는 단계부터 함께 봅니다. 예산과 입주 시기에 맞는 매물을 찾고, 갈아타기는 매도 순서까지 정리합니다.</p>
           <p class="small route-ready">상담 준비 — 희망 단지 · 예산 · 입주 시기</p>
+          <button class="route-pick" type="button" data-consult-pick="아파트 매수·임차 상담">이 상담으로 문의 <span aria-hidden="true">→</span></button>
         </article>
-        <article class="card card--route" id="sell">
-          <h3><span class="route-no">02.</span> <span class="route-hl">아파트 매도·임대</span></h3>
-          <p>최근 실거래와 현재 경쟁 매물, 실제 대기 고객을 확인합니다. 적정 가격을 상담하고 조건에 맞는 고객에게 소개합니다.</p>
+        <article class="card card--route" id="apt-sell">
+          <h3><span class="route-no">02.</span> <span class="route-hl">아파트 매도·임대 의뢰</span></h3>
+          <p>최근 실거래와 현재 경쟁 매물, 대기 고객을 확인해 적정 가격과 일정을 잡습니다. 조건에 맞는 고객에게 소개합니다.</p>
           <p class="small route-ready">상담 준비 — 단지명 · 동·호수 · 희망 가격 · 입주 가능일</p>
+          <button class="route-pick" type="button" data-consult-pick="아파트 매도·임대 의뢰">이 상담으로 문의 <span aria-hidden="true">→</span></button>
         </article>
-        <article class="card card--route" id="lease-out">
-          <h3><span class="route-no">03.</span> <span class="route-hl">상가 매도·임대</span></h3>
-          <p>주변 상가의 임대료와 공실 현황, 입점 가능한 업종을 살펴 매물의 경쟁력을 검토합니다.</p>
-          <p class="small route-ready">상담 준비 — 소재지 · 면적 · 희망 가격 · 임대 조건</p>
-        </article>
-        <article class="card card--route" id="lease-in">
-          <h3><span class="route-no">04.</span> <span class="route-hl">상가 입점·임차</span></h3>
+        <article class="card card--route" id="sng-in">
+          <h3><span class="route-no">03.</span> <span class="route-hl">동탄상가·건물 임차·매수 상담</span></h3>
           <p>업종에 맞는 상권과 입지를 찾아드립니다. 접근성, 주차, 시설, 권리금, 인허가 가능 여부까지 살펴봅니다.</p>
           <p class="small route-ready">상담 준비 — 업종 · 예산 · 희망 상권 · 필요 면적</p>
+          <button class="route-pick" type="button" data-consult-pick="동탄상가·건물 임차·매수 상담">이 상담으로 문의 <span aria-hidden="true">→</span></button>
         </article>
-        <article class="card card--route" id="invest">
-          <h3><span class="route-no">05.</span> <span class="route-hl">상가건물·개발부지 투자</span></h3>
-          <p>건물의 임대 현황과 수익성, 개발부지의 용도지역과 건축 가능 여부를 관련 서류와 현장을 통해 검토합니다.</p>
-          <p class="small route-ready">상담 준비 — 투자 목적 · 예산 · 희망 지역</p>
+        <article class="card card--route" id="sng-out">
+          <h3><span class="route-no">04.</span> <span class="route-hl">동탄상가·건물 임대·매도 의뢰</span></h3>
+          <p>주변 상가의 임대료와 공실 현황, 입점 가능한 업종을 살펴 매물의 경쟁력을 검토합니다.</p>
+          <p class="small route-ready">상담 준비 — 소재지 · 면적 · 희망 가격 · 임대 조건</p>
+          <button class="route-pick" type="button" data-consult-pick="동탄상가·건물 임대·매도 의뢰">이 상담으로 문의 <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="card card--route" id="doc">
+          <h3><span class="route-no">05.</span> <span class="route-hl">계약 전 체크·서류 상담</span></h3>
+          <p>등기부 권리관계, 선순위 융자, 국세·지방세 체납, 건축물대장과 특약까지 계약 전에 서류로 확인합니다.</p>
+          <p class="small route-ready">상담 준비 — 주소 · 계약 예정일 · 확인할 서류</p>
+          <button class="route-pick" type="button" data-consult-pick="계약 전 체크·서류 상담">이 상담으로 문의 <span aria-hidden="true">→</span></button>
         </article>
       </div>
-      <div class="routes-guide" id="ready">
+      <div class="routes-guide">
         <div>
           <span class="tag">예약 전에</span>
           <h3>정리되지 않아도 됩니다</h3>
@@ -271,23 +276,121 @@
         </div>
         <ul class="routes-guide__notes">
           <li>상담 예약 및 매물 접수는 24시간 가능</li>
-          <li>원하시는 거래 유형과 희망 조건, 예산, 거래 시기만 남겨주세요</li>
+          <li>원하시는 상담 유형과 희망 조건, 예산, 거래 시기만 남겨주세요</li>
           <li><span class="hl-gold">시세 확인부터 중개 상담까지 무료로 진행합니다</span></li>
         </ul>
       </div>
-      <p class="note mt-4">
-        <strong>매물접수 폼 안내</strong> — 폼은 중개날개 매물접수 폼으로 연결됩니다. 적어 주신 내용은 상담과 매물 접수에만 씁니다.
-        폼을 쓰지 않으셔도 전화·카톡으로 같은 상담을 받으실 수 있습니다.
-      </p>
     </div>
   </section>
 
-  <section class="section">
+  <!-- 간편 상담 신청 -->
+  <section class="section section--ivory" id="apply">
+    <div class="wrap">
+      <div class="head head--wide">
+        <p class="eyebrow">간편 상담 신청</p>
+        <h2>유형을 고르고 한 줄만 남겨 주세요</h2>
+        <p class="sub">예약은 24시간 받습니다. 확인한 뒤 시간을 정해 연락드립니다. 입력한 내용은 서버로 보내지 않고, 버튼을 누르면 복사되어 카톡 상담창으로 이어집니다.</p>
+      </div>
+      <div class="apply-grid">
+        <form class="apply-form" data-consult-form novalidate>
+          <div class="field">
+            <label for="consult-type">상담 유형</label>
+            <select id="consult-type" name="type">
+              <option value="아파트 매수·임차 상담">아파트 매수·임차 상담</option>
+              <option value="아파트 매도·임대 의뢰">아파트 매도·임대 의뢰</option>
+              <option value="동탄상가·건물 임차·매수 상담">동탄상가·건물 임차·매수 상담</option>
+              <option value="동탄상가·건물 임대·매도 의뢰">동탄상가·건물 임대·매도 의뢰</option>
+              <option value="계약 전 체크·서류 상담">계약 전 체크·서류 상담</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="consult-name">이름</label>
+              <input id="consult-name" name="name" type="text" autocomplete="name" placeholder="성함">
+            </div>
+            <div class="field">
+              <label for="consult-tel">연락처</label>
+              <input id="consult-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="consult-msg">상담 내용</label>
+            <textarea id="consult-msg" name="message" rows="4" placeholder="예: 동탄역한화꿈에그린 33평 매수 예정, 예산 18억, 3월 입주"></textarea>
+          </div>
+          <div class="consent-row">
+            <input id="consult-agree" name="agree" type="checkbox">
+            <label for="consult-agree">개인정보 수집·이용에 동의합니다.</label>
+            <button class="link-btn" type="button" data-consent-open>내용 보기</button>
+          </div>
+          <button class="inquiry-submit" type="submit">상담 문의 남기기 <span class="btn-arrow" aria-hidden="true">›</span></button>
+          <p class="inquiry-note">문의 남기기를 누르면 작성하신 내용이 자동 복사되어 카카오톡 상담창으로 연결됩니다.</p>
+          <p class="inquiry-toast" data-consult-toast role="status" aria-live="polite"></p>
+        </form>
+        <aside class="apply-side">
+          <a class="apply-card" href="tel:0313787171">
+            <span class="apply-card__label">전화</span>
+            <strong>031-378-7171</strong>
+            <span class="apply-card__desc">사무실 직통 · 예약과 조건 문의</span>
+          </a>
+          <a class="apply-card apply-card--kakao" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">
+            <span class="apply-card__label">카카오톡</span>
+            <strong>1:1 카톡 상담</strong>
+            <span class="apply-card__desc">실거래·급매 소식과 문의</span>
+          </a>
+          <div class="apply-card apply-card--plain">
+            <span class="apply-card__label">예약제</span>
+            <strong>그 시간은 한 팀만</strong>
+            <span class="apply-card__desc">월~토 09:00~20:00 · 일요일·매월 둘째 주 월요일 휴무</span>
+          </div>
+          <a class="apply-card apply-card--link" href="#way">
+            <span class="apply-card__label">오시는 길</span>
+            <strong>무료 뒷주차장 →</strong>
+            <span class="apply-card__desc">주차장 쪽 출입문에서 그대로 들어오시면 104호</span>
+          </a>
+        </aside>
+      </div>
+
+      <dialog class="modal" data-consent-modal aria-labelledby="consent-title">
+        <div class="modal__head">
+          <h3 id="consent-title">개인정보 수집·이용 동의</h3>
+          <button class="link-btn" type="button" data-consent-close>닫기</button>
+        </div>
+        <div class="modal__body">
+          <h4>수집하는 항목</h4>
+          <ul>
+            <li>필수 : 이름, 연락처, 상담 유형, 상담 내용</li>
+          </ul>
+          <h4>이용 목적</h4>
+          <ul>
+            <li>상담 응대와 매물·시세 안내</li>
+          </ul>
+          <h4>보유 기간</h4>
+          <ul>
+            <li>상담 종료 후 3개월 이내 파기. 법령에서 보관을 요구하는 경우 그 기간.</li>
+          </ul>
+          <h4>동의를 거부할 수 있습니다</h4>
+          <ul>
+            <li>동의하지 않으시면 온라인 문의 접수가 어렵습니다. 전화 031-378-7171로 상담하실 수 있습니다.</li>
+          </ul>
+          <h4>입력값 처리</h4>
+          <ul>
+            <li>이 페이지는 입력값을 서버로 보내지 않습니다. 버튼을 누르면 내용이 복사되어 카톡 대화로 전달됩니다.</li>
+          </ul>
+          <p class="tiny mb-0">개인정보 관련 문의 : 동탄역한화명성부동산공인중개사사무소 031-378-7171</p>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--outline" type="button" data-consent-close>확인</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="section" id="reserve">
     <div class="wrap">
       <div class="head head--wide">
         <p class="eyebrow">예약 안내</p>
-        <h2>예약 방법</h2>
-        <p class="sub">전화, 카톡 상담, 네이버 예약, 오픈채팅, 매물접수 폼 — 어느 쪽으로도 받습니다.</p>
+        <h2>예약제로 운영합니다</h2>
+        <p class="sub">전화, 카톡, 네이버 예약, 매물접수 폼 — 어느 쪽으로도 받습니다. 예약 시간은 한 팀만 봅니다.</p>
       </div>
       <div class="reserve-grid reserve-grid--fill">
         <a class="reserve-card" href="tel:0313787171">
@@ -310,30 +413,11 @@
           <strong>중개날개 매물접수</strong>
           <span class="desc">주소·면적·사진까지 바로 접수</span>
         </a>
-        <a class="reserve-card" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">
-          <span class="label">오픈채팅 · 아파트</span>
-          <strong>동탄역 아파트방</strong>
-          <span class="desc">급매·시세 소식 (바로 입장)</span>
-        </a>
-        <a class="reserve-card" href="https://open.kakao.com/o/gu0gUMXi" target="_blank" rel="noopener">
-          <span class="label">오픈채팅 · 상가</span>
-          <strong>동탄 상가방</strong>
-          <span class="desc">임대·매매 실매물 소식 (바로 입장)</span>
-        </a>
-        <a class="reserve-card" href="https://naver.me/5dyGxk71" target="_blank" rel="noopener">
-          <span class="label">네이버 플레이스</span>
-          <strong>사무소 정보·길찾기</strong>
-          <span class="desc">리뷰·영업시간·지도 확인</span>
-        </a>
-        <a class="reserve-card" href="https://blog.naver.com/myeongseong23" target="_blank" rel="noopener">
-          <span class="label">블로그</span>
-          <strong>동탄상가 · 동탄역한화명성부동산</strong>
-          <span class="desc">실거래·상가 소식 (새 창)</span>
-        </a>
       </div>
       <p class="note mt-4">
-        <strong>예약할 때 알려주시면 좋은 것</strong> — 무엇을 보시는지(살 집·팔 집·상가),
-        관심 단지나 상권, 예산과 면적, 입주 시점. 매도·임대라면 주소·면적·희망가·입주 가능일까지 주시면 표를 준비해 두고 만납니다.
+        <strong>예약할 때 알려주시면 좋은 것</strong> — 상담 유형, 관심 단지나 상권, 예산과 면적, 입주 시점.
+        매도·임대라면 주소·면적·희망가·입주 가능일까지 주시면 표를 준비해 두고 만납니다.
+        오픈채팅·블로그·플레이스는 <a href="channels.html">공식 채널</a> 페이지에 모아 두었습니다.
       </p>
     </div>
   </section>
@@ -605,6 +689,8 @@
       </div>
       <div class="footer-col">
         <h4>안내</h4>
+        <a href="about.html">사무소 소개</a>
+        <a href="check.html">계약 전 체크</a>
         <a href="channels.html">공식 채널</a>
         <a href="consult.html">상담 예약·오시는 길</a>
         <a href="apt-woonam.html">동탄역 시범우남퍼스트빌</a>
