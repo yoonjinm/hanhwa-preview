@@ -317,6 +317,26 @@
   .cta-band--apt .cta-actions .btn { text-align: center; }
 }
 
+/* 하단 CTA: 한화꿈에그린 (대표님 확정 문구 · 버튼 2×2) */
+.cta-band--hanhwa .inner { display: block; }
+.cta-band--hanhwa .cta-copy h2 {
+  margin: 0; font-size: clamp(1.28rem, 2.2vw, 1.86rem);
+  line-height: 1.44; letter-spacing: -0.01em; max-width: 26em;
+}
+.cta-band--hanhwa .cta-copy__lead {
+  margin: 12px 0 0; max-width: 42em;
+  font-size: clamp(0.92rem, 1.1vw, 1rem); color: #c9c2b2;
+}
+.cta-band--hanhwa .cta-actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: clamp(20px, 2.6vw, 28px); max-width: 680px;
+}
+.cta-band--hanhwa .cta-actions .btn { padding: 17px 18px; font-size: 1rem; text-align: center; }
+@media (max-width: 600px) {
+  .cta-band--hanhwa .cta-actions { gap: 10px; max-width: none; }
+  .cta-band--hanhwa .cta-actions .btn { padding: 15px 10px; font-size: 0.95rem; }
+}
+
 /* ---------- 절차: 제목에 번호를 단 3단계 ---------- */
 .steps--titled li { grid-template-columns: 1fr; gap: 0; }
 .steps--titled li::before { content: none; }
