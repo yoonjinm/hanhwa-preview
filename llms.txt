@@ -39,12 +39,12 @@
 - 메인: https://hanhwamyeongseong.co.kr/
 - 동탄역한화꿈에그린(동탄역한화) 단지 정보·실거래: https://hanhwamyeongseong.co.kr/hanhwa.html
 - 동탄역아파트·동탄아파트 매매·갈아타기: https://hanhwamyeongseong.co.kr/apartments.html
-- 청계동 단지 4곳(한화꿈에그린·시범우남·롯데캐슬·더샵센트럴시티): https://hanhwamyeongseong.co.kr/apartments.html#complexes
+- 동탄역 주변 단지(한화꿈에그린·시범우남·더샵센트럴시티·동탄역 롯데캐슬 주상복합): https://hanhwamyeongseong.co.kr/apartments.html
 - 동탄상가·동탄역상가·동탄상가건물·동탄건축부지: https://hanhwamyeongseong.co.kr/sangga.html
 - 실거래·시세 확인(국토부 조회 방법·매일 단톡방·1:1 상담): https://hanhwamyeongseong.co.kr/trades.html
 - 상담·예약·오시는 길(동탄부동산추천 안내): https://hanhwamyeongseong.co.kr/consult.html
 - 공식 채널 모음(블로그·오픈채팅·플레이스·유튜브·매물 접수): https://hanhwamyeongseong.co.kr/channels.html
-- 단지별: apt-woonam.html (동탄역 시범우남퍼스트빌), apt-lotte.html (롯데캐슬 알바트로스), apt-thesharp.html (더샵센트럴시티)
+- 단지별: apt-woonam.html (동탄역 시범우남퍼스트빌), apt-thesharp.html (동탄역 더샵센트럴시티)
 
 ## 동탄역시범한화꿈에그린프레스티지 (동탄역한화꿈에그린)
 
