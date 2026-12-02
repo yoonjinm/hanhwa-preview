@@ -1116,7 +1116,8 @@
   var lastFocus = null;
 
   function collect() {
-    visible = items.filter(function (el) { return !el.hasAttribute('hidden'); });
+    /* 접힌 상태에서도 전체 59장을 그대로 넘겨 볼 수 있게 합니다. */
+    visible = items;
   }
 
   function show(i) {
