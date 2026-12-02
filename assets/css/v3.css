@@ -2316,26 +2316,28 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 }
 body.thanks-lb-open { overflow: hidden; }
 
-/* ---------- 제목 아래 CTA 모션 (2026-12-02 · 샴페인 골드 shimmer + 화살표 미세 모션) ---------- */
-.head .btn--motion {
+/* ---------- 후기 · 성공사례 CTA 모션 (2026-12-02 · 샴페인 골드 shimmer + 화살표 미세 모션) ---------- */
+.head--review { margin-bottom: 0; }
+.review-cta { justify-content: center; margin-top: clamp(18px, 2.2vw, 26px); }
+.btn--motion {
   position: relative; overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
-.head .btn--motion::after {
+.btn--motion::after {
   content: ""; position: absolute; top: -40%; left: 0; width: 34%; height: 180%;
   background: linear-gradient(100deg, rgba(255, 247, 230, 0) 0%, rgba(255, 247, 230, 0.55) 50%, rgba(255, 247, 230, 0) 100%);
   transform: skewX(-18deg) translateX(-180%);
   pointer-events: none;
   animation: btn-sheen 3.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
-.head .btn-arrow { display: inline-block; animation: btn-arrow 2.4s ease-in-out infinite; }
-.head .btn--motion:hover,
-.head .btn--motion:focus-visible {
+.btn--motion .btn-arrow { display: inline-block; animation: btn-arrow 2.4s ease-in-out infinite; }
+.btn--motion:hover,
+.btn--motion:focus-visible {
   background-color: #97744a;
   transform: translateY(-1px);
   box-shadow: 0 9px 20px rgba(10, 20, 33, 0.22), 0 0 0 1px rgba(195, 162, 115, 0.6);
 }
-.head .btn--motion:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(10, 20, 33, 0.18); }
+.btn--motion:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(10, 20, 33, 0.18); }
 @keyframes btn-sheen {
   0%   { transform: skewX(-18deg) translateX(-180%); }
   50%  { transform: skewX(-18deg) translateX(420%); }
@@ -2346,9 +2348,9 @@ body.thanks-lb-open { overflow: hidden; }
   50% { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .head .btn--motion::after, .head .btn-arrow { animation: none; }
-  .head .btn--motion::after { display: none; }
-  .head .btn--motion:hover,
-  .head .btn--motion:focus-visible,
-  .head .btn--motion:active { transform: none; }
+  .btn--motion::after, .btn--motion .btn-arrow { animation: none; }
+  .btn--motion::after { display: none; }
+  .btn--motion:hover,
+  .btn--motion:focus-visible,
+  .btn--motion:active { transform: none; }
 }
