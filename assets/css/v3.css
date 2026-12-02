@@ -754,7 +754,7 @@ button.btn { font-family: inherit; }
 .split {
   display: grid; grid-template-columns: minmax(0, 1fr) 320px;
   gap: clamp(24px, 2.6vw, 36px); align-items: start;
-  padding-top: clamp(24px, 3.2vw, 44px); padding-bottom: clamp(24px, 3.2vw, 44px);
+  padding-top: clamp(32px, 3.2vw, 44px); padding-bottom: clamp(24px, 3.2vw, 44px);
 }
 .split__main { min-width: 0; }
 .split__main .wrap { max-width: none; padding-left: 0; padding-right: 0; }
@@ -2241,6 +2241,7 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   color: var(--navy); margin: 0 0 8px; letter-spacing: -0.01em;
 }
 .thanks__desc { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.7; word-break: keep-all; }
+.thanks__hint { display: block; margin-top: 6px; font-size: 0.8rem; color: #9a9384; }
 .thanks__grid {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2314,3 +2315,40 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   .thanks-lb__close { top: 8px; right: 8px; width: 38px; height: 38px; }
 }
 body.thanks-lb-open { overflow: hidden; }
+
+/* ---------- 제목 아래 CTA 모션 (2026-12-02 · 샴페인 골드 shimmer + 화살표 미세 모션) ---------- */
+.head .btn--motion {
+  position: relative; overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+.head .btn--motion::after {
+  content: ""; position: absolute; top: -40%; left: 0; width: 34%; height: 180%;
+  background: linear-gradient(100deg, rgba(255, 247, 230, 0) 0%, rgba(255, 247, 230, 0.55) 50%, rgba(255, 247, 230, 0) 100%);
+  transform: skewX(-18deg) translateX(-180%);
+  pointer-events: none;
+  animation: btn-sheen 3.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.head .btn-arrow { display: inline-block; animation: btn-arrow 2.4s ease-in-out infinite; }
+.head .btn--motion:hover,
+.head .btn--motion:focus-visible {
+  background-color: #97744a;
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(10, 20, 33, 0.22), 0 0 0 1px rgba(195, 162, 115, 0.6);
+}
+.head .btn--motion:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(10, 20, 33, 0.18); }
+@keyframes btn-sheen {
+  0%   { transform: skewX(-18deg) translateX(-180%); }
+  50%  { transform: skewX(-18deg) translateX(420%); }
+  100% { transform: skewX(-18deg) translateX(420%); }
+}
+@keyframes btn-arrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .head .btn--motion::after, .head .btn-arrow { animation: none; }
+  .head .btn--motion::after { display: none; }
+  .head .btn--motion:hover,
+  .head .btn--motion:focus-visible,
+  .head .btn--motion:active { transform: none; }
+}
