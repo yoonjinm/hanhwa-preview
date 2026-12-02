@@ -354,3 +354,12 @@
 - 실패 요청은 `index.html`의 `assets/media/seolhwayusu-interview.mp4` `ERR_ABORTED` 1건(기존과 같은 `preload=metadata` 특성, 재생·버퍼 정상).
 - `noindex, nofollow` 12쪽 + `robots.txt Disallow: /` 유지.
 - 스크린샷: `deploy/preview-shots/156-live-footer-clean-1440.png` · `157-live-footer-clean-360.png`
+
+## 15. 계약전체크 마무리 배너 문구 교체 (2026-12-02 23:3x)
+
+대표님 지시: `매매·전세·월세·상가·건물까지` / `계약 전 체크부터 계약까지, 한화명성이 책임지고 도와드립니다.` 두 줄을 바꾸라는 요청. 해당 배너는 `index.html`이 아니라 **`check.html`(계약 전체크) 맨 아래 `계약 전 서류` 바로 아래 `.ck-closing`** 한 곳에만 있습니다(전 페이지 검색 — 같은 문구 다른 곳 0건).
+
+- **변경 후** — 윗줄 `매매 · 임대차` / 굵은줄 `계약 전 체크부터 잔금까지` <br> `한화명성이 책임감 있게 함께합니다.`
+- **스타일** — 기존 `.ck-closing`(가위 아이콘 + 문단 좌우 배치)·`.ck-closing__text strong`(네이비 굵게) 그대로. 줄만 3줄로 늘었고 1440px 상자 높이 145px, 360px 120px로 잘림·넘침 없음.
+- **검증(라이브 `https://yoonjinm.github.io/hanhwa-preview/check.html`, 커밋 `413a0a9` · Pages `built`)** — 1440·360에서 문구 3줄 그대로(개행 유지) · 가로 넘침 0 · 콘솔 오류 0 · 13쪽 200 · 푸터 `.footer-col` 0개 유지 · `noindex, nofollow` 유지.
+- 스크린샷: `deploy/preview-shots/158-live-check-closing-1440.png` · `159-live-check-closing-360.png`
