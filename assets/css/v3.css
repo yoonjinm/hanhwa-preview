@@ -1648,4 +1648,6 @@ button.btn { font-family: inherit; }
 }
 @media (max-width: 560px) {
   .ck-docs-foot { flex-direction: column; align-items: stretch; }
+  .ck-docs-foot .ck-note { flex: 0 0 auto; }
+  .ck-docs-foot .ck-btn { width: 100%; }
 }
