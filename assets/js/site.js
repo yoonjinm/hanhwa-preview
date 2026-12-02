@@ -176,7 +176,7 @@
       el.classList.toggle('is-open', open);
       el.classList.toggle('is-closed', !open);
       var txt = el.querySelector('[data-status-text]');
-      if (txt) { txt.textContent = open ? '지금 상담 가능' : '24시간 예약 접수 중'; }
+      if (txt) { txt.textContent = open ? '지금 상담 가능' : '영업 종료'; }
       el.setAttribute('title', open
         ? '월~토 09:00~20:00 상담 중입니다. 예약은 24시간 접수합니다.'
         : '지금은 상담 시간이 아닙니다(일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일 휴무). 예약은 24시간 접수하고, 확인하는 대로 연락드립니다.');
