@@ -263,6 +263,11 @@
 
   <section class="section section--works" id="works">
     <div class="wrap">
+      <div class="head head--wide">
+        <p class="eyebrow">하는 일</p>
+        <h2>한 곳에서 상담하세요</h2>
+        <p class="sub">동탄 전지역 상가와 아파트 갈아타기, 한화명성이 잘합니다.</p>
+      </div>
       <div class="works-grid">
         <a class="track" href="apartments.html">
           <span class="tag">동탄 아파트</span>
@@ -292,123 +297,8 @@
     </div>
   </section>
 
-  <!-- 실용 기능 3종 -->
-  <section class="section section--ivory" id="tools">
-    <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">바로 계산</p>
-        <h2>계약 전, 예상 비용과 안전도부터 확인하세요</h2>
-        <p class="sub">중개보수와 전세 안전도를 지금 바로 계산해 볼 수 있습니다. 입력하신 정보는 별도로 저장되거나 전송되지 않으니 안심하고 이용해 보세요.</p>
-      </div>
-      <div class="tools-grid">
-        <article class="tool-card" data-calc>
-          <h3>중개보수(복비) 계산기</h3>
-          <p class="tool-sub">경기도 주택 중개보수 조례의 상한요율을 기준으로 계산합니다.</p>
-          <div class="seg" role="group" aria-label="거래 유형">
-            <button type="button" data-calc-type="sale" aria-pressed="true">주택 매매</button>
-            <button type="button" data-calc-type="jeonse" aria-pressed="false">주택 전세</button>
-            <button type="button" data-calc-type="wolse" aria-pressed="false">주택 월세</button>
-            <button type="button" data-calc-type="sangga" aria-pressed="false">상가·건물</button>
-          </div>
-          <div class="calc-fields">
-            <div class="calc-field" data-calc-field="amount">
-              <label for="calc-amount">거래금액</label>
-              <div class="input-wrap">
-                <input id="calc-amount" data-in="amount" type="text" inputmode="numeric" placeholder="예: 85000">
-                <span class="unit">만원</span>
-              </div>
-            </div>
-            <div data-calc-field="monthly" hidden>
-              <div class="calc-field">
-                <label for="calc-deposit">보증금</label>
-                <div class="input-wrap">
-                  <input id="calc-deposit" data-in="deposit" type="text" inputmode="numeric" placeholder="예: 5000">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="calc-field">
-                <label for="calc-monthly">월세</label>
-                <div class="input-wrap">
-                  <input id="calc-monthly" data-in="monthly" type="text" inputmode="numeric" placeholder="예: 60">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="calc-empty" data-out="empty">금액을 입력하면 상한요율과 중개보수가 바로 계산됩니다.</p>
-          <div class="calc-result" data-calc-result hidden>
-            <div class="row"><span>거래금액</span><strong data-out="amount">-</strong></div>
-            <div class="row" data-out="rate-area"><span>적용 상한요율</span><strong data-out="rate">-</strong></div>
-            <div class="row big"><span>중개보수 상한 <span class="calc-tag" data-out="tag"></span></span><strong data-out="fee">-</strong></div>
-            <div class="row"><span>부가세(10%) 포함</span><strong data-out="vat">-</strong></div>
-          </div>
-          <div class="tool-cta">
-            <a class="btn btn--navy" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">금액 상담하기</a>
-            <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
-          </div>
-          <p class="tool-disclaimer">상한요율은 법정 최고 한도입니다. 실제 중개보수는 이 안에서 협의해 정합니다. 부가세는 일반과세 사무소 기준으로 계산했습니다.</p>
-        </article>
-
-        <article class="tool-card" data-risk>
-          <h3>전세 위험 신호 점검</h3>
-          <p class="tool-sub">보증금과 선순위 융자를 시세와 비교해 비율을 봅니다. 계약 전 참고용입니다.</p>
-          <div class="calc-fields">
-            <div class="calc-field">
-              <label for="risk-price">추정 시세</label>
-              <div class="input-wrap">
-                <input id="risk-price" data-in="price" type="text" inputmode="numeric" placeholder="예: 85000">
-                <span class="unit">만원</span>
-              </div>
-            </div>
-            <div class="calc-field">
-              <label for="risk-loan">선순위 융자</label>
-              <div class="input-wrap">
-                <input id="risk-loan" data-in="loan" type="text" inputmode="numeric" placeholder="예: 20000">
-                <span class="unit">만원</span>
-              </div>
-            </div>
-            <div class="calc-field">
-              <label for="risk-deposit">보증금</label>
-              <div class="input-wrap">
-                <input id="risk-deposit" data-in="deposit" type="text" inputmode="numeric" placeholder="예: 55000">
-                <span class="unit">만원</span>
-              </div>
-            </div>
-          </div>
-          <div class="risk-gauge" aria-hidden="true"><div class="risk-gauge__fill" data-out="fill"></div></div>
-          <div class="risk-gauge__scale"><span>안전 70% 이하</span><span>주의 80%</span><span>위험 90% 초과</span></div>
-          <div data-risk-result hidden>
-            <p class="risk-verdict" data-out="verdict"></p>
-            <div class="calc-result">
-              <div class="row"><span>보증금 + 선순위 ÷ 시세</span><strong data-out="ratio">-</strong></div>
-              <div class="row"><span>남는 담보</span><strong data-out="room">-</strong></div>
-            </div>
-          </div>
-          <ul class="checklist">
-            <li>등기부 을구의 근저당·가압류·압류를 확인했나요</li>
-            <li>신탁등기된 집이 아닌가요</li>
-            <li>임대인의 국세·지방세 체납을 확인했나요</li>
-            <li>건축물대장에 위반건축물 표기가 없나요</li>
-            <li>전입신고와 확정일자를 계약 당일 받을 수 있나요</li>
-            <li>전세보증금 반환보증(HUG·HF) 가입이 가능한가요</li>
-          </ul>
-          <div class="tool-cta">
-            <a class="btn btn--navy" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">권리관계 상담</a>
-            <a class="btn btn--outline" href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>
-          </div>
-          <p class="tool-disclaimer">비율은 참고 기준입니다. 실제 위험도는 등기부, 건축물대장, 세금 체납, 시세 확인으로 달라집니다. 계약 전 대표 공인중개사와 함께 확인하세요.</p>
-        </article>
-
-      </div>
-      <div class="btn-row mt-4">
-        <a class="btn btn--gold" href="check.html">계약 전 체크 페이지</a>
-        <a class="btn btn--outline" href="consult.html#doc">계약 전 서류 상담</a>
-      </div>
-    </div>
-  </section>
-
   <!-- 사무소 -->
-  <section class="section">
+  <section class="section section--ivory">
     <div class="wrap">
       <div>
         <div class="head">
