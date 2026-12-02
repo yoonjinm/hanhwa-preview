@@ -641,23 +641,6 @@ button.btn { font-family: inherit; }
 .parking-shot.has-photo { border-style: solid; padding: 0; }
 .parking-shot.has-photo figcaption { display: none; }
 
-/* 메인 사무소 안내 아래: 길찾기 + 주차 두 단 */
-.office-access {
-  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: clamp(20px, 2.4vw, 32px); align-items: start;
-  margin-top: clamp(28px, 3.2vw, 44px);
-}
-@media (max-width: 860px) { .office-access { grid-template-columns: 1fr; } }
-.office-access .route-box { margin-top: 0; }
-.access-note {
-  border: 1px solid var(--line); background: var(--paper);
-  padding: clamp(20px, 2.4vw, 28px);
-}
-.access-note h3 { margin-bottom: 8px; }
-.access-note p { font-size: 0.93rem; }
-.access-note .parking-shot { margin: 0 0 14px; max-height: 260px; }
-.access-note .small-link { display: inline-block; margin-top: 12px; font-size: 0.88rem; color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
-
 /* 히어로 상담 카드: 네이버 예약 버튼 */
 .hero-panel .reserve-btn {
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -1190,11 +1173,6 @@ button.btn { font-family: inherit; }
 @media (max-width: 760px) { .works-grid { grid-template-columns: 1fr; } }
 .works-note { margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
 .works-note a { color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
-.office-info { margin-top: clamp(24px, 2.8vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 3vw, 40px); }
-.split__main .office-info dd { overflow-wrap: anywhere; }
-@media (max-width: 760px) { .office-info { grid-template-columns: 1fr; } }
-.office-info > div:nth-last-child(-n+2) { border-bottom: 0; }
-@media (max-width: 760px) { .office-info > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); } .office-info > div:last-child { border-bottom: 0; } }
 
 /* ---------- 주차 사진 두 장 ---------- */
 .parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
@@ -1685,8 +1663,6 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 
 /* 아주 좁은 화면(320~400px): 길찾기 입력·버튼이 상자 밖으로 넘치지 않게 */
 @media (max-width: 420px) {
-  .office-access, .about-way__sub { grid-template-columns: minmax(0, 1fr); }
-  .office-access > *, .about-way__sub > * { min-width: 0; }
   .route-box__input-row { flex-wrap: wrap; }
   .route-box__input-row .btn { flex: 1 1 100%; }
 }
