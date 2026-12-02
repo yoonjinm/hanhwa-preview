@@ -164,6 +164,25 @@
 .hero-copy p.hero-copy__sign { color: #f3ede0; font-weight: 600; margin: 14px 0 2px; }
 .hero-copy p.hero-copy__tel { margin: 0; }
 
+/* 히어로 왼쪽 여백 확대 (2026-12-02 대표님 지적)
+   오른쪽 상담 패널과 높이·무게가 어우러지도록 행간·문단 간격을 넉넉하게 ---- */
+.hero .eyebrow { margin-bottom: 38px; }
+.hero h1 { line-height: 1.6; margin-bottom: 0.85em; }
+.hero-copy { font-size: 1.01rem; line-height: 1.92; }
+.hero-copy p.hero-copy__motto { margin: 0 0 34px; line-height: 1.9; }
+.hero-copy p.hero-copy__line { margin: 38px 0 30px; }
+.hero-copy p.hero-copy__tel { margin-top: 10px; line-height: 1.9; }
+.hero-main .btn-row { margin-top: 62px; gap: 15px; }
+.hero-main .btn { padding: 15px 28px; font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .hero .eyebrow { margin-bottom: 22px; }
+  .hero h1 { line-height: 1.46; margin-bottom: 0.62em; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 20px; }
+  .hero-copy p.hero-copy__line { margin: 24px 0 18px; }
+  .hero-main .btn-row { margin-top: 34px; }
+  .hero-main .btn { padding: 14px 24px; }
+}
+
 /* 히어로 옆 칸: 다루는 일(상가·아파트) · 상담 방식 ---------------------- */
 .hero-panel__row--tracks { padding: 14px 0; }
 .panel-tracks { display: grid; gap: 10px; }
@@ -650,6 +669,27 @@ button.btn { font-family: inherit; }
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .hero-panel .reserve-btn:hover { border-color: var(--gold-2); color: var(--gold-2); background: rgba(255, 255, 255, 0.04); }
+
+/* 히어로 상담 카드: 길찾기 버튼 (주소 표기 대체, about.html#way)
+   2026-12-02: 네이버 예약 바로 아래 같은 그룹으로 붙임 ---------------------- */
+.hero-panel .hero-route-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 8px; padding: 12px 18px;
+  border: 1px solid rgba(232, 220, 198, 0.42); border-radius: var(--radius);
+  color: #f3ede0; font-size: 0.9rem; font-weight: 500; line-height: 1.25; text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hero-panel .hero-route-btn svg { flex: none; }
+.hero-panel .hero-route-btn:hover {
+  border-color: var(--gold-2); color: var(--gold-2); background: rgba(255, 255, 255, 0.04);
+}
+@media (max-width: 880px) {
+  .hero-panel .hero-route-btn { flex: 1 0 100%; margin-top: 8px; padding: 12px 16px; }
+}
+@media (max-width: 480px) {
+  /* 영문 eyebrow가 360px에서 한 줄에 들어가도록 자간만 줄임 */
+  .hero .eyebrow { letter-spacing: 0.06em; }
+}
 
 /* ==========================================================================
    v3 보강 (2026-12-02) — 공식 채널 · 실용 기능 3종 · 2열 상담 · 공공 배너
@@ -1244,12 +1284,36 @@ button.btn { font-family: inherit; }
 }
 
 /* ---------- 사무소 소개: 위치·길찾기·주차 ---------- */
+/* 2026-12-02 재정렬: 사무소 정면 사진(왼쪽 크게) + 주소 카드(오른쪽) 2단,
+   바로 아래 길찾기 박스를 위 2단과 같은 폭으로 맞춰 위아래를 반듯하게 */
 .about-way {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(18px, 2.4vw, 30px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  align-items: stretch; overflow: hidden;
+  border: 1px solid var(--line); background: var(--paper);
 }
-@media (max-width: 900px) { .about-way { grid-template-columns: 1fr; } }
-.about-addr { border: 1px solid var(--line); background: var(--paper); padding: clamp(22px, 2.6vw, 32px); }
+.about-way__photo {
+  position: relative; margin: 0; overflow: hidden;
+  border-right: 1px solid var(--line); background: #e9e3d7;
+  min-height: clamp(300px, 32vw, 460px);
+}
+.about-way__photo img {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+}
+.about-way__photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 34px 18px 13px; font-size: 0.8rem; color: #f2ebdc;
+  background: linear-gradient(180deg, rgba(11, 22, 38, 0) 0%, rgba(11, 22, 38, 0.74) 62%, rgba(11, 22, 38, 0.86) 100%);
+}
+@media (max-width: 900px) {
+  .about-way { grid-template-columns: 1fr; }
+  .about-way__photo { min-height: 0; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+.about-addr {
+  padding: clamp(24px, 2.8vw, 40px);
+  display: flex; flex-direction: column; justify-content: center;
+}
 .about-addr__label { margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.16em; color: var(--gold); }
 .about-addr__text {
   margin: 0 0 12px; font-family: var(--font-serif);
@@ -1287,7 +1351,7 @@ button.btn { font-family: inherit; }
 .map-btn__txt small { font-size: 0.76rem; font-weight: 400; color: rgba(255, 255, 255, 0.8); }
 .map-cta__hint { margin: 12px 0 0; color: var(--muted); }
 /* 길찾기 1박스 통합 (2026-12-02): 큰 카카오·네이버 버튼 + 출발지 입력 + 네비 안내 */
-.way-route { max-width: 880px; margin: clamp(24px, 3vw, 34px) auto 0; }
+.way-route { margin: clamp(16px, 2vw, 24px) auto 0; }
 .route-box--way { margin-top: 0; padding: clamp(22px, 2.6vw, 32px); }
 .route-box--way .route-box__title { font-size: clamp(1.1rem, 1.6vw, 1.24rem); }
 .route-box__bigbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1301,7 +1365,7 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 .route-box--way .navi-note { margin-top: 18px; }
 .way-notes {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px; max-width: 880px; margin: 14px auto 0;
+  gap: 14px 20px; margin: 14px auto 0;
 }
 @media (max-width: 900px) {
   .way-notes { grid-template-columns: 1fr; }
@@ -1775,9 +1839,4 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   .profile-card { gap: 13px; padding: 15px 16px; }
   .profile-card__photo { width: 78px; height: 78px; }
 }
-.office-front { max-width: 380px; margin: 0 auto; }
-@media (max-width: 900px) {
-  .office-front { max-width: 460px; margin-top: 4px; }
-}
-.office-front img { display: block; width: 100%; height: auto; }
-.office-front figcaption { text-align: center; }
+

@@ -351,10 +351,6 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   letter-spacing: 0.01em; line-height: 1.4;
 }
 .hero-panel .sub { color: #a9a293; font-size: 0.82rem; }
-.hero-panel__foot {
-  margin-top: 2px; padding-top: 16px; border-top: 1px solid rgba(232, 220, 198, 0.14);
-  font-size: 0.78rem; line-height: 1.72; color: #9f988a; letter-spacing: 0.01em;
-}
 @media (max-width: 880px) {
   .hero-grid { grid-template-columns: 1fr; gap: 30px; }
   .hero-panel { padding: 20px 20px 18px; }
@@ -365,7 +361,6 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   .hero-panel__label { margin: 0; flex: none; width: 5.2em; }
   .hero-panel__row p { text-align: right; font-size: 0.9rem; line-height: 1.5; }
   .hero-panel .tel { font-size: 1.06rem; }
-  .hero-panel__foot { font-size: 0.74rem; padding-top: 12px; text-align: left; }
 }
 
 /* ---------- page head (sub pages) ---------- */
