@@ -1260,7 +1260,7 @@ button.btn { font-family: inherit; }
   padding-bottom: 1px; word-break: keep-all;
 }
 .case-link:hover { color: var(--navy); border-bottom-color: var(--navy); }
-.case-note { margin: 14px 0 0; text-align: center; }
+.case-note { margin: 14px 0 0; }
 
 /* ---------- 주차 사진 두 장 ---------- */
 .parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
