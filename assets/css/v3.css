@@ -1652,3 +1652,36 @@ button.btn { font-family: inherit; }
   .ck-docs-foot .ck-note { flex: 0 0 auto; }
   .ck-docs-foot .ck-btn { width: 100%; }
 }
+
+/* ---------- 상가 수익률 계산기 · 상담 사례 분류 (2026-12-02) ---------- */
+.yield-calc { margin-top: clamp(22px, 3vw, 34px); }
+.yield-calc__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 2.6vw, 34px); align-items: start; }
+@media (max-width: 820px) { .yield-calc__body { grid-template-columns: 1fr; gap: 18px; } }
+@media (min-width: 821px) {
+  .yield-calc__out { border-left: 1px solid var(--line); padding-left: clamp(20px, 2.4vw, 30px); }
+  .yield-calc__out .calc-result { margin-top: 0; border-top: 0; padding-top: 0; }
+}
+.calc-note { margin: 10px 0 0; font-size: 0.8rem; color: #8e2f22; line-height: 1.6; }
+.yield-result .row { font-size: 0.9rem; padding: 3px 0; }
+.yield-result .row + .row { border-top: 1px dotted var(--line); }
+.yield-result .row strong { white-space: nowrap; }
+.yield-result.is-empty strong { color: var(--muted); font-weight: 500; }
+.row-hint { color: var(--muted); font-size: 0.78rem; }
+
+.case-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(16px, 2vw, 22px); }
+.case-filter button {
+  font: inherit; font-size: 0.82rem; padding: 7px 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--paper); color: var(--body); cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.case-filter button:hover { border-color: var(--gold); color: var(--gold); }
+.case-filter button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #f7f3ea; }
+.case-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.case-cat {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.02em;
+  color: #7a5a24; background: #f6efe1; border: 1px solid var(--gold-soft); padding: 3px 9px;
+}
+.case-cat--plain { color: var(--muted); background: transparent; border-color: var(--line-strong); }
+.case-card.is-hidden { display: none; }
+.cases-grid.is-single { grid-template-columns: 1fr; }

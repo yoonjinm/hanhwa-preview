@@ -326,6 +326,68 @@
         </ul>
         <p class="small mt-2">상권별 임대료·공실·업종 비중은 표로 올릴 예정입니다. 그 전까지는 상담에서 현장 확인 내용으로 안내합니다.</p>
       </div>
+
+      <article class="tool-card tool-card--wide yield-calc" data-yield>
+        <div class="yield-calc__head">
+          <h3>상가 수익률 계산기</h3>
+          <p class="tool-sub">매매가·보증금·월세만 넣어도 계산됩니다. 대출금과 금리는 비워 두어도 됩니다. 입력한 값은 저장하거나 전송하지 않습니다.</p>
+        </div>
+        <div class="yield-calc__body">
+          <div class="calc-fields">
+            <div class="calc-field">
+              <label for="yield-price">매매가</label>
+              <div class="input-wrap">
+                <input id="yield-price" data-in="price" type="text" inputmode="numeric" placeholder="예: 80000">
+                <span class="unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="yield-deposit">보증금</label>
+              <div class="input-wrap">
+                <input id="yield-deposit" data-in="deposit" type="text" inputmode="numeric" placeholder="예: 5000">
+                <span class="unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="yield-monthly">월세</label>
+              <div class="input-wrap">
+                <input id="yield-monthly" data-in="monthly" type="text" inputmode="numeric" placeholder="예: 300">
+                <span class="unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="yield-loan">대출금</label>
+              <div class="input-wrap">
+                <input id="yield-loan" data-in="loan" type="text" inputmode="numeric" placeholder="예: 30000">
+                <span class="unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="yield-loan-rate">대출금리</label>
+              <div class="input-wrap">
+                <input id="yield-loan-rate" data-in="rate" type="text" inputmode="decimal" placeholder="예: 4.5">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="yield-calc__out">
+            <div class="calc-result yield-result" data-yield-result>
+              <div class="row"><span>실투자금 <span class="row-hint">매매가 − 보증금 − 대출금</span></span><strong data-out="invest">—</strong></div>
+              <div class="row"><span>연 임대수익 <span class="row-hint">월세 × 12</span></span><strong data-out="income">—</strong></div>
+              <div class="row"><span>연 이자비용</span><strong data-out="interest">—</strong></div>
+              <div class="row big"><span>자기자본 수익률 <span class="calc-tag">실투자 수익률</span></span><strong data-out="equity">—</strong></div>
+              <div class="row"><span>표면 수익률 <span class="row-hint">대출 제외</span></span><strong data-out="surface">—</strong></div>
+            </div>
+            <p class="calc-note" data-out="note" hidden></p>
+          </div>
+        </div>
+        <div class="tool-cta">
+          <a class="btn btn--navy" href="consult.html#sng-in">상가 투자 상담 <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+        </div>
+        <p class="tool-disclaimer">자기자본 수익률 = (연 임대수익 − 연 이자비용) ÷ 실투자금 × 100, 표면 수익률 = 연 임대수익 ÷ 매매가 × 100입니다. 관리비·수선비·공실 기간·세금과 권리금은 넣지 않은 계산이라 실제 수익과 차이가 있습니다. 계약 전 조건은 상담에서 함께 확인합니다.</p>
+      </article>
     </div>
   </section>
 
@@ -336,9 +398,12 @@
         <h2>최근 상담한 자리에서 확인한 것</h2>
         <p class="sub">개별 호수와 임대인 정보는 쓰지 않습니다. 자리의 성격과 확인 항목만 적었습니다.</p>
       </div>
-      <div class="grid-2 split-tight">
-        <article class="card">
-          <span class="tag">대형상가 · 1층</span>
+      <div class="case-filter" data-case-filter role="group" aria-label="상담 사례 분야">
+        <button type="button" data-case-cat="all" aria-pressed="true">전체</button>
+      </div>
+      <div class="grid-2 split-tight cases-grid">
+        <article class="card case-card" data-cat="medical" data-cat-label="대형상가·메디컬">
+          <span class="case-cats"><span class="case-cat">대형상가·메디컬</span><span class="case-cat case-cat--plain">1층</span></span>
           <h3>병의원이 들어선 대형상가 1층</h3>
           <p>동탄 대형상가 1층, 재활병원이 들어선 건물입니다. 병의원 배후 수요는 층과 동선을 잘 탑니다. 같은 1층이라도 병원 출입구 쪽인지 아닌지로 조건이 갈립니다.</p>
           <ul class="list-check mt-2">
@@ -347,8 +412,8 @@
             <li>하차 공간과 주차 접근</li>
           </ul>
         </article>
-        <article class="card">
-          <span class="tag">대형상가 · 고층</span>
+        <article class="card case-card" data-cat="office" data-cat-label="사무실·지산">
+          <span class="case-cats"><span class="case-cat">사무실·지산</span><span class="case-cat case-cat--plain">2층 · 100~200평</span></span>
           <h3>업무지구 대형상가 2층 큰 면적</h3>
           <p>동탄테크노밸리 G타워 2층의 100~200평 자리입니다. 면적이 크면 임대료 총액이 커져 임차인 후보가 좁아지고, 대신 층 전체를 쓰는 업종이 들어옵니다.</p>
           <ul class="list-check mt-2">

@@ -355,6 +355,113 @@
     runRisk();
   }
 
+  /* ---------- 3-1) 상가 수익률 계산기 ----------------------------------- */
+  var ycalc = document.querySelector('[data-yield]');
+  if (ycalc) {
+    var yPrice = ycalc.querySelector('[data-in="price"]');
+    var yDep = ycalc.querySelector('[data-in="deposit"]');
+    var yMon = ycalc.querySelector('[data-in="monthly"]');
+    var yLoan = ycalc.querySelector('[data-in="loan"]');
+    var yRate = ycalc.querySelector('[data-in="rate"]');
+    var yRes = ycalc.querySelector('[data-yield-result]');
+    var yNote = ycalc.querySelector('[data-out="note"]');
+    var yOut = {
+      invest: ycalc.querySelector('[data-out="invest"]'),
+      income: ycalc.querySelector('[data-out="income"]'),
+      interest: ycalc.querySelector('[data-out="interest"]'),
+      equity: ycalc.querySelector('[data-out="equity"]'),
+      surface: ycalc.querySelector('[data-out="surface"]')
+    };
+
+    function pct(v) {
+      var r = Math.round(v * 100) / 100;
+      return (Object.is(r, -0) ? 0 : r).toFixed(2).replace(/\.?0+$/, '') + '%';
+    }
+
+    function clearYield() {
+      for (var k in yOut) {
+        if (yOut[k]) { yOut[k].textContent = '—'; }
+      }
+      if (yRes) { yRes.classList.add('is-empty'); }
+      if (yNote) { yNote.hidden = true; }
+    }
+
+    function runYield() {
+      var price = num(yPrice);
+      var mon = num(yMon);
+      if (isNaN(price) || price <= 0 || isNaN(mon)) { clearYield(); return; }
+      var dep = num(yDep); dep = isNaN(dep) ? 0 : dep;
+      var loan = num(yLoan); loan = isNaN(loan) ? 0 : loan;
+      var rate = num(yRate); rate = isNaN(rate) ? 0 : rate;
+
+      var invest = price - dep - loan;
+      var income = mon * 12;
+      var interest = loan * rate / 100;
+      var surface = price > 0 ? income / price * 100 : NaN;
+
+      if (yRes) { yRes.classList.remove('is-empty'); }
+      if (yOut.invest) { yOut.invest.textContent = humanMan(invest); }
+      if (yOut.income) { yOut.income.textContent = humanMan(income); }
+      if (yOut.interest) {
+        yOut.interest.textContent = loan > 0
+          ? humanMan(interest) + (rate > 0 ? '' : ' (금리 미입력)')
+          : '없음';
+      }
+      if (yOut.surface) { yOut.surface.textContent = isNaN(surface) ? '-' : pct(surface); }
+
+      var canEquity = invest > 0;
+      if (yOut.equity) { yOut.equity.textContent = canEquity ? pct((income - interest) / invest * 100) : '-'; }
+      if (yNote) {
+        if (!canEquity) {
+          yNote.hidden = false;
+          yNote.textContent = '실투자금이 0 이하입니다. 보증금과 대출금을 확인해 주세요.';
+        } else if (loan > 0 && rate === 0) {
+          yNote.hidden = false;
+          yNote.textContent = '대출금리는 비워 두면 이자 0원으로 계산합니다. 실제 금리를 넣어 보세요.';
+        } else {
+          yNote.hidden = true;
+        }
+      }
+    }
+    ycalc.addEventListener('input', runYield);
+    runYield();
+  }
+
+  /* ---------- 3-2) 상담 사례 분야 필터 ---------------------------------- */
+  var caseFilter = document.querySelector('[data-case-filter]');
+  if (caseFilter) {
+    var caseCards = document.querySelectorAll('.case-card');
+    var caseGrid = document.querySelector('.cases-grid');
+    var caseSeen = {};
+    for (var ci = 0; ci < caseCards.length; ci++) {
+      var ccat = caseCards[ci].getAttribute('data-cat');
+      if (!ccat || caseSeen[ccat]) { continue; }
+      caseSeen[ccat] = 1;
+      var cbtn = document.createElement('button');
+      cbtn.type = 'button';
+      cbtn.setAttribute('data-case-cat', ccat);
+      cbtn.setAttribute('aria-pressed', 'false');
+      cbtn.textContent = caseCards[ci].getAttribute('data-cat-label') || ccat;
+      caseFilter.appendChild(cbtn);
+    }
+    caseFilter.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if (!btn || !caseFilter.contains(btn)) { return; }
+      var cat = btn.getAttribute('data-case-cat');
+      var btns = caseFilter.querySelectorAll('button');
+      for (var bi = 0; bi < btns.length; bi++) {
+        btns[bi].setAttribute('aria-pressed', btns[bi] === btn ? 'true' : 'false');
+      }
+      var shown = 0;
+      for (var ki = 0; ki < caseCards.length; ki++) {
+        var keep = cat === 'all' || caseCards[ki].getAttribute('data-cat') === cat;
+        caseCards[ki].classList.toggle('is-hidden', !keep);
+        if (keep) { shown++; }
+      }
+      if (caseGrid) { caseGrid.classList.toggle('is-single', shown === 1); }
+    });
+  }
+
   /* ---------- 4) 간편 상담 문의 ----------------------------------------
      입력 내용을 복사한 뒤 카카오톡 채널을 새 창으로 엽니다.
      서버 전송은 하지 않습니다(정적 사이트). */
