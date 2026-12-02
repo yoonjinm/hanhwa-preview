@@ -1047,3 +1047,141 @@
     }
   }
 })();
+
+/* ---------- 고객이 전해온 감사 메시지 갤러리 (2026-12-02 신설) ----------
+   1) '전체 보기' 토글로 나머지 사진을 펼치고 접습니다.
+   2) 사진을 누르면 라이트박스로 크게 띄우고, 이전·다음·ESC·바깥 클릭·좌우 넘기기를 지원합니다. */
+(function () {
+  var gallery = document.querySelector('[data-thanks-gallery]');
+  if (!gallery) { return; }
+
+  var grid = gallery.querySelector('.thanks__grid');
+  var items = [].slice.call(gallery.querySelectorAll('[data-thanks-item]'));
+  if (!items.length) { return; }
+  var total = items.length;
+
+  /* ---- 더보기 / 접기 ---- */
+  var toggle = gallery.querySelector('[data-thanks-toggle]');
+  var toggleLabel = gallery.querySelector('[data-thanks-toggle-label]');
+  var expandedText = toggleLabel ? toggleLabel.textContent : '';
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      var i, el;
+      if (!isOpen) {
+        for (i = 0; i < items.length; i++) {
+          el = items[i];
+          if (el.hasAttribute('data-extra')) {
+            el.removeAttribute('hidden');
+            el.classList.remove('is-in');
+          }
+        }
+        toggle.setAttribute('aria-expanded', 'true');
+        if (toggleLabel) { toggleLabel.textContent = '접기'; }
+        /* 펼친 사진이 화면에 들어오도록 살짝 이동 */
+        var firstExtra = gallery.querySelector('[data-extra]');
+        if (firstExtra) {
+          var top = firstExtra.getBoundingClientRect().top + window.scrollY - 90;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      } else {
+        for (i = 0; i < items.length; i++) {
+          el = items[i];
+          if (el.hasAttribute('data-extra')) { el.setAttribute('hidden', ''); }
+        }
+        toggle.setAttribute('aria-expanded', 'false');
+        if (toggleLabel) { toggleLabel.textContent = expandedText; }
+        var head = gallery.querySelector('.thanks__head');
+        if (head) {
+          var t2 = head.getBoundingClientRect().top + window.scrollY - 90;
+          window.scrollTo({ top: t2, behavior: 'smooth' });
+        }
+      }
+    });
+  }
+
+  /* ---- 라이트박스 ---- */
+  var lb = document.querySelector('[data-thanks-lightbox]');
+  if (!lb) { return; }
+  var lbImg = lb.querySelector('[data-lb-img]');
+  var lbCount = lb.querySelector('[data-lb-count]');
+  var btnClose = lb.querySelector('[data-lb-close]');
+  var btnPrev = lb.querySelector('[data-lb-prev]');
+  var btnNext = lb.querySelector('[data-lb-next]');
+  var visible = [];
+  var cur = 0;
+  var lastFocus = null;
+
+  function collect() {
+    visible = items.filter(function (el) { return !el.hasAttribute('hidden'); });
+  }
+
+  function show(i) {
+    if (!visible.length) { return; }
+    cur = (i + visible.length) % visible.length;
+    var img = visible[cur].querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    if (lbCount) { lbCount.textContent = (cur + 1) + ' / ' + visible.length; }
+  }
+
+  function open(i) {
+    collect();
+    lastFocus = document.activeElement;
+    show(i);
+    lb.removeAttribute('hidden');
+    document.body.classList.add('thanks-lb-open');
+    if (btnClose) { btnClose.focus(); }
+  }
+
+  function close() {
+    lb.setAttribute('hidden', '');
+    document.body.classList.remove('thanks-lb-open');
+    lbImg.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+
+  gallery.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('[data-thanks-item]') : null;
+    if (!card) { return; }
+    collect();
+    open(visible.indexOf(card));
+  });
+
+  btnClose.addEventListener('click', close);
+  btnPrev.addEventListener('click', function () { show(cur - 1); });
+  btnNext.addEventListener('click', function () { show(cur + 1); });
+
+  /* 바깥(어두운 배경)을 누르면 닫기 */
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) { close(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.hasAttribute('hidden')) { return; }
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowLeft') { show(cur - 1); }
+    else if (e.key === 'ArrowRight') { show(cur + 1); }
+    else if (e.key === 'Tab') {
+      /* 라이트박스 안에서만 초점이 돌도록 */
+      var focusables = [btnClose, btnPrev, btnNext];
+      var idx = focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      var next = (idx + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+      focusables[next].focus();
+    }
+  });
+
+  /* 모바일 좌우 넘기기 */
+  var startX = null;
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) { startX = e.touches[0].clientX; }
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (startX === null) { return; }
+    var dx = (e.changedTouches[0].clientX || 0) - startX;
+    startX = null;
+    if (Math.abs(dx) < 45) { return; }
+    show(dx > 0 ? cur - 1 : cur + 1);
+  }, { passive: true });
+})();
