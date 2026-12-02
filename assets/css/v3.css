@@ -650,12 +650,13 @@ button.btn { font-family: inherit; }
 }
 .split__main { min-width: 0; }
 .split__main .wrap { max-width: none; padding-left: 0; padding-right: 0; }
-.split__aside {
-  position: sticky; top: 88px; align-self: start; min-width: 0;
-  max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain;
+.split__aside { position: sticky; top: 88px; align-self: start; min-width: 0; }
+@media (min-width: 1080px) {
+  /* 화면이 낮을 때는 사이드바 안에서만 스크롤되게 (본문 가림 없음) */
+  .split__aside { max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; }
 }
 @media (max-width: 1079px) {
-  .split { display: flex; flex-direction: column; gap: clamp(30px, 4.5vw, 48px); }
+  .split { display: flex; flex-direction: column; align-items: stretch; gap: clamp(30px, 4.5vw, 48px); }
   .split__aside { position: static; order: -1; align-self: stretch; }
 }
 
@@ -704,21 +705,52 @@ button.btn { font-family: inherit; }
 /* 사이드바 안에서는 한 줄로 쌓고 여백을 줄인다 */
 .split__aside .request-set { box-shadow: 0 10px 26px rgba(15, 28, 46, 0.07); }
 .split__aside .request-set__body { grid-template-columns: 1fr; }
-.split__aside .request-set__head { padding: 10px 14px 11px; }
+.split__aside .request-set__head { padding: 8px 14px 9px; }
 .split__aside .request-set__tel { font-size: 1.52rem; }
-.split__aside .inquiry-card { padding: 13px 15px 15px; }
+.split__aside .inquiry-card { padding: 11px 14px 13px; }
 .split__aside .inquiry-card .tool-sub { margin-bottom: 12px; }
-.split__aside .inquiry-form { gap: 10px; }
+.split__aside .inquiry-form { gap: 8px; }
 .split__aside .field-row { grid-template-columns: 1fr; }
-.split__aside .field textarea { min-height: 66px; }
+.split__aside .field textarea { min-height: 62px; }
 .split__aside .consent-row { gap: 6px; font-size: 0.8rem; }
 .split__aside .consent-row label { font-size: 0.8rem; }
 .split__aside .inquiry-submit { padding: 12px 16px; font-size: 0.92rem; }
 .split__aside .inquiry-note { font-size: 0.71rem; line-height: 1.55; }
-.split__aside .request-card { padding: 16px 15px 17px; border-top: 1px solid rgba(232, 220, 198, 0.18); }
+.split__aside .request-card { padding: 14px 15px 15px; border-top: 1px solid rgba(232, 220, 198, 0.18); }
 .split__aside .request-card h3 { font-size: 1.34rem; }
 .split__aside .request-card__sub { font-size: 0.81rem; line-height: 1.6; }
 .split__aside .request-card__btn { padding: 11px 20px; font-size: 0.9rem; }
+
+/* ---------- 사이드바: NAVER · Daum 검색 카드 ---------- */
+.search-card {
+  margin-top: 12px; padding: 11px 13px 11px;
+  border: 1px solid var(--line-strong); background: var(--paper);
+  box-shadow: 0 8px 20px rgba(15, 28, 46, 0.05);
+}
+.search-card__logos { display: flex; align-items: center; gap: 12px; margin-bottom: 7px; }
+.s-logo { font-family: var(--font-sans); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.s-logo--naver { font-size: 0.95rem; color: #03c75a; }
+.s-logo--daum {
+  font-size: 0.95rem; color: #f47216;
+  background: linear-gradient(92deg, #1a6ec0 0%, #e8b21a 38%, #f47216 66%, #00a05a 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.search-card__field {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 11px; border: 1px solid var(--line-strong); background: #fffdf9;
+  color: var(--navy); font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.search-card__field svg { flex: none; color: var(--gold); }
+.search-card__field:hover { border-color: var(--gold); color: var(--gold); }
+.search-card__foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 2px 10px; margin-top: 6px;
+}
+.search-card__foot p { margin: 0; font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
+.search-card__foot a { font-size: 0.71rem; color: var(--gold); border-bottom: 1px solid var(--gold-soft); }
+.search-card__foot a:hover { color: var(--navy); }
+
 /* PC 사이드바: 라벨은 화면에서 감추고 플레이스홀더로 안내(스크린리더에는 그대로 읽힘) */
 @media (min-width: 1080px) {
   .split__aside .field label {

@@ -155,6 +155,55 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 }
 .header-tel:hover { border-color: var(--gold); color: var(--gold); }
 
+/* ---------- 헤더: 즐겨찾기 추가 ---------- */
+.fav-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-size: 0.84rem; font-weight: 500; color: var(--navy);
+  background: transparent; border: 1px solid var(--line-strong);
+  padding: 9px 13px; cursor: pointer; white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.fav-btn:hover { border-color: var(--gold); color: var(--gold); }
+.fav-btn svg { flex: none; color: var(--gold-2); }
+@media (max-width: 1240px) {
+  .fav-btn__label { display: none; }
+  .fav-btn { padding: 9px 10px; }
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 12px; }
+  .fav-btn { padding: 9px 9px; }
+}
+@media (max-width: 480px) {
+  .wrap.header-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-text strong { font-size: 0.95rem; letter-spacing: -0.02em; }
+  .header-cta { gap: 8px; }
+  .fav-btn { padding: 8px; }
+  .header-tel { padding: 9px 10px; }
+  .nav-toggle { width: 40px; height: 38px; }
+}
+@media (max-width: 400px) {
+  .brand-text > span:last-child { display: none; }
+}
+@media (max-width: 350px) {
+  .header-tel { display: none; }
+}
+.fav-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 95;
+  transform: translateX(-50%) translateY(10px);
+  max-width: min(92vw, 470px); padding: 13px 18px;
+  background: rgba(15, 28, 46, 0.96); color: #f3eee3;
+  font-size: 0.84rem; line-height: 1.62; text-align: center;
+  border-radius: 8px; box-shadow: 0 14px 34px rgba(10, 20, 33, 0.28);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fav-toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+.fav-toast strong { display: block; margin-bottom: 3px; font-size: 0.88rem; color: #fff; }
+.fav-toast b { color: var(--gold-soft); font-weight: 600; }
+@media (max-width: 860px) { .fav-toast { bottom: 92px; } }
+
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line-strong);
   width: 42px; height: 40px; align-items: center; justify-content: center;

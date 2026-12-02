@@ -433,4 +433,31 @@
       }
     }
   }
+  /* ---------- 5) 즐겨찾기 추가 안내 ------------------------------------
+     브라우저가 자동 북마크 추가를 막아 두어, 현재 주소를 복사하고
+     PC 단축키·모바일 메뉴 안내를 잠깐 띄웁니다. */
+  var favBtns = document.querySelectorAll('[data-fav-add]');
+  if (favBtns.length) {
+    var favToast = document.createElement('div');
+    favToast.className = 'fav-toast';
+    favToast.setAttribute('role', 'status');
+    favToast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(favToast);
+    var favTimer = null;
+    var favTouch = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : ('ontouchstart' in window);
+    var favMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+    var favGuide = favTouch
+      ? '브라우저 메뉴(⋮ 또는 공유)에서 <b>북마크</b>나 <b>홈 화면에 추가</b>를 선택하세요.'
+      : (favMac ? '<b>⌘ + D</b>를 눌러 즐겨찾기에 추가하세요.' : '<b>Ctrl + D</b>를 눌러 즐겨찾기에 추가하세요.');
+
+    for (var fb = 0; fb < favBtns.length; fb++) {
+      favBtns[fb].addEventListener('click', function () {
+        var copied = copyText(window.location.href);
+        favToast.innerHTML = '<strong>' + (copied ? '페이지 주소를 복사했습니다' : '즐겨찾기에 추가하세요') + '</strong>' + favGuide;
+        favToast.className = 'fav-toast is-visible';
+        clearTimeout(favTimer);
+        favTimer = setTimeout(function () { favToast.className = 'fav-toast'; }, 6500);
+      });
+    }
+  }
 })();
