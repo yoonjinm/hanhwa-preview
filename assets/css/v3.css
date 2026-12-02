@@ -2081,3 +2081,36 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 .ycalc__live:empty { display: none; }
 @media (max-width: 640px) { .ycalc-way .tbl--kv thead { display: none; } }
 @media (max-width: 380px) { .ycalc__kicker { font-size: 0.55rem; letter-spacing: 0.13em; } }
+
+/* ---------- 사무소 소개 스토리 (about #office, 2026-12-02) ----------------
+   도입 문단 + 소제목 3개: 원색 없이 좌측 샴페인 골드 세로선과 활자로만 구분합니다. */
+.office-story__intro {
+  margin: 0 0 clamp(22px, 2.3vw, 28px);
+  font-size: 1rem; line-height: 1.8; color: var(--body);
+}
+.office-story { display: grid; gap: clamp(18px, 1.9vw, 24px); }
+.office-story__item { position: relative; padding-left: clamp(15px, 1.5vw, 19px); }
+.office-story__item::before {
+  content: ""; position: absolute; left: 0; top: 0.3em; bottom: 0.3em;
+  width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-2), rgba(195, 162, 115, 0.18));
+}
+.office-story__title {
+  margin: 0 0 8px;
+  font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.5; letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.office-story__body { margin: 0; font-size: 0.94rem; line-height: 1.8; color: var(--body); }
+.office-story__body + .office-story__body { margin-top: 3px; }
+/* 소개 글이 길어지면서 오른쪽(프로필·상담 공간·안내)이 먼저 끝나는 빈 자리 방지 —
+   901px 이상에서만 오른쪽 칼럼을 따라오게 둡니다. */
+@media (min-width: 901px) {
+  #office .grid-aside > .stack { position: sticky; top: 100px; }
+}
+@media (max-width: 640px) {
+  .office-story__intro { font-size: 0.96rem; line-height: 1.78; }
+  .office-story { gap: 17px; }
+  .office-story__item { padding-left: 14px; }
+  .office-story__title { font-size: 1rem; margin-bottom: 6px; }
+  .office-story__body { font-size: 0.92rem; line-height: 1.78; }
+}
