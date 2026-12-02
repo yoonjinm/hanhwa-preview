@@ -427,3 +427,28 @@
 - `#cases` 카드 순서 ①익선다다 → ⑥입시학원 확인, 카드 6장 1440에서 3열 × 2줄(360×582 동일), 360에서 1열 320px.
 - 라이브 DOM 실측: 세 버튼 모두 `svg 20×20 · stroke-width 2.8px · round · round`, `btn-arrow`·`btn-sheen 2.8s`·`btn-ring` 애니메이션 동작, hover 시 `#97744a`.
 - 스크린샷: `173-live-cases-order-1440.png` · `174-live-cases-order-360.png` · `175-live-cases-cta-arrow-1440.png` · `175b-live-review-cta-arrow-1440.png` · `176-live-cases-cta-arrow-360.png` · `177-live-apt-review-motion-1440.png` (로컬 확인: `local-curve-arrow-*-4x.png` · `local-arrow-candidates.png`).
+
+## 19. 메인 `하는 일` 3단 버튼 카드 개편 · `계약 후기` 헤더 통일 (2026-12-02 23:5x~ · 배포 커밋 `9c52f7c` → `2e1839e` → `b9578dc`)
+
+### 19-1. `index.html` `#works` — 긴 설명 카드 → 3단 버튼 카드 (커밋 `9c52f7c` → `2e1839e`)
+대표님 시안(`attachments/2026-12-02/1000119089-…jpg`: 라벨 + 둥근 카드 + 세로 3단 버튼)대로 개편.
+- 삭제: `.split` 안의 긴 설명 카드 2장(`a.track`, `track-data` 3행, `card-foot`)과 하단 `단일 단지만 찾으신다면 '동탄역한화꿈에그린' 전용 안내 페이지로…` 줄(`.works-note`).
+- 신설 구조(카드 1·2 동일): `p.works-card__label`(카드 위 라벨) → `.works-card__panel`(테두리 카드) → `h3.works-card__title` → `.works-card__sub` → `.works-card__desc`(본문 설명) → `.works-card__actions` 안 둥근 테두리 버튼 3개(`.works-card__btn`, 가운데 정렬 + `→`).
+- 문구(대표님 작성 원문 그대로):
+  - 섹션: 라벨 `중개 전문 분야` / 제목 `동탄 부동산, 한 곳에서 상담하세요` / 부제 `동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, 한화명성이 함께합니다.`(골드 밑줄은 `한화명성이 함께합니다`만)
+  - 카드 1 `1. 동탄 아파트` · `더 좋은 집, 더 나은 선택` · `매매 · 전세 · 월세 · 갈아타기` · 본문 `동탄역 한화꿈에그린을 중심으로 동탄 전 지역 아파트를 중개합니다. 내 집 마련부터 갈아타기, 상급지 이동까지 함께하고, 매도 시기와 자금 계획도 같이 살펴드립니다.`
+  - 카드 2 `2. 동탄 상가 · 건물 · 부지` · `사업의 시작과 성장을 함께` · `임대 · 매매 · 상가건물 · 부지` · 본문 `대형 상가 임대·매매부터 상가건물, 개발부지까지 중개합니다. 업종에 맞는 입지 선정과 임대 조건 협의, 투자 목적에 맞는 부동산 탐색을 함께합니다.`
+- 연결: `아파트 매물 및 시세 문의`→`apartments.html` · `매도·임대 의뢰하기`→우측 사이드바와 같은 접수 폼 `https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd`(`_blank`/`noopener`) · `아파트 갈아타기 상담`→`consult.html#buy` · `상가 매물 및 입점 문의`→`sangga.html#listings` · `대형상가·건물 맞춤 브리핑`→`sangga.html`.
+- CSS(`assets/css/v3.css` 1215~1265): `.works-card` flex 열, `.works-card__panel` `border-radius: 14px`·아이보리 그라데이션(`#fffefb→#fdfaf3`)·샴페인 헤어라인·은은한 그림자, 제목 세리프 24px(360 19.5px), `.works-card__actions { margin-top: auto }`로 본문 길이가 달라도 버튼 3개가 같은 높이에서 시작. 버튼 min-height 56px(760 이하 52px)·`border-radius: 10px`, hover/focus 시 골드 테두리·배경·화살표 3px 이동. `.works-note` 규칙 삭제.
+
+### 19-2. `#review` 헤더 통일 (커밋 `b9578dc`)
+- `성공 사례`(`#cases`) 헤더와 같은 형식으로 `p.eyebrow` **`고객 후기`** + `h2` **`계약 후기`** + `p.sub` **`실제 계약과 상담을 함께하신 분들의 생생한 후기`**.
+- 아래 순서는 그대로: 설화유수 동영상 인터뷰 → `네이버 플레이스 리뷰 전체 보기` 모션 버튼 → `대표님 보물창고`.
+
+### 검증 (라이브 `https://yoonjinm.github.io/hanhwa-preview/`, 1440×900 · 360×780 × 12쪽)
+- 12쪽 전부 200 · 가로 넘침 0 · 콘솔 오류 0 · `noindex, nofollow` 12쪽 + `robots.txt Disallow: /` 유지.
+- `#works`: 카드 2장 1440 **371×460 동일**(바닥 1778 동일, 버튼 상단 1559 동일) · 360 카드 320×416(1열) · 버튼 높이 56px(360 52px) · 넘침 0 · `.works-note`/`.track` 0건 · 옛 `전용 안내` 문구 0건.
+- 버튼 클릭 이동 확인: `apartments.html` · `consult.html#buy` · `sangga.html#listings` · `sangga.html` 모두 정상 착지, `매도·임대` 2곳은 `_blank` + 접수 폼 URL.
+- hover: 테두리·글자 `#a5804f`(샴페인 골드), 화살표 `translateX(3px)`.
+- `#review`: 라벨 `고객 후기` / 제목 `계약 후기` / 부제 문구 일치, 영상 카드와 간격 34px(360 24px), 순서 head → video-review → btn-row → thanks 유지.
+- 스크린샷: `178-live-works-cards-1440.png` · `179-live-works-cards-360.png` · `180-live-review-head-1440.png` · `181-live-review-head-360.png`
