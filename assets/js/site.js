@@ -355,76 +355,204 @@
     runRisk();
   }
 
-  /* ---------- 3-1) 상가 수익률 계산기 ----------------------------------- */
+  /* ---------- 3-1) 상가 수익률 계산기 (2026-12-02 전문가용) --------------
+     입력: 만원 단위 금액 + 대출금리(%) + 예상 연간 공실(0~12개월)
+     계산: 실제 투자금 = 매매가 − 보증금 − 대출금 + 초기 부대비용
+           순수익 = 연간 임대수익 − 공실 손실 − 대출이자 − 유지비용
+     배분 바는 연간 임대수익(=100%)을 네 조각으로 나눠 보여 줍니다. */
   var ycalc = document.querySelector('[data-yield]');
   if (ycalc) {
-    var yPrice = ycalc.querySelector('[data-in="price"]');
-    var yDep = ycalc.querySelector('[data-in="deposit"]');
-    var yMon = ycalc.querySelector('[data-in="monthly"]');
-    var yLoan = ycalc.querySelector('[data-in="loan"]');
-    var yRate = ycalc.querySelector('[data-in="rate"]');
-    var yRes = ycalc.querySelector('[data-yield-result]');
-    var yNote = ycalc.querySelector('[data-out="note"]');
-    var yOut = {
-      invest: ycalc.querySelector('[data-out="invest"]'),
-      income: ycalc.querySelector('[data-out="income"]'),
-      interest: ycalc.querySelector('[data-out="interest"]'),
-      equity: ycalc.querySelector('[data-out="equity"]'),
-      surface: ycalc.querySelector('[data-out="surface"]')
+    var YDEFAULT = { price: '80,000', deposit: '5,000', monthly: '300', loan: '30,000', rate: '4.5', cost: '0', upcost: '0', vac: '0' };
+    var YKEYS = ['price', 'deposit', 'monthly', 'loan', 'rate', 'cost', 'upcost', 'vac'];
+    var yIn = {};
+    for (var yi = 0; yi < YKEYS.length; yi++) {
+      yIn[YKEYS[yi]] = ycalc.querySelector('[data-in="' + YKEYS[yi] + '"]');
+    }
+    var yOutEl = {};
+    var yOutNames = ['equity', 'surface', 'invest', 'income', 'interest', 'vacancy', 'upcost', 'net', 'monthly', 'vacLabel', 'note', 'status', 'bar'];
+    for (var yo = 0; yo < yOutNames.length; yo++) {
+      yOutEl[yOutNames[yo]] = ycalc.querySelector('[data-out="' + yOutNames[yo] + '"]');
+    }
+    var ySegs = {
+      net: ycalc.querySelector('[data-bar="net"]'),
+      interest: ycalc.querySelector('[data-bar="interest"]'),
+      vacancy: ycalc.querySelector('[data-bar="vacancy"]'),
+      cost: ycalc.querySelector('[data-bar="cost"]')
     };
+    var yReset = ycalc.querySelector('[data-yield-reset]');
+    var yBar = yOutEl.bar;
 
-    function pct(v) {
+    function yNum(el) {
+      if (!el) { return NaN; }
+      var v = String(el.value).replace(/[^0-9.]/g, '');
+      if (!v || v === '.') { return NaN; }
+      return parseFloat(v);
+    }
+
+    function yMoney(v) {
+      var neg = v < 0;
+      var n = Math.round(Math.abs(v));
+      return (neg ? '-' : '') + n.toLocaleString('ko-KR') + '만 원';
+    }
+
+    function yPct(v) {
       var r = Math.round(v * 100) / 100;
-      return (Object.is(r, -0) ? 0 : r).toFixed(2).replace(/\.?0+$/, '') + '%';
+      return (Object.is(r, -0) ? 0 : r).toFixed(2) + '%';
     }
 
-    function clearYield() {
-      for (var k in yOut) {
-        if (yOut[k]) { yOut[k].textContent = '—'; }
+    function ySetValue(el, v) {
+      if (el) { el.textContent = v; }
+    }
+
+    function yClear() {
+      for (var i = 0; i < yOutNames.length; i++) {
+        var el = yOutEl[yOutNames[i]];
+        if (!el || yOutNames[i] === 'note' || yOutNames[i] === 'status' || yOutNames[i] === 'vacLabel') { continue; }
+        if (yOutNames[i] === 'bar') { continue; }
+        ySetValue(el, '—');
       }
-      if (yRes) { yRes.classList.add('is-empty'); }
-      if (yNote) { yNote.hidden = true; }
+      yPaintBar(0, 0, 0, 0);
+      if (yOutEl.note) { yOutEl.note.hidden = true; }
     }
 
-    function runYield() {
-      var price = num(yPrice);
-      var mon = num(yMon);
-      if (isNaN(price) || price <= 0 || isNaN(mon)) { clearYield(); return; }
-      var dep = num(yDep); dep = isNaN(dep) ? 0 : dep;
-      var loan = num(yLoan); loan = isNaN(loan) ? 0 : loan;
-      var rate = num(yRate); rate = isNaN(rate) ? 0 : rate;
+    function yPaintBar(a, b, c, d) {
+      var parts = [['net', a], ['interest', b], ['vacancy', c], ['cost', d]];
+      for (var i = 0; i < parts.length; i++) {
+        var seg = ySegs[parts[i][0]];
+        if (!seg) { continue; }
+        seg.style.width = parts[i][1] + '%';
+      }
+    }
 
-      var invest = price - dep - loan;
+    function yRun() {
+      var price = yNum(yIn.price);
+      var mon = yNum(yIn.monthly);
+      var vac = yNum(yIn.vac);
+      vac = isNaN(vac) ? 0 : Math.max(0, Math.min(12, vac));
+
+      if (yOutEl.vacLabel) { yOutEl.vacLabel.textContent = vac + '개월'; }
+      if (yIn.vac) { yIn.vac.setAttribute('aria-valuetext', vac + '개월'); }
+
+      if (isNaN(price) || price <= 0 || isNaN(mon)) { yClear(); return; }
+
+      var dep = yNum(yIn.deposit); dep = isNaN(dep) ? 0 : dep;
+      var loan = yNum(yIn.loan); loan = isNaN(loan) ? 0 : loan;
+      var rate = yNum(yIn.rate); rate = isNaN(rate) ? 0 : rate;
+      var cost = yNum(yIn.cost); cost = isNaN(cost) ? 0 : cost;
+      var upcost = yNum(yIn.upcost); upcost = isNaN(upcost) ? 0 : upcost;
+
+      var invest = price - dep - loan + cost;
       var income = mon * 12;
       var interest = loan * rate / 100;
-      var surface = price > 0 ? income / price * 100 : NaN;
+      var vacLoss = mon * vac;
+      var net = income - vacLoss - interest - upcost;
+      var monthlyNet = net / 12;
+      var surface = income / price * 100;
+      var equity = invest > 0 ? net / invest * 100 : NaN;
 
-      if (yRes) { yRes.classList.remove('is-empty'); }
-      if (yOut.invest) { yOut.invest.textContent = humanMan(invest); }
-      if (yOut.income) { yOut.income.textContent = humanMan(income); }
-      if (yOut.interest) {
-        yOut.interest.textContent = loan > 0
-          ? humanMan(interest) + (rate > 0 ? '' : ' (금리 미입력)')
-          : '없음';
+      ySetValue(yOutEl.invest, yMoney(invest));
+      ySetValue(yOutEl.income, yMoney(income));
+      ySetValue(yOutEl.interest, interest > 0 ? yMoney(interest) : '없음');
+      ySetValue(yOutEl.vacancy, vacLoss > 0 ? '-' + yMoney(vacLoss) : '없음');
+      ySetValue(yOutEl.upcost, upcost > 0 ? '-' + yMoney(upcost) : '없음');
+      ySetValue(yOutEl.net, yMoney(net));
+      ySetValue(yOutEl.monthly, yMoney(monthlyNet));
+      ySetValue(yOutEl.surface, yPct(surface));
+      ySetValue(yOutEl.equity, isNaN(equity) ? '—' : yPct(equity));
+      if (yOutEl.equity) {
+        yOutEl.equity.className = 'yout-card__v' + (!isNaN(equity) && equity < 0 ? ' is-negative' : '');
       }
-      if (yOut.surface) { yOut.surface.textContent = isNaN(surface) ? '-' : pct(surface); }
 
-      var canEquity = invest > 0;
-      if (yOut.equity) { yOut.equity.textContent = canEquity ? pct((income - interest) / invest * 100) : '-'; }
-      if (yNote) {
-        if (!canEquity) {
-          yNote.hidden = false;
-          yNote.textContent = '실투자금이 0 이하입니다. 보증금과 대출금을 확인해 주세요.';
-        } else if (loan > 0 && rate === 0) {
-          yNote.hidden = false;
-          yNote.textContent = '대출금리는 비워 두면 이자 0원으로 계산합니다. 실제 금리를 넣어 보세요.';
+      /* 배분 바: 연간 임대수익 기준. 비용이 임대수익을 넘으면 지출 3항목 비율로 보여 줍니다. */
+      var note = '';
+      if (income <= 0) {
+        yPaintBar(0, 0, 0, 0);
+        note = '월 임대료를 넣으면 연간 임대수익 배분이 표시됩니다.';
+      } else if (net >= 0) {
+        yPaintBar(net / income * 100, interest / income * 100, vacLoss / income * 100, upcost / income * 100);
+      } else {
+        var spend = interest + vacLoss + upcost;
+        if (spend > 0) {
+          yPaintBar(0, interest / spend * 100, vacLoss / spend * 100, upcost / spend * 100);
         } else {
-          yNote.hidden = true;
+          yPaintBar(0, 0, 0, 0);
         }
+        note = '대출이자·공실 손실·유지비용이 연간 임대수익보다 큽니다. 순수익이 마이너스입니다.';
+      }
+      if (invest <= 0) {
+        note = '실제 투자금이 0 이하입니다. 보증금·대출금·초기 부대비용을 확인해 주세요.';
+      }
+      if (yOutEl.note) {
+        yOutEl.note.hidden = !note;
+        yOutEl.note.textContent = note;
+      }
+
+      if (yBar) {
+        yBar.setAttribute('aria-label',
+          '연간 임대수익 배분 — 순수익 ' + Math.max(0, Math.round(net / (income || 1) * 100)) + '%, ' +
+          '대출이자 ' + Math.round(interest / (income || 1) * 100) + '%, ' +
+          '공실 손실 ' + Math.round(vacLoss / (income || 1) * 100) + '%, ' +
+          '유지비용 ' + Math.round(upcost / (income || 1) * 100) + '%');
       }
     }
-    ycalc.addEventListener('input', runYield);
-    runYield();
+
+    /* 공실 슬라이더 채움 표시 */
+    function yFillTrack() {
+      if (!yIn.vac) { return; }
+      var max = parseFloat(yIn.vac.max) || 12;
+      var v = parseFloat(yIn.vac.value) || 0;
+      yIn.vac.style.setProperty('--yfill', (v / max * 100) + '%');
+    }
+
+    /* 금액 입력: 숫자만, 입력이 끝나면 천 단위 쉼표 */
+    var yMoneyKeys = ['price', 'deposit', 'monthly', 'loan', 'cost', 'upcost'];
+    for (var mk = 0; mk < yMoneyKeys.length; mk++) {
+      (function (el) {
+        if (!el) { return; }
+        el.addEventListener('input', function () {
+          var clean = el.value.replace(/[^0-9]/g, '');
+          if (clean === el.value) { return; }
+          /* 쉼표를 지워도 커서가 숫자 사이에 그대로 있도록 자리를 되돌립니다. */
+          var pos = el.selectionStart;
+          var digitsBefore = el.value.slice(0, pos).replace(/[^0-9]/g, '').length;
+          el.value = clean;
+          try { el.setSelectionRange(digitsBefore, digitsBefore); } catch (err) {}
+        });
+        el.addEventListener('blur', function () {
+          var n = yNum(el);
+          el.value = isNaN(n) ? '' : n.toLocaleString('ko-KR');
+          yRun();
+        });
+      })(yIn[yMoneyKeys[mk]]);
+    }
+    if (yIn.rate) {
+      yIn.rate.addEventListener('input', function () {
+        var clean = yIn.rate.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        if (clean !== yIn.rate.value) { yIn.rate.value = clean; }
+      });
+    }
+
+    ycalc.addEventListener('input', function (e) {
+      if (e.target === yIn.vac) { yFillTrack(); }
+      yRun();
+    });
+
+    if (yReset) {
+      yReset.addEventListener('click', function () {
+        for (var i = 0; i < YKEYS.length; i++) {
+          if (yIn[YKEYS[i]]) { yIn[YKEYS[i]].value = YDEFAULT[YKEYS[i]]; }
+        }
+        yFillTrack();
+        yRun();
+        if (yOutEl.status) {
+          yOutEl.status.textContent = '기본값으로 되돌렸습니다.';
+          window.setTimeout(function () { if (yOutEl.status) { yOutEl.status.textContent = ''; } }, 2600);
+        }
+      });
+    }
+
+    yFillTrack();
+    yRun();
   }
 
   /* ---------- 3-2) 상담 사례 분야 필터 ---------------------------------- */
