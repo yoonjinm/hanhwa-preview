@@ -381,3 +381,22 @@
 - 모션: `#review .btn--motion::after` → `btn-sheen 3.8s` · `.btn-arrow` → `btn-arrow 2.4s` · `prefers-reduced-motion: reduce`에서 둘 다 `none`.
 - 스크린샷: `160/161-live-index-hero-works-*.png` · `162/163-live-index-review-head-*.png` · `164/165-live-index-cases-head-*.png` · `166-live-index-thanks-head-1440.png` · `166-live-index-thanks-head-360.png` · `167-live-index-cta-motion-frame-1440.png`(shimmer 정지 프레임)
 - 실패 요청은 `index.html`의 `assets/media/seolhwayusu-interview.mp4` `ERR_ABORTED` 1건(기존과 동일, `preload=metadata` 특성).
+
+## 17. 후기 섹션 순서 재구성 · 동탄역아파트 중복 블록 삭제 (2026-12-02 23:5x~)
+
+### 17-1. `index.html` `#review` 순서 (배포 커밋 `9eaf920`)
+대표님 지정 순서 그대로 — ① 제목 **`계약 후기`**(긴 부제·텍스트 리뷰 카드 3장·`네이버 방문자 리뷰` 안내줄 삭제, 섹션 eyebrow도 함께 정리) → ② **영상 후기**(설화유수 대표님 인터뷰 46초, 그대로) → ③ **`네이버 플레이스 리뷰 전체 보기 →`** 골드 모션 버튼(가운데 정렬) → ④ **`대표님 보물창고`**(부제 `고객님들과 주고받은 카톡과 문자, 주신 선물들` + 59건 갤러리·펼치기 토글 그대로).
+- 간격 실측: 제목→영상 34px(모바일 24) · 영상→버튼 26px(18) · 버튼→보물창고 46px(30).
+- 모션 CSS 선택자를 `.head .btn--motion` → `.btn--motion`으로 넓혀(버튼이 `.head` 밖으로 나옴) 두 버튼 모두 적용 유지. 화살표는 `.btn--motion .btn-arrow`로만 한정해 `상담 신청`·`매물 의뢰` 카드의 기존 화살표는 건드리지 않았습니다.
+- `.head--review`·`.review-cta` 규칙 추가(제목 아래 여백 0, 버튼 가운데 정렬). `.review-grid`·`.review-item` CSS는 되살릴 수 있게 남겨 두었습니다(마크업에서만 제거).
+
+### 17-2. `apartments.html` 삭제 3건 (배포 커밋 `2821ebd` · `2da9fb1`)
+1. **`동탄역 주변 다른 단지` 블록 삭제** — 롯데캐슬(주상복합)·더샵센트럴시티·시범우남퍼스트빌 카드 3장과 아래 안내 한 줄까지.
+2. **시세 요약 숫자 박스 삭제** — `11월 27일 조회 22건` / `최고가 수준 12건` / `최고가 21.8억` / `최저가 4.97억` 4칸 밴드와 `기준 2026-11-27 조회 시점…` 출처 줄. `#sise`는 지금 `두 카드 → 갈아타기 순서·1억 차이 → 시세 상담 신청/전화` 순으로 끝납니다.
+3. **`동탄역한화꿈에그린` 섹션(`#hanhwa`) 전체 삭제** — 라벨·제목 `단지 안에서 20년, 한화꿈에그린부터 봅니다`·본문(프레스티지 1,817세대)·`단지 상세 보기`/`한화 상담` 버튼. 페이지 안 목차에서도 `동탄역한화꿈에그린` 앵커를 빼 3개(시세상담·중개후기·자주묻는 질문)로 정리했습니다. `hanhwa.html`(단지 상세 페이지)은 그대로 살아 있습니다.
+- 남은 링크: `apt-thesharp.html`·`apt-woonam.html`은 `apt-lotte.html`의 `같이 볼 만한 페이지`에서만 연결되고, 두 페이지끼리도 서로 연결됩니다. `llms.txt`·`sitemap.xml` 항목 유지.
+
+### 검증 (라이브, 1440×900 · 360×780 × 13쪽)
+- 전부 200 · 가로 넘침 0 · 콘솔 오류 0 · `.stat-band` 0 · `.complex-list` 0 · `#hanhwa` 0 · `.footer-col` 0 · `noindex, nofollow` 12쪽 유지.
+- `apartments.html` 페이지 안 목차 3개(넘침 없음) · 문서 높이 1440 5,586→4,887px · 360 7,896→6,802px.
+- 스크린샷: `168/169-live-index-review-order-*.png` · `168b/169b-live-index-review-section-*.png` · `154/155-live-index-thanks-gallery-*.png` · `156/157-live-footer-clean-*.png` · `170-live-index-review-cta-motion-1440.png` · `171-live-apt-clean-top-*.png` · `172-live-apt-clean-boundary-*.png`
