@@ -1287,7 +1287,7 @@ button.btn { font-family: inherit; }
 /* 2026-12-02 재정렬: 사무소 정면 사진(왼쪽 크게) + 주소 카드(오른쪽) 2단,
    바로 아래 길찾기 박스를 위 2단과 같은 폭으로 맞춰 위아래를 반듯하게 */
 .about-way {
-  display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: stretch; overflow: hidden;
   border: 1px solid var(--line); background: var(--paper);
 }
@@ -1353,8 +1353,22 @@ button.btn { font-family: inherit; }
 .map-cta__hint { margin: 12px 0 0; color: var(--muted); }
 /* 길찾기 1박스 통합 (2026-12-02): 큰 카카오·네이버 버튼 + 출발지 입력 + 네비 안내 */
 .way-route { margin: clamp(16px, 2vw, 24px) auto 0; }
-.route-box--way { margin-top: 0; padding: clamp(22px, 2.6vw, 32px); }
-.route-box--way .route-box__title { font-size: clamp(1.1rem, 1.6vw, 1.24rem); }
+.route-box--way { margin-top: 0; padding: clamp(18px, 2vw, 24px); }
+.route-box--way .route-box__title { font-size: clamp(1.1rem, 1.6vw, 1.24rem); margin-bottom: 2px; }
+/* 2026-12-02: 길찾기 박스를 납작하게 — 안쪽 여백·버튼·입력창 간격 축소 */
+.route-box--way .route-box__addr { margin-bottom: 12px; }
+.route-box--way .route-box__bigbtns { gap: 9px; }
+.route-box--way .map-btn { padding: 11px 14px; }
+.route-box--way .map-btn__ico { width: 32px; height: 32px; }
+.route-box--way .map-btn__ico svg { width: 18px; height: 18px; }
+.route-box--way .map-btn__txt strong { font-size: 0.98rem; }
+.route-box--way .map-btn__txt small { font-size: 0.74rem; }
+.route-box--way .route-box__from { margin-top: 12px; padding-top: 12px; }
+.route-box--way .route-box__label { margin-bottom: 4px; }
+.route-box--way .route-box__input { padding: 9px 12px; }
+.route-box--way .route-box__input-row .btn { padding: 9px 13px; }
+.route-box--way .route-box__hint { margin-top: 8px; }
+.route-box--way .navi-note { margin-top: 12px; padding: 11px 13px; }
 .route-box__bigbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: pointer; }
 .route-box__from {
@@ -1363,7 +1377,6 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
 .route-box__opt {
   margin-left: 2px; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.02em; color: var(--muted);
 }
-.route-box--way .navi-note { margin-top: 18px; }
 .way-notes {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 20px; margin: 14px auto 0;
