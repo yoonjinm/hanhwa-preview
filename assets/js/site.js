@@ -1073,7 +1073,7 @@
           el = items[i];
           if (el.hasAttribute('data-extra')) {
             el.removeAttribute('hidden');
-            el.classList.remove('is-in');
+            el.classList.add('is-in');
           }
         }
         toggle.setAttribute('aria-expanded', 'true');
@@ -1087,7 +1087,10 @@
       } else {
         for (i = 0; i < items.length; i++) {
           el = items[i];
-          if (el.hasAttribute('data-extra')) { el.setAttribute('hidden', ''); }
+          if (el.hasAttribute('data-extra')) {
+            el.setAttribute('hidden', '');
+            el.classList.remove('is-in');
+          }
         }
         toggle.setAttribute('aria-expanded', 'false');
         if (toggleLabel) { toggleLabel.textContent = expandedText; }
