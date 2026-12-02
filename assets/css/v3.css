@@ -1685,3 +1685,33 @@ button.btn { font-family: inherit; }
 .case-cat--plain { color: var(--muted); background: transparent; border-color: var(--line-strong); }
 .case-card.is-hidden { display: none; }
 .cases-grid.is-single { grid-template-columns: 1fr; }
+
+/* ---------- 대표 프로필 · 사무소 정면 사진 (2026-12-02) ---------- */
+.profile-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; background: var(--paper); border: 1px solid var(--line);
+}
+.profile-card__photo {
+  width: 92px; height: 92px; flex: none; border-radius: 50%;
+  object-fit: cover; object-position: 50% 18%;
+  border: 1px solid var(--gold-soft); box-shadow: 0 0 0 4px #fbf7ef;
+}
+.profile-card__body { min-width: 0; }
+.profile-card__role {
+  margin: 0 0 2px; font-size: 0.7rem; letter-spacing: 0.13em;
+  color: var(--gold); text-transform: uppercase;
+}
+.profile-card__name {
+  margin: 0 0 5px; font-family: var(--font-serif); font-size: 1.2rem;
+  font-weight: 600; color: var(--navy); line-height: 1.2;
+}
+.profile-card__meta { margin: 0; font-size: 0.79rem; color: var(--muted); line-height: 1.55; }
+@media (max-width: 380px) {
+  .profile-card { gap: 13px; padding: 15px 16px; }
+  .profile-card__photo { width: 78px; height: 78px; }
+}
+.office-front {
+  max-width: 640px; margin: clamp(26px, 3.2vw, 40px) auto 0;
+}
+.office-front img { display: block; width: 100%; height: auto; }
+.office-front figcaption { text-align: center; }
