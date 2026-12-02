@@ -2314,12 +2314,12 @@ button.map-btn { width: 100%; font-family: inherit; text-align: left; cursor: po
   transform: rotate(var(--rot)) translate(var(--dx), var(--lift));
   transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
 }
-.thanks__item:nth-child(6n+1) .thanks__card { --rot: -2.5deg; --lift: 2px; --dx: -2px; }
-.thanks__item:nth-child(6n+2) .thanks__card { --rot: 1.8deg; --lift: -2px; --dx: 3px; }
-.thanks__item:nth-child(6n+3) .thanks__card { --rot: -1.5deg; --lift: 3px; --dx: -1px; }
-.thanks__item:nth-child(6n+4) .thanks__card { --rot: 2.4deg; --lift: -1px; --dx: 2px; }
-.thanks__item:nth-child(6n+5) .thanks__card { --rot: -1.2deg; --lift: 2px; --dx: -2px; }
-.thanks__item:nth-child(6n+6) .thanks__card { --rot: 2.0deg; --lift: -2px; --dx: 1px; }
+.thanks__item:nth-child(6n+1) .thanks__card { --rot: -2.5deg; --lift: 4px; --dx: -2px; }
+.thanks__item:nth-child(6n+2) .thanks__card { --rot: 1.8deg; --lift: -4px; --dx: 3px; }
+.thanks__item:nth-child(6n+3) .thanks__card { --rot: -1.5deg; --lift: 6px; --dx: -1px; }
+.thanks__item:nth-child(6n+4) .thanks__card { --rot: 2.4deg; --lift: -3px; --dx: 2px; }
+.thanks__item:nth-child(6n+5) .thanks__card { --rot: -1.2deg; --lift: 5px; --dx: -3px; }
+.thanks__item:nth-child(6n+6) .thanks__card { --rot: 2.0deg; --lift: -5px; --dx: 1px; }
 .thanks__card:hover,
 .thanks__card:focus-visible,
 .thanks__card:active {
