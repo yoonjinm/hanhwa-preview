@@ -400,3 +400,30 @@
 - 전부 200 · 가로 넘침 0 · 콘솔 오류 0 · `.stat-band` 0 · `.complex-list` 0 · `#hanhwa` 0 · `.footer-col` 0 · `noindex, nofollow` 12쪽 유지.
 - `apartments.html` 페이지 안 목차 3개(넘침 없음) · 문서 높이 1440 5,586→4,887px · 360 7,896→6,802px.
 - 스크린샷: `168/169-live-index-review-order-*.png` · `168b/169b-live-index-review-section-*.png` · `154/155-live-index-thanks-gallery-*.png` · `156/157-live-footer-clean-*.png` · `170-live-index-review-cta-motion-1440.png` · `171-live-apt-clean-top-*.png` · `172-live-apt-clean-boundary-*.png`
+
+## 18. 성공 사례 제목·순서 정리 · 모션 버튼 화살표 교체 (2026-12-02 23:4x~ · 배포 커밋 `08b3bb4` → `e54193d` → `fa46130`)
+
+### 18-1. `index.html` `#cases` 제목·부제 (커밋 `08b3bb4`)
+- 제목 `어려운 조건을 조율해 계약까지 갔습니다` → **`정직한 과정, 중개에 진심!`**
+- 부제(장문 3문장) → **`좋은 조건으로 계약하실 수 있도록 최선을 다했던 장기프로젝트 사례들`**
+- 카드 6장 순서: ① 그란비아스타 1층 **익선다다** ② **찜질방** 부지 매입 ③ **(주)세레코** 화장품연구소 ④ **사비오펜싱클럽** ⑤ **데이즈동물의료센터** ⑥ **다인에듀 입시·재학원**(맨 끝). 카드 문구·링크는 그대로 두고 블록만 재배치했습니다.
+
+### 18-2. 모션 버튼 다듬기 (`assets/css/v3.css`)
+- shimmer **3.8초 → 2.8초**(0→44% 통과 후 쉼), 광택 띠 폭 34→38%·밝기 0.55→0.92(중앙), 대각 −18°→−20°.
+- 화살표 왕복 **4px → 5px**(2.2초, 45% 지점에서 최대 → 62%에 3.5px로 살짝 돌아오는 무게감 있는 왕복).
+- **링 펄스** 추가: `.btn--motion::before`가 2.8초 주기로 버튼 안쪽 골드 테두리·글로우를 0→0.58 알파로 오르내립니다(hover 그림자와 충돌하지 않도록 `box-shadow` 대신 `::before` 안쪽 그림자로 처리).
+- `prefers-reduced-motion: reduce`: 버튼·`::before`·`::after`·화살표 모두 `animation: none`, 장식 레이어는 `display: none`, hover transform 해제(실측 확인).
+
+### 18-3. `apartments.html` 후기 버튼 (커밋 `08b3bb4`)
+- `계약하신 분들의 후기` 카드의 **`별점·후기 보기`** 에 `btn--motion`과 화살표를 붙여 메인 CTA와 같은 모션으로 맞췄습니다(`플레이스 정보` 보조 버튼은 그대로).
+
+### 18-4. 화살표를 SVG로 교체 (커밋 `e54193d` → `fa46130`)
+대표님 지시 두 단계 — ① `화살표를 묵직하게` ② `짧고 뭉툭하고 휘어지게`. 유니코드 `→`는 지우고 인라인 SVG로 바꿨습니다.
+- 최종 모양: **`viewBox="0 0 24 24"`**, 줄기 `M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2`(좌하단에서 우측으로 부드럽게 휘는 곡선), 화살촉 `m14.7 5 4.4 4.2-4.4 4.2`(짧고 굵은 쐐기), `stroke-width="2.8"` · `stroke-linecap/linejoin="round"` · `fill="none"` · `stroke="currentColor"` · 20×20px.
+- 적용 3곳: `동탄상가블로그 성공사례 바로가기`, `네이버 플레이스 리뷰 전체 보기`, `apartments.html 별점·후기 보기`. `.btn-arrow`는 inline-flex로 세로 중앙 정렬(버튼 중심과 SVG 중심 실측 일치), `.btn--motion .btn-arrow__svg`로 크기 고정. `aria-hidden="true"` + `focusable="false"` 유지(텍스트 낭독 영향 없음). `상담문의 남기기`·`매물 의뢰` 카드의 기존 `›` 화살표는 손대지 않았습니다.
+
+### 검증 (라이브 `https://yoonjinm.github.io/hanhwa-preview/`, 1440×900 · 360×780 × 12쪽)
+- 12쪽 전부 200 · 가로 넘침 0 · 콘솔 오류 0 · `noindex, nofollow` 12쪽 유지 · `robots.txt Disallow: /` 유지.
+- `#cases` 카드 순서 ①익선다다 → ⑥입시학원 확인, 카드 6장 1440에서 3열 × 2줄(360×582 동일), 360에서 1열 320px.
+- 라이브 DOM 실측: 세 버튼 모두 `svg 20×20 · stroke-width 2.8px · round · round`, `btn-arrow`·`btn-sheen 2.8s`·`btn-ring` 애니메이션 동작, hover 시 `#97744a`.
+- 스크린샷: `173-live-cases-order-1440.png` · `174-live-cases-order-360.png` · `175-live-cases-cta-arrow-1440.png` · `175b-live-review-cta-arrow-1440.png` · `176-live-cases-cta-arrow-360.png` · `177-live-apt-review-motion-1440.png` (로컬 확인: `local-curve-arrow-*-4x.png` · `local-arrow-candidates.png`).
