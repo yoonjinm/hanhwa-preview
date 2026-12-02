@@ -50,7 +50,8 @@
 .track:hover { border-color: var(--gold-2); color: inherit; }
 .track--lead { background: var(--ivory); }
 .track .tag { margin-bottom: 16px; }
-.track h3 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); margin-bottom: 0.45em; }
+.track h3, .track h2.track-title { font-size: clamp(1.2rem, 1.9vw, 1.5rem); margin-bottom: 0.45em; }
+.section--works { padding-top: clamp(40px, 4.6vw, 60px); }
 .track p { font-size: 0.95rem; }
 .track .track-data {
   margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
