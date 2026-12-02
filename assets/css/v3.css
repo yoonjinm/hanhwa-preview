@@ -162,7 +162,6 @@
 .hero-copy__head .mk { color: var(--gold-2); font-size: 0.68em; margin-right: 5px; vertical-align: 2px; }
 .hero-copy p.hero-copy__line { color: #f3ede0; font-weight: 600; margin: 16px 0 8px; }
 .hero-copy p.hero-copy__sign { color: #f3ede0; font-weight: 600; margin: 14px 0 2px; }
-.hero-copy p.hero-copy__tel { margin: 0; }
 
 /* 히어로 왼쪽 여백 확대 (2026-12-02 대표님 지적)
    오른쪽 상담 패널과 높이·무게가 어우러지도록 행간·문단 간격을 넉넉하게 ---- */
@@ -171,15 +170,14 @@
 .hero-copy { font-size: 1.01rem; line-height: 1.92; }
 .hero-copy p.hero-copy__motto { margin: 0 0 58px; line-height: 1.9; }
 .hero-copy p.hero-copy__line { margin: 44px 0 32px; }
-.hero-copy p.hero-copy__tel { margin-top: 14px; line-height: 1.9; }
-.hero-main .btn-row { margin-top: 66px; gap: 15px; }
+.hero-main .btn-row { margin-top: 84px; gap: 15px; }
 .hero-main .btn { padding: 15px 28px; font-size: 0.95rem; }
 @media (max-width: 640px) {
   .hero .eyebrow { margin-bottom: 22px; }
   .hero h1 { line-height: 1.46; margin-bottom: 0.62em; }
   .hero-copy p.hero-copy__motto { margin-bottom: 30px; }
   .hero-copy p.hero-copy__line { margin: 30px 0 22px; }
-  .hero-main .btn-row { margin-top: 40px; }
+  .hero-main .btn-row { margin-top: 52px; }
   .hero-main .btn { padding: 14px 24px; }
 }
 
