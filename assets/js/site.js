@@ -355,13 +355,17 @@
     runRisk();
   }
 
-  /* ---------- 3-1) 상가 수익률 계산기 (2026-12-02 전문가용) --------------
+  /* ---------- 3-1) 상가 예상 수익률 점검 (2026-12-02 전문가용) -----------
+     상가 페이지(sangga.html #yield)와 계약 전 체크 상가 탭(check.html #commercial)이
+     같은 계산기를 씁니다. [data-yield] 하나하나를 따로 묶어 계산하므로
+     한 페이지에 여러 개가 있어도 서로 값을 섞지 않습니다.
      입력: 만원 단위 금액 + 대출금리(%) + 예상 연간 공실(0~12개월)
      계산: 실제 투자금 = 매매가 − 보증금 − 대출금 + 초기 부대비용
            순수익 = 연간 임대수익 − 공실 손실 − 대출이자 − 유지비용
      배분 바는 연간 임대수익(=100%)을 네 조각으로 나눠 보여 줍니다. */
-  var ycalc = document.querySelector('[data-yield]');
-  if (ycalc) {
+  var ycalcs = document.querySelectorAll('[data-yield]');
+  for (var yq = 0; yq < ycalcs.length; yq++) {
+    (function (ycalc) {
     var YDEFAULT = { price: '80,000', deposit: '5,000', monthly: '300', loan: '30,000', rate: '4.5', cost: '0', upcost: '0', vac: '0' };
     var YKEYS = ['price', 'deposit', 'monthly', 'loan', 'rate', 'cost', 'upcost', 'vac'];
     var yIn = {};
@@ -552,6 +556,7 @@
 
     yFillTrack();
     yRun();
+    })(ycalcs[yq]);
   }
 
   /* ---------- 3-2) 상담 사례 분야 필터 ---------------------------------- */
@@ -777,6 +782,22 @@
         pickTab(tabBtns[next].getAttribute('data-ck-tab'));
       });
     }
+
+    /* 앵커로 들어올 때(#commercial = 상가 탭의 상가 예상 수익률 점검) 해당 탭을 엽니다. */
+    var tabByHash = { apt: 'apt', sng: 'sng', commercial: 'sng', yield: 'sng' };
+    var openTabFromHash = function () {
+      var key = tabByHash[(location.hash || '').replace('#', '')];
+      if (!key) { return; }
+      pickTab(key);
+      var target = document.getElementById((location.hash || '').replace('#', ''));
+      if (target) {
+        window.setTimeout(function () {
+          if (target.scrollIntoView) { target.scrollIntoView({ block: 'start' }); }
+        }, 0);
+      }
+    };
+    openTabFromHash();
+    window.addEventListener('hashchange', openTabFromHash);
   }
 
   /* ---------- 2) 중개보수(복비) 계산 ----------------------------------
