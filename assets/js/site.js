@@ -465,20 +465,19 @@
 
       /* 배분 바: 연간 임대수익 기준. 비용이 임대수익을 넘으면 지출 3항목 비율로 보여 줍니다. */
       var note = '';
+      var barShare = [0, 0, 0, 0];
       if (income <= 0) {
-        yPaintBar(0, 0, 0, 0);
         note = '월 임대료를 넣으면 연간 임대수익 배분이 표시됩니다.';
       } else if (net >= 0) {
-        yPaintBar(net / income * 100, interest / income * 100, vacLoss / income * 100, upcost / income * 100);
+        barShare = [net / income * 100, interest / income * 100, vacLoss / income * 100, upcost / income * 100];
       } else {
         var spend = interest + vacLoss + upcost;
         if (spend > 0) {
-          yPaintBar(0, interest / spend * 100, vacLoss / spend * 100, upcost / spend * 100);
-        } else {
-          yPaintBar(0, 0, 0, 0);
+          barShare = [0, interest / spend * 100, vacLoss / spend * 100, upcost / spend * 100];
         }
         note = '대출이자·공실 손실·유지비용이 연간 임대수익보다 큽니다. 순수익이 마이너스입니다.';
       }
+      yPaintBar(barShare[0], barShare[1], barShare[2], barShare[3]);
       if (invest <= 0) {
         note = '실제 투자금이 0 이하입니다. 보증금·대출금·초기 부대비용을 확인해 주세요.';
       }
@@ -489,10 +488,10 @@
 
       if (yBar) {
         yBar.setAttribute('aria-label',
-          '연간 임대수익 배분 — 순수익 ' + Math.max(0, Math.round(net / (income || 1) * 100)) + '%, ' +
-          '대출이자 ' + Math.round(interest / (income || 1) * 100) + '%, ' +
-          '공실 손실 ' + Math.round(vacLoss / (income || 1) * 100) + '%, ' +
-          '유지비용 ' + Math.round(upcost / (income || 1) * 100) + '%');
+          '연간 임대수익 배분 — 순수익 ' + Math.round(barShare[0]) + '%, ' +
+          '대출이자 ' + Math.round(barShare[1]) + '%, ' +
+          '공실 손실 ' + Math.round(barShare[2]) + '%, ' +
+          '유지비용 ' + Math.round(barShare[3]) + '%');
       }
     }
 
