@@ -660,7 +660,7 @@
 - **오류 확인** — 요청 실패·4xx/5xx **0건**(리소스 28개 전부 200), 이미지 3장 깨짐 0, `data-year` 2026 채움, FAQ 아코디언 열림/닫힘 동작, `.btn--motion::after` `btn-sheen`·`.btn-arrow` `btn-arrow` 애니메이션 살아 있음. (로컬 headless Chromium 은 `libnspr4` 누락으로 실행 불가여서 콘솔 로그는 라이브 동작·리소스 상태로 대신 확인했습니다.)
 - **noindex 유지** — `apartments.html` `noindex, nofollow`, `robots.txt` 그대로. `v3.css`·다른 페이지는 건드리지 않음(`apartments.html`만 변경, diff 확인).
 - 스크린샷: `deploy/preview-shots/live-apt-v25-hero-1920.png` · `-hero-1440.png` · `-hero-360.png` · `-sise-1920.png` · `-sise-1440.png` · `-sise-360-a.png` · `-sise-360-b.png` · `-close-1440.png` · `-close-360.png`
-- 배포본 갱신: `downloads/homepage-v3-final-20261202-v6.zip`(직전 파일은 `v6.bak32.zip`)
+- 배포본 갱신: `downloads/homepage-v3-final-20261202-v6.zip` 99개 파일(직전 파일은 `v6.bak33.zip`으로 보관)
 
 ## 26. 2026-12-03 v24 — 동탄역아파트 히어로 전면 교체(시세상담 문구) · 시세상담 카드 임팩트·빈 공간 보강 · 마무리 인용 따옴표 · 중복 정리 (배포 커밋 `1d2c18e`)
 
