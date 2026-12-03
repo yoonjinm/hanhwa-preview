@@ -1116,7 +1116,7 @@
   var lastFocus = null;
 
   function collect() {
-    /* 접힌 상태에서도 전체 66장을 그대로 넘겨 볼 수 있게 합니다. */
+    /* 접힌 상태에서도 전체 65장을 그대로 넘겨 볼 수 있게 합니다. */
     visible = items;
   }
 
