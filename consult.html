@@ -127,10 +127,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "예약 없이 방문해도 상담받을 수 있나요?",
+          "name": "상담 비용이 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "방문 상담은 예약제입니다. 예약 없이 오시면 진행 중인 상담이나 현장 안내로 자리를 비울 수 있습니다. 전화나 카톡으로 먼저 잡아 주세요."
+            "text": "상담과 시세 확인은 무료입니다. 중개보수는 계약이 성립했을 때 법정 요율 범위에서 정하고, 계약 전에 서면으로 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예약 없이 방문해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "방문 상담은 예약제입니다. 예약 없이 오시면 진행 중인 상담이나 현장 안내로 자리를 비울 수 있어, 전화나 카톡으로 먼저 시간을 잡아 주세요."
           }
         },
         {
@@ -138,31 +146,23 @@
           "name": "토요일에도 상담할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "토요일은 09:00~20:00 상담합니다. 다만 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다. 예약은 24시간 받고, 확인하는 대로 시간을 정해 연락드립니다."
+            "text": "토요일은 09:00~20:00 상담합니다. 다만 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다. 온라인 접수는 24시간 받고, 확인하는 대로 연락드립니다."
           }
         },
         {
           "@type": "Question",
-          "name": "상담은 얼마나 걸리나요?",
+          "name": "매도와 매수 상담을 함께 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매매·임대 한 건은 보통 40분에서 1시간입니다. 권리분석이나 상가 수익률 비교가 필요한 건은 더 걸릴 수 있어, 미리 알려주시면 준비해 둡니다."
+            "text": "네. 갈아타기는 매도 시기와 매수 자금 계획을 함께 봐야 해서 한 자리에서 같이 상담합니다. 접수할 때 한쪽만 골라 주셔도 확인하면서 나머지 조건을 함께 여쭙겠습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "매물만 맡기고 싶은데 상담을 꼭 받아야 하나요?",
+          "name": "매물을 맡기려면 어떻게 해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매물접수 폼이나 카톡으로 주소·면적·희망가·입주 가능 시점을 남겨 주시면 됩니다. 조건을 확인해 접수하고, 임대인·매도인 확인을 거쳐 게시합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "상담 비용이 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "상담과 시세 조회는 비용을 받지 않습니다. 중개보수는 계약이 성립했을 때 법정 요율 범위에서 정하고, 계약 전에 서면으로 안내합니다."
+            "text": "위 접수창에서 매도나 임대를 고르고 소재지·면적·희망 조건을 남겨 주시면 됩니다. 확인한 뒤 임대인·매도인 확인을 거쳐 매물을 게시합니다."
           }
         }
       ]
@@ -171,151 +171,181 @@
 }
 </script>
 <style>
-  /* ===== 상가 접수 5종 (2026-12-03) — consult.html 전용 ===== */
-  .sngf { padding-top: clamp(32px, 3.8vw, 50px); }
-  .sngf-head { max-width: 760px; }
-  .sngf-head .sub { margin-top: 6px; }
+  /* ===== 상담예약 단일 통합 접수창 (2026-12-03) — consult.html 전용 ===== */
+  .cons-hero h1 { font-size: clamp(1.72rem, 3.4vw, 2.6rem); line-height: 1.34; letter-spacing: -0.02em; }
+  .cons-hero__lead { margin: 16px 0 0; font-size: clamp(0.98rem, 1.4vw, 1.08rem); line-height: 1.78; color: #cfc7b6; }
+  .cons-hero__notes { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 0.9rem; line-height: 1.6; color: #b4ac9b; }
+  .cons-hero__notes li { position: relative; padding-left: 15px; }
+  .cons-hero__notes li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 1px; background: var(--gold-2); }
 
-  .sngf-tabs {
-    display: flex; flex-wrap: wrap; gap: 2px;
-    margin: clamp(22px, 2.8vw, 32px) 0 0; border-bottom: 1px solid var(--line);
-  }
-  .sngf-tabs [role="tab"] {
-    position: relative; font: inherit; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.02em;
-    color: #6c7583; background: none; border: 0; padding: 12px 22px 14px; cursor: pointer;
-    transition: color 0.18s ease;
-  }
-  .sngf-tabs [role="tab"]:hover { color: var(--navy); }
-  .sngf-tabs [role="tab"][aria-selected="true"] { color: var(--navy); font-weight: 600; }
-  .sngf-tabs [role="tab"][aria-selected="true"]::after {
-    content: ""; position: absolute; left: 20px; right: 20px; bottom: -1px; height: 2px;
-    background: linear-gradient(90deg, #c3a273 0%, #a5804f 100%);
-  }
-  .sngf-tabs [role="tab"]:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .cons-main { background: var(--paper); }
+  .cons-inner { max-width: 900px; }
+  .cons-head { margin-bottom: clamp(24px, 3vw, 34px); }
 
-  .sngf-body { margin-top: clamp(18px, 2.2vw, 26px); }
-  .sngf-form {
-    position: relative; display: grid; gap: 16px; max-width: 900px;
-    border: 1px solid var(--line); background: var(--paper);
-    padding: clamp(24px, 3vw, 38px) clamp(22px, 3vw, 36px) clamp(22px, 2.8vw, 32px);
-    box-shadow: 0 34px 60px -52px rgba(15, 28, 46, 0.55);
+  .cons-form {
+    display: grid; gap: 20px;
+    border: 1px solid var(--line); background: #fffdfa;
+    padding: clamp(22px, 3vw, 38px) clamp(18px, 3vw, 36px) clamp(22px, 2.8vw, 32px);
+    box-shadow: 0 34px 60px -52px rgba(15, 28, 46, 0.5);
   }
-  .sngf-form::before {
-    content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 1px;
-    background: linear-gradient(90deg, rgba(195,162,115,0), rgba(195,162,115,0.6) 35%, rgba(195,162,115,0.6) 65%, rgba(195,162,115,0));
+  .cons-form[hidden] { display: none; }
+
+  .cons-set { border: 0; padding: 0; margin: 0; }
+  .cons-set legend { padding: 0; margin-bottom: 12px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: #96733f; }
+  .cons-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cons-chip { position: relative; display: inline-flex; flex: 0 1 auto; }
+  .cons-chip input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .cons-chip span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 11px 24px;
+    font-size: 0.94rem; letter-spacing: 0.01em; color: var(--body);
+    border: 1px solid var(--line-strong); border-radius: 3px; background: #fffdfa; cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
-  .sngf-form[hidden] { display: none; }
-  .sngf-form__head { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .sngf-form__head h3 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.14rem, 1.7vw, 1.34rem); letter-spacing: -0.01em; }
-  .sngf-form__head p { margin: 8px 0 0; font-size: 0.89rem; line-height: 1.7; color: var(--muted); }
-  .sngf-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
-  .sngf-col-2 { grid-column: 1 / -1; }
-  .sngf-sep { grid-column: 1 / -1; height: 1px; background: var(--line); margin: 6px 0 2px; }
-  @media (max-width: 640px) { .sngf-fields { grid-template-columns: 1fr; } }
-  .sngf-form .field label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: #96733f; margin-bottom: 7px; }
-  .sngf-form .field label em { font-style: normal; color: #a5804f; margin-left: 2px; }
-  .sngf-form .field input, .sngf-form .field select, .sngf-form .field textarea {
-    width: 100%; padding: 13px 14px; font-family: inherit; font-size: 0.95rem; color: #1b2431;
-    border: 1px solid #e5ded1; border-radius: 4px; background: #fffdfa;
+  .cons-chip:hover span { border-color: var(--gold); color: #8a6435; }
+  .cons-chip input:checked + span { background: var(--navy); border-color: var(--navy); color: #f7f3ea; font-weight: 600; }
+  .cons-chip input:focus-visible + span { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+  .cons-guide { margin: 0; font-size: 0.85rem; line-height: 1.7; color: var(--muted); }
+  .cons-fields { display: grid; gap: 16px 18px; }
+  .cons-q { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .cons-q[hidden], .cons-empty[hidden] { display: none; }
+  .cons-q .field--full { grid-column: 1 / -1; }
+  .cons-empty { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .cons-sep { height: 1px; margin: 2px 0; background: var(--line); }
+
+  .cons-form .field label { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; color: #96733f; margin-bottom: 7px; }
+  .cons-form .field label em { font-style: normal; color: #a5804f; margin-left: 2px; }
+  .cons-form .field input,
+  .cons-form .field select,
+  .cons-form .field textarea {
+    width: 100%; padding: 12px 13px; font-family: inherit; font-size: 0.94rem; color: #1b2431;
+    border: 1px solid #e5ded1; border-radius: 6px; background: #fffdfa;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
   }
-  .sngf-form .field input::placeholder, .sngf-form .field textarea::placeholder { color: #aaa294; font-size: 0.9rem; }
-  .sngf-form .field select {
+  .cons-form .field select {
     appearance: none; -webkit-appearance: none; padding-right: 38px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.6 6 6.4l5-4.8' fill='none' stroke='%23a5804f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
   }
-  .sngf-form .field textarea { min-height: 104px; resize: vertical; line-height: 1.65; }
-  .sngf-form .field input:hover, .sngf-form .field select:hover, .sngf-form .field textarea:hover { border-color: #d6c9b2; }
-  .sngf-form .field input:focus, .sngf-form .field select:focus, .sngf-form .field textarea:focus {
+  .cons-form .field textarea { min-height: 96px; resize: vertical; line-height: 1.65; }
+  .cons-form .field input::placeholder,
+  .cons-form .field textarea::placeholder { color: #aaa294; font-size: 0.9rem; }
+  .cons-form .field input:hover,
+  .cons-form .field select:hover,
+  .cons-form .field textarea:hover { border-color: #d6c9b2; }
+  .cons-form .field input:focus,
+  .cons-form .field select:focus,
+  .cons-form .field textarea:focus {
     outline: none; border-color: #c9a66b; background: #fff;
     box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.14);
   }
-  .sngf-form .field input[aria-invalid="true"] { border-color: #c0685a; background: #fffaf9; }
+  .cons-form .field input[aria-invalid="true"] { border-color: #c0685a; background: #fffaf9; }
 
-  .sngf-set { border: 0; padding: 0; margin: 0; }
-  .sngf-set legend { padding: 0; margin-bottom: 10px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: #96733f; }
-  .sngf-opts { display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  .sngf-opt { display: inline-flex; align-items: center; gap: 9px; font-size: 0.93rem; color: var(--body); cursor: pointer; }
-  .sngf-form .sngf-opt input {
-    appearance: none; -webkit-appearance: none; width: 17px; height: 17px; min-width: 17px; flex: none;
-    margin: 0; padding: 0; border: 1px solid #c9bda8; border-radius: 50%; background: #fffdfa; position: relative;
-    transition: border-color 0.18s ease;
-  }
-  .sngf-form .sngf-opt input[type="radio"]:checked { border-color: var(--gold); background: #fffdfa; }
-  .sngf-form .sngf-opt input[type="radio"]:checked::after {
-    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--gold);
-  }
-
-  .sngf-hint {
+  .cons-hint {
     margin: 0; padding: 13px 16px; border-left: 2px solid var(--gold-soft); background: #fbf8f1;
     font-size: 0.855rem; line-height: 1.75; color: #5b6472;
   }
-  .sngf-form .consent-row { margin-top: 2px; }
-  .sngf-form .inquiry-submit {
-    margin-top: 2px; min-height: 54px; padding: 15px 16px; font-size: 0.97rem; letter-spacing: 0.04em;
-  }
-  .sngf-form .inquiry-submit[disabled] { opacity: 0.72; cursor: progress; }
-  .sngf-form .inquiry-note { margin: 0; font-size: 0.775rem; line-height: 1.65; }
-  .sngf-form .inquiry-toast { margin: 0; }
+  .cons-form .consent-row { margin-top: 0; }
+  .cons-form .inquiry-submit { margin-top: 0; min-height: 54px; padding: 15px 16px; font-size: 0.97rem; letter-spacing: 0.04em; }
+  .cons-form .inquiry-submit[disabled] { opacity: 0.72; cursor: progress; }
+  .cons-form .inquiry-note { margin: 0; font-size: 0.775rem; line-height: 1.65; }
+  .cons-form .inquiry-toast { margin: 0; }
 
-  .sngf-done, .sngf-fail {
-    position: relative; max-width: 900px; border: 1px solid var(--line); background: var(--ivory);
+  .cons-done, .cons-fail {
+    max-width: 900px; border: 1px solid var(--line); background: var(--ivory);
     padding: clamp(28px, 3.4vw, 46px) clamp(20px, 3vw, 44px); text-align: center;
     box-shadow: 0 34px 60px -54px rgba(15, 28, 46, 0.5);
   }
-  .sngf-done::before, .sngf-fail::before {
-    content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 1px;
-    background: linear-gradient(90deg, rgba(195,162,115,0), rgba(195,162,115,0.65) 40%, rgba(195,162,115,0.65) 60%, rgba(195,162,115,0));
-  }
-  .sngf-done[hidden], .sngf-fail[hidden] { display: none; }
-  .sngf-done__mark {
+  .cons-done[hidden], .cons-fail[hidden] { display: none; }
+  .cons-done__mark {
     width: 56px; height: 56px; margin: 0 auto 18px; display: grid; place-items: center;
     border-radius: 50%; background: var(--navy); color: #e8c98d;
     box-shadow: 0 14px 26px -18px rgba(15, 28, 46, 0.9);
   }
-  .sngf-done__mark svg { width: 26px; height: 26px; }
-  .sngf-done h3, .sngf-fail h3 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.22rem, 1.9vw, 1.5rem); letter-spacing: -0.01em; }
-  .sngf-done__lead, .sngf-fail__lead { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.8; color: var(--muted); }
-  .sngf-done__lead a, .sngf-fail__lead a { color: var(--navy); font-weight: 600; }
-  .sngf-done__list {
+  .cons-done__mark svg { width: 26px; height: 26px; }
+  .cons-done h3, .cons-fail h3 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.22rem, 1.9vw, 1.5rem); letter-spacing: -0.01em; }
+  .cons-done__lead, .cons-fail__lead { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.8; color: var(--muted); }
+  .cons-done__lead a, .cons-fail__lead a { color: var(--navy); font-weight: 600; }
+  .cons-done__list {
     display: grid; grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
     margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     text-align: left; background: #fffdf8;
   }
-  .sngf-done__list dt, .sngf-done__list dd {
+  .cons-done__list dt, .cons-done__list dd {
     margin: 0; padding: 10px 15px; font-size: 0.9rem; line-height: 1.65; border-bottom: 1px dotted #ece4d5;
   }
-  .sngf-done__list dt { color: #96733f; font-size: 0.79rem; letter-spacing: 0.05em; }
-  .sngf-done__list dd { color: var(--ink); }
-  .sngf-done__list dt:nth-last-of-type(1), .sngf-done__list dd:last-of-type { border-bottom: 0; }
-  .sngf-done__acts, .sngf-fail__acts {
+  .cons-done__list dt { color: #96733f; font-size: 0.79rem; letter-spacing: 0.05em; }
+  .cons-done__list dd { color: var(--ink); }
+  .cons-done__list dt:nth-last-of-type(1), .cons-done__list dd:last-of-type { border-bottom: 0; }
+  .cons-done__acts, .cons-fail__acts {
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px;
   }
-  .sngf-done__acts .btn, .sngf-fail__acts .btn { min-width: 170px; }
-  .sngf-fail { border-color: rgba(142, 47, 34, 0.2); background: #fdf7f5; }
-  .sngf-fail__mark {
+  .cons-done__acts .btn, .cons-fail__acts .btn { min-width: 170px; }
+  .cons-fail { border-color: rgba(142, 47, 34, 0.2); background: #fdf7f5; }
+  .cons-fail__mark {
     width: 48px; height: 48px; margin: 0 auto 16px; display: grid; place-items: center;
     border-radius: 50%; border: 1px solid rgba(142, 47, 34, 0.3); color: #8e2f22;
   }
-  .sngf-draft {
+  .cons-draft {
     margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--line); background: #fffdf8;
     text-align: left; white-space: pre-wrap; word-break: break-word;
     font-family: inherit; font-size: 0.83rem; line-height: 1.75; color: #4a5260;
   }
-  @media (max-width: 560px) {
-    .sngf-tabs { gap: 0; }
-    .sngf-tabs [role="tab"] { flex: 1 1 auto; padding: 11px 8px 13px; font-size: 0.88rem; }
-    .sngf-tabs [role="tab"][aria-selected="true"]::after { left: 8px; right: 8px; }
-    .sngf-done__list { grid-template-columns: 1fr; }
-    .sngf-done__list dt { padding-bottom: 0; border-bottom: 0; }
-    .sngf-done__list dd { padding-top: 2px; }
-    .sngf-done__acts .btn, .sngf-fail__acts .btn { min-width: 0; flex: 1 1 100%; }
+
+  .cons-guide-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(26px, 4vw, 64px); align-items: start; }
+  .cons-guide-grid h2 { margin-bottom: 10px; }
+  .cons-guide-grid .lead { margin: 0; color: var(--body); }
+  .cons-info { margin: 0; border-top: 1px solid var(--line); }
+  .cons-info > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .cons-info dt { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.02em; }
+  .cons-info dd { margin: 0; color: var(--navy); font-weight: 500; }
+  .cons-hours { margin: 14px 0 0; font-size: 0.81rem; line-height: 1.8; color: var(--muted); }
+  .cons-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cons-actions .btn { flex: 1 1 auto; min-width: 150px; }
+
+  .cons-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); margin: 0; padding: 0; list-style: none; }
+  .cons-steps li { border-top: 2px solid var(--gold-soft); padding-top: 20px; }
+  .cons-steps__no { display: block; font-family: var(--font-serif); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--gold-2); margin-bottom: 8px; }
+  .cons-steps h3 { margin-bottom: 6px; font-size: 1.06rem; }
+  .cons-steps p { margin: 0; font-size: 0.92rem; line-height: 1.7; color: var(--body); }
+
+  .cons-close .inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .cons-close__mark { margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(1.02rem, 1.6vw, 1.2rem); letter-spacing: 0.02em; color: var(--gold-2); }
+  .cons-close__lead { margin: 0; font-family: var(--font-serif); font-size: clamp(1.16rem, 2vw, 1.5rem); line-height: 1.55; color: #f1ebdd; }
+  .cons-close__sign { margin: 12px 0 0; font-size: 0.94rem; color: #b9b1a0; }
+  .cons-close .cta-actions { justify-content: flex-end; }
+  .cons-close .btn { min-width: 148px; }
+
+  @media (max-width: 820px) {
+    .cons-guide-grid { grid-template-columns: 1fr; }
+    .cons-close .inner { grid-template-columns: 1fr; }
+    .cons-close .cta-actions { justify-content: flex-start; }
   }
-  .sngf-note-line { margin: 16px 0 0; font-size: 0.84rem; color: var(--muted); }
-  .route-acts { margin-top: auto; padding-top: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .route-acts .route-pick { margin-top: 0; }
+  @media (max-width: 640px) {
+    .cons-q { grid-template-columns: 1fr; }
+    .cons-steps { grid-template-columns: 1fr; gap: 0; }
+    .cons-steps li { padding-top: 16px; }
+    .cons-steps li + li { margin-top: 16px; }
+    .cons-done__list { grid-template-columns: 1fr; }
+    .cons-done__list dt { padding-bottom: 0; border-bottom: 0; }
+    .cons-done__list dd { padding-top: 2px; }
+    .cons-done__acts .btn, .cons-fail__acts .btn { min-width: 0; flex: 1 1 100%; }
+    .cons-actions .btn { flex: 1 1 100%; }
+  }
+  @media (max-width: 560px) {
+    .cons-chips--5 .cons-chip { flex: 1 1 calc((100% - 16px) / 3); }
+    .cons-chips--4 .cons-chip { flex: 1 1 calc((100% - 8px) / 2); }
+    .cons-chips--5 .cons-chip span,
+    .cons-chips--4 .cons-chip span { width: 100%; min-width: 0; padding: 11px 8px; }
+    .cons-close .btn { flex: 1 1 100%; }
+  }
+  @media (max-width: 380px) {
+    .cons-chips--5 .cons-chip span { font-size: 0.88rem; }
+  }
 </style>
+
+
 </head>
 <body id="top">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -374,478 +404,214 @@
 </header>
 
 <main id="main">
-
-  <section class="page-head">
+  <section class="page-head cons-hero">
     <div class="wrap">
       <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>/</span><span>상담·예약</span></nav>
-      <h1>상담 예약</h1>
-      <p>상담과 방문은 예약제입니다. 예약은 24시간 받고, 확인한 뒤 시간을 정해 안내드립니다. 상가라면 임대·매도·임차·매수·방문 예약으로 나누어 바로 접수하실 수 있습니다.</p>
+      <h1>쉽고 빠르게 문의하세요.<br>한화명성이 함께하겠습니다.</h1>
+      <p class="cons-hero__lead">아파트 매매·전월세부터 갈아타기,<br>대형 상가·건물·건축부지까지 상담해 드립니다.</p>
+      <ul class="cons-hero__notes">
+        <li>시세 확인 및 중개 상담 무료</li>
+        <li>온라인 상담 예약·매물 접수 24시간 가능</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== 상가 접수 5종 (2026-12-03) ===== -->
-  <section class="section section--tight sngf" id="sng-form">
-    <div class="wrap">
-      <div class="sngf-head">
-        <p class="eyebrow">상가 접수</p>
-        <h2>목적에 맞게 접수하시면 됩니다</h2>
-        <p class="sub">성함과 연락처, 개인정보 동의만 필수입니다. 나머지는 아직 정하지 않으셨어도 괜찮습니다.</p>
+  <!-- ===== 단일 통합 접수창 (2026-12-03) ===== -->
+  <section class="section section--tight cons-main" id="sng-form">
+    <div class="wrap cons-inner">
+
+      <div class="head head--wide cons-head">
+        <p class="eyebrow">상담 신청</p>
+        <h2>어떤 상담을 원하시나요?</h2>
+        <p class="sub">원하시는 상담 유형을 선택해 주세요. 남겨주신 내용을 확인한 후 연락드리겠습니다.</p>
       </div>
 
-      <div class="sngf-tabs" role="tablist" aria-label="상가 상담 목적">
-        <button type="button" role="tab" id="sngf-tab-sng-lease" aria-controls="sngf-panel-sng-lease" aria-selected="true" data-sng-tab="sng-lease">임대</button>
-        <button type="button" role="tab" id="sngf-tab-sng-sell" aria-controls="sngf-panel-sng-sell" aria-selected="false" tabindex="-1" data-sng-tab="sng-sell">매도</button>
-        <button type="button" role="tab" id="sngf-tab-sng-rent" aria-controls="sngf-panel-sng-rent" aria-selected="false" tabindex="-1" data-sng-tab="sng-rent">임차</button>
-        <button type="button" role="tab" id="sngf-tab-sng-buy" aria-controls="sngf-panel-sng-buy" aria-selected="false" tabindex="-1" data-sng-tab="sng-buy">매수</button>
-        <button type="button" role="tab" id="sngf-tab-visit" aria-controls="sngf-panel-visit" aria-selected="false" tabindex="-1" data-sng-tab="visit">방문 예약</button>
-      </div>
+      <form class="cons-form" id="consult-form" novalidate>
+        <fieldset class="cons-set">
+          <legend>상담 유형 선택</legend>
+          <div class="cons-chips cons-chips--5">
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="매도"><span>매도</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="매수" checked><span>매수</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="임대"><span>임대</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="임차"><span>임차</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="방문 예약"><span>방문 예약</span></label>
+          </div>
+        </fieldset>
 
-      <div class="sngf-body">
+        <fieldset class="cons-set">
+          <legend>부동산 유형 선택</legend>
+          <div class="cons-chips cons-chips--4">
+            <label class="cons-chip"><input type="radio" name="부동산 유형" value="아파트" checked><span>아파트</span></label>
+            <label class="cons-chip"><input type="radio" name="부동산 유형" value="상가"><span>상가</span></label>
+            <label class="cons-chip"><input type="radio" name="부동산 유형" value="건물"><span>건물</span></label>
+            <label class="cons-chip"><input type="radio" name="부동산 유형" value="토지·건축부지"><span>토지·건축부지</span></label>
+          </div>
+        </fieldset>
 
-        <!-- 1) 임대 의뢰 -->
-        <form class="sngf-form" id="sngf-panel-sng-lease" role="tabpanel" aria-labelledby="sngf-tab-sng-lease" data-sng-panel="sng-lease" data-sng-purpose="상가 임대 의뢰" novalidate>
-          <div class="sngf-form__head">
-            <h3>임대 중개 의뢰</h3>
-            <p>상가·상가건물의 임대를 맡기실 때 필요한 내용만 받습니다.</p>
-          </div>
-          <div class="sngf-fields">
-            <div class="field sngf-col-2">
-              <label for="sngf-lease-loc">매물 위치</label>
-              <input id="sngf-lease-loc" name="매물 위치" type="text" autocomplete="off" placeholder="상가명 또는 주소">
-            </div>
-            <div class="field">
-              <label for="sngf-lease-area">전용면적</label>
-              <input id="sngf-lease-area" name="전용면적" type="text" autocomplete="off" placeholder="평 또는 ㎡">
-            </div>
-            <div class="field">
-              <label for="sngf-lease-cond">희망 임대 조건</label>
-              <input id="sngf-lease-cond" name="희망 임대 조건" type="text" autocomplete="off" placeholder="보증금 / 월세">
-            </div>
-            <div class="field sngf-col-2">
-              <fieldset class="sngf-set">
-                <legend>현재 상태</legend>
-                <div class="sngf-opts">
-                  <label class="sngf-opt"><input type="radio" name="현재 상태" value="공실"><span>공실</span></label>
-                  <label class="sngf-opt"><input type="radio" name="현재 상태" value="임대 중"><span>임대 중</span></label>
-                  <label class="sngf-opt"><input type="radio" name="현재 상태" value="직접 사용 중"><span>직접 사용 중</span></label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-lease-biz">희망 입점 업종</label>
-              <input id="sngf-lease-biz" name="희망 입점 업종" type="text" autocomplete="off" placeholder="선택 입력">
-            </div>
-            <div class="sngf-sep" aria-hidden="true"></div>
-            <div class="field">
-              <label for="sngf-lease-name">성함 <em>*</em></label>
-              <input id="sngf-lease-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
-            </div>
-            <div class="field">
-              <label for="sngf-lease-tel">연락처 <em>*</em></label>
-              <input id="sngf-lease-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-lease-memo">추가 요청 사항</label>
-              <textarea id="sngf-lease-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
-            </div>
-          </div>
-          <p class="sngf-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
-          <div class="consent-row">
-            <input id="sngf-lease-agree" name="agree" type="checkbox">
-            <label for="sngf-lease-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-sng-consent>내용 보기</button>
-          </div>
-          <button class="inquiry-submit" type="submit">임대 상담 요청하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다.</p>
-          <p class="inquiry-toast" data-sng-toast role="status" aria-live="polite"></p>
-        </form>
+        <p class="cons-guide">※ 선택한 유형에 따라 필요한 질문이 표시됩니다.</p>
 
-        <!-- 2) 매도 의뢰 -->
-        <form class="sngf-form" id="sngf-panel-sng-sell" role="tabpanel" aria-labelledby="sngf-tab-sng-sell" data-sng-panel="sng-sell" data-sng-purpose="상가 매도 의뢰" hidden novalidate>
-          <div class="sngf-form__head">
-            <h3>매도 중개 의뢰</h3>
-            <p>상가·상가건물·건축부지를 내놓으실 때 필요한 내용만 받습니다.</p>
-          </div>
-          <div class="sngf-fields">
+        <div class="cons-fields">
+          <!-- 아파트 -->
+          <div class="cons-q" data-q="apt">
             <div class="field">
-              <label for="sngf-sell-kind">매물 종류</label>
-              <select id="sngf-sell-kind" name="매물 종류">
+              <label for="q-apt-complex">단지·평형</label>
+              <input id="q-apt-complex" name="단지·평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
+            </div>
+            <div class="field">
+              <label for="q-apt-price">희망 가격·조건</label>
+              <input id="q-apt-price" name="희망 가격·조건" type="text" autocomplete="off" placeholder="예: 18억, 전세 6억">
+            </div>
+            <div class="field field--full">
+              <label for="q-apt-when">입주·매도 희망 시기</label>
+              <input id="q-apt-when" name="입주·매도 희망 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 협의 가능">
+            </div>
+          </div>
+
+          <!-- 상가·건물·토지 : 매도·임대 -->
+          <div class="cons-q" data-q="com-lease" hidden>
+            <div class="field field--full">
+              <label for="q-cl-loc">매물 위치</label>
+              <input id="q-cl-loc" name="매물 위치" type="text" autocomplete="off" placeholder="상가명 또는 주소">
+            </div>
+            <div class="field">
+              <label for="q-cl-area">면적</label>
+              <input id="q-cl-area" name="면적" type="text" autocomplete="off" placeholder="평 또는 ㎡">
+            </div>
+            <div class="field">
+              <label for="q-cl-cond">희망 조건</label>
+              <input id="q-cl-cond" name="희망 조건" type="text" autocomplete="off" placeholder="보증금 / 월세 또는 매도가">
+            </div>
+            <div class="field">
+              <label for="q-cl-state">현재 상태</label>
+              <select id="q-cl-state" name="현재 상태">
                 <option value="">선택해 주세요</option>
-                <option value="상가">상가</option>
-                <option value="상가건물">상가건물</option>
-                <option value="건축부지">건축부지</option>
+                <option value="공실">공실</option>
+                <option value="임대 중">임대 중</option>
+                <option value="직접 사용 중">직접 사용 중</option>
+                <option value="기타">기타</option>
               </select>
             </div>
             <div class="field">
-              <label for="sngf-sell-loc">매물 위치</label>
-              <input id="sngf-sell-loc" name="매물 위치" type="text" autocomplete="off" placeholder="상가명 또는 주소">
-            </div>
-            <div class="field">
-              <label for="sngf-sell-price">희망 매도가</label>
-              <input id="sngf-sell-price" name="희망 매도가" type="text" autocomplete="off" placeholder="예: 10억, 협의 가능">
-            </div>
-            <div class="field">
-              <label for="sngf-sell-lease">임대 현황</label>
-              <input id="sngf-sell-lease" name="임대 현황" type="text" autocomplete="off" placeholder="예: 1층 임대 중, 2층 공실">
-            </div>
-            <div class="sngf-sep" aria-hidden="true"></div>
-            <div class="field">
-              <label for="sngf-sell-name">성함 <em>*</em></label>
-              <input id="sngf-sell-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
-            </div>
-            <div class="field">
-              <label for="sngf-sell-tel">연락처 <em>*</em></label>
-              <input id="sngf-sell-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-sell-memo">추가 요청 사항</label>
-              <textarea id="sngf-sell-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
+              <label for="q-cl-biz">희망 업종</label>
+              <input id="q-cl-biz" name="희망 업종" type="text" autocomplete="off" placeholder="예: 병의원, 학원, 카페">
             </div>
           </div>
-          <p class="sngf-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
-          <div class="consent-row">
-            <input id="sngf-sell-agree" name="agree" type="checkbox">
-            <label for="sngf-sell-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-sng-consent>내용 보기</button>
-          </div>
-          <button class="inquiry-submit" type="submit">매도 상담 요청하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다.</p>
-          <p class="inquiry-toast" data-sng-toast role="status" aria-live="polite"></p>
-        </form>
 
-        <!-- 3) 임차 의뢰 -->
-        <form class="sngf-form" id="sngf-panel-sng-rent" role="tabpanel" aria-labelledby="sngf-tab-sng-rent" data-sng-panel="sng-rent" data-sng-purpose="상가 임차 의뢰" hidden novalidate>
-          <div class="sngf-form__head">
-            <h3>임차 중개 의뢰</h3>
-            <p>사업하실 자리를 찾으실 때 필요한 내용만 받습니다.</p>
-          </div>
-          <div class="sngf-fields">
+          <!-- 상가·건물·토지 : 매수·임차 -->
+          <div class="cons-q" data-q="com-buy" hidden>
             <div class="field">
-              <label for="sngf-rent-biz">희망 업종</label>
-              <input id="sngf-rent-biz" name="희망 업종" type="text" autocomplete="off" placeholder="예: 병의원, 학원, 카페">
+              <label for="q-cb-biz">희망 업종</label>
+              <input id="q-cb-biz" name="희망 업종" type="text" autocomplete="off" placeholder="예: 병의원, 학원, 카페">
             </div>
             <div class="field">
-              <label for="sngf-rent-purpose">사업 목적</label>
-              <select id="sngf-rent-purpose" name="사업 목적">
+              <label for="q-cb-purpose">사업·투자 목적</label>
+              <select id="q-cb-purpose" name="사업·투자 목적">
                 <option value="">선택해 주세요</option>
                 <option value="신규 창업">신규 창업</option>
                 <option value="사업 확장">사업 확장</option>
                 <option value="이전">이전</option>
+                <option value="임대수익">임대수익</option>
+                <option value="직접 사용">직접 사용</option>
                 <option value="기타">기타</option>
               </select>
             </div>
             <div class="field">
-              <label for="sngf-rent-area-name">희망 지역</label>
-              <input id="sngf-rent-area-name" name="희망 지역" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 청계동">
+              <label for="q-cb-region">희망 지역</label>
+              <input id="q-cb-region" name="희망 지역" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 청계동">
             </div>
             <div class="field">
-              <label for="sngf-rent-area">희망 면적</label>
-              <input id="sngf-rent-area" name="희망 면적" type="text" autocomplete="off" placeholder="평 또는 ㎡">
+              <label for="q-cb-area">희망 면적</label>
+              <input id="q-cb-area" name="희망 면적" type="text" autocomplete="off" placeholder="평 또는 ㎡">
             </div>
-            <div class="field">
-              <label for="sngf-rent-budget">예산</label>
-              <input id="sngf-rent-budget" name="예산" type="text" autocomplete="off" placeholder="보증금 / 월세">
-            </div>
-            <div class="field">
-              <label for="sngf-rent-when">입점 시기</label>
-              <input id="sngf-rent-when" name="입점 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월">
-            </div>
-            <div class="sngf-sep" aria-hidden="true"></div>
-            <div class="field">
-              <label for="sngf-rent-name">성함 <em>*</em></label>
-              <input id="sngf-rent-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
-            </div>
-            <div class="field">
-              <label for="sngf-rent-tel">연락처 <em>*</em></label>
-              <input id="sngf-rent-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-rent-memo">추가 요청 사항</label>
-              <textarea id="sngf-rent-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
+            <div class="field field--full">
+              <label for="q-cb-budget">예산</label>
+              <input id="q-cb-budget" name="예산" type="text" autocomplete="off" placeholder="예: 보증금 1억 / 월 300만, 매수 15억 이내">
             </div>
           </div>
-          <p class="sngf-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
-          <div class="consent-row">
-            <input id="sngf-rent-agree" name="agree" type="checkbox">
-            <label for="sngf-rent-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-sng-consent>내용 보기</button>
-          </div>
-          <button class="inquiry-submit" type="submit">임차 상담 요청하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다.</p>
-          <p class="inquiry-toast" data-sng-toast role="status" aria-live="polite"></p>
-        </form>
 
-        <!-- 4) 매수 의뢰 -->
-        <form class="sngf-form" id="sngf-panel-sng-buy" role="tabpanel" aria-labelledby="sngf-tab-sng-buy" data-sng-panel="sng-buy" data-sng-purpose="상가 매수 의뢰" hidden novalidate>
-          <div class="sngf-form__head">
-            <h3>매수 중개 의뢰</h3>
-            <p>상가·상가건물·건축부지를 사실 때 필요한 내용만 받습니다.</p>
-          </div>
-          <div class="sngf-fields">
+          <!-- 방문 예약 -->
+          <div class="cons-q" data-q="visit" hidden>
             <div class="field">
-              <label for="sngf-buy-kind">부동산 종류</label>
-              <select id="sngf-buy-kind" name="부동산 종류">
+              <label for="q-v-date">희망 방문 날짜</label>
+              <input id="q-v-date" name="희망 방문 날짜" type="date">
+            </div>
+            <div class="field">
+              <label for="q-v-time">희망 방문 시간</label>
+              <input id="q-v-time" name="희망 방문 시간" type="time" min="09:00" max="20:00">
+            </div>
+            <div class="field field--full">
+              <label for="q-v-purpose">상담 목적</label>
+              <select id="q-v-purpose" name="상담 목적">
                 <option value="">선택해 주세요</option>
-                <option value="상가">상가</option>
-                <option value="상가건물">상가건물</option>
-                <option value="건축부지">건축부지</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="sngf-buy-region">희망 지역</label>
-              <input id="sngf-buy-region" name="희망 지역" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 청계동">
-            </div>
-            <div class="field sngf-col-2">
-              <fieldset class="sngf-set">
-                <legend>매수 목적</legend>
-                <div class="sngf-opts">
-                  <label class="sngf-opt"><input type="radio" name="매수 목적" value="직접 사용"><span>직접 사용</span></label>
-                  <label class="sngf-opt"><input type="radio" name="매수 목적" value="임대수익"><span>임대수익</span></label>
-                  <label class="sngf-opt"><input type="radio" name="매수 목적" value="건축 및 개발"><span>건축 및 개발</span></label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="field">
-              <label for="sngf-buy-budget">예산</label>
-              <input id="sngf-buy-budget" name="예산" type="text" autocomplete="off" placeholder="예: 15억 이내, 대출 포함">
-            </div>
-            <div class="field">
-              <label for="sngf-buy-cond">희망 수익률 또는 사용 조건</label>
-              <input id="sngf-buy-cond" name="희망 수익률 또는 사용 조건" type="text" autocomplete="off" placeholder="예: 연 5% 이상, 1층 희망">
-            </div>
-            <div class="sngf-sep" aria-hidden="true"></div>
-            <div class="field">
-              <label for="sngf-buy-name">성함 <em>*</em></label>
-              <input id="sngf-buy-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
-            </div>
-            <div class="field">
-              <label for="sngf-buy-tel">연락처 <em>*</em></label>
-              <input id="sngf-buy-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-buy-memo">추가 요청 사항</label>
-              <textarea id="sngf-buy-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
-            </div>
-          </div>
-          <p class="sngf-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
-          <div class="consent-row">
-            <input id="sngf-buy-agree" name="agree" type="checkbox">
-            <label for="sngf-buy-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-sng-consent>내용 보기</button>
-          </div>
-          <button class="inquiry-submit" type="submit">매수 상담 요청하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다.</p>
-          <p class="inquiry-toast" data-sng-toast role="status" aria-live="polite"></p>
-        </form>
-
-        <!-- 5) 방문 상담 예약 -->
-        <form class="sngf-form" id="sngf-panel-visit" role="tabpanel" aria-labelledby="sngf-tab-visit" data-sng-panel="visit" data-sng-purpose="방문 상담 예약" hidden novalidate>
-          <div class="sngf-form__head">
-            <h3>방문 상담 예약</h3>
-            <p>사무소에서 직접 상담하실 날짜와 시간을 남겨 주세요.</p>
-          </div>
-          <div class="sngf-fields">
-            <div class="field sngf-col-2">
-              <label for="sngf-visit-purpose">상담 목적</label>
-              <select id="sngf-visit-purpose" name="상담 목적">
-                <option value="">선택해 주세요</option>
-                <option value="임대">임대</option>
                 <option value="매도">매도</option>
-                <option value="임차">임차</option>
                 <option value="매수">매수</option>
+                <option value="임대">임대</option>
+                <option value="임차">임차</option>
+                <option value="계약 전 확인">계약 전 확인</option>
                 <option value="기타">기타</option>
               </select>
             </div>
-            <div class="field">
-              <label for="sngf-visit-date">희망 방문 날짜</label>
-              <input id="sngf-visit-date" name="희망 방문 날짜" type="date">
-            </div>
-            <div class="field">
-              <label for="sngf-visit-time">희망 방문 시간</label>
-              <input id="sngf-visit-time" name="희망 방문 시간" type="time" min="09:00" max="20:00">
-            </div>
-            <div class="sngf-sep" aria-hidden="true"></div>
-            <div class="field">
-              <label for="sngf-visit-name">성함 <em>*</em></label>
-              <input id="sngf-visit-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
-            </div>
-            <div class="field">
-              <label for="sngf-visit-tel">연락처 <em>*</em></label>
-              <input id="sngf-visit-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
-            </div>
-            <div class="field sngf-col-2">
-              <label for="sngf-visit-memo">추가 요청 사항</label>
-              <textarea id="sngf-visit-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
-            </div>
           </div>
-          <p class="sngf-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.<br>방문 상담은 예약제이며, 일요일·매월 둘째 주 월요일·넷째 주 토요일은 휴무입니다.</p>
-          <div class="consent-row">
-            <input id="sngf-visit-agree" name="agree" type="checkbox">
-            <label for="sngf-visit-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-sng-consent>내용 보기</button>
-          </div>
-          <button class="inquiry-submit" type="submit">방문 상담 예약하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다. 확인 후 시간을 정해 연락드립니다.</p>
-          <p class="inquiry-toast" data-sng-toast role="status" aria-live="polite"></p>
-        </form>
 
-        <!-- 접수 완료 -->
-        <div class="sngf-done" data-sng-done hidden role="status" aria-live="polite">
-          <div class="sngf-done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
-          <h3 data-sng-done-title>접수 요청이 전달되었습니다</h3>
-          <p class="sngf-done__lead">남겨 주신 연락처로 확인 후 연락드리겠습니다.<br>급하시면 전화 <a href="tel:0313787171">031-378-7171</a> 또는 카톡으로 바로 문의하실 수 있습니다.</p>
-          <dl class="sngf-done__list" data-sng-done-list></dl>
-          <div class="sngf-done__acts">
-            <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
-            <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
-            <button class="btn btn--outline" type="button" data-sng-again>다른 접수 하기</button>
-          </div>
+          <p class="cons-empty" data-q-empty hidden>상담 유형과 부동산 유형을 선택하시면 필요한 질문이 표시됩니다.</p>
         </div>
 
-        <!-- 전송 실패 -->
-        <div class="sngf-fail" data-sng-fail hidden role="alert">
-          <div class="sngf-fail__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7.5v6"/><path d="M12 17.2v.2"/><circle cx="12" cy="12" r="9"/></svg></div>
-          <h3>지금은 접수 요청을 보내지 못했습니다</h3>
-          <p class="sngf-fail__lead">전화 <a href="tel:0313787171">031-378-7171</a> 또는 카톡으로 바로 상담하실 수 있습니다.<br>작성하신 내용은 아래에 남겨 두었습니다.</p>
-          <pre class="sngf-draft" data-sng-draft></pre>
-          <div class="sngf-fail__acts">
-            <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
-            <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
-            <a class="btn btn--outline" data-sng-mail href="mailto:myeongseong23@naver.com">메일로 보내기</a>
-            <button class="btn btn--outline" type="button" data-sng-copy>내용 복사</button>
-            <button class="btn btn--outline" type="button" data-sng-again>다시 작성</button>
-          </div>
-        </div>
+        <div class="cons-sep" aria-hidden="true"></div>
 
-      </div>
-
-      <p class="sngf-note-line">상가는 임대·매도·임차·매수로 나누어 접수합니다. 사무소 위치와 무료 주차는 <a href="about.html#way">오시는 길</a>에서 확인하실 수 있습니다.</p>
-    </div>
-  </section>
-
-  <section class="section section--tight" id="routes">
-    <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">무엇을 도와드릴까요</p>
-        <h2>상담 유형은 다섯 가지입니다</h2>
-        <p class="sub">아파트와 계약 전 확인은 고르시면 아래 간편 문의에 그대로 담깁니다. 상가는 위 <a href="#sng-form">상가 접수</a>에서 목적별로 바로 접수하실 수 있습니다.</p>
-      </div>
-      <div class="routes-5">
-        <article class="card card--route" id="buy">
-          <h3><span class="route-no">01.</span> <span class="route-hl">아파트 매수·임차 상담</span></h3>
-          <p>살 단지를 정하는 단계부터 함께 봅니다. 예산과 입주 시기에 맞는 매물을 찾고, 갈아타기는 매도 순서까지 정리합니다.</p>
-          <p class="small route-ready">상담 준비 — 희망 단지 · 예산 · 입주 시기</p>
-          <button class="route-pick" type="button" data-consult-pick="아파트 매수·임차 상담">이 상담으로 문의 <span aria-hidden="true">→</span></button>
-        </article>
-        <article class="card card--route" id="apt-sell">
-          <h3><span class="route-no">02.</span> <span class="route-hl">아파트 매도·임대 의뢰</span></h3>
-          <p>최근 실거래와 현재 경쟁 매물, 대기 고객을 확인해 적정 가격과 일정을 잡습니다. 조건에 맞는 고객에게 소개합니다.</p>
-          <p class="small route-ready">상담 준비 — 단지명 · 동·호수 · 희망 가격 · 입주 가능일</p>
-          <button class="route-pick" type="button" data-consult-pick="아파트 매도·임대 의뢰">이 상담으로 문의 <span aria-hidden="true">→</span></button>
-        </article>
-        <article class="card card--route" id="sng-in">
-          <h3><span class="route-no">03.</span> <span class="route-hl">동탄상가·건물 임차·매수 상담</span></h3>
-          <p>업종에 맞는 상권과 입지를 찾아드립니다. 접근성, 주차, 시설, 권리금, 인허가 가능 여부까지 살펴봅니다.</p>
-          <p class="small route-ready">상담 준비 — 업종 · 예산 · 희망 상권 · 필요 면적</p>
-          <div class="route-acts">
-            <a class="route-pick" href="consult.html?tab=sng-rent#sng-form">상가 임차 접수 <span aria-hidden="true">→</span></a>
-            <a class="route-pick" href="consult.html?tab=sng-buy#sng-form">상가 매수 접수 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="card card--route" id="sng-out">
-          <h3><span class="route-no">04.</span> <span class="route-hl">동탄상가·건물 임대·매도 의뢰</span></h3>
-          <p>주변 상가의 임대료와 공실 현황, 입점 가능한 업종을 살펴 매물의 경쟁력을 검토합니다.</p>
-          <p class="small route-ready">상담 준비 — 소재지 · 면적 · 희망 가격 · 임대 조건</p>
-          <div class="route-acts">
-            <a class="route-pick" href="consult.html?tab=sng-lease#sng-form">상가 임대 의뢰 <span aria-hidden="true">→</span></a>
-            <a class="route-pick" href="consult.html?tab=sng-sell#sng-form">상가 매도 의뢰 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="card card--route" id="doc">
-          <h3><span class="route-no">05.</span> <span class="route-hl">계약 전 체크·서류 상담</span></h3>
-          <p>등기부 권리관계, 선순위 융자, 국세·지방세 체납, 건축물대장과 특약까지 계약 전에 서류로 확인합니다.</p>
-          <p class="small route-ready">상담 준비 — 주소 · 계약 예정일 · 확인할 서류</p>
-          <button class="route-pick" type="button" data-consult-pick="계약 전 체크·서류 상담">이 상담으로 문의 <span aria-hidden="true">→</span></button>
-        </article>
-      </div>
-      <div class="routes-guide">
-        <div>
-          <span class="tag">예약 전에</span>
-          <h3>정리되지 않아도 됩니다</h3>
-          <p>사는 쪽은 예산·단지·입주 시점, 파는 쪽은 주소·면적·희망가, 상가는 업종·층·보증금·월세면 충분합니다. 나머지는 상담에서 같이 정리합니다.</p>
-        </div>
-        <ul class="routes-guide__notes">
-          <li>상담 예약 및 매물 접수는 24시간 가능</li>
-          <li>원하시는 상담 유형과 희망 조건, 예산, 거래 시기만 남겨주세요</li>
-          <li><span class="hl-gold">시세 확인부터 중개 상담까지 무료로 진행합니다</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 간편 상담 신청 -->
-  <section class="section section--ivory" id="apply">
-    <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">간편 상담 신청</p>
-        <h2>유형을 고르고 한 줄만 남겨 주세요</h2>
-        <p class="sub">예약은 24시간 받습니다. 확인한 뒤 시간을 정해 연락드립니다. 입력한 내용은 서버로 보내지 않고, 버튼을 누르면 복사되어 카톡 상담창으로 이어집니다.</p>
-      </div>
-      <div class="apply-grid">
-        <form class="apply-form" data-consult-form novalidate>
+        <div class="cons-fields">
           <div class="field">
-            <label for="consult-type">상담 유형</label>
-            <select id="consult-type" name="type">
-              <option value="아파트 매수·임차 상담">아파트 매수·임차 상담</option>
-              <option value="아파트 매도·임대 의뢰">아파트 매도·임대 의뢰</option>
-              <option value="계약 전 체크·서류 상담">계약 전 체크·서류 상담</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="consult-name">이름</label>
-              <input id="consult-name" name="name" type="text" autocomplete="name" placeholder="성함">
-            </div>
-            <div class="field">
-              <label for="consult-tel">연락처</label>
-              <input id="consult-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
-            </div>
+            <label for="q-name">성함 <em>*</em></label>
+            <input id="q-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
           </div>
           <div class="field">
-            <label for="consult-msg">상담 내용</label>
-            <textarea id="consult-msg" name="message" rows="4" placeholder="예: 동탄역한화꿈에그린 33평 매수 예정, 예산 18억, 3월 입주"></textarea>
+            <label for="q-tel">연락처 <em>*</em></label>
+            <input id="q-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="연락받으실 전화번호" required>
           </div>
-          <div class="consent-row">
-            <input id="consult-agree" name="agree" type="checkbox">
-            <label for="consult-agree">개인정보 수집·이용에 동의합니다.</label>
-            <button class="link-btn" type="button" data-consent-open>내용 보기</button>
+          <div class="field field--full">
+            <label for="q-memo">추가 요청 사항</label>
+            <textarea id="q-memo" name="추가 요청 사항" rows="3" placeholder="편하게 말씀해 주세요."></textarea>
           </div>
-          <button class="inquiry-submit" type="submit">상담 문의 남기기 <span class="btn-arrow" aria-hidden="true">›</span></button>
-          <p class="inquiry-note">문의 남기기를 누르면 작성하신 내용이 자동 복사되어 카카오톡 상담창으로 연결됩니다.</p>
-          <p class="inquiry-toast" data-consult-toast role="status" aria-live="polite"></p>
-        </form>
-        <aside class="apply-side">
-          <a class="apply-card" href="tel:0313787171">
-            <span class="apply-card__label">전화</span>
-            <strong>031-378-7171</strong>
-            <span class="apply-card__desc">사무실 직통 · 예약과 조건 문의</span>
-          </a>
-          <a class="apply-card apply-card--kakao" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">
-            <span class="apply-card__label">카카오톡</span>
-            <strong>1:1 카톡 상담</strong>
-            <span class="apply-card__desc">실거래·급매 소식과 문의</span>
-          </a>
-          <div class="apply-card apply-card--plain">
-            <span class="apply-card__label">예약제</span>
-            <strong>그 시간은 한 팀만</strong>
-            <span class="apply-card__desc">월~토 09:00~20:00 · 일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일 휴무</span>
-          </div>
-          <a class="apply-card apply-card--link" href="about.html#way">
-            <span class="apply-card__label">오시는 길·주차</span>
-            <strong>소개 페이지에서 확인 →</strong>
-            <span class="apply-card__desc">무료 뒷주차장 · 사무소 위치·길찾기</span>
-          </a>
-        </aside>
+        </div>
+
+        <p class="cons-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
+
+        <div class="consent-row">
+          <input id="q-agree" name="agree" type="checkbox">
+          <label for="q-agree">개인정보 수집·이용에 동의합니다.</label>
+          <button class="link-btn" type="button" data-consent-open>내용 보기</button>
+        </div>
+
+        <button class="inquiry-submit" type="submit">상담 신청하기 <span class="btn-arrow" aria-hidden="true">›</span></button>
+        <p class="inquiry-note">보내신 내용은 대표 메일로 전달됩니다. 확인 후 연락드리겠습니다.</p>
+        <p class="inquiry-toast" data-cons-toast role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- 접수 완료 -->
+      <div class="cons-done" data-cons-done hidden role="status" aria-live="polite">
+        <div class="cons-done__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+        <h3 data-cons-done-title>상담 신청이 접수되었습니다</h3>
+        <p class="cons-done__lead">남겨 주신 연락처로 확인 후 연락드리겠습니다.<br>급하시면 전화 <a href="tel:0313787171">031-378-7171</a> 또는 카톡으로 바로 문의하실 수 있습니다.</p>
+        <dl class="cons-done__list" data-cons-done-list></dl>
+        <div class="cons-done__acts">
+          <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
+          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+          <button class="btn btn--outline" type="button" data-cons-again>돌아가기</button>
+        </div>
+      </div>
+
+      <!-- 전송 실패 -->
+      <div class="cons-fail" data-cons-fail hidden role="alert">
+        <div class="cons-fail__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7.5v6"/><path d="M12 17.2v.2"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>지금은 신청을 보내지 못했습니다</h3>
+        <p class="cons-fail__lead">전화 <a href="tel:0313787171">031-378-7171</a> 또는 카톡으로 바로 상담하실 수 있습니다.<br>작성하신 내용은 아래에 남겨 두었습니다.</p>
+        <pre class="cons-draft" data-cons-draft></pre>
+        <div class="cons-fail__acts">
+          <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
+          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+          <a class="btn btn--outline" data-cons-mail href="mailto:myeongseong23@naver.com">메일로 보내기</a>
+          <button class="btn btn--outline" type="button" data-cons-copy>내용 복사</button>
+          <button class="btn btn--outline" type="button" data-cons-again>다시 작성</button>
+        </div>
       </div>
 
       <dialog class="modal" data-consent-modal aria-labelledby="consent-title">
@@ -857,7 +623,7 @@
           <h4>수집하는 항목</h4>
           <ul>
             <li>필수 : 성함, 연락처</li>
-            <li>선택 : 상가 주소·면적·임대 조건, 매도·매수 희망 조건, 상담 목적, 요청 사항</li>
+            <li>선택 : 상담 유형, 부동산 유형, 단지·평형, 희망 조건·지역·면적·예산, 방문 희망일, 요청 사항</li>
           </ul>
           <h4>이용 목적</h4>
           <ul>
@@ -869,11 +635,11 @@
           </ul>
           <h4>동의를 거부할 수 있습니다</h4>
           <ul>
-            <li>동의하지 않으시면 온라인 문의 접수가 어렵습니다. 전화 031-378-7171로 상담하실 수 있습니다.</li>
+            <li>동의하지 않으시면 온라인 신청이 어렵습니다. 전화 031-378-7171로 상담하실 수 있습니다.</li>
           </ul>
           <h4>입력값 처리</h4>
           <ul>
-            <li>상가 접수는 이메일 전달 서비스(FormSubmit)를 거쳐 대표 메일로 전달됩니다. 간편 상담 신청은 버튼을 누르면 내용이 복사되어 카톡 대화로 이어집니다.</li>
+            <li>신청 내용은 이메일 전달 서비스(FormSubmit)를 거쳐 대표 메일로 전달됩니다.</li>
           </ul>
           <p class="tiny mb-0">개인정보 관련 문의 : 동탄역한화명성부동산공인중개사사무소 031-378-7171</p>
         </div>
@@ -881,107 +647,108 @@
           <button class="btn btn--outline" type="button" data-consent-close>확인</button>
         </div>
       </dialog>
+
     </div>
   </section>
 
-  <section class="section" id="reserve">
-    <div class="wrap">
-      <div class="head head--wide">
+  <!-- ===== 상담 안내 ===== -->
+  <section class="section section--ivory cons-guide-sec" id="reserve">
+    <div class="wrap cons-guide-grid">
+      <div>
         <p class="eyebrow">예약 안내</p>
-        <h2>예약제로 운영합니다</h2>
-        <p class="sub">전화, 카톡, 네이버 예약, 매물접수 폼 — 어느 쪽으로도 받습니다. 예약 시간은 한 팀만 봅니다.</p>
+        <h2>상담 안내</h2>
+        <p class="lead">충분한 상담 시간을 마련하기 위해 예약제로 운영합니다.</p>
       </div>
-      <div class="reserve-grid reserve-grid--fill">
-        <a class="reserve-card" href="tel:0313787171">
-          <span class="label">전화</span>
-          <strong>031-378-7171</strong>
-          <span class="desc">사무실 직통. 예약과 조건 문의</span>
-        </a>
-        <a class="reserve-card" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">
-          <span class="label">카톡 상담</span>
-          <strong>동탄역 한화명성부동산</strong>
-          <span class="desc">실거래 시세·급매 소식과 1:1 문의</span>
-        </a>
-        <a class="reserve-card" href="https://m.booking.naver.com/booking/10/bizes/1089018" target="_blank" rel="noopener">
-          <span class="label">네이버 예약</span>
-          <strong>든든한 상담 30분</strong>
-          <span class="desc">날짜·시간을 골라 바로 확정 (무료)</span>
-        </a>
-        <a class="reserve-card" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">
-          <span class="label">매물접수 폼</span>
-          <strong>온라인 매물 접수</strong>
-          <span class="desc">주소·면적·사진까지 바로 접수</span>
-        </a>
+      <div>
+        <dl class="cons-info">
+          <div><dt>전화</dt><dd><a href="tel:0313787171">031-378-7171</a></dd></div>
+          <div><dt>카카오톡</dt><dd>한화명성부동산</dd></div>
+          <div><dt>방문 상담</dt><dd>사전 예약</dd></div>
+        </dl>
+        <p class="cons-hours">전화·방문 상담은 월~토 09:00~20:00입니다. 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다.<br>온라인 상담 예약과 매물 접수는 24시간 받습니다.</p>
+        <div class="cons-actions">
+          <a class="btn btn--navy" href="tel:0313787171">전화 상담</a>
+          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+          <a class="btn btn--outline" href="https://m.booking.naver.com/booking/10/bizes/1089018" target="_blank" rel="noopener">네이버 예약</a>
+        </div>
       </div>
-      <p class="note mt-4">
-        <strong>예약할 때 알려주시면 좋은 것</strong> — 상담 유형, 관심 단지나 상권, 예산과 면적, 입주 시점.
-        매도·임대라면 주소·면적·희망가·입주 가능일까지 주시면 표를 준비해 두고 만납니다.
-        오픈채팅·블로그·플레이스는 <a href="channels.html">공식 채널</a> 페이지에 모아 두었습니다.
-        사무소 위치와 무료 주차 안내는 소개 페이지에 모았습니다 — <a href="about.html#way">오시는 길·무료 주차 확인 →</a>
-      </p>
     </div>
   </section>
 
-  <section class="section section--ivory">
+  <!-- ===== 3단계 ===== -->
+  <section class="section section--tight">
     <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">절차</p>
-        <h2>예약부터 상담까지</h2>
+      <div class="head cons-head">
+        <p class="eyebrow">진행 절차</p>
+        <h2>상담은 이렇게 진행됩니다</h2>
       </div>
-      <ol class="steps">
-        <li><div><h3>예약 접수</h3><p>전화·카톡 상담·폼으로 시간과 조건을 남깁니다. 예약은 24시간 받습니다.</p></div></li>
-        <li><div><h3>자료 준비</h3><p>같은 면적의 최근 실거래, 등기 권리관계, 상가라면 수익률과 공실을 정리합니다. 상가건물·부지는 공적 서류부터 봅니다.</p></div></li>
-        <li><div><h3>상담</h3><p>준비한 표를 같이 보며 조건을 맞춥니다. 좋은 점과 확인할 조건을 같은 자리에서 말씀드립니다.</p></div></li>
-        <li><div><h3>현장 확인과 계약</h3><p>필요하면 함께 현장을 보고, 계약 이후 신고와 잔금 일정까지 챙깁니다.</p></div></li>
+      <ol class="cons-steps">
+        <li>
+          <span class="cons-steps__no">01.</span>
+          <h3>상담 접수</h3>
+          <p>원하시는 조건과 궁금하신 내용을 남겨주세요.</p>
+        </li>
+        <li>
+          <span class="cons-steps__no">02.</span>
+          <h3>상담 준비</h3>
+          <p>시세와 매물, 거래 조건을 미리 살펴봅니다.</p>
+        </li>
+        <li>
+          <span class="cons-steps__no">03.</span>
+          <h3>맞춤 상담</h3>
+          <p>전화 또는 방문을 통해 함께 의논합니다.</p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <section class="section">
+  <!-- ===== 자주 묻는 질문 ===== -->
+  <section class="section section--ivory" id="faq">
     <div class="wrap">
-      <div class="head">
+      <div class="head cons-head">
         <p class="eyebrow">질문</p>
-        <h2>예약에 대해 자주 묻는 질문</h2>
+        <h2>자주 묻는 질문</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>예약 없이 방문해도 상담받을 수 있나요?</summary>
-          <div class="answer">방문 상담은 예약제입니다. 예약 없이 오시면 진행 중인 상담이나 현장 안내로 자리를 비울 수 있습니다. 전화나 카톡으로 먼저 잡아 주세요.</div>
+          <summary>상담 비용이 있나요?</summary>
+          <div class="answer">상담과 시세 확인은 무료입니다. 중개보수는 계약이 성립했을 때 법정 요율 범위에서 정하고, 계약 전에 서면으로 안내합니다.</div>
+        </details>
+        <details>
+          <summary>예약 없이 방문해도 되나요?</summary>
+          <div class="answer">방문 상담은 예약제입니다. 예약 없이 오시면 진행 중인 상담이나 현장 안내로 자리를 비울 수 있어, 전화나 카톡으로 먼저 시간을 잡아 주세요.</div>
         </details>
         <details>
           <summary>토요일에도 상담할 수 있나요?</summary>
-          <div class="answer">토요일은 09:00~20:00 상담합니다. 다만 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다. 예약은 24시간 받고, 확인하는 대로 시간을 정해 연락드립니다.</div>
+          <div class="answer">토요일은 09:00~20:00 상담합니다. 다만 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다. 온라인 접수는 24시간 받고, 확인하는 대로 연락드립니다.</div>
         </details>
         <details>
-          <summary>상담은 얼마나 걸리나요?</summary>
-          <div class="answer">매매·임대 한 건은 보통 40분에서 1시간입니다. 권리분석이나 상가 수익률 비교가 필요한 건은 더 걸릴 수 있어, 미리 알려주시면 준비해 둡니다.</div>
+          <summary>매도와 매수 상담을 함께 받을 수 있나요?</summary>
+          <div class="answer">네. 갈아타기는 매도 시기와 매수 자금 계획을 함께 봐야 해서 한 자리에서 같이 상담합니다. 접수할 때 한쪽만 골라 주셔도 확인하면서 나머지 조건을 함께 여쭙겠습니다.</div>
         </details>
         <details>
-          <summary>매물만 맡기고 싶은데 상담을 꼭 받아야 하나요?</summary>
-          <div class="answer">매물접수 폼이나 카톡으로 주소·면적·희망가·입주 가능 시점을 남겨 주시면 됩니다. 조건을 확인해 접수하고, 임대인·매도인 확인을 거쳐 게시합니다.</div>
-        </details>
-        <details>
-          <summary>상담 비용이 있나요?</summary>
-          <div class="answer">상담과 시세 조회는 비용을 받지 않습니다. 중개보수는 계약이 성립했을 때 법정 요율 범위에서 정하고, 계약 전에 서면으로 안내합니다.</div>
+          <summary>매물을 맡기려면 어떻게 해야 하나요?</summary>
+          <div class="answer">위 접수창에서 매도나 임대를 고르고 소재지·면적·희망 조건을 남겨 주시면 됩니다. 확인한 뒤 임대인·매도인 확인을 거쳐 매물을 게시합니다.</div>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="cta-band">
+  <!-- ===== 하단 마무리 ===== -->
+  <section class="cta-band cons-close">
     <div class="wrap inner">
-      <div>
-        <h2>전화 한 통으로 예약이 끝납니다</h2>
-        <p>031-378-7171 · 카톡 상담 · 네이버 예약</p>
+      <div class="cons-close__copy">
+        <p class="cons-close__mark">정직한 과정, 중개에 진심!</p>
+        <p class="cons-close__lead">부동산에 관한 고민이 있으실 때<br>부담 없이 찾아주세요.</p>
+        <p class="cons-close__sign">든든한 중개사, 동탄역 한화명성부동산입니다.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn--gold" href="tel:0313787171">전화 상담</a>
-        <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+        <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카카오톡 상담</a>
         <a class="btn btn--outline" href="https://m.booking.naver.com/booking/10/bizes/1089018" target="_blank" rel="noopener">네이버 예약</a>
       </div>
     </div>
   </section>
-
 </main>
 
   <section class="public-links" aria-label="공공 부동산 정보 바로가기">
@@ -1061,15 +828,6 @@
     </div>
   </section>
 
-  <section class="kakao-strip" aria-label="1:1 중개 상담">
-    <div class="wrap inner">
-      <div class="kakao-strip__copy">
-        <strong>정직한 과정, 중개에 진심!</strong>
-        <span>궁금한 점은 카톡으로 1:1 상담하세요. 예약은 24시간 접수합니다.</span>
-      </div>
-      <a class="btn-kakao" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">1:1 중개 상담하기</a>
-    </div>
-  </section>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -1097,103 +855,176 @@
 
 <script src="assets/js/site.js" defer></script>
 <script>
-/* ===== 상가 접수 5종 (2026-12-03) — 탭 전환 · FormSubmit AJAX 전송 ===== */
+/* ===== 상담예약 단일 통합 접수창 (2026-12-03) — 유형 자동 선택 · FormSubmit AJAX ===== */
 (function () {
-  var root = document.getElementById('sng-form');
-  if (!root) { return; }
+  var form = document.getElementById('consult-form');
+  if (!form) { return; }
 
   var ENDPOINT = 'https://formsubmit.co/ajax/myeongseong23@naver.com';
-  var tabs = [].slice.call(root.querySelectorAll('[data-sng-tab]'));
-  var forms = [].slice.call(root.querySelectorAll('[data-sng-panel]'));
-  var tabsBox = root.querySelector('.sngf-tabs');
-  var doneBox = root.querySelector('[data-sng-done]');
-  var failBox = root.querySelector('[data-sng-fail]');
-  var doneList = root.querySelector('[data-sng-done-list]');
-  var doneTitle = root.querySelector('[data-sng-done-title]');
-  var draftBox = root.querySelector('[data-sng-draft]');
-  var mailLink = root.querySelector('[data-sng-mail]');
-  var current = tabs.length ? tabs[0].getAttribute('data-sng-tab') : '';
+  var doneBox = document.querySelector('[data-cons-done]');
+  var failBox = document.querySelector('[data-cons-fail]');
+  var doneTitle = document.querySelector('[data-cons-done-title]');
+  var doneList = document.querySelector('[data-cons-done-list]');
+  var draftBox = document.querySelector('[data-cons-draft]');
+  var mailLink = document.querySelector('[data-cons-mail]');
+  var toast = form.querySelector('[data-cons-toast]');
+  var submitBtn = form.querySelector('.inquiry-submit');
+  var typeEls = [].slice.call(form.querySelectorAll('input[name="상담 유형"]'));
+  var propEls = [].slice.call(form.querySelectorAll('input[name="부동산 유형"]'));
+  var qGroups = [].slice.call(form.querySelectorAll('[data-q]'));
+  var emptyNote = form.querySelector('[data-q-empty]');
   var lastText = '';
+  var busy = false;
 
-  function findForm(id) {
-    for (var i = 0; i < forms.length; i++) {
-      if (forms[i].getAttribute('data-sng-panel') === id) { return forms[i]; }
+  function pickRadio(els) {
+    for (var i = 0; i < els.length; i++) { if (els[i].checked) { return els[i].value; } }
+    return '';
+  }
+  function checkRadio(els, value) {
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].value === value) { els[i].checked = true; return true; }
+    }
+    return false;
+  }
+  function checkedRadio(name) {
+    var list = form.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].checked) { continue; }
+      var box = list[i].closest ? list[i].closest('[data-q]') : null;
+      if (box && box.hidden) { continue; }
+      return list[i];
     }
     return null;
   }
 
-  function showResult(box) {
-    if (tabsBox) { tabsBox.hidden = true; }
-    for (var i = 0; i < forms.length; i++) { forms[i].hidden = true; }
-    if (doneBox) { doneBox.hidden = box !== doneBox; }
-    if (failBox) { failBox.hidden = box !== failBox; }
-    if (box) {
-      var top = box.getBoundingClientRect().top + window.pageYOffset - 100;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+  /* 선택한 상담 유형·부동산 유형에 맞는 질문만 보여 준다. */
+  function render() {
+    var type = pickRadio(typeEls);
+    var prop = pickRadio(propEls);
+    var key = '';
+    if (type === '방문 예약') { key = 'visit'; }
+    else if (prop === '아파트') { key = 'apt'; }
+    else if (prop) { key = (type === '매도' || type === '임대') ? 'com-lease' : 'com-buy'; }
+    for (var i = 0; i < qGroups.length; i++) {
+      qGroups[i].hidden = qGroups[i].getAttribute('data-q') !== key;
     }
+    if (emptyNote) { emptyNote.hidden = !!key; }
+    return key;
   }
 
-  function setTab(id, focus) {
-    current = id;
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-sng-tab') === id;
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-      tabs[i].tabIndex = on ? 0 : -1;
-      if (on && focus) { tabs[i].focus(); }
-    }
-    for (var j = 0; j < forms.length; j++) {
-      var f = forms[j];
-      var active = f.getAttribute('data-sng-panel') === id;
-      f.hidden = !active;
-    }
-    if (tabsBox) { tabsBox.hidden = false; }
-    if (doneBox) { doneBox.hidden = true; }
-    if (failBox) { failBox.hidden = true; }
-    if (history.replaceState) {
-      try { history.replaceState(null, '', location.pathname + '?tab=' + id + '#sng-form'); } catch (e) {}
-    }
+  function scrollToForm() {
+    window.setTimeout(function () {
+      var target = document.getElementById('sng-form') || form;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({ top: top < 0 ? 0 : top, behavior: 'auto' });
+    }, 90);
   }
 
-  for (var t = 0; t < tabs.length; t++) {
-    tabs[t].addEventListener('click', function () {
-      setTab(this.getAttribute('data-sng-tab'));
-    });
-    tabs[t].addEventListener('keydown', function (e) {
-      var idx = tabs.indexOf(this);
-      var next = null;
-      if (e.key === 'ArrowRight') { next = tabs[(idx + 1) % tabs.length]; }
-      if (e.key === 'ArrowLeft') { next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
-      if (e.key === 'Home') { next = tabs[0]; }
-      if (e.key === 'End') { next = tabs[tabs.length - 1]; }
-      if (next) { e.preventDefault(); setTab(next.getAttribute('data-sng-tab'), true); }
-    });
-  }
+  /* 다른 페이지에서 넘어오는 링크·해시·쿼리를 그대로 받아 유형을 미리 골라 둔다.
+     ?tab=sng-lease · ?tab=visit · #buy · #sell · #sng-in · #sng-out · #apt · #doc · #check */
+  var LINK_MAP = {
+    'sng-lease': ['임대', '상가'], 'sng-sell': ['매도', '상가'],
+    'sng-rent': ['임차', '상가'], 'sng-buy': ['매수', '상가'],
+    'visit': ['방문 예약', ''], 'buy': ['매수', '아파트'],
+    'sell': ['매도', '아파트'], 'apt': ['매수', '아파트'],
+    'apt-buy': ['매수', '아파트'], 'apt-sell': ['매도', '아파트'],
+    'sng-in': ['임차', '상가'], 'sng-out': ['임대', '상가'],
+    'doc': ['매수', '아파트'], 'check': ['매수', '아파트']
+  };
+  var SCROLL_KEYS = {
+    'sng-form': 1, 'consult': 1, 'consult-kind': 1, 'apply': 1, 'reserve': 1,
+    'buy': 1, 'sell': 1, 'apt': 1, 'sng-in': 1, 'sng-out': 1, 'doc': 1, 'check': 1, 'visit': 1
+  };
 
-  /* URL 파라미터(?tab=)로 해당 탭 바로 열기 */
-  var m = /[?&]tab=([a-z-]+)/.exec(location.search || '');
-  if (m) {
-    for (var u = 0; u < tabs.length; u++) {
-      if (tabs[u].getAttribute('data-sng-tab') === m[1]) { setTab(m[1]); break; }
+  function fromUrl() {
+    var q = new URLSearchParams(location.search || '');
+    var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
+    var tab = (q.get('tab') || '').toLowerCase();
+    var key = LINK_MAP[tab] ? tab : (LINK_MAP[hash] ? hash : '');
+    if (key) {
+      checkRadio(typeEls, LINK_MAP[key][0]);
+      if (LINK_MAP[key][1]) { checkRadio(propEls, LINK_MAP[key][1]); }
     }
+    /* ?type=sell · ?kind=visit · ?prop=apt 같은 쿼리도 받아 둔다. */
+    var typeMap = { sell: '매도', buy: '매수', lease: '임대', rent: '임차', visit: '방문 예약' };
+    var propMap = { apt: '아파트', apartment: '아파트', sng: '상가', sangga: '상가', building: '건물', land: '토지·건축부지' };
+    var t = (q.get('type') || q.get('kind') || '').toLowerCase();
+    var p = (q.get('prop') || q.get('property') || '').toLowerCase();
+    var typed = false;
+    if (typeMap[t]) { typed = checkRadio(typeEls, typeMap[t]) || typed; }
+    if (propMap[p]) { typed = checkRadio(propEls, propMap[p]) || typed; }
+
+    render();
+    if (key || typed || (hash && SCROLL_KEYS[hash])) { scrollToForm(); }
   }
 
-  /* 개인정보 동의 내용 보기 */
-  var consentBtns = [].slice.call(root.querySelectorAll('[data-sng-consent]'));
-  for (var c = 0; c < consentBtns.length; c++) {
-    consentBtns[c].addEventListener('click', function () {
-      var modal = document.querySelector('[data-consent-modal]');
-      if (!modal) { return; }
+  for (var i = 0; i < typeEls.length; i++) { typeEls[i].addEventListener('change', render); }
+  for (var j = 0; j < propEls.length; j++) { propEls[j].addEventListener('change', render); }
+  fromUrl();
+  window.addEventListener('hashchange', fromUrl);
+
+  /* 개인정보 수집·이용 안내 */
+  var consentBtn = form.querySelector('[data-consent-open]');
+  var modal = document.querySelector('[data-consent-modal]');
+  if (consentBtn && modal) {
+    consentBtn.addEventListener('click', function () {
       if (modal.showModal) { modal.showModal(); } else { modal.setAttribute('open', 'open'); }
     });
+    var closeBtns = modal.querySelectorAll('[data-consent-close]');
+    for (var c = 0; c < closeBtns.length; c++) {
+      closeBtns[c].addEventListener('click', function () {
+        if (modal.close) { modal.close(); } else { modal.removeAttribute('open'); }
+      });
+    }
   }
 
+  /* 작성한 내용을 표로 모은다 — 화면에 보이는 질문만 담는다. */
+  function collect() {
+    var out = [];
+    var seen = {};
+    var els = form.querySelectorAll('[name]');
+    for (var k = 0; k < els.length; k++) {
+      var el = els[k];
+      var name = el.getAttribute('name');
+      var kind = (el.type || '').toLowerCase();
+      if (!name || name === 'agree' || name.charAt(0) === '_') { continue; }
+      var box = el.closest ? el.closest('[data-q]') : null;
+      if (box && box.hidden) { continue; }
+      var val = '';
+      if (kind === 'radio') {
+        if (seen[name]) { continue; }
+        seen[name] = true;
+        var picked = checkedRadio(name);
+        val = picked ? picked.value : '';
+      } else if (kind === 'checkbox') {
+        val = el.checked ? '예' : '';
+      } else {
+        val = (el.value || '').replace(/^\s+|\s+$/g, '');
+      }
+      if (val) { out.push([name, val]); }
+    }
+    return out;
+  }
+
+  function draftText(label, rows) {
+    var lines = ['[한화명성부동산 · ' + label + ']'];
+    for (var k = 0; k < rows.length; k++) { lines.push('- ' + rows[k][0] + ' : ' + rows[k][1]); }
+    return lines.join('\n');
+  }
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)['catch'](function () { fallbackCopy(text); });
-      return true;
+      return;
     }
     fallbackCopy(text);
-    return false;
   }
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
@@ -1207,176 +1038,144 @@
     document.body.removeChild(ta);
   }
 
-  function collect(form) {
-    var out = [];
-    var seen = {};
-    var els = form.querySelectorAll('[name]');
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      var name = el.getAttribute('name');
-      var type = (el.type || '').toLowerCase();
-      if (!name || name === 'agree' || name.charAt(0) === '_') { continue; }
-      var val = '';
-      if (type === 'radio') {
-        if (seen[name]) { continue; }
-        seen[name] = true;
-        var picked = form.querySelector('input[name="' + name + '"]:checked');
-        val = picked ? picked.value : '';
-      } else if (type === 'checkbox') {
-        val = el.checked ? '예' : '';
-      } else {
-        val = (el.value || '').replace(/^\s+|\s+$/g, '');
-      }
-      if (val) { out.push([name, val]); }
+  function showResult(box) {
+    form.hidden = true;
+    if (doneBox) { doneBox.hidden = box !== doneBox; }
+    if (failBox) { failBox.hidden = box !== failBox; }
+    var target = box || form;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: top < 0 ? 0 : top, behavior: 'smooth' });
+  }
+
+  function warn(text, field) {
+    if (toast) {
+      toast.className = 'inquiry-toast is-visible is-error';
+      toast.textContent = text;
     }
-    return out;
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
   }
 
-  function draftText(purpose, rows) {
-    var lines = ['[한화명성부동산 · ' + purpose + ']'];
-    for (var i = 0; i < rows.length; i++) { lines.push('- ' + rows[i][0] + ' : ' + rows[i][1]); }
-    return lines.join('\n');
-  }
+  form.addEventListener('input', function (e) {
+    if (e.target && e.target.getAttribute) { e.target.removeAttribute('aria-invalid'); }
+    if (toast && toast.className.indexOf('is-visible') >= 0) {
+      toast.className = 'inquiry-toast';
+      toast.textContent = '';
+    }
+  });
 
-  function stamp() {
-    var d = new Date();
-    function p(n) { return (n < 10 ? '0' : '') + n; }
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) { return; }
 
-  for (var fi = 0; fi < forms.length; fi++) {
-    (function (form) {
-      var btn = form.querySelector('.inquiry-submit');
-      var toast = form.querySelector('[data-sng-toast]');
-      var busy = false;
+    var type = pickRadio(typeEls);
+    var prop = pickRadio(propEls);
+    var label = type === '방문 예약' ? '방문 예약' : ((prop ? prop + ' ' : '') + (type || '상담 문의'));
+    var subject = '[한화명성부동산] ' + label + ' - ';
 
-      function warn(text, field) {
-        if (toast) {
-          toast.className = 'inquiry-toast is-visible is-error';
-          toast.textContent = text;
+    var nameEl = form.querySelector('[name="성함"]');
+    var telEl = form.querySelector('[name="연락처"]');
+    var agreeEl = form.querySelector('[name="agree"]');
+    var name = nameEl ? (nameEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    var tel = telEl ? (telEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    var digits = tel.replace(/[^0-9]/g, '');
+
+    if (!name) { warn('성함을 입력해 주세요.', nameEl); return; }
+    if (digits.length < 9) { warn('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', telEl); return; }
+    if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
+
+    var rows = collect();
+    rows.push(['개인정보 수집·이용 동의', '동의함']);
+    rows.push(['접수 일시', stamp()]);
+
+    var payload = {
+      '_subject': subject + name,
+      '_template': 'table',
+      '_captcha': 'false',
+      '접수 구분': label
+    };
+    for (var r = 0; r < rows.length; r++) { payload[rows[r][0]] = rows[r][1]; }
+
+    lastText = draftText(label, rows);
+    if (mailLink) {
+      mailLink.setAttribute('href', 'mailto:myeongseong23@naver.com?subject='
+        + encodeURIComponent(subject + name)
+        + '&body=' + encodeURIComponent(lastText));
+    }
+
+    busy = true;
+    var original = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '전송 중...'; }
+    if (toast) { toast.className = 'inquiry-toast'; toast.textContent = ''; }
+
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (!settled) { settled = true; onFail(); }
+    }, 15000);
+
+    function restore() {
+      busy = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = original; }
+    }
+    function onOk() {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
+      restore();
+      if (doneTitle) { doneTitle.textContent = label + ' 신청이 접수되었습니다'; }
+      if (doneList) {
+        var html = '';
+        for (var k = 0; k < rows.length; k++) {
+          html += '<dt>' + esc(rows[k][0]) + '</dt><dd>' + esc(rows[k][1]) + '</dd>';
         }
-        if (field) {
-          field.setAttribute('aria-invalid', 'true');
-          field.focus();
-        }
+        doneList.innerHTML = html;
       }
+      showResult(doneBox);
+    }
+    function onFail() {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
+      restore();
+      if (draftBox) { draftBox.textContent = lastText; }
+      showResult(failBox);
+    }
 
-      form.addEventListener('input', function (e) {
-        if (e.target && e.target.getAttribute) { e.target.removeAttribute('aria-invalid'); }
-        if (toast && toast.className.indexOf('is-visible') >= 0) {
-          toast.className = 'inquiry-toast';
-          toast.textContent = '';
-        }
-      });
+    try {
+      /* FormSubmit AJAX는 application/x-www-form-urlencoded 로 받아야 CORS 사전요청(preflight) 없이 전송됩니다. */
+      var body = new URLSearchParams();
+      for (var key in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, key)) { body.append(key, payload[key]); }
+      }
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; })
+          .catch(function () { return { ok: res.ok, data: {} }; });
+      }).then(function (r) {
+        var ok = r.ok && r.data && String(r.data.success).toLowerCase() === 'true';
+        if (ok) { onOk(); } else { onFail(); }
+      })['catch'](function () { onFail(); });
+    } catch (err) {
+      onFail();
+    }
+  });
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (busy) { return; }
-
-        var purpose = form.getAttribute('data-sng-purpose');
-        var nameEl = form.querySelector('[name="성함"]');
-        var telEl = form.querySelector('[name="연락처"]');
-        var agreeEl = form.querySelector('[name="agree"]');
-        var name = nameEl ? (nameEl.value || '').replace(/^\s+|\s+$/g, '') : '';
-        var tel = telEl ? (telEl.value || '').replace(/^\s+|\s+$/g, '') : '';
-        var digits = tel.replace(/[^0-9]/g, '');
-
-        if (!name) { warn('성함을 입력해 주세요.', nameEl); return; }
-        if (digits.length < 9) { warn('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', telEl); return; }
-        if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
-
-        var rows = collect(form);
-        rows.push(['개인정보 수집·이용 동의', '동의함']);
-        rows.push(['접수 일시', stamp()]);
-
-        var payload = {
-          '_subject': '[한화명성부동산] ' + purpose + ' - ' + name,
-          '_template': 'table',
-          '_captcha': 'false'
-        };
-        payload['접수 구분'] = purpose;
-        for (var i = 0; i < rows.length; i++) { payload[rows[i][0]] = rows[i][1]; }
-
-        lastText = draftText(purpose, rows);
-        if (mailLink) {
-          mailLink.setAttribute('href', 'mailto:myeongseong23@naver.com?subject='
-            + encodeURIComponent('[한화명성부동산] ' + purpose + ' - ' + name)
-            + '&body=' + encodeURIComponent(lastText));
-        }
-        busy = true;
-        var original = btn ? btn.innerHTML : '';
-        if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
-        if (toast) { toast.className = 'inquiry-toast'; toast.textContent = ''; }
-
-        var settled = false;
-        var timer = setTimeout(function () {
-          if (!settled) { settled = true; onFail(); }
-        }, 15000);
-
-        function restore() {
-          busy = false;
-          if (btn) { btn.disabled = false; btn.innerHTML = original; }
-        }
-
-        function onOk() {
-          if (settled) { return; }
-          settled = true;
-          clearTimeout(timer);
-          restore();
-          if (doneTitle) { doneTitle.textContent = purpose + ' 접수 완료'; }
-          if (doneList) {
-            var html = '';
-            for (var k = 0; k < rows.length; k++) {
-              html += '<dt>' + esc(rows[k][0]) + '</dt><dd>' + esc(rows[k][1]) + '</dd>';
-            }
-            doneList.innerHTML = html;
-          }
-          showResult(doneBox);
-        }
-
-        function onFail() {
-          if (settled) { return; }
-          settled = true;
-          clearTimeout(timer);
-          restore();
-          if (draftBox) { draftBox.textContent = lastText; }
-          showResult(failBox);
-        }
-
-        function esc(s) {
-          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
-
-        try {
-          /* FormSubmit AJAX는 application/x-www-form-urlencoded 로 받아야 CORS 사전요청(preflight) 없이 전송됩니다. */
-          var body = new URLSearchParams();
-          for (var key in payload) {
-            if (Object.prototype.hasOwnProperty.call(payload, key)) { body.append(key, payload[key]); }
-          }
-          fetch(ENDPOINT, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: body
-          }).then(function (res) {
-            return res.json().then(function (data) { return { ok: res.ok, data: data }; })
-              .catch(function () { return { ok: res.ok, data: {} }; });
-          }).then(function (r) {
-            var ok = r.ok && r.data && String(r.data.success).toLowerCase() === 'true';
-            if (ok) { onOk(); } else { onFail(); }
-          })['catch'](function () { onFail(); });
-        } catch (err) {
-          onFail();
-        }
-      });
-    })(forms[fi]);
-  }
-
-  var againBtns = [].slice.call(root.querySelectorAll('[data-sng-again]'));
+  var againBtns = [].slice.call(document.querySelectorAll('[data-cons-again]'));
   for (var a = 0; a < againBtns.length; a++) {
-    againBtns[a].addEventListener('click', function () { setTab(current, false); });
+    againBtns[a].addEventListener('click', function () {
+      if (doneBox) { doneBox.hidden = true; }
+      if (failBox) { failBox.hidden = true; }
+      form.hidden = false;
+      scrollToForm();
+    });
   }
 
-  var copyBtns = [].slice.call(root.querySelectorAll('[data-sng-copy]'));
+  var copyBtns = [].slice.call(document.querySelectorAll('[data-cons-copy]'));
   for (var cp = 0; cp < copyBtns.length; cp++) {
     copyBtns[cp].addEventListener('click', function () {
       if (!lastText) { return; }
@@ -1389,5 +1188,7 @@
   }
 })();
 </script>
+
+
 </body>
 </html>
