@@ -51,16 +51,34 @@
     color: #c3a273;
   }
   .sng-hero__lead { max-width: 33em; margin: 0; color: #bcb5a6; font-size: 0.97rem; line-height: 1.9; }
-  .sng-hero__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 32px); }
-  .sng-hero__acts .btn { min-height: 50px; padding: 13px 28px; font-size: 0.93rem; letter-spacing: 0.02em; }
+  /* 히어로 CTA 2개 — 손가락으로 누르기 좋게 (2026-12-03) */
+  .sng-hero__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3vw, 34px); }
+  .sng-hero__acts .btn {
+    min-height: 58px; padding: 16px 30px; font-size: 0.99rem; font-weight: 600;
+    letter-spacing: 0.015em; border-radius: 12px; -webkit-tap-highlight-color: transparent;
+  }
   .sng-hero__acts .btn--gold {
     background: linear-gradient(180deg, #c8a970 0%, #a5804f 100%);
-    box-shadow: 0 16px 28px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 30px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .sng-hero__acts .btn--gold:hover { filter: brightness(1.06); }
-  @media (max-width: 420px) {
-    .sng-hero__acts { display: grid; grid-template-columns: 1fr; }
-    .sng-hero__acts .btn { width: 100%; }
+  .sng-hero__acts .btn--outline {
+    border-color: rgba(232, 220, 198, 0.48); border-width: 1.5px;
+    background: rgba(255, 255, 255, 0.035); color: #f5efe3;
+  }
+  .sng-hero__acts .btn--outline:hover,
+  .sng-hero__acts .btn--outline:focus-visible {
+    border-color: #c3a273; background-color: rgba(195, 162, 115, 0.14); color: #efd6a6;
+  }
+  .sng-hero__acts .btn-ext { display: inline-flex; align-items: center; margin-left: -1px; opacity: 0.8; }
+  .sng-hero__acts .btn-ext__svg { display: block; width: 14px; height: 14px; }
+  .sng-hero__acts .btn .btn-arrow__svg { width: 21px; height: 21px; }
+  .sng-hero__acts .btn:focus-visible { outline: 2px solid #e6c98f; outline-offset: 3px; }
+  .sng-hero__acts .btn--motion:active { transform: translateY(1px) scale(0.994); }
+  @media (max-width: 560px) {
+    .sng-hero__acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sng-hero__acts .btn { width: 100%; min-height: 64px; padding: 18px 20px; font-size: 1.03rem; }
+    .sng-hero__acts .btn .btn-arrow__svg { width: 22px; height: 22px; }
   }
 
   .sng-toc { padding: 14px 0; }
@@ -191,11 +209,8 @@
   .acc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; margin: 0 0 14px; padding: 0; list-style: none; }
   .acc-list li { position: relative; padding-left: 14px; font-size: 0.92rem; line-height: 1.7; color: var(--body); }
   .acc-list li::before { content: ""; position: absolute; left: 0; top: calc(0.85em); width: 7px; height: 1px; background: var(--gold-2); }
-  .acc-cases { display: grid; gap: 12px; margin: 0 0 14px; }
-  .acc-case { border: 1px solid var(--line); background: #fffdf8; padding: 16px 18px; }
-  .acc-case h4 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; color: var(--navy); }
-  .acc-case p { margin: 0; font-size: 0.89rem; line-height: 1.75; color: var(--body); }
-  .acc-case ul { margin: 8px 0 0; padding-left: 16px; font-size: 0.86rem; line-height: 1.7; color: var(--muted); }
+  .acc-links { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+  .acc-links .lst__inq { margin-top: 12px; }
   @media (max-width: 560px) {
     .acc-list { grid-template-columns: 1fr; }
     .acc summary { padding-right: 38px; }
@@ -404,8 +419,8 @@
         <h1>사업의 시작과 성장을 함께<span>동탄 전역 대형 상가·건물·부지 전문 중개.</span></h1>
         <p class="sng-hero__lead">사업 목적과 예산에 맞는 좋은 자리를 찾아드리고, 좋은 조건으로 계약하실 수 있도록 정성을 다합니다.</p>
         <div class="sng-hero__acts">
-          <a class="btn btn--gold" href="https://blog.naver.com/myeongseong23" target="_blank" rel="noopener">상가 전문 블로그</a>
-          <a class="btn btn--outline" href="#cases">주요 중개 사례</a>
+          <a class="btn btn--gold btn--motion" href="https://blog.naver.com/myeongseong23" target="_blank" rel="noopener" aria-label="상가 전문 블로그 바로가기 (새 창)" title="상가 전문 블로그로 이동 (새 창)">상가 전문 블로그 바로가기<span class="btn-ext" aria-hidden="true"><svg class="btn-ext__svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></svg></span><span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+          <a class="btn btn--outline btn--motion" href="index.html#cases">주요 중개 사례<span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
         </div>
       </div>
     </div>
@@ -745,29 +760,13 @@
           </details>
 
           <details id="cases">
-            <summary><strong>중개 사례</strong><em>대형상가 1층 병의원, 업무지구 2층 큰 면적</em></summary>
+            <summary><strong>중개 사례</strong><em>홈페이지 중개 사례 · 동탄상가블로그 성공사례</em></summary>
             <div class="acc__body">
-              <div class="acc-cases">
-                <article class="acc-case">
-                  <h4>병의원이 들어선 대형상가 1층</h4>
-                  <p>동탄 대형상가 1층, 재활병원이 들어선 건물입니다. 병의원 배후 수요는 층과 동선을 잘 탑니다. 같은 1층이라도 병원 출입구 쪽인지 아닌지로 조건이 갈립니다.</p>
-                  <ul>
-                    <li>병원 출입구와의 거리, 보행 동선</li>
-                    <li>전력 용량과 급배수 위치</li>
-                    <li>하차 공간과 주차 접근</li>
-                  </ul>
-                </article>
-                <article class="acc-case">
-                  <h4>업무지구 대형상가 2층 큰 면적</h4>
-                  <p>동탄테크노밸리 G타워 2층의 100~200평 자리입니다. 면적이 크면 임대료 총액이 커져 임차인 후보가 좁아지고, 대신 층 전체를 쓰는 업종이 들어옵니다.</p>
-                  <ul>
-                    <li>층 전체 사용 가능 여부와 분할 임대 조건</li>
-                    <li>엘리베이터·주차 대수, 점심시간 동선</li>
-                    <li>업종 인허가와 소방·피난 기준</li>
-                  </ul>
-                </article>
+              <p>상가·건축부지 중개 사례는 홈페이지 중개 사례와 동탄상가블로그에 정리해 두었습니다.</p>
+              <div class="acc-links">
+                <a class="lst__inq" href="index.html#cases">홈페이지 중개 사례 보기 <span aria-hidden="true">→</span></a>
+                <a class="lst__inq" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener">상가·건축부지 성공사례 더 보기 <span aria-hidden="true">→</span></a>
               </div>
-              <p><a class="lst__inq" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener">상가·건축부지 성공사례 더 보기 <span aria-hidden="true">→</span></a></p>
             </div>
           </details>
         </div>
