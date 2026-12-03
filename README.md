@@ -19,6 +19,7 @@
    - 1440: 라벨 `비용과 서류 확인`(11.2px·골드 rgb(165,128,79)), 제목 `안심 계약을 위한 필수 확인사항` **한 줄**(23.36px·굵기 600·rgb(15,28,46)), 머리 블록 폭 1124px·중심 720px
    - 360: 제목 **한 줄**(18.88px·320px 폭 안에 들어감), 머리 블록 중심 180px
    - 1440·360 모두 **가로 넘침 0**(문서 폭=화면 폭), 콘솔 오류 0, 탭 2종 문구 그대로, `.ck-card` 9개 그대로
+   - 교체 전/후 **페이지 높이 완전 동일**(1440 3,476px · 768 4,032px · 360 4,941px), 제목 줄 수 1줄 그대로 — 레이아웃 영향 없음
    - `noindex, nofollow`·`robots.txt Disallow: /` 유지(미리보기 보호)
 3. **스크린샷** — `deploy/preview-shots/332-live-check-headline-1440.png` · `332-live-check-headline-360.png`(라이브), 로컬 `work/homepage-v3-final-backup-checkheadline-20261203/local-check-headline-{1440,360}.png` · `local-check-section-{1440,360}.png`
 4. **배포본 갱신** — `downloads/homepage-v3-final-20261202-v6.zip` (직전 파일 `v6.bak35.zip`)
