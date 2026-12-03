@@ -392,6 +392,88 @@
   @media (max-width: 380px) {
     .cons-chips--7 .cons-chip span { font-size: 0.88rem; }
   }
+
+  /* ===== 2026-12-03 아파트 갈아타기·시세 8단계 (조건부 분기 · 세부 질문 접기) ===== */
+  .cons-gala { display: block; }
+  .cons-gala[hidden] { display: none; }
+  .cons-gala .cons-biz-head { margin-bottom: 18px; padding-bottom: 16px; }
+  .cons-gala-note { margin: 18px 0 0; font-size: 0.82rem; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+
+  .cons-step { margin-top: 24px; }
+  .cons-gala .cons-biz-head + .cons-step { margin-top: 2px; }
+  .cons-step__legend {
+    display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px;
+    font-size: 0.97rem; font-weight: 600; color: var(--navy);
+    line-height: 1.55; letter-spacing: -0.012em; word-break: keep-all;
+  }
+  .cons-step__no { flex: 0 0 auto; font-family: var(--font-serif); font-size: 0.9rem; font-weight: 600; color: #b3915c; }
+  .cons-step__opt { margin-left: auto; font-size: 0.74rem; font-weight: 400; color: #9b9384; letter-spacing: 0.04em; }
+  .cons-step__body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .cons-step__body .field--full { grid-column: 1 / -1; }
+  .cons-step__body--3 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+
+  .cons-branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; grid-column: 1 / -1; margin-top: 2px; }
+  .cons-branch[hidden] { display: none; }
+  .cons-branch .field--full { grid-column: 1 / -1; }
+  .cons-branch__note { grid-column: 1 / -1; margin: 0; font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+
+  .cons-chips--gala4, .cons-chips--gala5 { gap: 8px; }
+  .cons-chips--gala4 .cons-chip span,
+  .cons-chips--gala5 .cons-chip span { min-height: 44px; padding: 10px 18px; font-size: 0.9rem; text-align: center; line-height: 1.35; word-break: keep-all; }
+  .cons-chips--one .cons-chip span { min-height: 44px; padding: 10px 18px; font-size: 0.9rem; }
+
+  .cons-gala-skip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+    margin-top: 22px; padding: 14px 16px; border-radius: 8px; background: #fbf8f1;
+  }
+  .cons-gala-skip[hidden] { display: none; }
+  .cons-gala-skip p { margin: 0; flex: 1 1 220px; font-size: 0.86rem; line-height: 1.7; color: #5b6472; word-break: keep-all; }
+  .cons-gala-skip .link-btn { flex: 0 0 auto; font-size: 0.84rem; font-weight: 600; color: #8a6435; }
+
+  .cons-fold { margin-top: 26px; border: 1px solid #e5ded1; border-radius: 10px; background: #fffdf8; }
+  .cons-fold[hidden] { display: none; }
+  .cons-fold > summary {
+    display: flex; align-items: center; gap: 10px; padding: 15px 16px; cursor: pointer;
+    font-size: 0.92rem; font-weight: 600; color: var(--navy); letter-spacing: -0.01em;
+    list-style: none; word-break: keep-all;
+  }
+  .cons-fold > summary::-webkit-details-marker { display: none; }
+  .cons-fold > summary::marker { content: ""; }
+  .cons-fold > summary:hover { color: #8a6435; }
+  .cons-fold > summary:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -2px; border-radius: 10px; }
+  .cons-fold__opt { font-size: 0.76rem; font-weight: 400; color: #9b9384; letter-spacing: 0.04em; }
+  .cons-fold__icon { position: relative; flex: 0 0 auto; width: 18px; height: 18px; margin-left: auto; border: 1px solid #ddc9a4; border-radius: 50%; }
+  .cons-fold__icon::before, .cons-fold__icon::after { content: ""; position: absolute; left: 50%; top: 50%; background: #b3915c; border-radius: 1px; }
+  .cons-fold__icon::before { width: 8px; height: 1.5px; transform: translate(-50%, -50%); }
+  .cons-fold__icon::after { width: 1.5px; height: 8px; transform: translate(-50%, -50%); transition: opacity 0.18s ease; }
+  .cons-fold[open] .cons-fold__icon::after { opacity: 0; }
+  .cons-fold__body { padding: 0 16px 20px; }
+  .cons-fold__body .cons-step { margin-top: 20px; }
+  .cons-fold__body .cons-step:first-child { margin-top: 0; }
+
+  .cons-step-label { display: flex; align-items: baseline; gap: 8px; grid-column: 1 / -1; margin: 0 0 2px; font-size: 0.97rem; font-weight: 600; color: var(--navy); }
+  .cons-step-label[hidden] { display: none; }
+
+  @media (max-width: 640px) {
+    .cons-step__body, .cons-branch { grid-template-columns: 1fr; }
+    .cons-step__body--3 { grid-template-columns: 1fr 1fr; }
+    .cons-step__body--3 .field:first-child { grid-column: 1 / -1; }
+    .cons-step { margin-top: 22px; }
+    .cons-step__legend { font-size: 0.94rem; }
+    .cons-fold__body { padding: 0 14px 18px; }
+    .cons-gala-skip { padding: 13px 14px; }
+  }
+  @media (max-width: 560px) {
+    .cons-chips--gala4, .cons-chips--gala5 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cons-chips--gala4 .cons-chip, .cons-chips--gala5 .cons-chip { display: block; }
+    .cons-chips--gala4 .cons-chip span,
+    .cons-chips--gala5 .cons-chip span { width: 100%; min-width: 0; padding: 11px 6px; font-size: 0.85rem; }
+    .cons-chips--gala5 .cons-chip:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 380px) {
+    .cons-chips--gala4 .cons-chip span,
+    .cons-chips--gala5 .cons-chip span { font-size: 0.81rem; }
+  }
 </style>
 
 
@@ -501,51 +583,159 @@
         <p class="cons-guide">※ 선택한 유형에 따라 필요한 질문이 표시됩니다.</p>
 
         <div class="cons-fields">
-          <!-- 아파트 · 갈아타기 (2026-12-03 전용 질문 8개 · 모두 선택 입력) -->
-          <div class="cons-q cons-q--biz" data-q="apt-gala" hidden>
+          <!-- 아파트 · 갈아타기·시세 (2026-12-03 8단계 · 조건부 자동 분기 · 세부 질문 접기) -->
+          <div class="cons-q cons-q--biz cons-gala" data-q="apt-gala" hidden>
             <div class="cons-biz-head">
-              <h3 class="cons-biz-title">지금 집을 팔고, 더 좋은 집으로.</h3>
-              <p class="cons-biz-sub">갈아타기는 매도 시기와 매수 자금을 함께 봐야 합니다. 아직 정하지 못한 항목은 비워 두셔도 괜찮습니다.</p>
+              <h3 class="cons-biz-title">갈아타기·우리 집 시세 상담</h3>
+              <p class="cons-biz-sub">아직 구체적인 조건을 정하지 않으셨어도 괜찮습니다.<br>우리 집 시세부터 새로운 보금자리까지 함께 고민하겠습니다.</p>
             </div>
-            <div class="field">
-              <label for="q-gala-now">현재 거주 단지 및 평형</label>
-              <input id="q-gala-now" name="현재 거주 단지 및 평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
+
+            <div class="cons-step">
+              <p class="cons-step__legend" id="gala-q1"><span class="cons-step__no">1</span>현재 보유하신 아파트</p>
+              <div class="cons-step__body cons-step__body--3">
+                <div class="field">
+                  <label for="q-gala-apt">단지명</label>
+                  <input id="q-gala-apt" name="현재 단지명" type="text" autocomplete="off" placeholder="예: 한화꿈에그린">
+                </div>
+                <div class="field">
+                  <label for="q-gala-size">평형</label>
+                  <input id="q-gala-size" name="현재 평형" type="text" autocomplete="off" placeholder="예: 33평">
+                </div>
+                <div class="field">
+                  <label for="q-gala-dong">동·층</label>
+                  <input id="q-gala-dong" name="현재 동·층" type="text" autocomplete="off" placeholder="예: 1426동 12층">
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="q-gala-sold">현재 주택 매도 여부</label>
-              <select id="q-gala-sold" name="현재 주택 매도 여부">
-                <option value="">선택해 주세요</option>
-                <option value="매도 전">매도 전</option>
-                <option value="매도 진행 중">매도 진행 중</option>
-                <option value="매도 계약 완료(잔금 전)">매도 계약 완료(잔금 전)</option>
-                <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
-              </select>
+
+            <div class="cons-step">
+              <p class="cons-step__legend" id="gala-q2"><span class="cons-step__no">2</span>현재 집을 매도하셨나요?</p>
+              <div class="cons-step__body">
+                <div class="field field--full">
+                  <div class="cons-chips cons-chips--gala4" role="radiogroup" aria-labelledby="gala-q2">
+                    <label class="cons-chip"><input type="radio" name="현재 주택 매도 여부" value="매도 계약 완료"><span>매도 계약 완료</span></label>
+                    <label class="cons-chip"><input type="radio" name="현재 주택 매도 여부" value="매도 진행 중"><span>매도 진행 중</span></label>
+                    <label class="cons-chip"><input type="radio" name="현재 주택 매도 여부" value="아직 매도하지 않음"><span>아직 매도하지 않음</span></label>
+                    <label class="cons-chip"><input type="radio" name="현재 주택 매도 여부" value="매도 여부 고민 중"><span>매도 여부 고민 중</span></label>
+                  </div>
+                </div>
+                <div class="cons-branch" data-gala-branch="done" hidden>
+                  <div class="field">
+                    <label for="q-gala-balance">기존 주택 잔금일</label>
+                    <input id="q-gala-balance" name="기존 주택 잔금일" type="date">
+                  </div>
+                  <div class="field">
+                    <label for="q-gala-movein">새로운 집의 희망 입주일</label>
+                    <input id="q-gala-movein" name="새로운 집의 희망 입주일" type="text" autocomplete="off" placeholder="예: 2027년 3월, 미정">
+                  </div>
+                  <p class="cons-branch__note">잔금일과 새 집 입주일을 맞춰 매수 일정을 잡습니다.</p>
+                </div>
+                <div class="cons-branch" data-gala-branch="open" hidden>
+                  <div class="field">
+                    <label for="q-gala-sellprice">희망 매도가격</label>
+                    <input id="q-gala-sellprice" name="희망 매도가격" type="text" autocomplete="off" placeholder="예: 12억, 시세 확인 후 결정">
+                  </div>
+                  <div class="field">
+                    <label for="q-gala-sellwhen">매도 희망 시기</label>
+                    <input id="q-gala-sellwhen" name="매도 희망 시기" type="text" autocomplete="off" placeholder="예: 2027년 상반기, 미정">
+                  </div>
+                  <div class="field field--full">
+                    <label for="q-gala-broker">매도 중개 의뢰 여부</label>
+                    <select id="q-gala-broker" name="매도 중개 의뢰 여부">
+                      <option value="">선택해 주세요</option>
+                      <option value="이미 의뢰함">이미 의뢰함</option>
+                      <option value="의뢰 예정">의뢰 예정</option>
+                      <option value="아직 의뢰하지 않음">아직 의뢰하지 않음</option>
+                      <option value="상담 후 결정">상담 후 결정</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="field field--full">
-              <label for="q-gala-to">희망 이동 지역·단지·평형</label>
-              <input id="q-gala-to" name="희망 이동 지역·단지·평형" type="text" autocomplete="off" placeholder="예: 동탄역 인근 34평, 단지 미정">
+
+            <div class="cons-gala-skip" data-gala-skip hidden>
+              <p>우리 집 시세 확인만 원하시면 매수 관련 질문은 건너뜁니다.</p>
+              <button class="link-btn" type="button" data-gala-expand>매수 관련 질문도 답하기</button>
             </div>
-            <div class="field">
-              <label for="q-gala-sell">예상 매도가격</label>
-              <input id="q-gala-sell" name="예상 매도가격" type="text" autocomplete="off" placeholder="예: 12억, 미정">
+
+            <details class="cons-fold" data-gala-buy>
+              <summary>
+                <span>이동 희망·예산·희망 조건 함께 입력하기</span>
+                <span class="cons-fold__opt">선택</span>
+                <span class="cons-fold__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="cons-fold__body">
+                <div class="cons-step">
+                  <p class="cons-step__legend" id="gala-q3"><span class="cons-step__no">3</span>어느 아파트로 이동하고 싶으신가요?</p>
+                  <div class="cons-step__body">
+                    <div class="field"><label for="q-gala-region">희망 지역</label><input id="q-gala-region" name="희망 지역" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 청계동" data-gala-dest></div>
+                    <div class="field"><label for="q-gala-complex">희망 단지</label><input id="q-gala-complex" name="희망 단지" type="text" autocomplete="off" placeholder="예: 한화꿈에그린" data-gala-dest></div>
+                    <div class="field"><label for="q-gala-wantsize">희망 평형</label><input id="q-gala-wantsize" name="희망 평형" type="text" autocomplete="off" placeholder="예: 39평" data-gala-dest></div>
+                    <div class="field">
+                      <div class="cons-chips cons-chips--one">
+                        <label class="cons-chip"><input type="checkbox" name="희망 단지 조건" value="아직 미정" data-gala-undecided><span>아직 미정</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cons-step">
+                  <p class="cons-step__legend" id="gala-q4"><span class="cons-step__no">4</span>매수 예산은 어느 정도인가요?</p>
+                  <div class="cons-step__body">
+                    <div class="field"><label for="q-gala-budget">희망 매수가격</label><input id="q-gala-budget" name="희망 매수가격" type="text" autocomplete="off" placeholder="예: 15억 이내, 미정"></div>
+                    <div class="field"><label for="q-gala-cash">추가 투입 가능 자금</label><input id="q-gala-cash" name="추가 투입 가능 자금" type="text" autocomplete="off" placeholder="예: 현금 3억, 미정"></div>
+                    <div class="field field--full">
+                      <label for="q-gala-loan">대출 이용 계획</label>
+                      <select id="q-gala-loan" name="대출 이용 계획">
+                        <option value="">선택해 주세요</option>
+                        <option value="대출 없이 진행">대출 없이 진행</option>
+                        <option value="신규 대출 필요">신규 대출 필요</option>
+                        <option value="기존 대출 정리 후 신규">기존 대출 정리 후 신규</option>
+                        <option value="상담 후 결정">상담 후 결정</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cons-step">
+                  <p class="cons-step__legend" id="gala-q5"><span class="cons-step__no">5</span>새로운 집의 희망 조건</p>
+                  <div class="cons-step__body">
+                    <div class="field field--full"><label for="q-gala-cond1">동·층·향·조망</label><input id="q-gala-cond1" name="희망 동·층·향·조망" type="text" autocomplete="off" placeholder="예: 10층 이상, 남향, 트인 조망"></div>
+                    <div class="field field--full"><label for="q-gala-cond2">학군·교통·생활환경</label><input id="q-gala-cond2" name="희망 학군·교통·생활환경" type="text" autocomplete="off" placeholder="예: 초등학교 가까운 곳, 동탄역 도보권"></div>
+                    <div class="field field--full"><label for="q-gala-cond3">기타 희망 조건</label><textarea id="q-gala-cond3" name="기타 희망 조건" rows="2" placeholder="그 밖에 원하시는 조건을 적어 주세요."></textarea></div>
+                  </div>
+                </div>
+
+                <div class="cons-step" data-gala-step="6">
+                  <p class="cons-step__legend" id="gala-q6"><span class="cons-step__no">6</span>언제쯤 이사를 계획하고 계신가요?</p>
+                  <div class="cons-step__body">
+                    <div class="field"><label for="q-gala-when">희망 입주 시기</label><input id="q-gala-when" name="희망 입주 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 미정"></div>
+                    <div class="field">
+                      <div class="cons-chips cons-chips--one">
+                        <label class="cons-chip"><input type="checkbox" name="희망 입주 시기" value="상담 후 결정" data-gala-decide-later><span>상담 후 결정</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="cons-step">
+              <p class="cons-step__legend" id="gala-q7"><span class="cons-step__no">7</span>어떤 상담이 필요하신가요?<span class="cons-step__opt">복수 선택</span></p>
+              <div class="cons-step__body">
+                <div class="field field--full">
+                  <div class="cons-chips cons-chips--gala5" role="group" aria-labelledby="gala-q7" data-multi="상담 희망 항목">
+                    <label class="cons-chip"><input type="checkbox" name="상담 희망 항목" value="우리 집 시세 확인" data-gala-want><span>우리 집 시세 확인</span></label>
+                    <label class="cons-chip"><input type="checkbox" name="상담 희망 항목" value="기존 주택 매도" data-gala-want><span>기존 주택 매도</span></label>
+                    <label class="cons-chip"><input type="checkbox" name="상담 희망 항목" value="갈아타기 및 상급지 이동" data-gala-want><span>갈아타기 및 상급지 이동</span></label>
+                    <label class="cons-chip"><input type="checkbox" name="상담 희망 항목" value="매도·매수 일정 조율" data-gala-want><span>매도·매수 일정 조율</span></label>
+                    <label class="cons-chip"><input type="checkbox" name="상담 희망 항목" value="자금 계획 상담" data-gala-want><span>자금 계획 상담</span></label>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="q-gala-buy">희망 매수 예산</label>
-              <input id="q-gala-buy" name="희망 매수 예산" type="text" autocomplete="off" placeholder="예: 15억 이내, 미정">
-            </div>
-            <div class="field field--full">
-              <label for="q-gala-fund">추가 자금 및 대출 계획</label>
-              <input id="q-gala-fund" name="추가 자금 및 대출 계획" type="text" autocomplete="off" placeholder="예: 자기자본 3억 + 대출 4억, 미정">
-            </div>
-            <div class="field">
-              <label for="q-gala-when">희망 이사 시기</label>
-              <input id="q-gala-when" name="희망 이사 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 미정">
-            </div>
-            <div class="field field--full">
-              <label for="q-gala-etc">기타 고민 및 요청사항</label>
-              <textarea id="q-gala-etc" name="기타 고민 및 요청사항" rows="3" placeholder="학군·출퇴근·대출 상환 등 함께 고민하고 싶은 점을 적어 주세요."></textarea>
-            </div>
-            <p class="cons-biz-note">모든 항목은 선택 입력입니다. 성함과 연락처만 남겨 주셔도 상담을 시작할 수 있습니다.</p>
+
+            <p class="cons-gala-note">세부 조건과 자금 정보는 모두 선택 입력입니다. 성함과 연락처만 남겨 주셔도 상담을 시작할 수 있습니다.</p>
           </div>
 
           <!-- 아파트 · 매수 -->
@@ -615,22 +805,6 @@
             <div class="field">
               <label for="q-sell-when">매도 희망 시기</label>
               <input id="q-sell-when" name="매도 희망 시기" type="text" autocomplete="off" placeholder="예: 2027년 상반기, 미정">
-            </div>
-          </div>
-
-          <!-- 아파트 · 시세 -->
-          <div class="cons-q" data-q="apt-sise" hidden>
-            <div class="field">
-              <label for="q-sise-now">단지·평형</label>
-              <input id="q-sise-now" name="시세 단지·평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
-            </div>
-            <div class="field">
-              <label for="q-sise-when">매도·매수 고려 시기</label>
-              <input id="q-sise-when" name="매도·매수 고려 시기" type="text" autocomplete="off" placeholder="예: 올해 안, 미정">
-            </div>
-            <div class="field field--full">
-              <label for="q-sise-q">궁금한 점</label>
-              <input id="q-sise-q" name="시세 궁금한 점" type="text" autocomplete="off" placeholder="예: 최근 실거래와 호가 차이, 지금 팔면 얼마인지">
             </div>
           </div>
 
@@ -804,6 +978,7 @@
         <div class="cons-sep" aria-hidden="true"></div>
 
         <div class="cons-fields">
+          <p class="cons-step-label" data-gala-step8 hidden><span class="cons-step__no">8</span>상담 연락처</p>
           <div class="field">
             <label for="q-name">성함 <em>*</em></label>
             <input id="q-name" name="성함" type="text" autocomplete="name" placeholder="성함을 입력해 주세요" required>
@@ -818,7 +993,7 @@
           </div>
         </div>
 
-        <p class="cons-hint">아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
+        <p class="cons-hint" data-gala-hint>아직 결정하지 못한 조건은 상담하면서 함께 알아보셔도 좋습니다.</p>
 
         <div class="consent-row">
           <input id="q-agree" name="agree" type="checkbox">
@@ -1125,6 +1300,22 @@
   var budgetField = form.querySelector('[data-budget-field]');
   var areaField = form.querySelector('[data-area-field]');
   var emptyNote = form.querySelector('[data-q-empty]');
+  /* 갈아타기·시세 8단계 (2026-12-03) */
+  var galaSolds = [].slice.call(form.querySelectorAll('input[name="현재 주택 매도 여부"]'));
+  var galaWants = [].slice.call(form.querySelectorAll('[data-gala-want]'));
+  var galaBranches = [].slice.call(form.querySelectorAll('[data-gala-branch]'));
+  var galaBuy = form.querySelector('[data-gala-buy]');
+  var galaStep6 = form.querySelector('[data-gala-step="6"]');
+  var galaSkip = form.querySelector('[data-gala-skip]');
+  var galaExpand = form.querySelector('[data-gala-expand]');
+  var galaUndecided = form.querySelector('[data-gala-undecided]');
+  var galaDecideLater = form.querySelector('[data-gala-decide-later]');
+  var galaDest = [].slice.call(form.querySelectorAll('[data-gala-dest]'));
+  var galaWhen = form.querySelector('#q-gala-when');
+  var galaStep8 = form.querySelector('[data-gala-step8]');
+  var galaHint = form.querySelector('[data-gala-hint]');
+  var galaType = '';
+  var galaForce = null; /* null = 기본(펼침) · false = 매수 질문 접힘 */
   var lastText = '';
   var busy = false;
 
@@ -1144,6 +1335,8 @@
       if (!list[i].checked) { continue; }
       var box = list[i].closest ? list[i].closest('[data-q]') : null;
       if (box && box.hidden) { continue; }
+      var hiddenWrap = list[i].closest ? list[i].closest('[hidden]') : null;
+      if (hiddenWrap) { continue; }
       return list[i];
     }
     return null;
@@ -1158,8 +1351,7 @@
   }
   /* 아파트는 상담 유형에 따라 전용 질문으로 바뀐다 (갈아타기 8문항 · 2026-12-03). */
   function aptKey(type) {
-    if (type === '갈아타기') { return 'apt-gala'; }
-    if (type === '시세') { return 'apt-sise'; }
+    if (type === '갈아타기' || type === '시세') { return 'apt-gala'; }
     if (type === '매도' || type === '임대') { return 'apt-sell'; }
     if (type === '임차') { return 'apt-rent'; }
     return 'apt-buy';
@@ -1201,12 +1393,17 @@
     if (budgetField) { budgetField.hidden = buyOnly; }
     if (areaField) { areaField.hidden = buyOnly; }
     if (submitBtn) {
-      var want = (key === 'com-buy') ? '맞춤 중개 의뢰하기' : '상담 신청하기';
+      var want = (key === 'com-buy') ? '맞춤 중개 의뢰하기'
+        : (key === 'apt-gala' ? '갈아타기·시세 상담 신청' : '상담 신청하기');
       if (submitBtn.getAttribute('data-label-ready') !== want) {
         submitBtn.setAttribute('data-label-ready', want);
         submitBtn.innerHTML = want + ' <span class="btn-arrow" aria-hidden="true">›</span>';
       }
     }
+    /* 갈아타기·시세 8단계 — 매도 여부·상담 항목에 따른 분기 */
+    if (key === 'apt-gala') { galaRender(); }
+    else if (galaStep8) { galaStep8.hidden = true; }
+    if (galaHint) { galaHint.hidden = (key === 'apt-gala'); }
     return key;
   }
 
@@ -1323,6 +1520,65 @@
     if (v === '임차' || v === '매수') { checkRadio(typeEls, v); }
     render();
   }); }
+
+  /* ===== 갈아타기·시세 8단계 — 조건부 표시 (2026-12-03) ===== */
+  function galaSold() {
+    for (var i = 0; i < galaSolds.length; i++) { if (galaSolds[i].checked) { return galaSolds[i].value; } }
+    return '';
+  }
+  function galaWantList() {
+    var out = [];
+    for (var i = 0; i < galaWants.length; i++) { if (galaWants[i].checked) { out.push(galaWants[i].value); } }
+    return out;
+  }
+  function galaSiseOnly() {
+    var v = galaWantList();
+    return v.length === 1 && v[0] === '우리 집 시세 확인';
+  }
+  function galaDestSync() {
+    if (!galaUndecided) { return; }
+    var on = galaUndecided.checked;
+    for (var i = 0; i < galaDest.length; i++) {
+      if (on) { galaDest[i].value = ''; galaDest[i].disabled = true; }
+      else { galaDest[i].disabled = false; }
+    }
+  }
+  function galaWhenSync() {
+    if (!galaDecideLater || !galaWhen) { return; }
+    if (galaDecideLater.checked) { galaWhen.value = ''; galaWhen.disabled = true; }
+    else { galaWhen.disabled = false; }
+  }
+  function galaRender() {
+    var t = pickRadio(typeEls);
+    if (t !== galaType) { galaType = t; galaForce = (t === '시세') ? false : null; }
+    var sold = galaSold();
+    var branch = '';
+    if (sold === '매도 계약 완료') { branch = 'done'; }
+    else if (sold) { branch = 'open'; }
+    for (var i = 0; i < galaBranches.length; i++) {
+      galaBranches[i].hidden = (galaBranches[i].getAttribute('data-gala-branch') !== branch);
+    }
+    /* 매도 계약 완료 — 잔금일·새 집 희망 입주일로 일정이 정해지므로 6번 입주 시기는 묻지 않는다. */
+    if (galaStep6) { galaStep6.hidden = (sold === '매도 계약 완료'); }
+    /* 시세 확인만 — 매수 관련 질문(3~6번)은 통째로 접어 둔다. */
+    var buyOn = (galaForce !== false);
+    if (galaBuy) { galaBuy.hidden = !buyOn; }
+    if (galaSkip) { galaSkip.hidden = buyOn; }
+    if (galaStep8) { galaStep8.hidden = false; }
+  }
+  for (var g1 = 0; g1 < galaSolds.length; g1++) { galaSolds[g1].addEventListener('change', galaRender); }
+  for (var g2 = 0; g2 < galaWants.length; g2++) { galaWants[g2].addEventListener('change', function () {
+    galaForce = galaSiseOnly() ? false : null;
+    galaRender();
+  }); }
+  if (galaUndecided) { galaUndecided.addEventListener('change', galaDestSync); }
+  if (galaDecideLater) { galaDecideLater.addEventListener('change', galaWhenSync); }
+  if (galaExpand) { galaExpand.addEventListener('click', function () {
+    galaForce = null;
+    if (galaBuy && galaBuy.tagName === 'DETAILS') { galaBuy.open = true; }
+    galaRender();
+  }); }
+
   fromUrl();
   window.addEventListener('hashchange', fromUrl);
 
@@ -1355,6 +1611,22 @@
       if (box && box.hidden) { continue; }
       var bblock = el.closest ? el.closest('[data-biz-block]') : null;
       if (bblock && bblock.hidden) { continue; }
+      /* 접힌 영역·'아직 미정' 등으로 숨긴 입력은 보내지 않는다. */
+      if (el.disabled) { continue; }
+      if (el.closest && el.closest('[hidden]')) { continue; }
+      /* 복수 선택(체크박스) 묶음은 한 줄로 합쳐 담는다. */
+      var mgroup = el.closest ? el.closest('[data-multi]') : null;
+      if (mgroup) {
+        var gname = mgroup.getAttribute('data-multi');
+        if (!seen[gname]) {
+          seen[gname] = true;
+          var picks = [];
+          var boxes = mgroup.querySelectorAll('input:checked');
+          for (var m = 0; m < boxes.length; m++) { if (!boxes[m].disabled) { picks.push(boxes[m].value); } }
+          if (picks.length) { out.push([gname, picks.join(' · ')]); }
+        }
+        continue;
+      }
       var val = '';
       if (kind === 'radio') {
         if (seen[name]) { continue; }
@@ -1425,6 +1697,16 @@
 
   form.addEventListener('input', function (e) {
     if (e.target && e.target.getAttribute) { e.target.removeAttribute('aria-invalid'); }
+    /* 직접 입력하면 '아직 미정'·'상담 후 결정' 선택은 풀린다. */
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-gala-dest')
+      && e.target.value && galaUndecided && galaUndecided.checked) {
+      galaUndecided.checked = false;
+      galaDestSync();
+    }
+    if (e.target === galaWhen && galaWhen.value && galaDecideLater && galaDecideLater.checked) {
+      galaDecideLater.checked = false;
+      galaWhenSync();
+    }
     if (toast && toast.className.indexOf('is-visible') >= 0) {
       toast.className = 'inquiry-toast';
       toast.textContent = '';
@@ -1435,15 +1717,20 @@
     e.preventDefault();
     if (busy) { return; }
 
+    var key = render();
     var type = pickRadio(typeEls);
     var prop = pickRadio(propEls);
     var biz = pickRadio(bizEls);
     var bizOn = (type !== '방문 예약') && prop && prop !== '아파트' && !(type === '매도' || type === '임대');
+    var isGala = (key === 'apt-gala');
+    /* 매도 계약을 마친 고객은 입주 일정이 정해져 있어 우선 상담 대상으로 구분한다. (2026-12-03) */
+    var priority = isGala && galaSold() === '매도 계약 완료';
     var label;
-    if (type === '방문 예약') { label = '방문 예약'; }
+    if (isGala) { label = '갈아타기·시세 상담'; }
+    else if (type === '방문 예약') { label = '방문 예약'; }
     else if (bizOn && biz && (biz === '상가건물 매입' || biz === '건축부지 매입')) { label = biz; }
     else { label = (bizOn && biz ? biz + ' ' : '') + (prop ? prop + ' ' : '') + (type || '상담 문의'); }
-    var subject = '[한화명성부동산] ' + label + ' - ';
+    var subject = (priority ? '[우선 상담 · 매도 계약 완료] ' : '') + '[한화명성부동산] ' + label + ' - ';
 
     var nameEl = form.querySelector('[name="성함"]');
     var telEl = form.querySelector('[name="연락처"]');
@@ -1458,15 +1745,17 @@
     if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
 
     var rows = collect();
+    if (priority) { rows.unshift(['우선상담여부', '우선 상담 대상 (매도 계약 완료 — 입주 일정 확정)']); }
     rows.push(['개인정보 수집·이용 동의', '동의함']);
     rows.push(['접수 일시', stamp()]);
 
     var payload = {
       '_subject': subject + name,
       '_template': 'table',
-      '_captcha': 'false',
-      '접수 구분': label
+      '_captcha': 'false'
     };
+    if (priority) { payload['우선상담여부'] = '우선 상담 대상 (매도 계약 완료 — 입주 일정 확정)'; }
+    payload['접수 구분'] = label;
     for (var r = 0; r < rows.length; r++) { payload[rows[r][0]] = rows[r][1]; }
 
     lastText = draftText(label, rows);
