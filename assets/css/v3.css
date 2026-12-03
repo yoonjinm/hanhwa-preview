@@ -1353,18 +1353,16 @@ button.btn { font-family: inherit; }
 }
 
 /* ---------- 주차 사진 두 장 ---------- */
-.parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; align-items: start; }
+.parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; align-items: stretch; }
 .parking-shots > * { min-width: 0; }
 @media (max-width: 520px) { .parking-shots { grid-template-columns: 1fr; } }
 .parking-shots .parking-shot {
-  position: relative; display: block; aspect-ratio: auto; height: auto;
-  min-height: 0; max-height: none; padding: 0;
-  border: 1px solid var(--line-strong); background: none; overflow: hidden;
+  position: relative; display: block; aspect-ratio: 1 / 1;
+  padding: 0; margin: 0;
+  border: 1px solid var(--line-strong); border-radius: 6px; background: #0a1421; overflow: hidden;
 }
-/* 2026-12-03 #45695: 사진이 잘려 보인다는 지적 — 고정 높이·object-fit: cover를 걷고
-   원본 비율 그대로(자동 높이) 전부 노출. 캡션은 사진 아래쪽 그라데이션 위에 그대로. */
 .parking-shots .parking-shot img {
-  display: block; width: 100%; height: auto; object-fit: contain;
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
 }
 .parking-shots .parking-shot figcaption {
   display: block; position: absolute; left: 0; right: 0; bottom: 0;
@@ -1441,9 +1439,9 @@ button.btn { font-family: inherit; }
    폰: 위에서 아래로 — 네이비 헤더 → 사진 → 안내 (시안 순서 그대로) */
 .wloc {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "head guide" "photo guide";
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: auto;
+  grid-template-areas: "head guide";
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: 0 34px 70px -60px rgba(15, 28, 46, 0.5);
@@ -1451,11 +1449,22 @@ button.btn { font-family: inherit; }
 }
 .wloc__head {
   grid-area: head;
-  padding: clamp(22px, 2.4vw, 34px) clamp(22px, 2.6vw, 38px) clamp(18px, 2vw, 26px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+  padding: clamp(26px, 3vw, 38px) clamp(24px, 2.8vw, 38px);
   background:
     radial-gradient(120% 150% at 100% 0%, rgba(195, 162, 115, 0.18) 0%, rgba(195, 162, 115, 0) 62%),
     var(--navy);
   color: #f2ede2;
+}
+.wloc__meta {
+  padding-top: 16px; border-top: 1px solid rgba(195, 162, 115, 0.25);
+  display: grid; gap: 6px; font-size: 0.84rem; line-height: 1.55;
+  color: rgba(242, 237, 226, 0.85);
+}
+.wloc__meta p { margin: 0; }
+.wloc__meta strong {
+  display: inline-block; min-width: 58px; margin-right: 6px;
+  font-weight: 600; color: var(--gold-2);
 }
 .wloc__eyebrow {
   margin: 0 0 9px; font-size: 0.76rem; font-weight: 600;
@@ -1532,10 +1541,9 @@ button.btn { font-family: inherit; }
 
 @media (max-width: 980px) {
   .wloc {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto;
-    grid-template-areas: "head" "photo" "guide";
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+    grid-template-areas: "head" "guide";
   }
-  .wloc__photo img { height: auto; }
 }
 @media (max-width: 560px) {
   .wloc__head { padding: 20px 18px 17px; }
