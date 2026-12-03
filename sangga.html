@@ -133,136 +133,249 @@
     .ck-tel { justify-content: center; padding: 6px 0; }
   }
 
-  /* ---------- 3. 상가 매물 — 2열 카드 (2026-12-03 v39) ---------- */
+  /* ---------- 3. 상가 매물 — 맞춤 중개 배너 + 공개 매물 카드 (2026-12-03 v40) ---------- */
+  .lst-hero {
+    position: relative; overflow: hidden;
+    margin-top: clamp(22px, 2.6vw, 30px);
+    padding: clamp(26px, 3.4vw, 44px) clamp(20px, 3.2vw, 46px);
+    border-radius: 16px;
+    background:
+      radial-gradient(85% 130% at 88% -12%, rgba(201, 164, 104, 0.22) 0%, rgba(201, 164, 104, 0) 62%),
+      linear-gradient(158deg, #14243a 0%, #0d1a2b 56%, #0a1524 100%);
+    box-shadow: 0 28px 54px -40px rgba(10, 20, 33, 0.9);
+    color: #f6f1e6;
+  }
+  .lst-hero__art {
+    position: absolute; right: -18px; bottom: -6px; width: min(46%, 420px); height: auto;
+    color: #c8a970; opacity: 0.16; pointer-events: none;
+  }
+  .lst-hero__in { position: relative; z-index: 1; max-width: 780px; }
+  .lst-hero__kicker {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+    font-size: 0.83rem; font-weight: 600; letter-spacing: 0.14em; color: #c9a468;
+  }
+  .lst-hero__kicker::before { content: ""; width: 24px; height: 1px; background: rgba(201, 164, 104, 0.8); }
+  .lst-hero__t {
+    margin: 0; font-size: clamp(1.42rem, 2.6vw, 2.05rem); font-weight: 700;
+    line-height: 1.42; letter-spacing: -0.025em; color: #fcfaf5;
+  }
+  .lst-hero__sub {
+    margin: clamp(14px, 1.6vw, 18px) 0 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.16rem); font-weight: 700;
+    line-height: 1.5; letter-spacing: -0.015em; color: #c9a468;
+  }
+  .lst-hero__lead {
+    max-width: 44em; margin: 12px 0 0;
+    font-size: 0.94rem; line-height: 1.85; color: rgba(244, 238, 226, 0.8);
+  }
+  .lst-hero__grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: clamp(20px, 2.4vw, 26px);
+  }
+  .lst-hero__btn {
+    display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 56px;
+    padding: 14px clamp(13px, 1.4vw, 18px);
+    border: 1px solid rgba(226, 214, 190, 0.24); border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    font-size: 0.95rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;
+    color: #eee5d4; -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .lst-hero__btn svg { flex: none; width: 21px; height: 21px; color: #c8a970; }
+  .lst-hero__btn:hover,
+  .lst-hero__btn:focus-visible {
+    border-color: rgba(201, 164, 104, 0.85); background: rgba(201, 164, 104, 0.12); color: #f8ecd4;
+  }
+  .lst-hero__btn:focus-visible { outline: 2px solid #e6c98f; outline-offset: 2px; }
+  .lst-hero__btn:active { transform: translateY(1px); }
+  .lst-hero__cta {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 60px; margin-top: 12px; padding: 16px 22px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #cea96f 0%, #a9834f 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 26px -22px rgba(0, 0, 0, 0.9);
+    font-size: 1.05rem; font-weight: 700; letter-spacing: 0.005em; color: #fffdf8;
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.18s ease, transform 0.18s ease;
+  }
+  .lst-hero__cta:hover { filter: brightness(1.07); }
+  .lst-hero__cta:active { transform: translateY(1px); }
+  .lst-hero__cta:focus-visible { outline: 2px solid #f0d9ab; outline-offset: 3px; }
+
+  /* 공개 매물 소제목 */
+  .lst-public { display: flex; align-items: center; gap: 14px; margin: clamp(30px, 3.6vw, 44px) 0 0; }
+  .lst-public__kicker {
+    margin: 0; flex: none; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.12em; color: var(--gold);
+  }
+  .lst-public__line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(195, 162, 115, 0.55) 0%, rgba(195, 162, 115, 0) 100%); }
+
   .lst-grid {
-    display: grid; grid-template-columns: 1fr 1fr; align-items: start;
-    gap: clamp(14px, 1.7vw, 22px); margin-top: clamp(22px, 2.6vw, 30px);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+    gap: clamp(16px, 1.8vw, 24px); margin-top: 16px;
   }
   .lst-card {
-    display: flex; flex-direction: column; min-width: 0;
-    padding: clamp(14px, 1.5vw, 18px);
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden;
     border: 1px solid #e5e2da; border-radius: 14px; background: #fff;
-    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.03);
+    box-shadow: 0 2px 12px rgba(15, 28, 46, 0.045);
   }
-  .lst-card__emph {
-    padding: clamp(18px, 2vw, 24px) clamp(16px, 1.8vw, 22px);
-    border-radius: 8px;
-    background: linear-gradient(180deg, #f5f2ec 0%, #efece3 100%);
+  .lst-card__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0f1c2e; }
+  .lst-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lst-card__media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 20, 33, 0.26) 0%, rgba(10, 20, 33, 0) 46%);
   }
-  .lst-card__label { margin: 0 0 7px; font-size: 0.81rem; line-height: 1.5; color: #6d6a62; letter-spacing: 0.005em; }
+  .lst-badge {
+    position: absolute; z-index: 2; left: 14px; top: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: 6px;
+    background: repeating-linear-gradient(135deg, #bd3b30 0 9px, #a72f26 9px 18px);
+    color: #fff; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em;
+    box-shadow: 0 8px 18px -10px rgba(120, 20, 15, 0.9);
+  }
+  .lst-badge svg { width: 14px; height: 14px; }
+  .lst-badge::after {
+    content: ""; position: absolute; inset: 0; border-radius: 6px;
+    animation: lstPulse 2.8s ease-out infinite;
+  }
+  @keyframes lstPulse {
+    0% { box-shadow: 0 0 0 0 rgba(189, 59, 48, 0.55); }
+    72% { box-shadow: 0 0 0 11px rgba(189, 59, 48, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(189, 59, 48, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lst-badge::after { animation: none; } }
+
+  .lst-card__body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) 0; }
+  .lst-card__label { margin: 0 0 9px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--gold); }
+  .lst-card__t {
+    margin: 0; font-size: clamp(1.2rem, 1.7vw, 1.4rem); font-weight: 700;
+    line-height: 1.4; letter-spacing: -0.025em; color: var(--navy);
+  }
   .lst-card__num {
-    margin: 0; font-family: var(--font-sans); font-size: clamp(1.55rem, 2.5vw, 1.92rem);
-    font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; color: var(--navy);
+    margin: clamp(12px, 1.4vw, 16px) 0 0;
+    font-size: clamp(1.72rem, 2.9vw, 2.18rem); font-weight: 800;
+    line-height: 1.14; letter-spacing: -0.03em; color: var(--gold);
     font-variant-numeric: tabular-nums;
   }
-  .lst-card__sub { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; color: #4c4841; letter-spacing: -0.01em; }
-  .lst-card__t {
-    margin: clamp(16px, 1.8vw, 20px) 0 0;
-    font-family: var(--font-serif); font-size: clamp(1.05rem, 1.4vw, 1.16rem);
-    font-weight: 600; line-height: 1.45; color: var(--navy); letter-spacing: -0.015em;
+  .lst-card__loc { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.6; color: #4c4841; letter-spacing: -0.01em; }
+  .lst-card__note { margin: 6px 0 0; font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
+  .lst-card__foot { margin-top: auto; padding: 14px clamp(18px, 2vw, 24px) clamp(16px, 2vw, 20px); }
+  .lst-card__more {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; min-height: 54px; padding: 16px 0 2px;
+    border: 0; border-top: 1px solid #e3ddd1; background: none;
+    font: inherit; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em;
+    color: var(--navy); text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: color 0.18s ease;
   }
-  .lst-card__loc { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
-  .lst-card__desc { margin: 12px 0 0; font-size: 0.95rem; line-height: 1.65; color: var(--body); }
-  .lst-card__d { margin-top: auto; border-top: 1px solid var(--line); }
-  .lst-card__act {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    list-style: none; cursor: pointer; padding: 15px 2px 3px;
-    font-size: 0.94rem; font-weight: 600; line-height: 1.5; color: var(--navy);
-    letter-spacing: -0.01em; transition: color 0.18s ease;
-  }
-  .lst-card__act::-webkit-details-marker { display: none; }
-  .lst-card__act:hover { color: var(--gold); }
-  .lst-card__act:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 4px; }
-  .lst-card__sign {
-    position: relative; flex: none; width: 24px; height: 24px;
-    border: 1px solid var(--line-strong); border-radius: 50%;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .lst-card__sign::before, .lst-card__sign::after {
-    content: ""; position: absolute; left: 50%; top: 50%; background: var(--gold);
-    transform: translate(-50%, -50%);
-  }
-  .lst-card__sign::before { width: 10px; height: 1.4px; }
-  .lst-card__sign::after { width: 1.4px; height: 10px; }
-  .lst-card__d[open] .lst-card__sign { transform: rotate(45deg); border-color: var(--gold-2); }
-  .lst-card__body { padding: 2px 2px 2px; }
-  .lst-card__body p { margin: 14px 0 0; font-size: 0.92rem; line-height: 1.8; color: var(--body); }
-  .lst-card__body dl {
-    display: grid; gap: 8px;
-    margin: 15px 0 0; padding-top: 13px; border-top: 1px dashed var(--line);
-  }
-  .lst-card__body dl > div {
-    display: grid; grid-template-columns: 3.7em minmax(0, 1fr); gap: 12px; align-items: baseline;
-  }
-  .lst-card__body dt { font-size: 0.8rem; letter-spacing: 0.06em; color: #96733f; }
-  .lst-card__body dd { margin: 0; font-size: 0.89rem; line-height: 1.65; color: var(--ink); }
-  .lst-card__inq {
-    display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
-    font-size: 0.9rem; font-weight: 600; color: var(--navy);
-    border-bottom: 1px solid var(--gold-soft); padding-bottom: 2px;
-  }
-  .lst-card__inq:hover { color: var(--gold); border-bottom-color: var(--gold-2); }
+  .lst-card__more span { color: var(--gold); font-size: 1.08rem; transition: transform 0.18s ease; }
+  .lst-card__more:hover { color: var(--gold); }
+  .lst-card__more:hover span { transform: translateX(3px); }
+  .lst-card__more:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 4px; }
 
-  /* ---------- 3-2. 맞춤 중개 (찾으시는 상가가 있으신가요?) ---------- */
-  .lst-custom {
-    margin-top: clamp(16px, 2vw, 24px);
-    padding: clamp(22px, 2.8vw, 34px);
-    border: 1px solid var(--line-strong); border-radius: 14px; background: #fff;
+  .lst-note {
+    margin: clamp(16px, 2vw, 22px) 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 0.8rem; line-height: 1.75; color: var(--muted);
   }
-  .lst-custom__kicker {
-    margin: 0 0 9px; font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.11em; color: var(--gold);
+  .lst-note strong { color: #8a6835; font-weight: 600; }
+
+  /* 매물 상세 모달 */
+  .lst-modal {
+    width: min(680px, calc(100vw - 28px));
+    max-height: min(88vh, 900px);
+    margin: auto; padding: 0; border: 0; border-radius: 16px;
+    background: #fff; color: var(--ink);
+    box-shadow: 0 40px 90px -40px rgba(10, 20, 33, 0.65);
   }
-  .lst-custom__t {
-    margin: 0; font-family: var(--font-serif); font-size: clamp(1.16rem, 1.7vw, 1.36rem);
-    font-weight: 600; line-height: 1.45; color: var(--navy); letter-spacing: -0.015em;
+  .lst-modal::backdrop { background: rgba(7, 14, 24, 0.66); }
+  .lst-modal[open] { display: flex; }
+  .lst-modal__inner {
+    position: relative; display: flex; flex-direction: column;
+    width: 100%; max-height: inherit; overflow-y: auto; overscroll-behavior: contain;
   }
-  .lst-custom__sub {
-    max-width: 60em; margin: 10px 0 0;
-    font-size: 0.94rem; line-height: 1.8; color: var(--muted);
+  .lst-modal__media { position: relative; flex: none; aspect-ratio: 16 / 6; overflow: hidden; background: #0f1c2e; }
+  .lst-modal__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lst-modal__media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10, 20, 33, 0.1) 0%, rgba(10, 20, 33, 0.34) 100%);
   }
-  .lst-custom__emph {
-    margin: clamp(18px, 2vw, 24px) 0 0; padding: 15px 20px;
-    background: var(--ivory); border-left: 3px solid var(--gold-2);
-    font-family: var(--font-serif); font-size: clamp(1rem, 1.3vw, 1.1rem);
-    font-weight: 600; line-height: 1.55; color: var(--navy); letter-spacing: -0.01em;
-  }
-  .lst-custom__body { display: grid; gap: 5px; margin: 16px 0 0; }
-  .lst-custom__body p { margin: 0; font-size: 0.93rem; line-height: 1.85; color: var(--body); }
-  .lst-custom__grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin-top: clamp(18px, 2.2vw, 24px);
-  }
-  .lst-custom__btn {
+  .lst-modal__x {
+    position: absolute; z-index: 3; right: 12px; top: 12px;
     display: flex; align-items: center; justify-content: center;
-    min-height: 50px; padding: 12px 14px;
-    border: 1px solid #e2ded3; border-radius: 9px; background: #fff;
-    font-size: 0.93rem; font-weight: 600; line-height: 1.45; color: var(--navy);
-    text-align: center; letter-spacing: -0.01em; -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+    background: rgba(10, 20, 33, 0.62); color: #fff; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .lst-custom__btn:hover,
-  .lst-custom__btn:focus-visible {
-    border-color: var(--gold); color: var(--gold); background: #fffdf7;
+  .lst-modal__x svg { width: 18px; height: 18px; }
+  .lst-modal__x:hover { background: rgba(10, 20, 33, 0.82); }
+  .lst-modal__x:focus-visible { outline: 2px solid #e6c98f; outline-offset: 2px; }
+  .lst-modal__body { padding: clamp(20px, 2.8vw, 30px) clamp(20px, 3vw, 34px) clamp(22px, 3vw, 32px); }
+  .lst-modal__kicker { margin: 0 0 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: var(--gold); }
+  .lst-modal__body h2 {
+    margin: 0; font-family: var(--font-serif); font-size: clamp(1.34rem, 2.2vw, 1.62rem);
+    font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; color: var(--navy);
   }
-  .lst-custom__btn:active { transform: translateY(1px); }
-  .lst-custom__foot {
-    margin: 15px 0 0; padding-top: 14px; border-top: 1px dashed var(--line);
-    font-size: 0.85rem; line-height: 1.7; color: var(--muted);
+  .lst-modal__area {
+    margin: 12px 0 0; font-size: clamp(1.5rem, 2.6vw, 1.86rem); font-weight: 800;
+    line-height: 1.15; letter-spacing: -0.03em; color: var(--gold); font-variant-numeric: tabular-nums;
   }
-  .lst-custom__foot strong { color: #8a6835; font-weight: 600; }
+  .lst-modal__note { margin: 6px 0 0; font-size: 0.82rem; line-height: 1.6; color: var(--muted); }
+  .lst-modal__desc { margin: 16px 0 0; font-size: 0.93rem; line-height: 1.85; color: var(--body); }
+  .lst-modal__spec {
+    display: grid; gap: 0; margin: 20px 0 0; border-top: 1px solid var(--line);
+  }
+  .lst-modal__spec > div {
+    display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 14px; align-items: baseline;
+    padding: 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .lst-modal__spec dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; color: #8a6835; }
+  .lst-modal__spec dd { margin: 0; font-size: 0.9rem; line-height: 1.7; color: var(--ink); }
+  .lst-modal__law {
+    margin: 18px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--ivory);
+    font-size: 0.79rem; line-height: 1.8; color: #5c574d;
+  }
+  .lst-modal__law strong { color: #7c5c2c; font-weight: 600; }
+  .lst-modal__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .lst-modal__cta {
+    display: flex; align-items: center; justify-content: center; flex: 1 1 240px;
+    min-height: 54px; padding: 15px 22px; border-radius: 9px;
+    background: linear-gradient(180deg, #cea96f 0%, #a9834f 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    font-size: 0.98rem; font-weight: 700; color: #fffdf8;
+  }
+  .lst-modal__cta:hover { filter: brightness(1.06); }
+  .lst-modal__tel {
+    display: flex; align-items: center; justify-content: center; flex: 0 1 auto;
+    min-height: 54px; padding: 15px 22px; border: 1px solid var(--line-strong); border-radius: 9px;
+    font-size: 0.95rem; font-weight: 600; color: var(--navy);
+  }
+  .lst-modal__tel:hover { border-color: var(--gold); color: var(--gold); }
+  body.lst-lock { overflow: hidden; }
 
   @media (max-width: 760px) {
     .lst-grid { grid-template-columns: 1fr; }
-    .lst-custom__grid { grid-template-columns: 1fr; }
-    .lst-card__body dl > div { grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; }
+    .lst-hero__btn { font-size: 0.93rem; }
+  }
+  @media (max-width: 620px) {
+    .lst-hero { padding: 24px 18px 22px; border-radius: 14px; }
+    .lst-hero__t br { display: none; }
+    .lst-hero__grid { grid-template-columns: 1fr; gap: 9px; }
+    .lst-hero__btn { min-height: 54px; }
+    .lst-hero__cta { min-height: 62px; font-size: 1.03rem; }
+    .lst-hero__art { width: 74%; opacity: 0.12; }
+    .lst-modal__spec > div { grid-template-columns: 5.6em minmax(0, 1fr); gap: 10px; }
+    .lst-modal__acts { flex-direction: column; }
+    .lst-modal__cta, .lst-modal__tel { flex: 1 1 auto; width: 100%; }
   }
   @media (max-width: 420px) {
-    .lst-card { padding: 13px; border-radius: 12px; }
-    .lst-card__emph { padding: 16px 15px; }
-    .lst-custom { padding: 20px 16px; border-radius: 12px; }
-    .lst-custom__emph { padding: 13px 15px; }
-    .lst-custom__btn { min-height: 52px; }
+    .lst-card { border-radius: 12px; }
+    .lst-card__body { padding: 16px 15px 0; }
+    .lst-card__foot { padding: 12px 15px 16px; }
+    .lst-card__more { padding-top: 14px; }
+    .lst-badge { left: 12px; top: 12px; padding: 7px 10px; font-size: 0.78rem; }
+    .lst-modal { width: calc(100vw - 20px); border-radius: 14px; }
+    .lst-modal__media { aspect-ratio: 16 / 7; }
+    .lst-modal__body { padding: 18px 16px 22px; }
   }
 
   /* ---------- 4. 상가 투자 도구 ---------- */
@@ -690,91 +803,150 @@
     </div>
   </section>
 
-  <!-- 3. 상가 매물 -->
+  <!-- 3. 상가 매물 — 맞춤 중개 배너 + 공개 매물 카드 (2026-12-03 v40) -->
   <section class="section sng-sec" id="listings">
     <div class="wrap">
       <div class="sng-sec__head">
         <p class="eyebrow">상가 매물</p>
         <h2>지금 중개 중인 주요 매물</h2>
-        <p>위치·면적·핵심 조건만 먼저 보시고, 자세한 내용은 카드를 눌러 확인하세요. 관심 있는 매물은 <a href="#consult-kinds">중개 상담</a>에서 바로 문의하실 수 있습니다.</p>
+        <p>맞춤 중개로 찾아드리는 비공개 매물과, 지금 공개한 주요 매물을 함께 봐 주세요. 위치·면적·핵심 조건을 먼저 보시고, 세부 표시사항은 매물별 상세정보에서 확인하실 수 있습니다.</p>
+      </div>
+
+      <!-- 3-1. 맞춤 중개 — 네이비·골드 배너 -->
+      <div class="lst-hero">
+        <svg class="lst-hero__art" viewBox="0 0 420 240" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1">
+            <path d="M14 214h400"/>
+            <path d="M18 214V150h44v64M62 214V120h38v94M100 214V166h50v48M150 214V96h46v118M196 214V132h40v82M236 214V78h54v136M290 214V146h44v68M334 214V112h52v102"/>
+            <path d="M30 162h20M30 176h20M74 136h16M74 152h16M110 178h26M160 110h26M160 128h26M160 146h26M206 146h20M206 162h20M248 94h30M248 112h30M248 130h30M300 158h24M300 174h24M346 126h28M346 144h28"/>
+          </g>
+        </svg>
+        <div class="lst-hero__in">
+          <p class="lst-hero__kicker">한화명성 상업용 부동산 전문 중개</p>
+          <h3 class="lst-hero__t">사업에 맞는 좋은 자리,<br>한화명성이 찾아드립니다.</h3>
+          <p class="lst-hero__sub">홈페이지에 공개된 매물은 일부입니다.</p>
+          <p class="lst-hero__lead">희망 지역과 업종, 면적, 예산을 알려주세요. 비공개 매물부터 새로운 입지 발굴까지 함께하겠습니다.</p>
+          <div class="lst-hero__grid">
+            <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.2"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>병의원·약국</a>
+            <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.6 9.1 12 4.6l9.4 4.5L12 13.6 2.6 9.1z"/><path d="M6.6 11.2v5.1c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-5.1"/><path d="M21.4 9.1v5.4"/></svg>대형 학원·교육시설</a>
+            <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.2 9.6V20h15.6V9.6"/><path d="M3 9.6 5.1 4h13.8l2.1 5.6a2.9 2.9 0 0 1-4.9 1.5 2.9 2.9 0 0 1-4.1 0 2.9 2.9 0 0 1-4.1 0A2.9 2.9 0 0 1 3 9.6z"/><path d="M9.6 20v-4.8h4.8V20"/></svg>프랜차이즈·외식업</a>
+            <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.2v5.6M7 7.4v9.2M17 7.4v9.2M20 9.2v5.6M7 12h10"/></svg>스포츠·문화시설</a>
+            <a class="lst-hero__btn" href="consult.html?type=매수&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20.4V6.4h8.8v14"/><path d="M12.8 20.4V9.9h7.2v10.5"/><path d="M3 20.4h18"/><path d="M6.8 9.6h1.4M6.8 12.9h1.4M6.8 16.2h1.4M15.8 13h1.4M15.8 16.3h1.4"/></svg>기업·연구소</a>
+            <a class="lst-hero__btn" href="consult.html?type=매수&amp;prop=건물"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="4.2" width="16.8" height="15.6" rx="1.6"/><path d="M3.6 9.2h16.8M9.4 9.2v10.6M9.4 14.4h11"/></svg>상가건물·건축부지</a>
+          </div>
+          <a class="lst-hero__cta" href="consult.html?type=임차&amp;prop=상가">맞춤 중개 의뢰하기</a>
+        </div>
+      </div>
+
+      <!-- 3-2. 공개 매물 — 2열 카드 -->
+      <div class="lst-public">
+        <p class="lst-public__kicker">공개 매물</p>
+        <span class="lst-public__line" aria-hidden="true"></span>
       </div>
 
       <div class="lst-grid">
         <article class="lst-card">
-          <div class="lst-card__emph">
-            <p class="lst-card__label">전속중개 · 대로변 1층</p>
-            <p class="lst-card__num">140평</p>
-            <p class="lst-card__sub">대형 상업시설</p>
+          <div class="lst-card__media">
+            <img src="assets/img/listing-medipium.jpg" alt="메디피움 동탄재활병원 건물 외관 — 대로변 1층 코너 상가" width="812" height="541" loading="lazy" decoding="async">
+            <p class="lst-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.4 20 6.6v5.2c0 4.6-3.3 7.6-8 8.8-4.7-1.2-8-4.2-8-8.8V6.6l8-3.2z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>전속 중개</p>
           </div>
-          <h3 class="lst-card__t">메디피움 동탄재활병원</h3>
-          <p class="lst-card__loc">여울동 · B동 1층</p>
-          <p class="lst-card__desc">병원 내 대형 상업시설 입점 상담</p>
-          <details class="lst-card__d">
-            <summary class="lst-card__act">입점 조건 및 상세 정보 보기<span class="lst-card__sign" aria-hidden="true"></span></summary>
-            <div class="lst-card__body">
-              <p>재활병원이 들어서는 건물의 1층 대로변 코너입니다. 전용 약 140평에 층고가 약 5m라, 넓은 면적과 높은 천장을 함께 쓰는 업종이 맞습니다.</p>
-              <dl>
-                <div><dt>위치</dt><dd>여울동 · 동탄역 약 1km</dd></div>
-                <div><dt>면적</dt><dd>1층 전용 약 140평</dd></div>
-                <div><dt>층고</dt><dd>약 5m</dd></div>
-                <div><dt>배후</dt><dd>연면적 8,330평 · 200병상 재활병원(2026년 12월 개원 예정) · A·B동 주차 241대</dd></div>
-                <div><dt>업종</dt><dd>대형 약국 · 병의원 · 창고형 매장 등 넓은 면적이 필요한 업종</dd></div>
-                <div><dt>조건</dt><dd>보증금·월세는 상담 시 안내</dd></div>
-              </dl>
-              <a class="lst-card__inq" href="#consult-kinds">이 매물 문의 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
+          <div class="lst-card__body">
+            <p class="lst-card__label">대형 메디컬 상가</p>
+            <h3 class="lst-card__t">메디피움 동탄재활병원</h3>
+            <p class="lst-card__num">전용 100~170평</p>
+            <p class="lst-card__loc">대로변 1층 코너 · 층고 약 5m</p>
+            <p class="lst-card__note">140평 기준 · 대형업종·편의점 제외 170평 옵션</p>
+          </div>
+          <div class="lst-card__foot">
+            <button class="lst-card__more" type="button" data-lst-open="medipium" aria-haspopup="dialog">매물 상세정보 보기 <span aria-hidden="true">→</span></button>
+          </div>
         </article>
 
         <article class="lst-card">
-          <div class="lst-card__emph">
-            <p class="lst-card__label">대형 업무·상업시설</p>
-            <p class="lst-card__num">100~200평</p>
-            <p class="lst-card__sub">대형 공간</p>
+          <div class="lst-card__media">
+            <img src="assets/img/listing-gtower.jpg" alt="동탄테크노밸리 G타워 건물 외관" width="1200" height="800" loading="lazy" decoding="async">
           </div>
-          <h3 class="lst-card__t">동탄테크노밸리 G타워</h3>
-          <p class="lst-card__loc">영천동 · 2층</p>
-          <p class="lst-card__desc">층 전체 사용 및 분할 상담</p>
-          <details class="lst-card__d">
-            <summary class="lst-card__act">공간 및 임대 조건 보기<span class="lst-card__sign" aria-hidden="true"></span></summary>
-            <div class="lst-card__body">
-              <p>업무지구 안 2층 100~200평 자리입니다. 면적이 크면 임차인 후보가 좁아지는 대신 층 전체를 쓰는 업종이 들어옵니다.</p>
-              <dl>
-                <div><dt>위치</dt><dd>영천동 동탄테크노밸리</dd></div>
-                <div><dt>면적</dt><dd>2층 100~200평</dd></div>
-                <div><dt>조건</dt><dd>층 전체 사용·분할 여부 상담</dd></div>
-                <div><dt>배후</dt><dd>라이브오피스 236실 · 제조형 9실</dd></div>
-                <div><dt>교통</dt><dd>기흥IC 인접 · 동탄역 차량 5~10분</dd></div>
-              </dl>
-              <a class="lst-card__inq" href="#consult-kinds">이 매물 문의 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
+          <div class="lst-card__body">
+            <p class="lst-card__label">대형 업무·상업시설</p>
+            <h3 class="lst-card__t">동탄테크노밸리 G타워</h3>
+            <p class="lst-card__num">100~200평</p>
+            <p class="lst-card__loc">2층 · 전체 사용 및 분할 상담</p>
+            <p class="lst-card__note">2024년 7월 사용승인 · 건물 주차 251대</p>
+          </div>
+          <div class="lst-card__foot">
+            <button class="lst-card__more" type="button" data-lst-open="gtower" aria-haspopup="dialog">매물 상세정보 보기 <span aria-hidden="true">→</span></button>
+          </div>
         </article>
       </div>
 
-      <div class="lst-custom">
-        <p class="lst-custom__kicker">맞춤 중개</p>
-        <h3 class="lst-custom__t">찾으시는 상가가 있으신가요?</h3>
-        <p class="lst-custom__sub">홈페이지에 공개된 매물 외에도 사업 목적과 예산에 맞춰 동탄 전역의 상가·건물·부지를 찾아드립니다.</p>
-        <p class="lst-custom__emph">공개된 매물은 일부입니다.</p>
-        <div class="lst-custom__body">
-          <p>상업용 부동산의 특성상 임대인과 매도인의 요청, 기존 사업장의 영업 상황 등을 고려해 비공개로 중개하는 매물도 있습니다.</p>
-          <p>찾으시는 업종과 면적, 희망 지역, 예산을 알려주시면 공개 매물은 물론 비공개 매물 확인과 새로운 입지 발굴까지 함께하겠습니다.</p>
-        </div>
-        <div class="lst-custom__grid">
-          <a class="lst-custom__btn" href="consult.html?type=임차&amp;prop=상가">병원·약국 입점</a>
-          <a class="lst-custom__btn" href="consult.html?type=임차&amp;prop=상가">대형 학원·교육시설</a>
-          <a class="lst-custom__btn" href="consult.html?type=임차&amp;prop=상가">프랜차이즈·외식업</a>
-          <a class="lst-custom__btn" href="consult.html?type=임차&amp;prop=상가">스포츠·문화시설</a>
-          <a class="lst-custom__btn" href="consult.html?type=매수&amp;prop=상가">기업·연구소 이전</a>
-          <a class="lst-custom__btn" href="consult.html?type=매수&amp;prop=건물">상가건물·개발부지</a>
-        </div>
-        <p class="lst-custom__foot"><strong>비공개 물건</strong> — 그란비아스타·외삼미동 부지 등 현장 확인 중인 대형 상가·부지는 조건이 맞는 분께 먼저 안내드리고, 확인을 마친 물건부터 사진과 도면을 갖춰 올립니다.</p>
-      </div>
-
-      <p class="tiny mt-3">표시한 면적은 전용면적 기준입니다. 공실 여부와 임대·매매 조건은 문의 시점에 확인해 안내하며, 현장에서 도면과 대조합니다.</p>
+      <p class="lst-note">표시한 면적은 <strong>전용면적</strong> 기준입니다. 공실 여부와 임대·매매 조건, 건축물 용도·주차대수 등 표시사항은 문의 시점에 확인해 안내하며, 현장에서 도면과 대조합니다. 게재된 매물은 공인중개사법에 따른 중개대상물 표시·광고이며, 세부 표시사항은 각 매물의 상세정보에서 확인하실 수 있습니다.</p>
     </div>
   </section>
+
+  <!-- 매물 상세 모달 -->
+  <dialog class="lst-modal" id="lst-medipium" aria-labelledby="lst-medipium-t">
+    <div class="lst-modal__inner">
+      <div class="lst-modal__media">
+        <img src="assets/img/listing-medipium.jpg" alt="메디피움 동탄재활병원 건물 외관" width="812" height="541" loading="lazy" decoding="async">
+        <button class="lst-modal__x" type="button" data-lst-close aria-label="상세정보 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="lst-modal__body">
+        <p class="lst-modal__kicker">전속 중개 · 대형 메디컬 상가</p>
+        <h2 id="lst-medipium-t">메디피움 동탄재활병원</h2>
+        <p class="lst-modal__area">전용 100~170평</p>
+        <p class="lst-modal__note">140평 기준 · 대형업종·편의점 제외 170평 옵션</p>
+        <p class="lst-modal__desc">재활병원이 들어서는 건물의 1층 대로변 코너입니다. 층고가 약 5m라 넓은 면적과 높은 천장을 함께 쓰는 업종에 맞고, 병원을 찾는 유동과 단지 배후를 함께 기대할 수 있는 자리입니다.</p>
+        <dl class="lst-modal__spec">
+          <div><dt>소재지</dt><dd>경기 화성시 여울동 · 메디피움 B동 1층 (정확한 지번은 상담 시 안내)</dd></div>
+          <div><dt>전용면적</dt><dd>100~170평 (140평 기준 · 대형업종·편의점 제외 170평 옵션)</dd></div>
+          <div><dt>거래형태</dt><dd>임대 — 보증금·월세는 상담 시 안내</dd></div>
+          <div><dt>중개대상물</dt><dd>상업용 건축물 1층 상가</dd></div>
+          <div><dt>건축물 용도</dt><dd>상담 시 안내 (건축물대장 확인)</dd></div>
+          <div><dt>층고</dt><dd>약 5m</dd></div>
+          <div><dt>주차대수</dt><dd>건물 A·B동 241대</dd></div>
+          <div><dt>배후 수요</dt><dd>연면적 8,330평 · 200병상 재활병원(2026년 12월 개원 예정)</dd></div>
+          <div><dt>입주 시기</dt><dd>상담 시 안내</dd></div>
+        </dl>
+        <p class="lst-modal__law"><strong>공인중개사법에 따른 중개대상물 표시·광고</strong>입니다. 표시된 면적은 전용면적 기준이며, 거래 조건·권리관계·건축물 용도 등 확인되지 않은 사항은 계약 전 상담과 현장 확인으로 안내합니다.<br>동탄역한화명성부동산공인중개사사무소 · 대표 엄윤진 · 중개등록번호 41590-2023-20149 · 경기 화성시 동탄대로시범길 20 한화상가 1동 104호 · 031-378-7171</p>
+        <div class="lst-modal__acts">
+          <a class="lst-modal__cta" href="consult.html?type=임차&amp;prop=상가">이 매물 상담하기</a>
+          <a class="lst-modal__tel" href="tel:0313787171">031-378-7171</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="lst-modal" id="lst-gtower" aria-labelledby="lst-gtower-t">
+    <div class="lst-modal__inner">
+      <div class="lst-modal__media">
+        <img src="assets/img/listing-gtower.jpg" alt="동탄테크노밸리 G타워 건물 외관" width="1200" height="800" loading="lazy" decoding="async">
+        <button class="lst-modal__x" type="button" data-lst-close aria-label="상세정보 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="lst-modal__body">
+        <p class="lst-modal__kicker">대형 업무·상업시설</p>
+        <h2 id="lst-gtower-t">동탄테크노밸리 G타워</h2>
+        <p class="lst-modal__area">100~200평</p>
+        <p class="lst-modal__note">2층 · 전체 사용 및 분할 상담</p>
+        <p class="lst-modal__desc">업무지구 안 2층 100~200평 자리입니다. 4.8m 층고와 전면 유리 통창으로 개방감이 좋고, 층 전체 사용과 호실 분할을 함께 상담할 수 있습니다.</p>
+        <dl class="lst-modal__spec">
+          <div><dt>소재지</dt><dd>경기 화성시 영천동 동탄테크노밸리 G타워 2층 (정확한 지번은 상담 시 안내)</dd></div>
+          <div><dt>전용면적</dt><dd>2층 100~200평 (호실 연접·분할 상담)</dd></div>
+          <div><dt>거래형태</dt><dd>임대 — 보증금·월세는 상담 시 안내</dd></div>
+          <div><dt>중개대상물</dt><dd>업무·상업시설 2층</dd></div>
+          <div><dt>건축물 용도</dt><dd>상담 시 안내 (건축물대장 확인)</dd></div>
+          <div><dt>층고</dt><dd>4.8m · 전면 유리 통창</dd></div>
+          <div><dt>주차대수</dt><dd>251대 (법정대비 201%)</dd></div>
+          <div><dt>사용승인</dt><dd>2024년 7월</dd></div>
+          <div><dt>교통</dt><dd>기흥IC 인접 · 동탄역 차량 5~10분</dd></div>
+        </dl>
+        <p class="lst-modal__law"><strong>공인중개사법에 따른 중개대상물 표시·광고</strong>입니다. 표시된 면적은 전용면적 기준이며, 거래 조건·권리관계·건축물 용도 등 확인되지 않은 사항은 계약 전 상담과 현장 확인으로 안내합니다.<br>동탄역한화명성부동산공인중개사사무소 · 대표 엄윤진 · 중개등록번호 41590-2023-20149 · 경기 화성시 동탄대로시범길 20 한화상가 1동 104호 · 031-378-7171</p>
+        <div class="lst-modal__acts">
+          <a class="lst-modal__cta" href="consult.html?type=임차&amp;prop=상가">이 매물 상담하기</a>
+          <a class="lst-modal__tel" href="tel:0313787171">031-378-7171</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- 4. 상가 전문 중개 (수익률 계산기 · 전문 중개 분야) -->
   <section class="section section--ivory sng-sec" id="tools">
@@ -983,13 +1155,13 @@
 
       <ol class="sngc__grid">
         <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-01.jpg" alt="그란비아스타 1층 테라스 상가 상권 활성화 현장" width="1032" height="673" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-01.jpg" alt="그란비아스타 1층 상가 상권 활성화 현장" width="1032" height="673" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
           <div class="sngc-card__body">
             <p class="sngc-card__cat">상권 활성화</p>
             <h3 class="sngc-card__t">그란비아스타 1층 상권 활성화</h3>
             <p class="sngc-card__num">4개 브랜드 입점</p>
             <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
-            <p class="sngc-card__desc">오랜 기간 공실이었던 1층 테라스 상가의 활성화를 위해 로컬크리에이터를 유치했습니다. 임대인 19명과 지속적으로 소통하며 테라스 조경, 매장 구성, 입점 조건을 조율해 4개 브랜드의 입점을 성사시켰습니다.</p>
+            <p class="sngc-card__desc">불도 꺼져 있던 오래된 1층 공실 상가의 활성화를 위해 로컬크리에이터를 유치했습니다. 임대인 19명과 지속적으로 소통하며 동선, 매장 구성, 입점 조건을 조율해 4개 브랜드의 입점을 성사시켰습니다.</p>
             <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="그란비아스타 1층 상권 활성화 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
           </div>
         </li>
@@ -1009,7 +1181,7 @@
           <div class="sngc-card__body">
             <p class="sngc-card__cat">기업 유치</p>
             <h3 class="sngc-card__t">화장품 연구소 동탄 유치</h3>
-            <p class="sngc-card__num">B동 18층 매매</p>
+            <p class="sngc-card__num">연구시설 매매</p>
             <p class="sngc-card__lead">대전 소재 기업의 연구시설 이전 · 기업 맞춤형 입지 선정</p>
             <p class="sngc-card__desc">연구시설의 업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 기업 관계자들과 여러 공간을 비교하며 연구소 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
             <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="화장품 연구소 동탄 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
@@ -1204,6 +1376,34 @@
   <a class="btn btn--outline" href="consult.html">상담 예약</a>
 </div>
 
+<script>
+(function () {
+  var dialogs = document.querySelectorAll('.lst-modal');
+  if (!dialogs.length) { return; }
+  function closeDialog(d) {
+    if (d.close) { d.close(); } else { d.removeAttribute('open'); document.body.classList.remove('lst-lock'); }
+  }
+  var openers = document.querySelectorAll('[data-lst-open]');
+  for (var i = 0; i < openers.length; i++) {
+    openers[i].addEventListener('click', function () {
+      var d = document.getElementById('lst-' + this.getAttribute('data-lst-open'));
+      if (!d) { return; }
+      if (d.showModal) { d.showModal(); } else { d.setAttribute('open', 'open'); }
+      document.body.classList.add('lst-lock');
+    });
+  }
+  for (var k = 0; k < dialogs.length; k++) {
+    (function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d) { closeDialog(d); } });
+      d.addEventListener('close', function () { document.body.classList.remove('lst-lock'); });
+      var closers = d.querySelectorAll('[data-lst-close]');
+      for (var c = 0; c < closers.length; c++) {
+        closers[c].addEventListener('click', function () { closeDialog(d); });
+      }
+    })(dialogs[k]);
+  }
+})();
+</script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
