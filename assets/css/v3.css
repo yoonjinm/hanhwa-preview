@@ -1805,7 +1805,7 @@ button.btn { font-family: inherit; }
   color: #e8c98d !important; background: rgba(255, 255, 255, 0.04);
   font-size: 0.8rem; letter-spacing: 0.05em;
 }
-.apt-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 26px 56px; align-items: center; }
+.apt-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 26px 56px; align-items: center; }
 .apt-hero h1 {
   margin: 0 0 14px; font-size: clamp(1.44rem, 2.35vw, 2.04rem);
   line-height: 1.44; letter-spacing: -0.02em; word-break: keep-all;
@@ -1836,14 +1836,15 @@ button.btn { font-family: inherit; }
 }
 .apt-hero__channels a:hover { color: var(--gold-2); border-bottom-color: var(--gold-2); }
 .apt-hero__dot { margin: 0 8px; opacity: 0.55; }
-.apt-hero__actions { display: flex; flex-direction: column; gap: 10px; }
+.apt-hero__actions { display: grid; gap: 10px; }
 .apt-hero__actions .btn { width: 100%; padding: 15px 18px; }
 .apt-hero .btn--outline { border-color: rgba(232, 220, 198, 0.42); color: #f2ece0; }
 .apt-hero .btn--outline:hover { border-color: var(--gold-2); color: var(--gold-2); }
 @media (max-width: 880px) {
   .apt-hero__grid { grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
   .apt-hero h1 { margin-bottom: 12px; }
-  .apt-hero__actions { flex-direction: row; gap: 10px; }
+  .apt-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .apt-hero__blog { grid-column: 1 / -1; }
   .apt-hero__actions .btn { flex: 1 1 0; padding: 14px 10px; font-size: 0.92rem; }
 }
 
