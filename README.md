@@ -15,12 +15,14 @@
    - `<p class="ck-closing__text">동탄아파트 매매·전세·월세<br><strong>…` → `<p class="ck-closing__text"><strong>…`
    - 사이트 전체에서 이 문자열은 이 한 곳에만 있었습니다(다른 12쪽에 `.ck-closing` 없음). 아이콘(`.ck-closing__ico` 수표 SVG)·큰따옴표 장식(`.cq`)·가운데 정렬·글자 크기·줄간격은 그대로 두었고, `계약 전 체크부터 잔금까지` / `한화명성이 책임감 있게 함께합니다.` 두 줄 구성도 유지했습니다.
    - 공용 `assets/css/v3.css`와 `check.html` 안 `<style>`은 손대지 않았습니다(바꾼 것은 문구뿐).
-2. **검증(로컬 렌더 · 라이브 `https://yoonjinm.github.io/hanhwa-preview/check.html`)**
+2. **검증(로컬 렌더 · 라이브 `https://yoonjinm.github.io/hanhwa-preview/check.html` · 커밋 `1087548` · Pages `built`)**
    - 배너 문구 실측: `“계약 전 체크부터 잔금까지 | 한화명성이 책임감 있게 함께합니다.”` — `동탄아파트` 문자열 **없음**, 아이콘 SVG 있음
    - 문구 블록 중심 = 배너 중심(1440 720px · 768 384px · 360 180px), 가로 넘침 0(문서 폭=화면 폭), 콘솔 오류 0
    - 페이지 높이: 1440 3,476 → **3,441px**, 768 4,032 → **4,001px**, 360 4,941 → **4,911px** — 줄 하나(줄간격 35.26/30.4/29.0px)만큼만 줄었고 그 밖의 레이아웃 변화 없음
    - `noindex, nofollow`·`robots.txt Disallow: /` 유지(미리보기 보호)
-3. **동기화** — `work/homepage-v3-final/check.html`과 `deploy/hanhwa-preview/check.html`은 robots 메타 한 줄만 다른 상태 그대로입니다(`index, follow` ↔ `noindex, nofollow`).
+3. **스크린샷** — `deploy/preview-shots/v30-live-check-closing-1440.png` · `v30-live-check-closing-360.png`(라이브 배너), `v30-live-check-closing-cta-{1440,360}.png`(배너+네이비 CTA), 로컬 `deploy/preview-shots/loc30-check-closing-{1440,768,360}.png`
+4. **동기화** — `work/homepage-v3-final/check.html`과 `deploy/hanhwa-preview/check.html`은 robots 메타 한 줄만 다른 상태 그대로입니다(`index, follow` ↔ `noindex, nofollow`).
+5. **배포본 갱신** — `downloads/homepage-v3-final-20261202-v6.zip` (직전 파일 `v6.bak36.zip`, 교체 전 파일 백업 `work/homepage-v3-final-backup-closingv30-20261203/check.html.{work,deploy}.bak`)
 
 ## 0-0g. 2026-12-03 v29 — 계약전체크 체크리스트 섹션 머리 문구 교체(라벨 `비용과 서류 확인` · 제목 `안심 계약을 위한 필수 확인사항`)
 
