@@ -336,24 +336,50 @@
     position: absolute; z-index: 2; left: 14px; top: 14px;
     display: inline-flex; align-items: center; gap: 7px;
     padding: 8px 13px; border-radius: 6px;
-    border: 1px solid rgba(201, 164, 104, 0.62);
-    background:
-      repeating-linear-gradient(135deg, rgba(201, 164, 104, 0.17) 0 7px, rgba(201, 164, 104, 0) 7px 14px),
-      linear-gradient(180deg, rgba(16, 32, 54, 0.94) 0%, rgba(10, 20, 34, 0.94) 100%);
-    color: #ecd6a8; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em;
-    box-shadow: 0 10px 20px -14px rgba(4, 9, 16, 0.9);
+    overflow: hidden; isolation: isolate;
+    border: 1px solid rgba(255, 246, 214, 0.92);
+    background: linear-gradient(135deg, #fff2c6 0%, #f3d491 28%, #e2b866 58%, #c4913a 100%);
+    color: #141b26; font-size: 0.84rem; font-weight: 800; letter-spacing: 0.06em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 0 16px rgba(235, 195, 110, 0.7),
+      0 0 4px rgba(255, 246, 214, 0.85),
+      0 10px 20px -14px rgba(4, 9, 16, 0.85);
+    animation: lstBadgeGlow 2.8s ease-in-out infinite;
   }
-  .lst-badge svg { width: 15px; height: 15px; color: #d9bb85; }
+  .lst-badge svg { width: 15px; height: 15px; color: #141b26; }
+  .lst-badge::before {
+    content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 90% 24%, #ffffff 0 1.6px, rgba(255, 255, 255, 0) 2.1px),
+      radial-gradient(circle at 74% 82%, #fff8dd 0 1.2px, rgba(255, 248, 221, 0) 1.7px),
+      radial-gradient(circle at 14% 74%, #ffffff 0 1.1px, rgba(255, 255, 255, 0) 1.6px);
+    animation: lstBadgeTwinkle 1.9s ease-in-out infinite;
+  }
   .lst-badge::after {
-    content: ""; position: absolute; inset: 0; border-radius: 6px;
-    animation: lstPulse 2.8s ease-out infinite;
+    content: ""; position: absolute; top: -80%; bottom: -80%; left: -60%; width: 55%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: rotate(16deg); pointer-events: none;
+    animation: lstBadgeShine 3.2s ease-in-out infinite;
   }
-  @keyframes lstPulse {
-    0% { box-shadow: 0 0 0 0 rgba(201, 164, 104, 0.5); }
-    72% { box-shadow: 0 0 0 10px rgba(201, 164, 104, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(201, 164, 104, 0); }
+  @keyframes lstBadgeGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(235, 195, 110, 0.55), 0 0 3px rgba(255, 246, 214, 0.7), 0 10px 20px -14px rgba(4, 9, 16, 0.85); }
+    50% { box-shadow: 0 0 24px rgba(245, 208, 122, 0.9), 0 0 8px rgba(255, 250, 231, 1), 0 10px 20px -14px rgba(4, 9, 16, 0.85); }
   }
-  @media (prefers-reduced-motion: reduce) { .lst-badge::after { animation: none; } }
+  @keyframes lstBadgeTwinkle {
+    0%, 100% { opacity: 0.25; }
+    42% { opacity: 1; }
+    62% { opacity: 0.5; }
+  }
+  @keyframes lstBadgeShine {
+    0% { left: -60%; opacity: 0; }
+    8% { opacity: 1; }
+    38% { left: 120%; opacity: 1; }
+    46%, 100% { left: 120%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lst-badge, .lst-badge::before, .lst-badge::after { animation: none; }
+  }
 
   .lst-card__body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) 0; }
   .lst-card__label { margin: 0 0 9px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--gold); }
