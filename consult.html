@@ -711,6 +711,7 @@
           <div class="sngf-fail__acts">
             <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
             <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+            <a class="btn btn--outline" data-sng-mail href="mailto:myeongseong23@naver.com">메일로 보내기</a>
             <button class="btn btn--outline" type="button" data-sng-copy>내용 복사</button>
             <button class="btn btn--outline" type="button" data-sng-again>다시 작성</button>
           </div>
@@ -1110,6 +1111,7 @@
   var doneList = root.querySelector('[data-sng-done-list]');
   var doneTitle = root.querySelector('[data-sng-done-title]');
   var draftBox = root.querySelector('[data-sng-draft]');
+  var mailLink = root.querySelector('[data-sng-mail]');
   var current = tabs.length ? tabs[0].getAttribute('data-sng-tab') : '';
   var lastText = '';
 
@@ -1296,6 +1298,11 @@
         for (var i = 0; i < rows.length; i++) { payload[rows[i][0]] = rows[i][1]; }
 
         lastText = draftText(purpose, rows);
+        if (mailLink) {
+          mailLink.setAttribute('href', 'mailto:myeongseong23@naver.com?subject='
+            + encodeURIComponent('[한화명성부동산] ' + purpose + ' - ' + name)
+            + '&body=' + encodeURIComponent(lastText));
+        }
         busy = true;
         var original = btn ? btn.innerHTML : '';
         if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
@@ -1341,10 +1348,15 @@
         }
 
         try {
+          /* FormSubmit AJAX는 application/x-www-form-urlencoded 로 받아야 CORS 사전요청(preflight) 없이 전송됩니다. */
+          var body = new URLSearchParams();
+          for (var key in payload) {
+            if (Object.prototype.hasOwnProperty.call(payload, key)) { body.append(key, payload[key]); }
+          }
           fetch(ENDPOINT, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
+            headers: { 'Accept': 'application/json' },
+            body: body
           }).then(function (res) {
             return res.json().then(function (data) { return { ok: res.ok, data: data }; })
               .catch(function () { return { ok: res.ok, data: {} }; });
