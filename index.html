@@ -162,6 +162,35 @@
     .sngc-card__link { font-size: 0.8rem; }
   }
   @media (max-width: 399px) { .sngc__grid { grid-template-columns: 1fr; } }
+  /* ===== 히어로 전화 상담 버튼 — 주기적 금빛 쉬머 + 호버 리프트 (2026-12-03 #45514) ===== */
+  .hero-tel {
+    position: relative; overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+    box-shadow: 0 10px 22px -18px rgba(122, 88, 40, 0.85);
+  }
+  .hero-tel::after {
+    content: ""; position: absolute; top: -45%; left: 0; width: 34%; height: 190%;
+    pointer-events: none;
+    background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.42) 38%, rgba(255, 253, 246, 0.9) 50%, rgba(255, 250, 238, 0.42) 62%, rgba(255, 250, 238, 0) 100%);
+    transform: skewX(-20deg) translateX(-220%);
+    animation: hero-tel-sheen 4.2s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+  }
+  .hero-tel:hover,
+  .hero-tel:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -14px rgba(122, 88, 40, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .hero-tel:active { transform: translateY(-1px); box-shadow: 0 8px 16px -14px rgba(122, 88, 40, 0.7); }
+  @keyframes hero-tel-sheen {
+    0%   { transform: skewX(-20deg) translateX(-220%); }
+    22%  { transform: skewX(-20deg) translateX(480%); }
+    100% { transform: skewX(-20deg) translateX(480%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tel, .hero-tel::after { animation: none; }
+    .hero-tel::after { display: none; }
+    .hero-tel:hover, .hero-tel:focus-visible, .hero-tel:active { transform: none; }
+  }
 </style>
 </head>
 <body id="top">
@@ -233,7 +262,7 @@
           <p class="hero-copy__line"><span class="hero-highlight">동탄 상가와 아파트, <span class="hero-highlight__key">한화명성</span>이 잘합니다.</span></p>
         </div>
         <div class="btn-row">
-          <a class="btn btn--gold" href="tel:0313787171">전화 상담</a>
+          <a class="btn btn--gold hero-tel" href="tel:0313787171">전화 상담</a>
           <a class="btn btn--outline" href="consult.html">상담 예약</a>
           <a class="btn btn--outline" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매물 접수</a>
         </div>
