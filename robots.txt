@@ -1,3 +1,4 @@
-# 임시 미리보기 — 검색엔진 색인 금지 (공개 전)
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://hanhwamyeongseong.com/sitemap.xml
