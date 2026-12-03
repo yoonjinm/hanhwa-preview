@@ -246,7 +246,7 @@
     .sng02-card__btn { min-height: 52px; }
   }
 
-  /* ---------- 5. 상가 중개사례 — 6대 사례 (2026-12-03) ---------- */
+  /* ---------- 5. 상가 중개사례 — 6대 사례 사진 카드 (2026-12-03) ---------- */
   .sngc { padding-top: clamp(40px, 4.6vw, 60px); padding-bottom: clamp(40px, 4.6vw, 60px); }
   .sngc::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
@@ -270,29 +270,57 @@
   }
   .sngc__intro { margin: 18px 0 0; font-size: 0.94rem; line-height: 1.85; color: var(--muted); }
 
+  .sngc__cta { margin-top: clamp(20px, 2.4vw, 26px); }
+  .sngc__cta .btn {
+    min-height: 56px; padding: 15px 30px; font-size: 0.97rem; font-weight: 600;
+    letter-spacing: 0.01em; gap: 10px; -webkit-tap-highlight-color: transparent;
+  }
+  .sngc__cta .btn:focus-visible { outline: 2px solid #e6c98f; outline-offset: 3px; }
+  .sngc__cta .btn .btn-arrow__svg { width: 20px; height: 20px; }
+
   .sngc__grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(12px, 1.5vw, 18px); margin: clamp(26px, 3vw, 34px) 0 0; padding: 0; list-style: none;
+    gap: clamp(14px, 1.6vw, 20px); margin: clamp(24px, 2.8vw, 32px) 0 0; padding: 0; list-style: none;
   }
   .sngc-card {
-    display: flex; flex-direction: column; padding: clamp(20px, 2.1vw, 26px);
+    display: flex; flex-direction: column; overflow: hidden;
     border: 1px solid var(--line); background: var(--paper);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .sngc-card:hover { border-color: var(--gold-soft); box-shadow: 0 24px 42px -36px rgba(15, 28, 46, 0.5); }
-  .sngc-card__no {
-    display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--gold);
+  .sngc-card:hover { border-color: var(--gold-soft); box-shadow: 0 26px 44px -38px rgba(15, 28, 46, 0.55); }
+  .sngc-card__media {
+    position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden;
+    background: linear-gradient(135deg, #16273d 0%, #0f1c2e 55%, #1e2a24 100%);
   }
-  .sngc-card__no::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+  .sngc-card__media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-bottom: 1px solid rgba(195, 162, 115, 0.38);
+    background: radial-gradient(120% 90% at 82% 10%, rgba(195, 162, 115, 0.22), rgba(195, 162, 115, 0) 62%);
+  }
+  .sngc-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sngc-card__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(18px, 2vw, 24px); }
+  .sngc-card__cat {
+    margin: 0 0 10px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; color: var(--gold);
+  }
   .sngc-card__t {
-    margin: 0 0 8px; font-family: var(--font-serif); font-size: clamp(1rem, 1.25vw, 1.1rem);
+    margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.02rem, 1.3vw, 1.14rem);
     font-weight: 600; line-height: 1.5; color: var(--navy); letter-spacing: -0.01em;
   }
-  .sngc-card__lead {
-    margin: 0 0 12px; font-size: 0.88rem; font-weight: 600; line-height: 1.65; color: #8a6835;
+  .sngc-card__num {
+    margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(1.1rem, 1.45vw, 1.28rem);
+    font-weight: 700; line-height: 1.35; color: #9a7434; letter-spacing: -0.01em;
   }
-  .sngc-card__desc { margin: 0; font-size: 0.9rem; line-height: 1.85; color: var(--body); }
+  .sngc-card__lead { margin: 0 0 12px; font-size: 0.83rem; font-weight: 600; line-height: 1.6; color: #8a7554; }
+  .sngc-card__desc { margin: 0 0 16px; font-size: 0.89rem; line-height: 1.85; color: var(--body); }
+  .sngc-card__link {
+    margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-strong);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.86rem; font-weight: 600; color: var(--navy);
+  }
+  .sngc-card__link span { color: var(--gold); transition: transform 0.18s ease; }
+  .sngc-card__link:hover { color: var(--gold); }
+  .sngc-card__link:hover span { transform: translateX(3px); }
+  .sngc-card__link:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 
   .sngc__outro {
     margin-top: clamp(28px, 3.2vw, 38px); padding-top: clamp(24px, 2.8vw, 32px);
@@ -302,12 +330,19 @@
   .sngc__outro p + p { margin-top: 8px; }
   .sngc__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
   .sngc__acts .btn { min-height: 52px; padding: 14px 28px; font-size: 0.94rem; font-weight: 600; }
-  @media (max-width: 980px) { .sngc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 981px) { .sngc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) {
-    .sngc__grid { grid-template-columns: 1fr; }
-    .sngc-card { padding: 20px 18px; }
+    .sngc-card__body { padding: 16px; }
+    .sngc-card__cat { font-size: 0.68rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .sngc-card__t { font-size: 0.96rem; margin-bottom: 10px; }
+    .sngc-card__num { font-size: 1.02rem; }
+    .sngc-card__lead { font-size: 0.78rem; }
+    .sngc-card__desc { font-size: 0.83rem; line-height: 1.8; }
+    .sngc-card__link { font-size: 0.8rem; }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 399px) { .sngc__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .sngc__cta .btn { width: 100%; min-height: 60px; padding: 16px 20px; font-size: 0.93rem; }
     .sngc__acts { display: grid; grid-template-columns: 1fr; }
     .sngc__acts .btn { width: 100%; }
   }
@@ -846,44 +881,77 @@
         <p class="sngc__sub">동탄 상가와 건물, 한화명성이 잘합니다.</p>
         <p class="sngc__goal"><u>동탄에 유의미한 기업과 브랜드를 유치하는 것이 한화명성의 목표입니다.</u></p>
         <p class="sngc__intro">고객의 사업 성공과 동탄의 성장을 함께 생각하며, 좋은 자리와 좋은 계약 조건을 위해 정성을 다해온 중개 이야기입니다.</p>
+        <div class="sngc__cta">
+          <a class="btn btn--gold btn--motion" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄 상가·건축부지 중개 성공사례 더 보기 (새 창)">동탄 상가·건축부지 중개 성공사례 더 보기<span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+        </div>
       </div>
 
       <ol class="sngc__grid">
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">01</p>
-          <h3 class="sngc-card__t">그란비아스타 1층 상권 활성화</h3>
-          <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
-          <p class="sngc-card__desc">오랜 기간 공실이었던 1층 테라스 상가의 활성화를 위해 로컬크리에이터를 유치했습니다. 임대인 19명과 지속적으로 소통하며 테라스 조경, 매장 구성, 입점 조건을 조율해 4개 브랜드의 입점을 성사시켰습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">상권 활성화</p>
+            <h3 class="sngc-card__t">그란비아스타 1층 상권 활성화</h3>
+            <p class="sngc-card__num">4개 브랜드 입점</p>
+            <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
+            <p class="sngc-card__desc">오랜 기간 공실이었던 1층 테라스 상가의 활성화를 위해 로컬크리에이터를 유치했습니다. 임대인 19명과 지속적으로 소통하며 테라스 조경, 매장 구성, 입점 조건을 조율해 4개 브랜드의 입점을 성사시켰습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="그란비아스타 1층 상권 활성화 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">02</p>
-          <h3 class="sngc-card__t">동탄킹찜질방 건축부지</h3>
-          <p class="sngc-card__lead">약 1,000평 건축부지 · 6개월 이상의 부지 선정 과정</p>
-          <p class="sngc-card__desc">고객이 가장 중요하게 생각하신 넉넉한 주차 공간을 확보하기 위해 여러 후보지를 함께 다녔습니다. 사업 규모와 입지, 건축 여건을 살펴보고 매매가격과 잔금 일정까지 세심하게 조율했습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">건축부지 매매</p>
+            <h3 class="sngc-card__t">동탄킹찜질방 건축부지</h3>
+            <p class="sngc-card__num">대지 약 1,000평</p>
+            <p class="sngc-card__lead">약 1,000평 건축부지 · 6개월 이상의 부지 선정 과정</p>
+            <p class="sngc-card__desc">고객이 가장 중요하게 생각하신 넉넉한 주차 공간을 확보하기 위해 여러 후보지를 함께 다녔습니다. 사업 규모와 입지, 건축 여건을 살펴보고 매매가격과 잔금 일정까지 세심하게 조율했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄킹찜질방 건축부지 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">03</p>
-          <h3 class="sngc-card__t">화장품 연구소 동탄 유치</h3>
-          <p class="sngc-card__lead">대전 소재 기업의 연구시설 이전 · 기업 맞춤형 입지 선정</p>
-          <p class="sngc-card__desc">연구시설의 업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 기업 관계자들과 여러 공간을 비교하며 연구소 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">기업 유치</p>
+            <h3 class="sngc-card__t">화장품 연구소 동탄 유치</h3>
+            <p class="sngc-card__num">B동 18층 매매</p>
+            <p class="sngc-card__lead">대전 소재 기업의 연구시설 이전 · 기업 맞춤형 입지 선정</p>
+            <p class="sngc-card__desc">연구시설의 업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 기업 관계자들과 여러 공간을 비교하며 연구소 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="화장품 연구소 동탄 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">04</p>
-          <h3 class="sngc-card__t">동탄 대형 펜싱클럽 유치</h3>
-          <p class="sngc-card__lead">전문 체육시설 입점 · 첫 상담부터 약 1년간의 중개</p>
-          <p class="sngc-card__desc">선수들이 훈련에 집중할 수 있는 환경과 방문객의 편의, 주차 여건을 중요하게 살폈습니다. 고객이 만족할 수 있는 공간을 찾기 위해 여러 층과 입지를 비교하며 입점까지 함께했습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">대형 체육시설</p>
+            <h3 class="sngc-card__t">동탄 대형 펜싱클럽 유치</h3>
+            <p class="sngc-card__num">스포츠타운 7층 입점</p>
+            <p class="sngc-card__lead">전문 체육시설 입점 · 첫 상담부터 약 1년간의 중개</p>
+            <p class="sngc-card__desc">선수들이 훈련에 집중할 수 있는 환경과 방문객의 편의, 주차 여건을 중요하게 살폈습니다. 고객이 만족할 수 있는 공간을 찾기 위해 여러 층과 입지를 비교하며 입점까지 함께했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄 대형 펜싱클럽 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">05</p>
-          <h3 class="sngc-card__t">동탄역 롯데백화점 앞 동물의료센터</h3>
-          <p class="sngc-card__lead">전문 의료시설 입점 · 방문객의 편의를 고려한 입지 선정</p>
-          <p class="sngc-card__desc">동물의료센터를 방문하는 보호자들의 입장에서 접근성과 주차 편의, 진료 시간에 따른 주차 여건까지 살펴봤습니다. 의료시설 운영에 적합한 1층 코너 상가를 선정하고 개원 준비까지 함께했습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">메디컬 상가</p>
+            <h3 class="sngc-card__t">동탄역 롯데백화점 앞 동물의료센터</h3>
+            <p class="sngc-card__num">1층 코너 상가 입점</p>
+            <p class="sngc-card__lead">전문 의료시설 입점 · 방문객의 편의를 고려한 입지 선정</p>
+            <p class="sngc-card__desc">동물의료센터를 방문하는 보호자들의 입장에서 접근성과 주차 편의, 진료 시간에 따른 주차 여건까지 살펴봤습니다. 의료시설 운영에 적합한 1층 코너 상가를 선정하고 개원 준비까지 함께했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄역 롯데백화점 앞 동물의료센터 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
         <li class="sngc-card">
-          <p class="sngc-card__no" aria-hidden="true">06</p>
-          <h3 class="sngc-card__t">대형 입시·재수학원 유치</h3>
-          <p class="sngc-card__lead">약 180평 대형 상가 · 인허가 검토 및 임대 조건 협의</p>
-          <p class="sngc-card__desc">학원 운영에 필요한 건축물 용도와 소방시설, 주차, 층고, 인허가 요건을 계약 전에 살펴봤습니다. 시설공사와 개원 준비 기간을 고려한 렌트프리 조건까지 임대인과 임차인 사이에서 세심하게 조율했습니다.</p>
+          <figure class="sngc-card__media" aria-hidden="true"><!-- 사진 삽입 위치 --></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">대형 교육시설</p>
+            <h3 class="sngc-card__t">대형 입시·재수학원 유치</h3>
+            <p class="sngc-card__num">약 180평 임대</p>
+            <p class="sngc-card__lead">약 180평 대형 상가 · 인허가 검토 및 임대 조건 협의</p>
+            <p class="sngc-card__desc">학원 운영에 필요한 건축물 용도와 소방시설, 주차, 층고, 인허가 요건을 계약 전에 살펴봤습니다. 시설공사와 개원 준비 기간을 고려한 렌트프리 조건까지 임대인과 임차인 사이에서 세심하게 조율했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="대형 입시·재수학원 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </li>
       </ol>
 
@@ -891,7 +959,6 @@
         <p>좋은 자리를 찾는 일부터 서로의 조건을 조율하는 일까지.</p>
         <p>시간이 걸리더라도 고객이 만족할 수 있는 계약을 위해 정성을 다하는 것, 한화명성부동산이 중개하는 방식입니다.</p>
         <div class="sngc__acts">
-          <a class="btn btn--outline" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="상가·건축부지 중개 성공사례 더 보기 (새 창)">상가·건축부지 중개 성공사례 더 보기</a>
           <a class="btn btn--gold" href="consult.html?type=임차&amp;prop=상가">상가·건물·건축부지 중개 상담</a>
         </div>
       </div>
