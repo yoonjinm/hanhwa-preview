@@ -146,10 +146,11 @@
     color: #f6f1e6;
   }
   .lst-hero__art {
-    position: absolute; right: -18px; bottom: -6px; width: min(46%, 420px); height: auto;
-    color: #c8a970; opacity: 0.16; pointer-events: none;
+    position: absolute; right: -16px; bottom: -10px; width: min(30%, 300px); height: auto;
+    color: #c8a970; opacity: 0.1; pointer-events: none;
   }
-  .lst-hero__in { position: relative; z-index: 1; max-width: 780px; }
+  .lst-hero__in { position: relative; z-index: 1; max-width: none; }
+  .lst-hero__text { min-width: 0; }
   .lst-hero__kicker {
     display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
     font-size: 0.83rem; font-weight: 600; letter-spacing: 0.14em; color: #c9a468;
@@ -165,23 +166,23 @@
     line-height: 1.5; letter-spacing: -0.015em; color: #c9a468;
   }
   .lst-hero__lead {
-    max-width: 44em; margin: 12px 0 0;
-    font-size: 0.94rem; line-height: 1.85; color: rgba(244, 238, 226, 0.8);
+    max-width: 34em; margin: 12px 0 0;
+    font-size: 0.95rem; line-height: 1.8; color: rgba(244, 238, 226, 0.82);
   }
   .lst-hero__grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin-top: clamp(20px, 2.4vw, 26px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: clamp(22px, 2.4vw, 28px);
   }
   .lst-hero__btn {
-    display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 56px;
-    padding: 14px clamp(13px, 1.4vw, 18px);
-    border: 1px solid rgba(226, 214, 190, 0.24); border-radius: 9px;
-    background: rgba(255, 255, 255, 0.035);
-    font-size: 0.95rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;
-    color: #eee5d4; -webkit-tap-highlight-color: transparent;
+    display: flex; align-items: center; gap: 13px; min-width: 0; min-height: 62px;
+    padding: 15px clamp(15px, 1.5vw, 20px);
+    border: 1px solid rgba(226, 214, 190, 0.26); border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 1.04rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;
+    color: #efe7d7; -webkit-tap-highlight-color: transparent;
     transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
   }
-  .lst-hero__btn svg { flex: none; width: 21px; height: 21px; color: #c8a970; }
+  .lst-hero__btn svg { flex: none; width: 24px; height: 24px; color: #c8a970; }
   .lst-hero__btn:hover,
   .lst-hero__btn:focus-visible {
     border-color: rgba(201, 164, 104, 0.85); background: rgba(201, 164, 104, 0.12); color: #f8ecd4;
@@ -190,23 +191,24 @@
   .lst-hero__btn:active { transform: translateY(1px); }
   .lst-hero__cta {
     display: flex; align-items: center; justify-content: center;
-    width: 100%; min-height: 60px; margin-top: 12px; padding: 16px 22px;
-    border-radius: 9px;
-    background: linear-gradient(180deg, #cea96f 0%, #a9834f 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 26px -22px rgba(0, 0, 0, 0.9);
-    font-size: 1.05rem; font-weight: 700; letter-spacing: 0.005em; color: #fffdf8;
+    width: 100%; min-height: 62px; margin-top: 14px; padding: 17px 22px;
+    border-radius: 10px;
+    background: var(--gold);
+    box-shadow: 0 14px 26px -24px rgba(0, 0, 0, 0.85);
+    font-size: 1.06rem; font-weight: 700; letter-spacing: 0.005em; color: #fffdf8;
     -webkit-tap-highlight-color: transparent;
-    transition: filter 0.18s ease, transform 0.18s ease;
+    transition: background 0.18s ease, transform 0.18s ease;
   }
-  .lst-hero__cta:hover { filter: brightness(1.07); }
+  .lst-hero__cta:hover { background: #8f6d42; }
   .lst-hero__cta:active { transform: translateY(1px); }
   .lst-hero__cta:focus-visible { outline: 2px solid #f0d9ab; outline-offset: 3px; }
 
   /* 공개 매물 소제목 */
   .lst-public { display: flex; align-items: center; gap: 14px; margin: clamp(30px, 3.6vw, 44px) 0 0; }
   .lst-public__kicker {
-    margin: 0; flex: none; font-size: 0.78rem; font-weight: 700;
-    letter-spacing: 0.12em; color: var(--gold);
+    margin: 0; flex: none;
+    font-family: var(--font-serif); font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+    font-weight: 600; letter-spacing: 0.01em; color: var(--navy);
   }
   .lst-public__line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(195, 162, 115, 0.55) 0%, rgba(195, 162, 115, 0) 100%); }
 
@@ -227,21 +229,24 @@
   }
   .lst-badge {
     position: absolute; z-index: 2; left: 14px; top: 14px;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 12px; border-radius: 6px;
-    background: repeating-linear-gradient(135deg, #bd3b30 0 9px, #a72f26 9px 18px);
-    color: #fff; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em;
-    box-shadow: 0 8px 18px -10px rgba(120, 20, 15, 0.9);
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 13px; border-radius: 6px;
+    border: 1px solid rgba(201, 164, 104, 0.62);
+    background:
+      repeating-linear-gradient(135deg, rgba(201, 164, 104, 0.17) 0 7px, rgba(201, 164, 104, 0) 7px 14px),
+      linear-gradient(180deg, rgba(16, 32, 54, 0.94) 0%, rgba(10, 20, 34, 0.94) 100%);
+    color: #ecd6a8; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em;
+    box-shadow: 0 10px 20px -14px rgba(4, 9, 16, 0.9);
   }
-  .lst-badge svg { width: 14px; height: 14px; }
+  .lst-badge svg { width: 15px; height: 15px; color: #d9bb85; }
   .lst-badge::after {
     content: ""; position: absolute; inset: 0; border-radius: 6px;
     animation: lstPulse 2.8s ease-out infinite;
   }
   @keyframes lstPulse {
-    0% { box-shadow: 0 0 0 0 rgba(189, 59, 48, 0.55); }
-    72% { box-shadow: 0 0 0 11px rgba(189, 59, 48, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(189, 59, 48, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(201, 164, 104, 0.5); }
+    72% { box-shadow: 0 0 0 10px rgba(201, 164, 104, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 164, 104, 0); }
   }
   @media (prefers-reduced-motion: reduce) { .lst-badge::after { animation: none; } }
 
@@ -259,12 +264,25 @@
   }
   .lst-card__loc { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.6; color: #4c4841; letter-spacing: -0.01em; }
   .lst-card__note { margin: 6px 0 0; font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
-  .lst-card__foot { margin-top: auto; padding: 14px clamp(18px, 2vw, 24px) clamp(16px, 2vw, 20px); }
+  .lst-card__foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: auto; padding: 14px clamp(18px, 2vw, 24px) clamp(16px, 2vw, 20px);
+    border-top: 1px solid #e3ddd1;
+  }
+  .lst-card__cta {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    min-height: 46px; padding: 12px 18px; border-radius: 8px;
+    background: var(--navy); color: #f7f3ea;
+    font-size: 0.93rem; font-weight: 600; letter-spacing: -0.01em;
+    -webkit-tap-highlight-color: transparent; transition: background 0.18s ease;
+  }
+  .lst-card__cta:hover { background: var(--navy-700); }
+  .lst-card__cta:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
   .lst-card__more {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    width: 100%; min-height: 54px; padding: 16px 0 2px;
-    border: 0; border-top: 1px solid #e3ddd1; background: none;
-    font: inherit; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto;
+    min-height: 44px; padding: 10px 0;
+    border: 0; background: none;
+    font: inherit; font-size: 0.93rem; font-weight: 600; letter-spacing: -0.01em;
     color: var(--navy); text-align: left; cursor: pointer;
     -webkit-tap-highlight-color: transparent; transition: color 0.18s ease;
   }
@@ -339,11 +357,11 @@
   .lst-modal__cta {
     display: flex; align-items: center; justify-content: center; flex: 1 1 240px;
     min-height: 54px; padding: 15px 22px; border-radius: 9px;
-    background: linear-gradient(180deg, #cea96f 0%, #a9834f 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    background: var(--gold);
     font-size: 0.98rem; font-weight: 700; color: #fffdf8;
+    transition: background 0.18s ease;
   }
-  .lst-modal__cta:hover { filter: brightness(1.06); }
+  .lst-modal__cta:hover { background: #8f6d42; }
   .lst-modal__tel {
     display: flex; align-items: center; justify-content: center; flex: 0 1 auto;
     min-height: 54px; padding: 15px 22px; border: 1px solid var(--line-strong); border-radius: 9px;
@@ -352,13 +370,26 @@
   .lst-modal__tel:hover { border-color: var(--gold); color: var(--gold); }
   body.lst-lock { overflow: hidden; }
 
+  @media (min-width: 1000px) {
+    .lst-hero { padding: clamp(30px, 3vw, 42px) clamp(30px, 3.4vw, 52px); }
+    .lst-hero__in {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      column-gap: clamp(30px, 3.6vw, 58px);
+      align-items: center;
+    }
+    .lst-hero__grid { margin-top: 0; }
+    .lst-hero__cta { grid-column: 1 / -1; margin-top: clamp(24px, 2.6vw, 30px); }
+    .lst-hero__lead { max-width: 30em; }
+  }
   @media (max-width: 760px) {
     .lst-grid { grid-template-columns: 1fr; }
-    .lst-hero__btn { font-size: 0.93rem; }
+    .lst-hero__btn { font-size: 0.99rem; }
   }
   @media (max-width: 620px) {
     .lst-hero { padding: 24px 18px 22px; border-radius: 14px; }
-    .lst-hero__t br { display: none; }
+    .lst-hero__t br,
+    .lst-hero__lead br { display: none; }
     .lst-hero__grid { grid-template-columns: 1fr; gap: 9px; }
     .lst-hero__btn { min-height: 54px; }
     .lst-hero__cta { min-height: 62px; font-size: 1.03rem; }
@@ -822,10 +853,12 @@
           </g>
         </svg>
         <div class="lst-hero__in">
-          <p class="lst-hero__kicker">한화명성 상업용 부동산 전문 중개</p>
-          <h3 class="lst-hero__t">사업에 맞는 좋은 자리,<br>한화명성이 찾아드립니다.</h3>
-          <p class="lst-hero__sub">홈페이지에 공개된 매물은 일부입니다.</p>
-          <p class="lst-hero__lead">희망 지역과 업종, 면적, 예산을 알려주세요. 비공개 매물부터 새로운 입지 발굴까지 함께하겠습니다.</p>
+          <div class="lst-hero__text">
+            <p class="lst-hero__kicker">한화명성 상업용 부동산 전문 중개</p>
+            <h3 class="lst-hero__t">사업에 맞는 좋은 자리,<br>한화명성이 찾아드립니다.</h3>
+            <p class="lst-hero__sub">홈페이지에 공개된 매물은 일부입니다.</p>
+            <p class="lst-hero__lead">상업용 부동산의 특성상 비공개로 중개하는 매물도 있습니다.<br> 희망 지역과 업종, 면적, 예산을 알려주세요.</p>
+          </div>
           <div class="lst-hero__grid">
             <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.2"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>병의원·약국</a>
             <a class="lst-hero__btn" href="consult.html?type=임차&amp;prop=상가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.6 9.1 12 4.6l9.4 4.5L12 13.6 2.6 9.1z"/><path d="M6.6 11.2v5.1c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-5.1"/><path d="M21.4 9.1v5.4"/></svg>대형 학원·교육시설</a>
@@ -840,7 +873,7 @@
 
       <!-- 3-2. 공개 매물 — 2열 카드 -->
       <div class="lst-public">
-        <p class="lst-public__kicker">공개 매물</p>
+        <p class="lst-public__kicker">현재 중개 중인 주요 매물</p>
         <span class="lst-public__line" aria-hidden="true"></span>
       </div>
 
@@ -858,6 +891,7 @@
             <p class="lst-card__note">140평 기준 · 대형업종·편의점 제외 170평 옵션</p>
           </div>
           <div class="lst-card__foot">
+            <a class="lst-card__cta" href="consult.html?type=임차&amp;prop=상가">매물 문의하기</a>
             <button class="lst-card__more" type="button" data-lst-open="medipium" aria-haspopup="dialog">매물 상세정보 보기 <span aria-hidden="true">→</span></button>
           </div>
         </article>
@@ -874,6 +908,7 @@
             <p class="lst-card__note">2024년 7월 사용승인 · 건물 주차 251대</p>
           </div>
           <div class="lst-card__foot">
+            <a class="lst-card__cta" href="consult.html?type=임차&amp;prop=상가">매물 문의하기</a>
             <button class="lst-card__more" type="button" data-lst-open="gtower" aria-haspopup="dialog">매물 상세정보 보기 <span aria-hidden="true">→</span></button>
           </div>
         </article>
