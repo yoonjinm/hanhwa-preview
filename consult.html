@@ -382,6 +382,16 @@
     .cons-chips--biz .cons-chip { flex: 1 1 calc((100% - 8px) / 2); }
     .cons-chips--biz .cons-chip span { width: 100%; min-width: 0; padding: 10px 8px; font-size: 0.85rem; text-align: center; }
   }
+  /* ===== 2026-12-03 아파트 갈아타기·시세 유형 추가 — 7개 칩 ===== */
+  @media (max-width: 560px) {
+    .cons-chips--7 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cons-chips--7 .cons-chip { display: block; }
+    .cons-chips--7 .cons-chip span { width: 100%; min-width: 0; padding: 11px 8px; }
+    .cons-chips--7 .cons-chip:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 380px) {
+    .cons-chips--7 .cons-chip span { font-size: 0.88rem; }
+  }
 </style>
 
 
@@ -468,11 +478,13 @@
       <form class="cons-form" id="consult-form" novalidate>
         <fieldset class="cons-set">
           <legend>상담 유형 선택</legend>
-          <div class="cons-chips cons-chips--5">
-            <label class="cons-chip"><input type="radio" name="상담 유형" value="매도"><span>매도</span></label>
+          <div class="cons-chips cons-chips--7">
             <label class="cons-chip"><input type="radio" name="상담 유형" value="매수" checked><span>매수</span></label>
-            <label class="cons-chip"><input type="radio" name="상담 유형" value="임대"><span>임대</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="매도"><span>매도</span></label>
             <label class="cons-chip"><input type="radio" name="상담 유형" value="임차"><span>임차</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="임대"><span>임대</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="갈아타기"><span>갈아타기</span></label>
+            <label class="cons-chip"><input type="radio" name="상담 유형" value="시세"><span>시세</span></label>
             <label class="cons-chip"><input type="radio" name="상담 유형" value="방문 예약"><span>방문 예약</span></label>
           </div>
         </fieldset>
@@ -490,19 +502,136 @@
         <p class="cons-guide">※ 선택한 유형에 따라 필요한 질문이 표시됩니다.</p>
 
         <div class="cons-fields">
-          <!-- 아파트 -->
-          <div class="cons-q" data-q="apt">
-            <div class="field">
-              <label for="q-apt-complex">단지·평형</label>
-              <input id="q-apt-complex" name="단지·평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
+          <!-- 아파트 · 갈아타기 (2026-12-03 전용 질문 8개 · 모두 선택 입력) -->
+          <div class="cons-q cons-q--biz" data-q="apt-gala" hidden>
+            <div class="cons-biz-head">
+              <h3 class="cons-biz-title">지금 집을 팔고, 더 좋은 집으로.</h3>
+              <p class="cons-biz-sub">갈아타기는 매도 시기와 매수 자금을 함께 봐야 합니다. 아직 정하지 못한 항목은 비워 두셔도 괜찮습니다.</p>
             </div>
             <div class="field">
-              <label for="q-apt-price">희망 가격·조건</label>
-              <input id="q-apt-price" name="희망 가격·조건" type="text" autocomplete="off" placeholder="예: 18억, 전세 6억">
+              <label for="q-gala-now">현재 거주 단지 및 평형</label>
+              <input id="q-gala-now" name="현재 거주 단지 및 평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
+            </div>
+            <div class="field">
+              <label for="q-gala-sold">현재 주택 매도 여부</label>
+              <select id="q-gala-sold" name="현재 주택 매도 여부">
+                <option value="">선택해 주세요</option>
+                <option value="매도 전">매도 전</option>
+                <option value="매도 진행 중">매도 진행 중</option>
+                <option value="매도 계약 완료(잔금 전)">매도 계약 완료(잔금 전)</option>
+                <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
+              </select>
             </div>
             <div class="field field--full">
-              <label for="q-apt-when">입주·매도 희망 시기</label>
-              <input id="q-apt-when" name="입주·매도 희망 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 협의 가능">
+              <label for="q-gala-to">희망 이동 지역·단지·평형</label>
+              <input id="q-gala-to" name="희망 이동 지역·단지·평형" type="text" autocomplete="off" placeholder="예: 동탄역 인근 34평, 단지 미정">
+            </div>
+            <div class="field">
+              <label for="q-gala-sell">예상 매도가격</label>
+              <input id="q-gala-sell" name="예상 매도가격" type="text" autocomplete="off" placeholder="예: 12억, 미정">
+            </div>
+            <div class="field">
+              <label for="q-gala-buy">희망 매수 예산</label>
+              <input id="q-gala-buy" name="희망 매수 예산" type="text" autocomplete="off" placeholder="예: 15억 이내, 미정">
+            </div>
+            <div class="field field--full">
+              <label for="q-gala-fund">추가 자금 및 대출 계획</label>
+              <input id="q-gala-fund" name="추가 자금 및 대출 계획" type="text" autocomplete="off" placeholder="예: 자기자본 3억 + 대출 4억, 미정">
+            </div>
+            <div class="field">
+              <label for="q-gala-when">희망 이사 시기</label>
+              <input id="q-gala-when" name="희망 이사 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 미정">
+            </div>
+            <div class="field field--full">
+              <label for="q-gala-etc">기타 고민 및 요청사항</label>
+              <textarea id="q-gala-etc" name="기타 고민 및 요청사항" rows="3" placeholder="학군·출퇴근·대출 상환 등 함께 고민하고 싶은 점을 적어 주세요."></textarea>
+            </div>
+            <p class="cons-biz-note">모든 항목은 선택 입력입니다. 성함과 연락처만 남겨 주셔도 상담을 시작할 수 있습니다.</p>
+          </div>
+
+          <!-- 아파트 · 매수 -->
+          <div class="cons-q" data-q="apt-buy" hidden>
+            <div class="field">
+              <label for="q-buy-area">희망 지역·단지</label>
+              <input id="q-buy-area" name="희망 지역·단지" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 한화꿈에그린">
+            </div>
+            <div class="field">
+              <label for="q-buy-size">희망 평형</label>
+              <input id="q-buy-size" name="희망 평형" type="text" autocomplete="off" placeholder="예: 33평, 미정">
+            </div>
+            <div class="field">
+              <label for="q-buy-budget">매수 예산</label>
+              <input id="q-buy-budget" name="매수 예산" type="text" autocomplete="off" placeholder="예: 15억 이내, 미정">
+            </div>
+            <div class="field">
+              <label for="q-buy-fund">자금 및 대출 계획</label>
+              <input id="q-buy-fund" name="자금 및 대출 계획" type="text" autocomplete="off" placeholder="예: 자기자본 5억 + 대출 6억, 미정">
+            </div>
+            <div class="field field--full">
+              <label for="q-buy-when">희망 입주 시기</label>
+              <input id="q-buy-when" name="희망 입주 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 협의 가능">
+            </div>
+          </div>
+
+          <!-- 아파트 · 임차(전세·월세) -->
+          <div class="cons-q" data-q="apt-rent" hidden>
+            <div class="field">
+              <label for="q-rent-area">희망 단지·지역</label>
+              <input id="q-rent-area" name="희망 단지·지역" type="text" autocomplete="off" placeholder="예: 한화꿈에그린, 청계동">
+            </div>
+            <div class="field">
+              <label for="q-rent-size">희망 평형</label>
+              <input id="q-rent-size" name="희망 전세·월세 평형" type="text" autocomplete="off" placeholder="예: 25평, 미정">
+            </div>
+            <div class="field">
+              <label for="q-rent-budget">보증금·월세 예산</label>
+              <input id="q-rent-budget" name="보증금·월세 예산" type="text" autocomplete="off" placeholder="예: 보증금 3억 / 월 80만">
+            </div>
+            <div class="field">
+              <label for="q-rent-when">희망 입주 시기</label>
+              <input id="q-rent-when" name="희망 입주 시기(임차)" type="text" autocomplete="off" placeholder="예: 2027년 2월, 미정">
+            </div>
+          </div>
+
+          <!-- 아파트 · 매도·임대 -->
+          <div class="cons-q" data-q="apt-sell" hidden>
+            <div class="field">
+              <label for="q-sell-now">현재 단지·평형</label>
+              <input id="q-sell-now" name="현재 단지·평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 39평">
+            </div>
+            <div class="field">
+              <label for="q-sell-price">희망 매도가</label>
+              <input id="q-sell-price" name="희망 매도가" type="text" autocomplete="off" placeholder="예: 20억, 시세 확인 후 결정">
+            </div>
+            <div class="field">
+              <label for="q-sell-state">현재 거주 형태</label>
+              <select id="q-sell-state" name="현재 거주 형태">
+                <option value="">선택해 주세요</option>
+                <option value="직접 거주">직접 거주</option>
+                <option value="임차인 거주">임차인 거주</option>
+                <option value="공실">공실</option>
+                <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-sell-when">매도 희망 시기</label>
+              <input id="q-sell-when" name="매도 희망 시기" type="text" autocomplete="off" placeholder="예: 2027년 상반기, 미정">
+            </div>
+          </div>
+
+          <!-- 아파트 · 시세 -->
+          <div class="cons-q" data-q="apt-sise" hidden>
+            <div class="field">
+              <label for="q-sise-now">단지·평형</label>
+              <input id="q-sise-now" name="시세 단지·평형" type="text" autocomplete="off" placeholder="예: 한화꿈에그린 33평">
+            </div>
+            <div class="field">
+              <label for="q-sise-when">매도·매수 고려 시기</label>
+              <input id="q-sise-when" name="매도·매수 고려 시기" type="text" autocomplete="off" placeholder="예: 올해 안, 미정">
+            </div>
+            <div class="field field--full">
+              <label for="q-sise-q">궁금한 점</label>
+              <input id="q-sise-q" name="시세 궁금한 점" type="text" autocomplete="off" placeholder="예: 최근 실거래와 호가 차이, 지금 팔면 얼마인지">
             </div>
           </div>
 
@@ -740,7 +869,7 @@
           <h4>수집하는 항목</h4>
           <ul>
             <li>필수 : 성함, 연락처</li>
-            <li>선택 : 상담 유형, 부동산 유형, 단지·평형, 희망 조건·지역·면적·예산, 방문 희망일, 요청 사항</li>
+            <li>선택 : 상담 유형, 부동산 유형, 단지·평형, 매도 여부, 희망 지역·단지·예산, 자금·대출 계획, 희망 시기, 방문 희망일, 요청 사항</li>
           </ul>
           <h4>이용 목적</h4>
           <ul>
@@ -1028,13 +1157,21 @@
     for (var i = 0; i < bizEls.length; i++) { if (bizEls[i].value === el) { return bizEls[i].getAttribute('data-biz'); } }
     return '';
   }
+  /* 아파트는 상담 유형에 따라 전용 질문으로 바뀐다 (갈아타기 8문항 · 2026-12-03). */
+  function aptKey(type) {
+    if (type === '갈아타기') { return 'apt-gala'; }
+    if (type === '시세') { return 'apt-sise'; }
+    if (type === '매도' || type === '임대') { return 'apt-sell'; }
+    if (type === '임차') { return 'apt-rent'; }
+    return 'apt-buy';
+  }
   function render() {
     var type = pickRadio(typeEls);
     var prop = pickRadio(propEls);
     var key = '';
     if (type === '방문 예약') { key = 'visit'; }
-    else if (prop === '아파트') { key = 'apt'; }
-    else if (prop) { key = (type === '매도' || type === '임대') ? 'com-lease' : 'com-buy'; }
+    else if (prop === '아파트') { key = aptKey(type); }
+    else if (prop) { key = (type === '매도' || type === '임대' || type === '갈아타기' || type === '시세') ? 'com-lease' : 'com-buy'; }
     for (var i = 0; i < qGroups.length; i++) {
       qGroups[i].hidden = qGroups[i].getAttribute('data-q') !== key;
     }
@@ -1090,18 +1227,27 @@
     'visit': ['방문 예약', ''], 'buy': ['매수', '아파트'],
     'sell': ['매도', '아파트'], 'apt': ['매수', '아파트'],
     'apt-buy': ['매수', '아파트'], 'apt-sell': ['매도', '아파트'],
+    'apt-rent': ['임차', '아파트'],
+    'gala': ['갈아타기', '아파트'], 'apt-gala': ['갈아타기', '아파트'],
+    'move': ['갈아타기', '아파트'], 'sise': ['시세', '아파트'], 'apt-sise': ['시세', '아파트'],
     'sng-in': ['임차', '상가'], 'sng-out': ['임대', '상가'],
     'doc': ['매수', '아파트'], 'check': ['매수', '아파트']
   };
   var SCROLL_KEYS = {
     'sng-form': 1, 'consult': 1, 'consult-kind': 1, 'apply': 1, 'reserve': 1,
-    'buy': 1, 'sell': 1, 'apt': 1, 'sng-in': 1, 'sng-out': 1, 'doc': 1, 'check': 1, 'visit': 1
+    'buy': 1, 'sell': 1, 'apt': 1, 'sng-in': 1, 'sng-out': 1, 'doc': 1, 'check': 1, 'visit': 1,
+    'gala': 1, 'apt-gala': 1, 'move': 1, 'sise': 1, 'apt-sise': 1
   };
 
   /* 값이 한글 그대로 와도(?type=임차&prop=상가 · ?type=매수&prop=토지·건축부지) 그대로 골라 둔다. (2026-12-03) */
-  var TYPE_MAP = { sell: '매도', buy: '매수', lease: '임대', rent: '임차', visit: '방문 예약' };
+  var TYPE_MAP = {
+    sell: '매도', buy: '매수', lease: '임대', rent: '임차', visit: '방문 예약',
+    gala: '갈아타기', move: '갈아타기', upsizing: '갈아타기',
+    sise: '시세', price: '시세', market: '시세'
+  };
   var TYPE_KO = {
     '매도': '매도', '매수': '매수', '임대': '임대', '임차': '임차',
+    '갈아타기': '갈아타기', '갈아타기상담': '갈아타기', '시세': '시세', '시세상담': '시세',
     '방문예약': '방문 예약', '방문': '방문 예약'
   };
   var PROP_MAP = { apt: '아파트', apartment: '아파트', sng: '상가', sangga: '상가', building: '건물', land: '토지·건축부지' };
@@ -1157,6 +1303,8 @@
     /* 상담 유형과 거래 유형(임차·매수)을 서로 맞춘다 */
     var t = pickRadio(typeEls);
     if (t === '임차' || t === '매수') { checkRadio(dealEls, t); }
+    /* 갈아타기는 아파트 전용이므로 부동산 유형을 아파트로 맞춘다 */
+    if (t === '갈아타기') { checkRadio(propEls, '아파트'); }
     render();
   }); }
   for (var j = 0; j < propEls.length; j++) { propEls[j].addEventListener('change', render); }
