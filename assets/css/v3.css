@@ -1353,7 +1353,7 @@ button.btn { font-family: inherit; }
 }
 
 /* ---------- 주차 사진 두 장 ---------- */
-.parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+.parking-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; align-items: start; }
 .parking-shots > * { min-width: 0; }
 @media (max-width: 520px) { .parking-shots { grid-template-columns: 1fr; } }
 .parking-shots .parking-shot {
@@ -1361,19 +1361,17 @@ button.btn { font-family: inherit; }
   min-height: 0; max-height: none; padding: 0;
   border: 1px solid var(--line-strong); background: none; overflow: hidden;
 }
+/* 2026-12-03 #45695: 사진이 잘려 보인다는 지적 — 고정 높이·object-fit: cover를 걷고
+   원본 비율 그대로(자동 높이) 전부 노출. 캡션은 사진 아래쪽 그라데이션 위에 그대로. */
 .parking-shots .parking-shot img {
-  display: block; width: 100%; height: 172px; object-fit: cover;
+  display: block; width: 100%; height: auto; object-fit: contain;
 }
-@media (max-width: 520px) { .parking-shots .parking-shot img { height: 196px; } }
 .parking-shots .parking-shot figcaption {
   display: block; position: absolute; left: 0; right: 0; bottom: 0;
   padding: 20px 9px 6px; font-size: 0.73rem; color: #f4efe4; text-align: left; line-height: 1.4;
   background: linear-gradient(180deg, rgba(10, 20, 33, 0) 0%, rgba(10, 20, 33, 0.76) 100%);
 }
 .parking-card .parking-shots { margin: 0; }
-@media (min-width: 861px) {
-  .parking-card .parking-shots .parking-shot img { height: 230px; }
-}
 
 /* hidden 속성이 레이아웃 규칙(display:flex/grid)에 밀리지 않게 */
 [hidden] { display: none !important; }
