@@ -186,23 +186,29 @@
   }
 
   /* ===== 2026-12-03 #45901 · #45912 — 후기 섹션 보물창고 3장 + 버튼 2개 ===== */
+  /* 2026-12-03 #45976 — 3장이 들쑥날쑥해 보이던 것 수정: 비율이 같은 카톡 3장(thanks-66·63·23)을 흰 매트(12px 여백·1px 테두리·12px 라운드)에 같은 비율(1.72)로 담아 3장이 자로 잰 듯 같게 보이도록 */
   .review-treasure { margin-top: clamp(26px, 3.4vw, 40px); padding-top: clamp(22px, 2.6vw, 30px); border-top: 1px solid var(--line); }
   .review-treasure__head { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
   .review-treasure__label { margin: 0; font-family: var(--font-serif); color: var(--navy); font-size: clamp(1.02rem, 1.3vw, 1.14rem); font-weight: 600; letter-spacing: -0.01em; }
   .review-treasure__desc { margin: 0; font-size: 0.87rem; line-height: 1.7; color: var(--muted); word-break: keep-all; }
-  .review-treasure__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); margin: clamp(14px, 1.8vw, 20px) 0 0; padding: 0; list-style: none; }
+  .review-treasure__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: clamp(10px, 1.4vw, 16px); margin: clamp(14px, 1.8vw, 20px) 0 0; padding: 0; list-style: none; }
   .review-treasure__grid li { display: flex; }
   .review-treasure__grid a {
-    display: block; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
-    background: #f7f4ed; transition: border-color 0.18s ease, transform 0.18s ease;
+    display: block; box-sizing: border-box; width: 100%; padding: 12px; overflow: hidden;
+    border: 1px solid #e7dfd1; border-radius: 12px; background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.04); transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .review-treasure__grid a:hover, .review-treasure__grid a:focus-visible { border-color: var(--gold-2); transform: translateY(-2px); }
+  .review-treasure__grid a:hover, .review-treasure__grid a:focus-visible { border-color: var(--gold-2); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 28, 46, 0.08); }
   .review-treasure__grid a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
-  .review-treasure__grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  /* 이미지 칸 비율을 1.72로 고정 — 세 장의 원본 비율(1.70·1.75·1.71)이 거의 같아 여백 차이가 1~2px 안쪽 */
+  .review-treasure__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.72 / 1; object-fit: contain; object-position: center; border-radius: 4px; background: #ffffff; }
   .review-treasure__acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: clamp(18px, 2.2vw, 24px); }
   .review-treasure__acts .btn { min-width: 220px; }
+  /* 860px 이하: 3칸이면 글씨가 읽히지 않아 한 칸(최대 520px)으로 내려 세로로 정갈하게 */
+  @media (max-width: 860px) {
+    .review-treasure__grid { grid-template-columns: minmax(0, 520px); justify-content: center; }
+  }
   @media (max-width: 560px) {
-    .review-treasure__grid img { aspect-ratio: 1 / 1; }
     .review-treasure__acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .review-treasure__acts .btn { width: 100%; min-width: 0; }
   }
@@ -584,7 +590,8 @@
         </div>
       </div>
 
-      <!-- 보물창고 대표 감사 카톡 3장 + 전체 보기·네이버 리뷰 (2026-12-03 #45901 · #45912) -->
+      <!-- 보물창고 대표 감사 카톡 3장 + 전체 보기·네이버 리뷰 (2026-12-03 #45901 · #45912)
+           2026-12-03 #45976: 비율이 제각각이라 들쑥날쑥해 보이던 것을, 비율이 거의 같은 3장(thanks-66 1.70 · 63 1.75 · 23 1.71)으로 바꾸고 흰 매트(12px)·1px 테두리·12px 라운드·이미지 칸 1.72 고정으로 통일 -->
       <div class="review-treasure">
         <div class="review-treasure__head">
           <p class="review-treasure__label">대표님 보물창고</p>
@@ -592,8 +599,8 @@
         </div>
         <ul class="review-treasure__grid">
           <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
-          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-53.jpg" width="1080" height="871" loading="lazy" decoding="async" alt="'사장님 덕분에 안심이 되네요' 고객 감사 카톡"></a></li>
-          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-13.jpg" width="846" height="650" loading="lazy" decoding="async" alt="'동탄에 대한 좋은 이미지는 사장님이 다 만들어주시네요' 고객 감사 카톡"></a></li>
+          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
+          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
         </ul>
         <div class="review-treasure__acts">
           <a class="btn btn--gold btn--motion" href="index.html#review">고객 감사 후기 65건 전체 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
