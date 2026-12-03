@@ -173,8 +173,8 @@
 .hero-main .btn-row { margin-top: 96px; gap: 15px; flex-wrap: nowrap; }
 .hero-main .btn { padding: 15px 28px; font-size: 0.95rem; white-space: nowrap; }
 @media (max-width: 640px) {
-  .hero .hero-grid { padding-top: 34px; gap: 56px; }
-  .hero-main { min-height: calc(100svh - 140px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 32px; }
+  .hero .hero-grid { padding-top: 32px; gap: 48px; }
+  .hero-main { min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 56px; }
   .hero .eyebrow { margin-bottom: 24px; }
   .hero h1 { line-height: 1.48; margin-bottom: 0.68em; }
   .hero-copy p.hero-copy__motto { margin-bottom: 32px; }
@@ -2850,11 +2850,11 @@ body.thanks-lb-open { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .page-head:not(.sng-hero):not(.apt-hero) {
-    min-height: calc(100svh - 140px);
+    min-height: calc(100svh - 72px);
     display: flex;
     align-items: center;
     padding-top: 48px;
-    padding-bottom: 56px;
+    padding-bottom: 64px;
   }
   .page-head:not(.sng-hero):not(.apt-hero) > .wrap { width: 100%; }
   .page-head:not(.sng-hero):not(.apt-hero) .crumb { margin-bottom: 26px; }
