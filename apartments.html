@@ -138,83 +138,49 @@
     .apt-gala__btn { transition: none; }
   }
 
-  /* ===== 2026-12-03 상단 통합 ② 내 집 마련·전월세·매도 및 임대 (3개 카드 · PC 3열 / 폰 1열) ===== */
-  #apt-fields { padding-top: clamp(44px, 5vw, 70px); padding-bottom: clamp(44px, 5vw, 70px); }
-  .aptf__head { max-width: 760px; }
-  .aptf__head h2 { margin: 0; }
-  .aptf__grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(14px, 1.8vw, 22px);
-  }
-  .aptf-card {
-    display: flex; flex-direction: column; height: 100%;
-    padding: clamp(22px, 2.2vw, 30px) clamp(20px, 2vw, 26px) 0;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
-    transition: border-color 0.18s ease;
-  }
-  .aptf-card:hover { border-color: var(--gold-2); }
-  .aptf-card__ico { display: block; width: 28px; height: 28px; color: var(--gold); }
-  .aptf-card__ico svg { display: block; width: 28px; height: 28px; }
-  .aptf-card__t {
-    margin: 15px 0 0; font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 1.35vw, 1.26rem); font-weight: 600;
-    line-height: 1.45; letter-spacing: -0.015em; color: var(--navy);
-  }
-  .aptf-card__desc {
-    margin: 10px 0 24px; font-size: 0.94rem; line-height: 1.8;
-    color: var(--body); word-break: keep-all;
-  }
-  .aptf-card__btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-top: auto; padding: 16px 0 18px; border-top: 1px solid var(--line);
-    color: var(--navy); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.005em;
-    text-decoration: none; -webkit-tap-highlight-color: transparent;
-    transition: color 0.18s ease;
-  }
-  .aptf-card__btn:hover, .aptf-card__btn:focus-visible { color: var(--gold); }
-  .aptf-card__btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 2px; }
-  .aptf-card__arrow { flex: none; color: var(--gold); transition: transform 0.2s ease; }
-  .aptf-card__btn:hover .aptf-card__arrow,
-  .aptf-card__btn:focus-visible .aptf-card__arrow { transform: translateX(3px); }
-  @media (max-width: 860px) {
-    .aptf__grid { grid-template-columns: 1fr; }
-    .aptf-card { padding: 20px 18px 0; }
-    .aptf-card__btn { padding: 15px 0 17px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .aptf-card, .aptf-card__btn, .aptf-card__arrow { transition: none; }
-  }
-
-  /* ===== 2026-12-03 #45901 · #45912 — 후기 섹션 보물창고 3장 + 버튼 2개 ===== */
-  /* 2026-12-03 #45976 — 3장이 들쑥날쑥해 보이던 것 수정: 비율이 같은 카톡 3장(thanks-66·63·23)을 흰 매트(12px 여백·1px 테두리·12px 라운드)에 같은 비율(1.72)로 담아 3장이 자로 잰 듯 같게 보이도록 */
+  /* ===== 2026-12-03 #46057 — 후기 상단 버튼 2개(플레이스 리뷰·문자 후기) · 보물창고 자동 슬라이드 ===== */
+  /* 대표님 지시(#46057): "별점후기" 대신 "플레이스 리뷰"·"문자 후기"로 표시, 보물창고는 감사 카톡이 자동으로 흐르는 슬라이드로. */
+  /* 카드 틀은 2026-12-03 #45976 그대로 — 흰 매트(12px 여백·1px #e7dfd1 테두리·12px 라운드) + 이미지 칸 1.72 고정(contain이라 하단 잘림 없음) */
   .review-treasure { margin-top: clamp(26px, 3.4vw, 40px); padding-top: clamp(22px, 2.6vw, 30px); border-top: 1px solid var(--line); }
   .review-treasure__head { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
   .review-treasure__label { margin: 0; font-family: var(--font-serif); color: var(--navy); font-size: clamp(1.02rem, 1.3vw, 1.14rem); font-weight: 600; letter-spacing: -0.01em; }
   .review-treasure__desc { margin: 0; font-size: 0.87rem; line-height: 1.7; color: var(--muted); word-break: keep-all; }
-  .review-treasure__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: clamp(10px, 1.4vw, 16px); margin: clamp(14px, 1.8vw, 20px) 0 0; padding: 0; list-style: none; }
-  .review-treasure__grid li { display: flex; }
-  .review-treasure__grid a {
+
+  /* 무한 루프 가로 슬라이드 — 카드 한 벌을 복제해 두 벌로 두고 -50%(정확히 한 벌 폭)까지 흐르면 끊김 없이 이어짐 */
+  .review-treasure__marquee {
+    --tw: clamp(238px, 23vw, 336px);
+    --tg: clamp(10px, 1.2vw, 16px);
+    margin-top: clamp(14px, 1.8vw, 20px);
+    overflow: hidden; /* 가로 넘침 0 — 컨테이너 밖으로 카드가 새지 않게 클리핑 */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  }
+  .review-treasure__strip { display: flex; width: max-content; }
+  .review-treasure__strip[data-ready] { animation: treasure-scroll var(--tdur, 70s) linear infinite; will-change: transform; }
+  .review-treasure__track { display: flex; flex: none; gap: var(--tg); margin: 0; padding: 0 var(--tg) 0 0; list-style: none; }
+  .review-treasure__track li { display: flex; flex: none; width: var(--tw); }
+  .review-treasure__track a {
     display: block; box-sizing: border-box; width: 100%; padding: 12px; overflow: hidden;
     border: 1px solid #e7dfd1; border-radius: 12px; background: #ffffff;
-    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.04); transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.04); transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .review-treasure__grid a:hover, .review-treasure__grid a:focus-visible { border-color: var(--gold-2); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 28, 46, 0.08); }
-  .review-treasure__grid a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
-  /* 이미지 칸 비율을 1.72로 고정 — 세 장의 원본 비율(1.70·1.75·1.71)이 거의 같아 여백 차이가 1~2px 안쪽 */
-  .review-treasure__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.72 / 1; object-fit: contain; object-position: center; border-radius: 4px; background: #ffffff; }
-  .review-treasure__acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: clamp(18px, 2.2vw, 24px); }
-  .review-treasure__acts .btn { min-width: 220px; }
-  /* 860px 이하: 3칸이면 글씨가 읽히지 않아 한 칸(최대 520px)으로 내려 세로로 정갈하게 */
-  @media (max-width: 860px) {
-    .review-treasure__grid { grid-template-columns: minmax(0, 460px); justify-content: center; }
+  .review-treasure__track a:hover, .review-treasure__track a:focus-visible { border-color: var(--gold-2); box-shadow: 0 6px 16px rgba(15, 28, 46, 0.08); }
+  .review-treasure__track a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .review-treasure__track img { display: block; width: 100%; height: auto; aspect-ratio: 1.72 / 1; object-fit: contain; object-position: center; border-radius: 4px; background: #ffffff; }
+  @keyframes treasure-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* PC: 마우스를 올리면 멈춤 / 모바일: 터치하고 있는 동안·놓은 뒤 4초 멈춤(인라인 스크립트가 is-paused 부여) */
+  .review-treasure__marquee.is-paused .review-treasure__strip,
+  .review-treasure__marquee:focus-within .review-treasure__strip { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .review-treasure__marquee:hover .review-treasure__strip { animation-play-state: paused; }
   }
-  @media (max-width: 560px) {
-    .review-treasure__acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .review-treasure__acts .btn { width: 100%; min-width: 0; }
-  }
+  /* 움직임 최소화 설정: 자동 흐름을 끄고 손으로 밀어 보는 가로 목록으로 */
   @media (prefers-reduced-motion: reduce) {
-    .review-treasure__grid a { transition: none; }
-    .review-treasure__grid a:hover { transform: none; }
+    .review-treasure__marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+    .review-treasure__marquee::-webkit-scrollbar { display: none; }
+    .review-treasure__strip[data-ready] { animation: none; }
+    .review-treasure__track[aria-hidden="true"] { display: none; }
+    .review-treasure__track a { transition: none; }
   }
 
   /* ===== 실제 중개 후기 안 방송 출연 띠 (기존 #media) ===== */
@@ -289,7 +255,7 @@
       "@id": "https://hanhwamyeongseong.com/apartments.html#gala",
       "name": "동탄 아파트 갈아타기·상급지 이동 상담",
       "serviceType": "아파트 매도·매수 갈아타기 중개 상담",
-      "description": "현재 집의 시세와 매도 시기, 추가 자금·대출 계획, 새로운 집 찾기까지 함께 준비하는 동탄 아파트 갈아타기 상담. 내 집 마련, 전세·월세, 매도·임대 상담도 함께한다.",
+      "description": "현재 집의 시세와 매도 시기, 추가 자금·대출 계획, 새로운 집 찾기까지 함께 준비하는 동탄 아파트 갈아타기 상담. 매수·전세·월세·매도·임대 상담은 consult.html에서 유형을 골라 신청한다.",
       "provider": { "@id": "https://hanhwamyeongseong.com/#office" },
       "areaServed": [
         { "@type": "Place", "name": "화성시 동탄구" },
@@ -298,17 +264,14 @@
       "url": "https://hanhwamyeongseong.com/consult.html?prop=아파트&type=갈아타기",
       "offers": {
         "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW",
-        "description": "시세 확인 및 중개 상담 무료"
+        "description": "갈아타기·매수·전월세·시세 전담 상담"
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "동탄 아파트 중개 상담",
+        "name": "동탄 아파트 상담",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "내 집 마련(아파트 매수) 상담" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "아파트 전세·월세 상담" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "아파트 매도·임대 의뢰" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "아파트 갈아타기·상급지 이동 상담" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "우리 집 시세 상담" } }
         ]
       }
     },
@@ -429,7 +392,6 @@
           <p class="apt-hero__strong">동탄 아파트 갈아타기, 한화명성이 잘합니다.</p>
           <div class="apt-hero__util">
             <ul class="apt-hero__meta">
-              <li>시세 확인 및 중개 상담 무료</li>
               <li>온라인 상담 예약·매물 접수 24시간 가능</li>
             </ul>
             <p class="apt-hero__channels"><a href="tel:0313787171">전화 031-378-7171</a><span class="apt-hero__dot" aria-hidden="true">·</span><a href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">카톡 상담</a></p>
@@ -447,7 +409,6 @@
   <nav class="apt-tabs" aria-label="페이지 안 목차">
     <div class="wrap">
       <a href="#gala">갈아타기</a>
-      <a href="#apt-fields">중개분야</a>
       <a href="#sise">시세</a>
       <a href="#review">후기</a>
       <a href="#faq">질문</a>
@@ -480,36 +441,7 @@
     </div>
   </section>
 
-  <!-- 3. 내 집 마련·전월세·매도 및 임대 상담 (3개 카드 · 2026-12-03) -->
-  <section class="section" id="apt-fields">
-    <div class="wrap">
-      <div class="head head--wide aptf__head">
-        <h2>어떤 도움이 필요하세요?</h2>
-      </div>
-      <div class="aptf__grid">
-        <article class="aptf-card">
-          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.4 10.7 12 3.6l8.6 7.1"/><path d="M5.7 9.4v10.9h12.6V9.4"/><path d="M9.9 20.3v-5.3h4.2v5.3"/></svg></span>
-          <h3 class="aptf-card__t">내 집 마련</h3>
-          <p class="aptf-card__desc">예산과 생활 여건에 맞는 아파트를 찾아드립니다.</p>
-          <a class="aptf-card__btn" href="consult.html?prop=아파트&amp;type=매수">아파트 매수 상담<svg class="aptf-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
-        </article>
-        <article class="aptf-card">
-          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7.9" cy="16.1" r="3.5"/><path d="M10.4 13.6 19.6 4.4"/><path d="m16.6 7.4 2.4 2.4"/><path d="m14.5 9.5 1.9 1.9"/></svg></span>
-          <h3 class="aptf-card__t">전세·월세</h3>
-          <p class="aptf-card__desc">희망 단지와 입주 일정에 맞는 집을 소개합니다.</p>
-          <a class="aptf-card__btn" href="consult.html?prop=아파트&amp;type=임차">전세·월세 상담<svg class="aptf-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
-        </article>
-        <article class="aptf-card">
-          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
-          <h3 class="aptf-card__t">매도·임대</h3>
-          <p class="aptf-card__desc">우리 집의 가치를 잘 전달하고 좋은 계약을 위해 노력합니다.</p>
-          <a class="aptf-card__btn" href="consult.html?prop=아파트&amp;type=매도">매도·임대 의뢰<svg class="aptf-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 시세상담 -->
+  <!-- 3. 시세상담 (상단 3카드 섹션은 2026-12-03 #46122 지시로 중복이라 삭제) -->
   <section class="section" id="sise">
     <div class="wrap">
       <div class="head head--wide">
@@ -567,44 +499,57 @@
     </div>
   </section>
 
-  <!-- 5. 중개후기 (아래에 방송 출연 띠 #media 유지 — 2026-12-02 신설) -->
+  <!-- 4. 중개후기 (아래에 방송 출연 띠 #media 유지 — 2026-12-02 신설) -->
   <section class="section" id="review">
     <div class="wrap">
       <div class="head head--wide">
         <p class="eyebrow">중개후기</p>
         <h2>계약하신 분들의 후기</h2>
-        <p class="sub">실제 방문 고객님들이 네이버 플레이스에 남긴 평점과 후기를 그대로 보실 수 있습니다.</p>
+        <p class="sub">네이버 플레이스에 남긴 방문자 리뷰와, 계약 후 고객님이 직접 보내주신 감사 문자를 함께 보실 수 있습니다.</p>
       </div>
       <div class="review-card">
         <div class="review-card__main">
           <span class="review-card__ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9.5h8M8 13h5"/></svg></span>
           <div class="review-card__body">
             <p class="review-card__label">네이버 플레이스 · 방문자 리뷰</p>
-            <p class="review-card__stars" aria-label="별점 후기"><span aria-hidden="true">★★★★★</span> <span class="review-card__stars-txt">방문자 리뷰</span></p>
-            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점을 네이버 플레이스에서 확인하세요.</p>
+            <p class="review-card__stars" aria-label="네이버 플레이스 방문자 리뷰"><span aria-hidden="true">★★★★★</span> <span class="review-card__stars-txt">방문자 리뷰</span></p>
+            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점은 네이버 플레이스에서, 계약 후 보내주신 감사 문자는 아래 보물창고에서 보실 수 있습니다.</p>
           </div>
         </div>
         <div class="review-card__actions">
-          <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">별점·후기 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
-          <a class="btn btn--outline" href="https://naver.me/xXnTZxu0" target="_blank" rel="noopener">플레이스 정보</a>
+          <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">플레이스 리뷰 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+          <a class="btn btn--outline" href="index.html#review">문자 후기</a>
         </div>
       </div>
 
-      <!-- 보물창고 대표 감사 카톡 3장 + 전체 보기·네이버 리뷰 (2026-12-03 #45901 · #45912)
-           2026-12-03 #45976: 비율이 제각각이라 들쑥날쑥해 보이던 것을, 비율이 거의 같은 3장(thanks-66 1.70 · 63 1.75 · 23 1.71)으로 바꾸고 흰 매트(12px)·1px 테두리·12px 라운드·이미지 칸 1.72 고정으로 통일 -->
+      <!-- 대표님 보물창고 자동 슬라이드 (2026-12-03 #46057)
+           2026-12-03 #45976의 정지 3장 배치를 대표님 지시("보물창고 슬라이드로 돌아가면 안 돼?")로 무한 루프 가로 슬라이드로 교체.
+           글씨가 선명하고 하단 잘림이 없는 감사 카톡만 골라 15장 — 직전 3장(thanks-66·63·23) 포함, 카드 틀은 12px 흰 매트·1px #e7dfd1 테두리·12px 라운드·이미지 칸 1.72 그대로 -->
       <div class="review-treasure">
         <div class="review-treasure__head">
           <p class="review-treasure__label">대표님 보물창고</p>
-          <p class="review-treasure__desc">고객님들이 보내주신 감사 카톡입니다. 사진을 누르면 보물창고가 있는 고객 후기 페이지로 이동합니다.</p>
+          <p class="review-treasure__desc">고객님들이 보내주신 감사 카톡입니다. 사진을 누르면 보물창고 전체가 있는 고객 후기 페이지로 이동합니다.</p>
         </div>
-        <ul class="review-treasure__grid">
-          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
-          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
-          <li><a href="index.html#review" aria-label="고객 감사 카톡 크게 보기 — 동탄역아파트 후기 페이지 보물창고로 이동"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
-        </ul>
-        <div class="review-treasure__acts">
-          <a class="btn btn--gold btn--motion" href="index.html#review">고객 감사 후기 65건 전체 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
-          <a class="btn btn--outline" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 플레이스 리뷰 보러가기 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10v5.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 15.5v-8A1.5 1.5 0 0 1 4.5 6H10"/><path d="M14.5 3.5h6v6"/><path d="M20.5 3.5 12 12"/></svg></a>
+        <div class="review-treasure__marquee" data-treasure-marquee role="region" aria-label="대표님 보물창고 — 고객 감사 카톡 15장 자동 슬라이드">
+          <div class="review-treasure__strip" data-treasure-strip>
+          <ul class="review-treasure__track" data-treasure-track>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-39.jpg" width="866" height="512" loading="lazy" decoding="async" alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-33.jpg" width="806" height="467" loading="lazy" decoding="async" alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-6.jpg" width="1080" height="671" loading="lazy" decoding="async" alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-24.jpg" width="787" height="419" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-31.jpg" width="789" height="430" loading="lazy" decoding="async" alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-50.jpg" width="1079" height="527" loading="lazy" decoding="async" alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-28.jpg" width="935" height="681" loading="lazy" decoding="async" alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-17.jpg" width="994" height="529" loading="lazy" decoding="async" alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-21.jpg" width="759" height="476" loading="lazy" decoding="async" alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-34.jpg" width="747" height="465" loading="lazy" decoding="async" alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-61.jpg" width="1080" height="436" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#review" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-52.jpg" width="739" height="599" loading="lazy" decoding="async" alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡"></a></li>
+          </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -631,7 +576,7 @@
     </div>
   </section>
 
-  <!-- 6. 자주묻는 질문 (+ 하단 마무리 CTA) -->
+  <!-- 5. 자주묻는 질문 (+ 하단 마무리 CTA) -->
   <section class="section section--ivory" id="faq">
     <div class="wrap">
       <div class="head head--wide">
@@ -779,6 +724,58 @@
   <a class="btn btn--navy" href="tel:0313787171">전화 상담</a>
   <a class="btn btn--outline" href="consult.html">상담 예약</a>
 </div>
+
+<script>
+  /* 보물창고 자동 슬라이드 (#46057) — 카드 한 벌을 복제해 두 벌로 흐르고(끊김 없는 무한 루프),
+     폭에 맞춰 속도를 약 55px/초로 고정. PC는 CSS 호버로, 모바일은 터치 중·놓은 뒤 4초 멈춤.
+     prefers-reduced-motion: reduce 이면 복제·애니메이션 없이 손으로 넘기는 가로 목록. */
+  (function () {
+    var mq = document.querySelector('[data-treasure-marquee]');
+    if (!mq) return;
+    var track = mq.querySelector('[data-treasure-track]');
+    var strip = track.parentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var timer, rt;
+
+    function setSpeed() {
+      var w = track.getBoundingClientRect().width;
+      if (w > 0) strip.style.setProperty('--tdur', Math.max(30, Math.round(w / 55)) + 's');
+    }
+    function build() {
+      var clone = strip.querySelector('[data-treasure-clone]');
+      if (reduce.matches) {
+        if (clone) clone.remove();
+        strip.removeAttribute('data-ready');
+        return;
+      }
+      if (!clone) {
+        clone = track.cloneNode(true);
+        clone.setAttribute('data-treasure-clone', '');
+        clone.setAttribute('aria-hidden', 'true');
+        var links = clone.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) links[i].tabIndex = -1;
+        var imgs = clone.querySelectorAll('img');
+        for (var j = 0; j < imgs.length; j++) imgs[j].alt = '';
+        strip.appendChild(clone);
+      }
+      setSpeed();
+      strip.setAttribute('data-ready', '');
+    }
+    build();
+    if (reduce.addEventListener) reduce.addEventListener('change', build);
+
+    function pause() { clearTimeout(timer); mq.classList.add('is-paused'); }
+    function resume(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { mq.classList.remove('is-paused'); }, delay || 0);
+    }
+    mq.addEventListener('pointerdown', pause, { passive: true });
+    mq.addEventListener('pointerup', function (e) { resume(e.pointerType === 'mouse' ? 0 : 4000); }, { passive: true });
+    mq.addEventListener('pointercancel', function () { resume(4000); }, { passive: true });
+    mq.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') resume(0); }, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setSpeed, 200); });
+  })();
+</script>
 
 <script src="assets/js/site.js" defer></script>
 </body>
