@@ -26,6 +26,69 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/v3.css">
+<style>
+  /* sangga.html 전용 — 히어로 · 상가 안내 (2026-12-03) */
+  .sng-hero { padding-top: clamp(40px, 5.4vw, 68px); padding-bottom: clamp(44px, 5.6vw, 72px); }
+  .sng-hero__badge {
+    display: inline-block; margin: 0 0 18px; padding: 6px 15px;
+    border: 1px solid rgba(232, 220, 198, 0.36); border-radius: 999px;
+    color: #e8c98d; background: rgba(255, 255, 255, 0.04);
+    font-size: 0.8rem; letter-spacing: 0.06em; line-height: 1.5;
+  }
+  .sng-hero h1 { margin: 0 0 16px; font-size: clamp(1.6rem, 2.9vw, 2.32rem); line-height: 1.42; letter-spacing: -0.02em; }
+  .sng-hero__lead { max-width: 40em; margin: 0; color: #c3bcac; font-size: 1rem; line-height: 1.82; }
+  .sng-hero__acts { margin-top: 26px; }
+  .sng-hero__acts .btn { min-width: 152px; }
+  @media (max-width: 420px) {
+    .sng-hero__acts { flex-direction: column; }
+    .sng-hero__acts .btn { width: 100%; }
+  }
+
+  .sng-guide__head { max-width: 780px; }
+  .sng-guide__lead { margin-top: 6px; }
+  .sng-guide__lead p { margin-bottom: 0.55em; color: var(--body); font-size: 1rem; line-height: 1.9; }
+  .sng-guide__lead p:first-child { color: var(--ink); font-size: 1.06rem; }
+  .sng-guide__lead p:last-child { margin-bottom: 0; color: var(--navy); }
+
+  .sng-panels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 28px); margin-top: clamp(30px, 3.6vw, 46px); }
+  .sng-panel {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(24px, 2.6vw, 36px);
+    border: 1px solid var(--line); background: linear-gradient(180deg, #fffefb 0%, #fbf8f1 100%);
+  }
+  .sng-panel::before {
+    content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 2px;
+    background: linear-gradient(90deg, rgba(195,162,115,0) 0%, rgba(195,162,115,0.7) 30%, rgba(232,220,198,0.45) 70%, rgba(195,162,115,0) 100%);
+  }
+  .sng-panel__t { margin: 0 0 16px; font-size: clamp(1.06rem, 1.5vw, 1.22rem); }
+  .sng-panel__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .sng-panel__list li {
+    position: relative; padding: 10px 0 10px 15px;
+    border-bottom: 1px dotted var(--line); font-size: 0.94rem; line-height: 1.6; color: var(--body);
+  }
+  .sng-panel__list li::before {
+    content: ""; position: absolute; left: 0; top: calc(10px + 0.8em);
+    width: 7px; height: 1px; background: var(--gold-2);
+  }
+  .sng-panel__list li:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 2px; }
+  .sng-panel p { font-size: 0.96rem; line-height: 1.85; }
+  .sng-panel__point {
+    margin: auto 0 0; padding: 15px 18px; border-left: 2px solid var(--gold);
+    background: rgba(247, 244, 237, 0.92); color: var(--navy); font-size: 0.95rem; font-weight: 500; line-height: 1.75;
+  }
+  .sng-guide__acts { justify-content: center; margin-top: clamp(26px, 3vw, 38px); }
+  @media (max-width: 860px) {
+    .sng-panels { grid-template-columns: 1fr; }
+    .sng-panel__list { grid-template-columns: 1fr; }
+    .sng-panel__list li:nth-last-child(-n+2) { border-bottom: 1px dotted var(--line); padding-bottom: 10px; }
+    .sng-panel__list li:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .sng-panel__point { margin-top: 26px; }
+  }
+  @media (max-width: 480px) {
+    .sng-guide__acts { flex-direction: column; }
+    .sng-guide__acts .btn { width: 100%; }
+  }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -192,59 +255,66 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head sng-hero">
     <div class="wrap">
       <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>/</span><span>동탄 상가</span></nav>
-      <h1>동탄 상가 · 상가건물 · 건축부지</h1>
-      <p>동탄역 상가와 단지 내 상가, 대형상가 병의원·학원 자리, 상가건물과 건축부지를 봅니다. 같은 건물, 같은 평수라도 층과 동선에서 갈리니 층·평당 임대료·권리금을 같은 기준으로 맞춥니다.</p>
+      <p class="sng-hero__badge">동탄 상가 · 상가건물 · 건축부지</p>
+      <h1>사업의 시작과 성장을 함께</h1>
+      <p class="sng-hero__lead">동탄역 상가부터 대형 상가, 병의원·약국·학원 입점, 상가건물과 건축부지까지.<br>사업 목적과 예산에 맞는 좋은 자리를 함께 찾아드립니다.</p>
+      <div class="btn-row sng-hero__acts">
+        <a class="btn btn--gold" href="consult.html#sng-in">매수·임차 상담</a>
+        <a class="btn btn--outline" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매도·임대 의뢰</a>
+      </div>
     </div>
   </section>
 
   <div class="wrap">
     <nav class="page-toc" aria-label="페이지 목차">
-      <a href="#layer">층에서 갈립니다</a>
+      <a href="#guide">상가 안내</a>
       <a href="#listings">추천 매물</a>
-      <a href="#ask">상가 상담</a>
-      <a href="#types">유형별 확인</a>
-      <a href="#yield">예상 수익률</a>
-      <a href="#cases">최근 상담한 자리</a>
+      <a href="#ask">업종별 입점 상담</a>
+      <a href="#yield">수익률 계산기</a>
+      <a href="#cases">중개 사례</a>
       <a href="#building">상가건물·건축부지</a>
-      <a href="#check">계약 전 서류</a>
-      <a href="#faq">질문</a>
+      <a href="#faq">자주 묻는 질문</a>
     </nav>
   </div>
 
-  <section class="section" id="layer">
-    <div class="wrap grid-aside">
-      <div>
-        <p class="eyebrow">상가 개요</p>
-        <h2>같은 건물, 같은 평수라도 다른 물건</h2>
-        <p class="lead">
-          상가는 층에서 갈립니다. 1층 코너와 지하 안쪽은 임대료도, 업종도, 공실 기간도 다릅니다.
-          층·전용면적·평당 임대료·관리비·권리금·환산보증금을 한 표에 놓고 비교합니다.
-        </p>
-        <p>
-          임대는 실제 월 비용과 들어왔을 때의 매출 구조를, 매매는 수익률과 공실 가능성, 남은 임대차와 승계 조건을 봅니다.
-          좋은 자리도 업종이 맞지 않으면 비어 있습니다.
-        </p>
+  <section class="section sng-guide" id="guide">
+    <div class="wrap">
+      <div class="sng-guide__head">
+        <p class="eyebrow">상가 안내</p>
+        <h2>내 사업에 어울리는 좋은 자리</h2>
+        <div class="sng-guide__lead">
+          <p>같은 건물, 같은 평수라도 위치와 업종에 따라 임대 조건과 상권이 달라집니다.</p>
+          <p>상가 임차는 업종에 맞는 입지와 운영 비용을, 상가 매입은 임대 현황과 수익률을 꼼꼼히 살펴드립니다.</p>
+          <p>오래도록 안정적으로 사업을 이어가실 수 있도록 함께 고민하겠습니다.</p>
+        </div>
       </div>
-      <aside class="stack">
-        <div class="note">
-          <strong>상담에서 정리해 드리는 표</strong>
-          <ul class="list-check mt-1">
-            <li>층 · 전용면적 · 평당 임대료</li>
-            <li>보증금 · 월세 · 관리비 포함 항목</li>
-            <li>권리금과 환산보증금</li>
-            <li>공실 기간과 주변 업종 구성</li>
-            <li>임대차 기간 · 갱신 조건 · 원상복구 범위</li>
+
+      <div class="sng-panels">
+        <article class="sng-panel">
+          <h3 class="sng-panel__t">상가 상담 시 함께 살펴보는 내용</h3>
+          <ul class="sng-panel__list">
+            <li>입지 · 층 · 전용면적</li>
+            <li>보증금 · 월세 · 관리비</li>
+            <li>권리금 · 초기 투자 비용</li>
+            <li>주변 상권 · 유동인구 · 업종 구성</li>
+            <li>입점 가능 업종 · 인허가 조건</li>
+            <li>임대차 기간 · 계약 조건</li>
           </ul>
-        </div>
-        <div class="note note--plain">
-          <strong>환산보증금</strong><br>
-          보증금 + (월세 × 100)으로 계산해 비교합니다.
-          같은 월세라도 보증금이 다르면 실제 부담이 달라집니다.
-        </div>
-      </aside>
+        </article>
+        <article class="sng-panel">
+          <h3 class="sng-panel__t">상가 매입과 투자 상담</h3>
+          <p>매입 비용부터 임대수익, 공실 가능성, 기존 임대차 승계 조건까지 함께 살펴드립니다.</p>
+          <p class="sng-panel__point">소중한 자산을 맡겨주시는 만큼 신중하게 중개하겠습니다.</p>
+        </article>
+      </div>
+
+      <div class="btn-row sng-guide__acts">
+        <a class="btn btn--navy" href="consult.html#sng-in">상가 상담 신청</a>
+        <a class="btn btn--outline" href="tel:0313787171">전화 031-378-7171</a>
+      </div>
     </div>
   </section>
 
