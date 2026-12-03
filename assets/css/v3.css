@@ -2484,7 +2484,8 @@ button.btn { font-family: inherit; }
 }
 
 /* ---------- 고객이 전해온 감사 메시지 (2026-12-02 신설 · 실제 카톡·문자·선물) ---------- */
-.thanks { margin-top: clamp(30px, 3.4vw, 46px); }
+.thanks { margin-top: clamp(30px, 3.4vw, 46px); scroll-margin-top: 104px; }
+@media (max-width: 860px) { .thanks { scroll-margin-top: 96px; } }
 .thanks__head { max-width: 640px; margin: 0 auto clamp(18px, 2.2vw, 26px); text-align: center; }
 .thanks__title {
   font-family: var(--font-serif); font-size: clamp(1.06rem, 1.5vw, 1.24rem);
