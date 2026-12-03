@@ -1435,211 +1435,126 @@ button.btn { font-family: inherit; }
   color: transparent;
 }
 
-/* ---------- 사무소 소개: 위치·길찾기·주차 ---------- */
-/* 2026-12-02 재정렬: 사무소 정면 사진(왼쪽 크게) + 주소 카드(오른쪽) 2단,
-   바로 아래 길찾기 박스를 위 2단과 같은 폭으로 맞춰 위아래를 반듯하게 */
-/* 2026-12-03 고급 리디자인: 위치 안내 히어로 카드(왼쪽 활자 + 오른쪽 실제 사무소 외관 사진)
-   · 사진은 원본 900×980 비율 그대로(자르지 않음), 왼쪽 가장자리만 아이보리로 부드럽게 페이드 */
-.way-hero {
-  display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgba(195, 162, 115, 0.13) 0%, rgba(195, 162, 115, 0) 55%),
-    linear-gradient(118deg, #fffdf8 0%, #faf6ec 58%, #f3ead9 100%);
+/* ---------- 사무소 소개: 오시는 길 ---------- */
+/* 2026-12-03 3차(대표님 #45851): 모바일 분량 절반 압축 · 네이비·골드 한 카드
+   PC: 왼쪽(네이비 헤더 + 실제 사무소 정면 사진) / 오른쪽(길찾기·도보/차로·전화) 좌우 2단
+   폰: 위에서 아래로 — 네이비 헤더 → 사진 → 안내 (시안 순서 그대로) */
+.wloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "head guide" "photo guide";
+  background: var(--paper);
   border: 1px solid var(--line);
-  box-shadow: 0 34px 70px -56px rgba(15, 28, 46, 0.55);
+  box-shadow: 0 34px 70px -60px rgba(15, 28, 46, 0.5);
   overflow: hidden;
 }
-.way-hero__body {
-  display: flex; flex-direction: column; justify-content: center; min-width: 0;
-  padding: clamp(28px, 3.4vw, 56px) clamp(26px, 3vw, 52px);
+.wloc__head {
+  grid-area: head;
+  padding: clamp(22px, 2.4vw, 34px) clamp(22px, 2.6vw, 38px) clamp(18px, 2vw, 26px);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(195, 162, 115, 0.18) 0%, rgba(195, 162, 115, 0) 62%),
+    var(--navy);
+  color: #f2ede2;
 }
-.way-hero .eyebrow { margin-bottom: clamp(13px, 1.6vw, 20px); }
-.way-hero__title {
-  display: grid; gap: 2px;
-  font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(1.62rem, 2.7vw, 2.3rem); line-height: 1.34; letter-spacing: -0.02em;
-  color: var(--navy); margin: 0 0 14px;
+.wloc__eyebrow {
+  margin: 0 0 9px; font-size: 0.76rem; font-weight: 600;
+  letter-spacing: 0.14em; color: var(--gold-2);
 }
-.way-hero__title-sub { font-size: 0.86em; color: var(--gold); letter-spacing: -0.01em; }
-.way-hero__desc { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--body); max-width: 24em; }
-.way-hero__facts {
-  list-style: none; margin: clamp(18px, 2.2vw, 30px) 0 0;
-  padding: clamp(15px, 1.8vw, 22px) 0 0;
-  border-top: 1px solid rgba(165, 128, 79, 0.22);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.way-hero__facts li {
-  display: grid; gap: 9px; justify-items: center; text-align: center;
-  padding: 0 8px; border-left: 1px solid rgba(165, 128, 79, 0.14);
-}
-.way-hero__facts li:first-child { border-left: 0; }
-.way-hero__ico { display: block; line-height: 0; color: var(--gold); }
-.way-hero__ico svg { width: 26px; height: 26px; display: block; }
-.way-hero__fact { font-size: 0.79rem; line-height: 1.55; letter-spacing: -0.01em; color: #5b6472; }
-
-.way-hero__photo {
-  position: relative; margin: 0; min-width: 0;
-  border-left: 1px solid rgba(165, 128, 79, 0.14); background: #efe9dd;
-}
-.way-hero__photo img { display: block; width: 100%; height: auto; }
-.way-hero__photo::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(250, 246, 236, 0.99) 0%,
-    rgba(250, 246, 236, 0.82) 4%,
-    rgba(250, 246, 236, 0.45) 11%,
-    rgba(250, 246, 236, 0.12) 19%,
-    rgba(250, 246, 236, 0) 28%);
-}
-.way-hero__photo figcaption {
-  position: absolute; right: 14px; bottom: 14px; z-index: 1;
-  padding: 6px 11px; font-size: 0.73rem; letter-spacing: 0.005em; color: #4c5462;
-  background: rgba(255, 253, 248, 0.92); border: 1px solid rgba(232, 220, 198, 0.9);
-}
-.map-cta {
-  border: 1px solid var(--line); background: linear-gradient(180deg, #fffdf8 0%, #f7f1e6 100%);
-  padding: clamp(22px, 2.6vw, 32px);
-}
-.map-cta__title { margin: 0 0 12px; font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold); }
-.map-cta__row { display: grid; gap: 10px; }
-.map-btn {
-  display: flex; align-items: center; gap: 14px;
-  padding: 15px 18px; border-radius: 6px; color: #fff; font-weight: 700;
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
-}
-.map-btn:hover { color: #fff; transform: translateY(-1px); }
-.map-btn--kakao {
-  background: linear-gradient(180deg, #3a4f6b 0%, #22344d 100%);
-  border: 1px solid #1b2a3e; box-shadow: 0 12px 24px -18px rgba(15, 28, 46, 0.85);
-}
-.map-btn--kakao:hover { background: linear-gradient(180deg, #445c7c 0%, #283c58 100%); }
-.map-btn--naver {
-  background: linear-gradient(180deg, #04c45a 0%, #02a94c 100%);
-  border: 1px solid #029f47; box-shadow: 0 12px 24px -18px rgba(3, 170, 76, 0.85);
-}
-.map-btn--naver:hover { background: linear-gradient(180deg, #0bd267 0%, #03b352 100%); }
-.map-btn__ico {
-  flex: none; width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center; background: rgba(255, 255, 255, 0.15);
-}
-.map-btn__txt { display: grid; gap: 1px; min-width: 0; }
-.map-btn__txt strong { font-size: 1.04rem; letter-spacing: -0.01em; color: inherit; }
-.map-btn__txt small { font-size: 0.76rem; font-weight: 400; color: rgba(255, 255, 255, 0.8); }
-.map-cta__hint { margin: 12px 0 0; color: var(--muted); }
-/* 길찾기 카드 (2026-12-03): 위(제목 + 지도 2버튼) · 아래(주소 + 출발지·현재 위치) 2단 */
-.way-route {
-  margin-top: clamp(16px, 2vw, 24px);
-  background: var(--paper); border: 1px solid var(--line);
-  box-shadow: 0 26px 50px -50px rgba(15, 28, 46, 0.5);
-  padding: clamp(20px, 2.3vw, 30px) clamp(20px, 2.6vw, 34px);
-}
-.way-route__top {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center; gap: 16px 24px;
-}
-.way-route__title {
+.wloc__title {
   margin: 0; font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(1.16rem, 1.7vw, 1.36rem); letter-spacing: -0.02em; color: var(--navy);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.28;
+  letter-spacing: -0.02em; color: #fbf8f1;
 }
-.way-route__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.way-map {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 11px 12px 11px 15px; border: 1px solid transparent; border-radius: 999px;
-  font-family: inherit; font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em;
-  color: #fff; cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+.wloc__lead {
+  margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5;
+  letter-spacing: -0.01em; color: var(--gold-2);
 }
-.way-map:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.06); }
-.way-map__ico { display: grid; place-items: center; flex: none; width: 22px; height: 22px; opacity: 0.95; }
-.way-map__ico svg { display: block; width: 19px; height: 19px; }
-.way-map__label { white-space: nowrap; }
-.way-map__arrow { display: grid; place-items: center; flex: none; width: 18px; height: 18px; opacity: 0.68; }
-.way-map__arrow svg { display: block; width: 13px; height: 13px; }
-.way-map--kakao { background: linear-gradient(180deg, #243a54 0%, #14233a 100%); box-shadow: 0 16px 26px -20px rgba(15, 28, 46, 0.9); }
-.way-map--naver { background: linear-gradient(180deg, #0ac05a 0%, #02a94c 100%); box-shadow: 0 16px 26px -20px rgba(3, 169, 76, 0.9); }
+.wloc__addr {
+  margin: 9px 0 0; font-size: 0.84rem; line-height: 1.55;
+  color: rgba(242, 237, 226, 0.82);
+}
+.wloc__photo { grid-area: photo; margin: 0; line-height: 0; background: #0a1421; }
+/* 간판과 1층 출입구가 함께 보이도록 위쪽 기준으로 조금만 잘라 냅니다(원본 900×980). */
+.wloc__photo img {
+  display: block; width: 100%; height: 100%;
+  aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 6%;
+}
 
-.way-route__bottom {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  align-items: center; gap: 14px 28px;
-  margin-top: clamp(16px, 1.9vw, 22px); padding-top: clamp(14px, 1.7vw, 20px);
-  border-top: 1px solid var(--line);
+.wloc__guide {
+  grid-area: guide;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  padding: clamp(18px, 2.2vw, 30px) clamp(18px, 2.6vw, 36px);
+  gap: clamp(12px, 1.4vw, 16px);
 }
-.way-route__addr {
-  display: flex; align-items: flex-start; gap: 10px; margin: 0;
-  font-size: 0.9rem; line-height: 1.6; color: var(--body);
+.wloc__maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.wloc__map {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 13px 8px; border: 1px solid transparent; border-radius: 4px;
+  font-family: inherit; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em;
+  color: #fff; cursor: pointer; white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.2s ease;
 }
-.way-route__pin { flex: none; margin-top: 2px; color: var(--gold); line-height: 0; }
-.way-route__pin svg { display: block; width: 17px; height: 17px; }
-.way-route__from { min-width: 0; }
-.way-route__from .route-box__label { margin-bottom: 5px; }
-.way-route__from .route-box__input { padding: 10px 13px; }
-.way-route__from .route-box__input-row .btn { padding: 10px 15px; font-size: 0.86rem; }
-.way-route__from .route-box__hint { margin: 8px 0 0; font-size: 0.76rem; line-height: 1.55; color: var(--muted); }
+.wloc__map:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.07); }
+.wloc__map-ico { display: grid; place-items: center; flex: none; width: 17px; height: 17px; opacity: 0.92; }
+.wloc__map-ico svg { display: block; width: 17px; height: 17px; }
+.wloc__map--kakao { background: linear-gradient(180deg, #22364f 0%, #101f33 100%); box-shadow: 0 12px 22px -18px rgba(15, 28, 46, 0.9); }
+.wloc__map--naver { background: linear-gradient(180deg, #06c85c 0%, #02a94c 100%); box-shadow: 0 12px 22px -18px rgba(3, 169, 76, 0.9); }
 
-/* 걸어서 / 차로 2열 카드 */
-.way-modes {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px; margin-top: 14px;
+.wloc__mode { padding-top: clamp(11px, 1.3vw, 15px); border-top: 1px solid var(--line); }
+.wloc__mode-title {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 6px;
+  font-family: var(--font-serif); font-weight: 600; font-size: 1rem;
+  letter-spacing: -0.02em; color: var(--navy);
 }
-.way-mode {
-  display: flex; flex-direction: column;
-  background: linear-gradient(180deg, #fffdf8 0%, #faf5ea 100%);
-  border: 1px solid var(--line);
-  padding: clamp(20px, 2.2vw, 26px) clamp(20px, 2.4vw, 28px);
+.wloc__ico { flex: none; line-height: 0; color: var(--gold); }
+.wloc__ico svg { display: block; width: 20px; height: 20px; }
+.wloc__step { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--body); }
+.wloc__step + .wloc__step { margin-top: 1px; }
+.wloc__more {
+  display: inline-block; margin-top: 5px; font-size: 0.84rem; color: var(--gold);
+  border-bottom: 1px solid rgba(165, 128, 79, 0.35);
 }
-.way-mode__head { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; }
-.way-mode__ico {
-  display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgba(165, 128, 79, 0.34); background: rgba(255, 255, 255, 0.6); color: var(--gold);
+.wloc__more:hover { color: var(--navy); border-bottom-color: var(--navy); }
+
+.wloc__close { padding-top: clamp(11px, 1.3vw, 15px); border-top: 1px solid var(--line); }
+.wloc__close-text { margin: 0 0 10px; font-size: 0.86rem; line-height: 1.55; color: var(--muted); text-align: center; }
+.wloc__tel {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 12px; border-radius: 4px;
+  background: var(--gold); color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.005em;
+  box-shadow: 0 14px 26px -20px rgba(165, 128, 79, 0.95);
+  transition: background 0.2s ease, transform 0.15s ease;
 }
-.way-mode__ico svg { display: block; width: 20px; height: 20px; }
-.way-mode h3 {
-  margin: 0; font-family: var(--font-serif); font-weight: 600;
-  font-size: 1.06rem; letter-spacing: -0.02em; color: var(--navy);
-}
-.way-mode__list { display: grid; gap: 10px; margin: 0; padding: 0; }
-.way-mode__list > div {
-  display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: 2px 10px; align-items: baseline;
-  padding-bottom: 10px; border-bottom: 1px solid rgba(227, 221, 209, 0.6);
-}
-.way-mode__list > div:last-child { padding-bottom: 0; border-bottom: 0; }
-.way-mode__list dt {
-  font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold); white-space: nowrap;
-}
-.way-mode__list dd { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--body); }
-.way-foot {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px;
-  margin: 14px 0 0; padding-top: 13px; border-top: 1px solid var(--line);
-  font-size: 0.78rem; line-height: 1.6; color: var(--muted);
-}
-.way-foot__link { color: var(--gold); white-space: nowrap; border-bottom: 1px solid rgba(165, 128, 79, 0.35); }
-.way-foot__link:hover { color: var(--navy); border-bottom-color: var(--navy); }
+.wloc__tel:hover { background: #8f6d42; color: #fff; transform: translateY(-1px); }
+.wloc__tel-ico { line-height: 0; }
+.wloc__tel-ico svg { display: block; width: 17px; height: 17px; }
 
 @media (max-width: 980px) {
-  .way-hero { grid-template-columns: 1fr; }
-  .way-hero__body { padding-bottom: clamp(22px, 3vw, 30px); }
-  .way-hero__photo {
-    width: 100%; max-width: 520px; margin: 0 auto;
-    border-left: 0; border-top: 1px solid rgba(165, 128, 79, 0.14);
+  .wloc {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto;
+    grid-template-areas: "head" "photo" "guide";
   }
-  .way-hero__photo::after { display: none; }
-  .way-route__top { grid-template-columns: 1fr; }
-  .way-route__btns { width: 100%; }
-  .way-map { flex: 1 1 210px; justify-content: flex-start; }
-  .way-route__bottom { grid-template-columns: 1fr; gap: 16px; }
-  .way-modes { grid-template-columns: 1fr; }
+  .wloc__photo img { height: auto; }
 }
 @media (max-width: 560px) {
-  .way-hero__facts { grid-template-columns: 1fr; gap: 11px; }
-  .way-hero__facts li {
-    grid-template-columns: 24px minmax(0, 1fr); justify-items: start; align-items: center;
-    gap: 11px; text-align: left; padding: 0; border-left: 0;
-  }
-  .way-hero__ico svg { width: 22px; height: 22px; }
-  .way-hero__photo { max-width: none; }
-  .way-map { flex: 1 1 100%; justify-content: flex-start; padding: 12px 14px; }
-  .way-map__label { white-space: normal; }
-  .way-mode__list > div { grid-template-columns: 2.8rem minmax(0, 1fr); }
+  .wloc__head { padding: 20px 18px 17px; }
+  .wloc__title { font-size: 1.42rem; }
+  .wloc__lead { font-size: 0.86rem; margin-top: 6px; }
+  .wloc__addr { font-size: 0.8rem; margin-top: 7px; }
+  .wloc__guide { padding: 16px 16px 17px; gap: 11px; }
+  .wloc__map { font-size: 0.84rem; padding: 12px 6px; gap: 5px; }
+  .wloc__map-ico, .wloc__map-ico svg { width: 15px; height: 15px; }
+  .wloc__mode-title { font-size: 0.95rem; margin-bottom: 5px; }
+  .wloc__step { font-size: 0.85rem; line-height: 1.55; }
+  .wloc__more { font-size: 0.8rem; }
+  .wloc__close-text { font-size: 0.81rem; margin-bottom: 8px; }
+  .wloc__tel { padding: 13px 10px; font-size: 0.95rem; }
+}
+@media (max-width: 380px) {
+  .wloc__map { font-size: 0.8rem; letter-spacing: -0.03em; }
+  .wloc__map-ico { display: none; }
+  .wloc__step { font-size: 0.82rem; }
 }
 
 /* 기존 길찾기 공통 부품(입력·힌트) — 다른 페이지와 함께 사용 */
