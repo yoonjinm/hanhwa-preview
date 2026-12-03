@@ -344,6 +344,40 @@
   @media (max-width: 380px) {
     .cons-chips--5 .cons-chip span { font-size: 0.88rem; }
   }
+  /* ===== 상업용 맞춤 중개 — 업종별 동적 질문 (2026-12-03) ===== */
+  .cons-q--biz { align-items: start; }
+  .cons-biz-head { grid-column: 1 / -1; margin: 2px 0 4px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .cons-biz-title {
+    margin: 0; font-family: var(--font-serif); color: var(--navy);
+    font-size: clamp(1.08rem, 1.4vw, 1.22rem); font-weight: 600; line-height: 1.45; letter-spacing: -0.015em;
+  }
+  .cons-biz-sub { margin: 7px 0 0; font-size: 0.9rem; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+  .cons-label {
+    display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    color: #96733f; margin-bottom: 9px;
+  }
+  .cons-label em { font-style: normal; color: #a5804f; margin-left: 2px; }
+  .cons-chips--biz { gap: 8px; }
+  .cons-chips--biz .cons-chip span { min-height: 44px; padding: 10px 15px; font-size: 0.89rem; }
+  .cons-chips--deal { gap: 8px; }
+  .cons-chips--deal .cons-chip span { min-height: 44px; padding: 10px 22px; font-size: 0.9rem; }
+  .cons-biz-block {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px;
+    grid-column: 1 / -1; margin-top: 2px; padding-top: 16px; border-top: 1px dashed var(--line-strong);
+  }
+  .cons-biz-block[hidden] { display: none; }
+  .cons-q .field[hidden] { display: none; }
+  .cons-biz-block .field--full { grid-column: 1 / -1; }
+  .cons-biz-note {
+    grid-column: 1 / -1; margin: 4px 0 0; padding: 12px 14px;
+    background: #fbf8f1; border-left: 2px solid var(--gold-soft);
+    font-size: 0.84rem; line-height: 1.7; color: #5b6472; word-break: keep-all;
+  }
+  @media (max-width: 640px) {
+    .cons-biz-block { grid-template-columns: 1fr; }
+    .cons-chips--biz .cons-chip { flex: 1 1 calc((100% - 8px) / 2); }
+    .cons-chips--biz .cons-chip span { width: 100%; min-width: 0; padding: 10px 8px; font-size: 0.85rem; text-align: center; }
+  }
 </style>
 
 
@@ -498,36 +532,114 @@
             </div>
           </div>
 
-          <!-- 상가·건물·토지 : 매수·임차 -->
-          <div class="cons-q" data-q="com-buy" hidden>
-            <div class="field">
-              <label for="q-cb-biz">희망 업종</label>
-              <input id="q-cb-biz" name="희망 업종" type="text" autocomplete="off" placeholder="예: 병의원, 학원, 카페">
+          <!-- 상가·건물·토지 : 맞춤 중개 (임차·매수) — 2026-12-03 업종별 동적 질문 -->
+          <div class="cons-q cons-q--biz" data-q="com-buy" hidden>
+            <div class="cons-biz-head">
+              <h3 class="cons-biz-title">원하시는 자리를 알려주세요.</h3>
+              <p class="cons-biz-sub">아직 구체적인 조건을 정하지 않으셨어도 괜찮습니다. 사업 목적에 맞는 좋은 자리를 함께 찾아보겠습니다.</p>
             </div>
-            <div class="field">
-              <label for="q-cb-purpose">사업·투자 목적</label>
-              <select id="q-cb-purpose" name="사업·투자 목적">
-                <option value="">선택해 주세요</option>
-                <option value="신규 창업">신규 창업</option>
-                <option value="사업 확장">사업 확장</option>
-                <option value="이전">이전</option>
-                <option value="임대수익">임대수익</option>
-                <option value="직접 사용">직접 사용</option>
-                <option value="기타">기타</option>
-              </select>
+
+            <div class="field field--full">
+              <span class="cons-label" id="biz-label">희망 업종 <em>*</em></span>
+              <div class="cons-chips cons-chips--biz" role="radiogroup" aria-labelledby="biz-label">
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="병의원·약국" data-biz="medical"><span>병의원·약국</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="대형 학원·교육시설" data-biz="academy"><span>대형 학원·교육시설</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="프랜차이즈·외식업" data-biz="fnb"><span>프랜차이즈·외식업</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="스포츠·문화시설" data-biz="sports"><span>스포츠·문화시설</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="기업·연구소" data-biz="corp"><span>기업·연구소</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="상가건물 매입" data-biz="building"><span>상가건물 매입</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="건축부지 매입" data-biz="land"><span>건축부지 매입</span></label>
+                <label class="cons-chip"><input type="radio" name="희망 업종" value="기타 업종·맞춤 상담" data-biz="etc"><span>기타 업종·맞춤 상담</span></label>
+              </div>
             </div>
+
             <div class="field">
               <label for="q-cb-region">희망 지역</label>
               <input id="q-cb-region" name="희망 지역" type="text" autocomplete="off" placeholder="예: 동탄역 인근, 청계동">
             </div>
+            <div class="field" data-area-field>
+              <label for="q-cb-area">희망 전용면적</label>
+              <input id="q-cb-area" name="희망 전용면적" type="text" autocomplete="off" placeholder="예: 80평, 미정">
+            </div>
+            <div class="field field--full" data-deal-field>
+              <span class="cons-label" id="deal-label">거래 유형</span>
+              <div class="cons-chips cons-chips--deal" role="radiogroup" aria-labelledby="deal-label">
+                <label class="cons-chip"><input type="radio" name="거래 유형" value="임차" data-deal="rent"><span>임차</span></label>
+                <label class="cons-chip"><input type="radio" name="거래 유형" value="매수" data-deal="buy"><span>매수</span></label>
+              </div>
+            </div>
             <div class="field">
-              <label for="q-cb-area">희망 면적</label>
-              <input id="q-cb-area" name="희망 면적" type="text" autocomplete="off" placeholder="평 또는 ㎡">
+              <label for="q-cb-when">희망 입점·이전 시기</label>
+              <input id="q-cb-when" name="희망 입점·이전 시기" type="text" autocomplete="off" placeholder="예: 2027년 3월, 미정">
             </div>
-            <div class="field field--full">
-              <label for="q-cb-budget">예산</label>
-              <input id="q-cb-budget" name="예산" type="text" autocomplete="off" placeholder="예: 보증금 1억 / 월 300만, 매수 15억 이내">
+            <div class="field field--full" data-budget-field>
+              <label for="q-cb-budget" data-budget-label>예산</label>
+              <input id="q-cb-budget" name="예산" type="text" autocomplete="off" placeholder="보증금·월세 또는 매입 예산을 적어 주세요">
             </div>
+
+            <div class="cons-biz-block" data-biz-block="medical" hidden>
+              <div class="field"><label for="q-bi-spec">세부 업종 및 진료과목</label><input id="q-bi-spec" name="세부 업종 및 진료과목" type="text" autocomplete="off" placeholder="예: 내과·재활의학과, 약국"></div>
+              <div class="field"><label for="q-bi-mode">신규 개원·이전·확장</label><select id="q-bi-mode" name="신규 개원·이전·확장"><option value="">선택해 주세요</option><option value="신규 개원">신규 개원</option><option value="이전">이전</option><option value="확장">확장</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field"><label for="q-bi-floor">희망 층수</label><select id="q-bi-floor" name="희망 층수"><option value="">선택해 주세요</option><option value="1층">1층</option><option value="2층 이상">2층 이상</option><option value="무관">무관</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field field--full"><label for="q-bi-fac">필요한 시설 및 주차 조건</label><input id="q-bi-fac" name="필요한 시설 및 주차 조건" type="text" autocomplete="off" placeholder="예: X-ray·수술실, 주차 10대"></div>
+              <div class="field field--full"><label for="q-bi-permit">인허가 관련 확인 사항</label><input id="q-bi-permit" name="인허가 관련 확인 사항" type="text" autocomplete="off" placeholder="예: 의료기관 개설 신고, 약국 등록"></div>
+              <div class="field"><label for="q-bi-excl">동일 업종 제한 필요 여부</label><select id="q-bi-excl" name="동일 업종 제한 필요 여부"><option value="">선택해 주세요</option><option value="필요">필요</option><option value="불필요">불필요</option><option value="상담 후 결정">상담 후 결정</option></select></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="academy" hidden>
+              <div class="field"><label for="q-ba-spec">학원 종류 및 교육 대상</label><input id="q-ba-spec" name="학원 종류 및 교육 대상" type="text" autocomplete="off" placeholder="예: 입시·재수학원, 고등부"></div>
+              <div class="field"><label for="q-ba-mode">신규 개원·이전·확장</label><select id="q-ba-mode" name="신규 개원·이전·확장"><option value="">선택해 주세요</option><option value="신규 개원">신규 개원</option><option value="이전">이전</option><option value="확장">확장</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field"><label for="q-ba-size">예상 수강생 규모</label><input id="q-ba-size" name="예상 수강생 규모" type="text" autocomplete="off" placeholder="예: 200명"></div>
+              <div class="field"><label for="q-ba-rooms">필요한 강의실 수</label><input id="q-ba-rooms" name="필요한 강의실 수" type="text" autocomplete="off" placeholder="예: 8개"></div>
+              <div class="field"><label for="q-ba-floor">희망 층수 및 층고</label><input id="q-ba-floor" name="희망 층수 및 층고" type="text" autocomplete="off" placeholder="예: 3층 이상, 3m 이상"></div>
+              <div class="field field--full"><label for="q-ba-permit">소방시설·용도변경 등 인허가 요청사항</label><input id="q-ba-permit" name="소방시설·용도변경 등 인허가 요청사항" type="text" autocomplete="off" placeholder="예: 학원 용도변경, 소방 완비"></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="fnb" hidden>
+              <div class="field"><label for="q-bf-spec">업종 및 브랜드명</label><input id="q-bf-spec" name="업종 및 브랜드명" type="text" autocomplete="off" placeholder="예: 카페, 베이커리 / 브랜드명"></div>
+              <div class="field"><label for="q-bf-mode">개인 창업·프랜차이즈·직영점</label><select id="q-bf-mode" name="개인 창업·프랜차이즈·직영점"><option value="">선택해 주세요</option><option value="개인 창업">개인 창업</option><option value="프랜차이즈">프랜차이즈</option><option value="직영점">직영점</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field"><label for="q-bf-market">희망 상권</label><input id="q-bf-market" name="희망 상권" type="text" autocomplete="off" placeholder="예: 동탄역 상권, 단지 내 상가"></div>
+              <div class="field"><label for="q-bf-fee">권리금 가능 범위</label><select id="q-bf-fee" name="권리금 가능 범위"><option value="">선택해 주세요</option><option value="가능">가능</option><option value="불가">불가</option><option value="협의">협의</option><option value="상담 후 결정">상담 후 결정</option></select></div>
+              <div class="field"><label for="q-bf-pref">1층·코너·테라스 등 선호 조건</label><input id="q-bf-pref" name="1층·코너·테라스 등 선호 조건" type="text" autocomplete="off" placeholder="예: 1층 코너, 테라스"></div>
+              <div class="field"><label for="q-bf-fac">주방·배기·급배수 시설 필요 여부</label><select id="q-bf-fac" name="주방·배기·급배수 시설 필요 여부"><option value="">선택해 주세요</option><option value="필요">필요</option><option value="불필요">불필요</option><option value="상담 후 결정">상담 후 결정</option></select></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="sports" hidden>
+              <div class="field"><label for="q-bs-spec">세부 업종</label><input id="q-bs-spec" name="세부 업종" type="text" autocomplete="off" placeholder="예: 펜싱클럽, 필라테스, 스크린골프"></div>
+              <div class="field"><label for="q-bs-area">필요한 층고 및 면적</label><input id="q-bs-area" name="필요한 층고 및 면적" type="text" autocomplete="off" placeholder="예: 층고 6m, 200평"></div>
+              <div class="field"><label for="q-bs-struct">기둥 간격 등 공간 구조</label><input id="q-bs-struct" name="기둥 간격 등 공간 구조" type="text" autocomplete="off" placeholder="예: 무주공간, 기둥 간격 8m"></div>
+              <div class="field"><label for="q-bs-park">주차 필요 대수</label><input id="q-bs-park" name="주차 필요 대수" type="text" autocomplete="off" placeholder="예: 20대"></div>
+              <div class="field"><label for="q-bs-noise">소음·진동 관련 시설 조건</label><input id="q-bs-noise" name="소음·진동 관련 시설 조건" type="text" autocomplete="off" placeholder="예: 방음·흡음 시공 필요"></div>
+              <div class="field field--full"><label for="q-bs-extra">샤워실·탈의실 등 부대시설</label><input id="q-bs-extra" name="샤워실·탈의실 등 부대시설" type="text" autocomplete="off" placeholder="예: 샤워실 4칸, 탈의실"></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="corp" hidden>
+              <div class="field"><label for="q-bc-name">기업명 및 사업 분야</label><input id="q-bc-name" name="기업명 및 사업 분야" type="text" autocomplete="off" placeholder="예: 화장품 연구소, 바이오"></div>
+              <div class="field"><label for="q-bc-kind">사옥·연구소·업무시설·생산시설</label><select id="q-bc-kind" name="사옥·연구소·업무시설·생산시설"><option value="">선택해 주세요</option><option value="사옥">사옥</option><option value="연구소">연구소</option><option value="업무시설">업무시설</option><option value="생산시설">생산시설</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field"><label for="q-bc-people">이전 또는 입주 예정 인원</label><input id="q-bc-people" name="이전 또는 입주 예정 인원" type="text" autocomplete="off" placeholder="예: 30명"></div>
+              <div class="field field--full"><label for="q-bc-fac">필요한 전력·급배수·환기 등 특수시설</label><input id="q-bc-fac" name="필요한 전력·급배수·환기 등 특수시설" type="text" autocomplete="off" placeholder="예: 3상 전력, 실험실 환기"></div>
+              <div class="field field--full"><label for="q-bc-commute">직원 출퇴근 및 주차 여건</label><input id="q-bc-commute" name="직원 출퇴근 및 주차 여건" type="text" autocomplete="off" placeholder="예: 대중교통 5분, 주차 10대"></div>
+              <div class="field field--full"><label for="q-bc-permit">건축물 용도 및 입주 자격 관련 요청사항</label><input id="q-bc-permit" name="건축물 용도 및 입주 자격 관련 요청사항" type="text" autocomplete="off" placeholder="예: 연구소 용도 가능 여부"></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="building" hidden>
+              <div class="field"><label for="q-bb-use">투자용·직접 사용·복합 목적</label><select id="q-bb-use" name="투자용·직접 사용·복합 목적"><option value="">선택해 주세요</option><option value="투자용">투자용</option><option value="직접 사용">직접 사용</option><option value="복합 목적">복합 목적</option><option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option></select></div>
+              <div class="field"><label for="q-bb-total">총 매입 예산</label><input id="q-bb-total" name="총 매입 예산" type="text" autocomplete="off" placeholder="예: 40억"></div>
+              <div class="field"><label for="q-bb-equity">자기자본 및 대출 계획</label><input id="q-bb-equity" name="자기자본 및 대출 계획" type="text" autocomplete="off" placeholder="예: 자기자본 15억, 대출 25억"></div>
+              <div class="field"><label for="q-bb-yield">희망 임대수익률</label><input id="q-bb-yield" name="희망 임대수익률" type="text" autocomplete="off" placeholder="예: 연 4% 이상"></div>
+              <div class="field"><label for="q-bb-size">희망 대지면적 및 연면적</label><input id="q-bb-size" name="희망 대지면적 및 연면적" type="text" autocomplete="off" placeholder="예: 대지 200평, 연면적 400평"></div>
+              <div class="field"><label for="q-bb-tenant">임차인 승계 또는 직접 사용 여부</label><select id="q-bb-tenant" name="임차인 승계 또는 직접 사용 여부"><option value="">선택해 주세요</option><option value="임차인 승계">임차인 승계</option><option value="직접 사용">직접 사용</option><option value="상담 후 결정">상담 후 결정</option></select></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="land" hidden>
+              <div class="field"><label for="q-bl-purpose">건축 및 사업 목적</label><input id="q-bl-purpose" name="건축 및 사업 목적" type="text" autocomplete="off" placeholder="예: 찜질방·물류센터 신축"></div>
+              <div class="field"><label for="q-bl-area">희망 대지면적</label><input id="q-bl-area" name="희망 대지면적" type="text" autocomplete="off" placeholder="예: 1,000평"></div>
+              <div class="field"><label for="q-bl-budget">토지 매입 예산</label><input id="q-bl-budget" name="토지 매입 예산" type="text" autocomplete="off" placeholder="예: 50억"></div>
+              <div class="field"><label for="q-bl-total">전체 사업 예산</label><input id="q-bl-total" name="전체 사업 예산" type="text" autocomplete="off" placeholder="예: 120억"></div>
+              <div class="field"><label for="q-bl-scale">희망 건축 규모</label><input id="q-bl-scale" name="희망 건축 규모" type="text" autocomplete="off" placeholder="예: 지하 1층~지상 4층"></div>
+              <div class="field field--full"><label for="q-bl-road">도로 접면 및 주차 조건</label><input id="q-bl-road" name="도로 접면 및 주차 조건" type="text" autocomplete="off" placeholder="예: 8m 도로 접면, 주차 40대"></div>
+              <div class="field field--full"><label for="q-bl-start">희망 착수·착공 시기</label><input id="q-bl-start" name="희망 착수·착공 시기" type="text" autocomplete="off" placeholder="예: 2027년 상반기, 미정"></div>
+            </div>
+            <div class="cons-biz-block" data-biz-block="etc" hidden>
+              <div class="field"><label for="q-be-spec">희망 업종 및 사업 형태</label><input id="q-be-spec" name="희망 업종 및 사업 형태" type="text" autocomplete="off" placeholder="예: 무인 스터디카페, 법인 운영"></div>
+              <div class="field field--full"><label for="q-be-need">필요 공간·시설·입지 조건</label><textarea id="q-be-need" name="필요 공간·시설·입지 조건" rows="3" placeholder="찾으시는 공간과 조건을 자유롭게 적어 주세요."></textarea></div>
+            </div>
+
+            <p class="cons-biz-note">인허가 관련 답변은 사전 상담 자료로 활용하며, 실제 입점 가능 여부는 해당 건축물과 관할 기관을 통해 별도로 확인합니다.</p>
           </div>
 
           <!-- 방문 예약 -->
@@ -873,6 +985,14 @@
   var typeEls = [].slice.call(form.querySelectorAll('input[name="상담 유형"]'));
   var propEls = [].slice.call(form.querySelectorAll('input[name="부동산 유형"]'));
   var qGroups = [].slice.call(form.querySelectorAll('[data-q]'));
+  var bizEls = [].slice.call(form.querySelectorAll('input[name="희망 업종"][data-biz]'));
+  var dealEls = [].slice.call(form.querySelectorAll('input[name="거래 유형"]'));
+  var bizBlocks = [].slice.call(form.querySelectorAll('[data-biz-block]'));
+  var budgetLabel = form.querySelector('[data-budget-label]');
+  var budgetInput = form.querySelector('#q-cb-budget');
+  var dealField = form.querySelector('[data-deal-field]');
+  var budgetField = form.querySelector('[data-budget-field]');
+  var areaField = form.querySelector('[data-area-field]');
   var emptyNote = form.querySelector('[data-q-empty]');
   var lastText = '';
   var busy = false;
@@ -899,6 +1019,12 @@
   }
 
   /* 선택한 상담 유형·부동산 유형에 맞는 질문만 보여 준다. */
+  function bizKey() {
+    var el = pickRadio(bizEls);
+    if (!el) { return ''; }
+    for (var i = 0; i < bizEls.length; i++) { if (bizEls[i].value === el) { return bizEls[i].getAttribute('data-biz'); } }
+    return '';
+  }
   function render() {
     var type = pickRadio(typeEls);
     var prop = pickRadio(propEls);
@@ -910,6 +1036,38 @@
       qGroups[i].hidden = qGroups[i].getAttribute('data-q') !== key;
     }
     if (emptyNote) { emptyNote.hidden = !!key; }
+
+    /* 업종별 질문 블록 — 선택한 업종 하나만 표시 */
+    var bk = bizKey();
+    for (var j = 0; j < bizBlocks.length; j++) {
+      bizBlocks[j].hidden = bizBlocks[j].getAttribute('data-biz-block') !== bk;
+    }
+    /* 거래 유형(임차/매수)에 따라 예산 질문과 제출 버튼 문구를 바꾼다 */
+    var deal = pickRadio(dealEls);
+    if (key === 'com-buy' && !deal) {
+      deal = (type === '매수') ? '매수' : '임차';
+      checkRadio(dealEls, deal);
+    }
+    if (budgetLabel) {
+      budgetLabel.textContent = (deal === '매수') ? '매입 예산' : '보증금·월세';
+    }
+    if (budgetInput) {
+      budgetInput.placeholder = (deal === '매수')
+        ? '예: 매입 15억 이내, 미정'
+        : '예: 보증금 1억 / 월 300만, 미정';
+    }
+    /* 상가건물·건축부지 매입은 전용 질문에 예산·면적이 있으므로 공통 거래유형·예산·면적을 숨긴다 */
+    var buyOnly = (bk === 'building' || bk === 'land');
+    if (dealField) { dealField.hidden = buyOnly; }
+    if (budgetField) { budgetField.hidden = buyOnly; }
+    if (areaField) { areaField.hidden = buyOnly; }
+    if (submitBtn) {
+      var want = (key === 'com-buy') ? '맞춤 중개 의뢰하기' : '상담 신청하기';
+      if (submitBtn.getAttribute('data-label-ready') !== want) {
+        submitBtn.setAttribute('data-label-ready', want);
+        submitBtn.innerHTML = want + ' <span class="btn-arrow" aria-hidden="true">›</span>';
+      }
+    }
     return key;
   }
 
@@ -967,12 +1125,54 @@
     if (tVal) { typed = checkRadio(typeEls, tVal) || typed; }
     if (pVal) { typed = checkRadio(propEls, pVal) || typed; }
 
+    /* ?biz=medical·academy·fnb·sports·corp·building·land·etc — 업종 칩 자동 선택 */
+    var BIZ_MAP = {
+      medical: '병의원·약국', academy: '대형 학원·교육시설', fnb: '프랜차이즈·외식업',
+      sports: '스포츠·문화시설', corp: '기업·연구소', building: '상가건물 매입',
+      land: '건축부지 매입', etc: '기타 업종·맞춤 상담',
+      '상가건물': '상가건물 매입', '건축부지': '건축부지 매입'
+    };
+    var bKey = (q.get('biz') || '').toLowerCase();
+    var bVal = BIZ_MAP[bKey] || BIZ_MAP[q.get('biz') || ''] || '';
+    var bizPicked = false;
+    if (bVal) { bizPicked = checkRadio(bizEls, bVal); }
+    if (bizPicked) {
+      var typeGiven = !!(q.get('type') || q.get('kind') || tab || hash);
+      if (bKey === 'building' || bVal === '상가건물 매입') { checkRadio(propEls, '건물'); checkRadio(typeEls, '매수'); checkRadio(dealEls, '매수'); }
+      else if (bKey === 'land' || bVal === '건축부지 매입') { checkRadio(propEls, '토지·건축부지'); checkRadio(typeEls, '매수'); checkRadio(dealEls, '매수'); }
+      else {
+        if (!pickRadio(propEls) || pickRadio(propEls) === '아파트') { checkRadio(propEls, '상가'); }
+        if (!typeGiven) { checkRadio(typeEls, '임차'); checkRadio(dealEls, '임차'); }
+      }
+    }
+
     render();
-    if (key || typed || (hash && SCROLL_KEYS[hash])) { scrollToForm(); }
+    if (key || typed || bizPicked || (hash && SCROLL_KEYS[hash])) { scrollToForm(); }
   }
 
-  for (var i = 0; i < typeEls.length; i++) { typeEls[i].addEventListener('change', render); }
+  for (var i = 0; i < typeEls.length; i++) { typeEls[i].addEventListener('change', function () {
+    /* 상담 유형과 거래 유형(임차·매수)을 서로 맞춘다 */
+    var t = pickRadio(typeEls);
+    if (t === '임차' || t === '매수') { checkRadio(dealEls, t); }
+    render();
+  }); }
   for (var j = 0; j < propEls.length; j++) { propEls[j].addEventListener('change', render); }
+  for (var b = 0; b < bizEls.length; b++) { bizEls[b].addEventListener('change', function () {
+    /* 업종 칩이 부동산 유형·상담 유형을 함께 맞춘다 (상가건물=매수·건물, 건축부지=매수·토지) */
+    var bk = bizKey();
+    if (bk === 'building') { checkRadio(propEls, '건물'); checkRadio(typeEls, '매수'); checkRadio(dealEls, '매수'); }
+    else if (bk === 'land') { checkRadio(propEls, '토지·건축부지'); checkRadio(typeEls, '매수'); checkRadio(dealEls, '매수'); }
+    else {
+      if (!pickRadio(propEls) || pickRadio(propEls) === '아파트') { checkRadio(propEls, '상가'); }
+      if (pickRadio(typeEls) !== '매수') { checkRadio(typeEls, '임차'); checkRadio(dealEls, '임차'); }
+    }
+    render();
+  }); }
+  for (var d = 0; d < dealEls.length; d++) { dealEls[d].addEventListener('change', function () {
+    var v = pickRadio(dealEls);
+    if (v === '임차' || v === '매수') { checkRadio(typeEls, v); }
+    render();
+  }); }
   fromUrl();
   window.addEventListener('hashchange', fromUrl);
 
@@ -1003,6 +1203,8 @@
       if (!name || name === 'agree' || name.charAt(0) === '_') { continue; }
       var box = el.closest ? el.closest('[data-q]') : null;
       if (box && box.hidden) { continue; }
+      var bblock = el.closest ? el.closest('[data-biz-block]') : null;
+      if (bblock && bblock.hidden) { continue; }
       var val = '';
       if (kind === 'radio') {
         if (seen[name]) { continue; }
@@ -1085,7 +1287,12 @@
 
     var type = pickRadio(typeEls);
     var prop = pickRadio(propEls);
-    var label = type === '방문 예약' ? '방문 예약' : ((prop ? prop + ' ' : '') + (type || '상담 문의'));
+    var biz = pickRadio(bizEls);
+    var bizOn = (type !== '방문 예약') && prop && prop !== '아파트' && !(type === '매도' || type === '임대');
+    var label;
+    if (type === '방문 예약') { label = '방문 예약'; }
+    else if (bizOn && biz && (biz === '상가건물 매입' || biz === '건축부지 매입')) { label = biz; }
+    else { label = (bizOn && biz ? biz + ' ' : '') + (prop ? prop + ' ' : '') + (type || '상담 문의'); }
     var subject = '[한화명성부동산] ' + label + ' - ';
 
     var nameEl = form.querySelector('[name="성함"]');
@@ -1097,6 +1304,7 @@
 
     if (!name) { warn('성함을 입력해 주세요.', nameEl); return; }
     if (digits.length < 9) { warn('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', telEl); return; }
+    if (bizOn && !biz) { warn('희망 업종을 선택해 주세요. (기타 업종·맞춤 상담도 됩니다)', bizEls[0]); return; }
     if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
 
     var rows = collect();
