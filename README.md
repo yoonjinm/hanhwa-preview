@@ -907,14 +907,20 @@
 - 표기 갱신: `data-thanks-total="66"` → **`65`** · aria `…크게 보기 (n/66)` 66곳 → **`(n/65)` 65곳**(1~65 연속) · 토글 `감사 메시지 전체 보기 (66건)` → **`(65건)`** · `site.js` 주석 `전체 66장` → **`전체 65장`** · `index.html` 갤러리 주석에 제외·배치 사유 기록.
 - 라이트박스는 `site.js`가 li 개수를 세어 `n / 65`로 표시하므로 별도 상수 수정 없음.
 
-### 28-3. 검증 — 라이브 `https://yoonjinm.github.io/hanhwa-preview/` (커밋 `b94b0bf` · Pages build `built` 2026-12-03T06:5xZ = 15:5x KST)
-- 파일: 라이브 `index.html` = 배포본 **바이트 동일**(MD5 `a23f24b3be739f83ba71d339a94aa5ae`) · `assets/img/sangga-case-01.jpg` 라이브 서빙 MD5 `e2c95b6c…` 동일 · `noindex, nofollow` 유지 · `thanks-42.jpg`는 파일로 남아 있음(HTTP 200, 갤러리 참조 0).
-- 구조: `data-thanks-total="65"` · li **65개** · `src` **중복 0**(고유 65) · 1번 = `assets/img/thanks-66.jpg`(원본 911×536 로드) · 끝 = `thanks-64.jpg` · aria 라벨 **(1/65)~(65/65) 연속 일치** · 갤러리 안 `thanks-42` **0건**.
-- 화면(1920×993 라이브): 접힌 상태 **8칸만 노출**(1번이 `thanks-66` 카톡) · 토글 `감사 메시지 전체 보기 (65건)` · **가로 넘침 0px**(`scrollWidth 1905 = clientWidth 1905`) · 깨진 이미지 0(라이트박스 빈 `img` 1개는 원래 정상)
-- 펼친 상태: **65칸 전부 노출** · 이미지 **65/65 로드**(실패 0) · 펼친 상태에서도 가로 넘침 0px
-- 라이트박스: 1번 카드 클릭 → **`1 / 65`** `thanks-66.jpg` 원본 표시 → `←` 키로 **`65 / 65`**(`thanks-64`) → ESC 닫힘·포커스 1번 카드 복귀 → `접기`로 다시 8칸
-- 스크린샷: `deploy/preview-shots/209-live-thanks-65-preview8-1920.png`(접힌 8칸·1번 카톡·토글 65건) · `deploy/preview-shots/210-live-thanks-lightbox1-1920.png`(라이트박스 1 / 65)
-- **좁은 폭(360·390) 재측정은 이번 세션에서 못 했습니다** — 브라우저 창이 1920 고정이라 폭을 바꿀 수 없었고, 이번 수정은 카드 1장 교체·1장 삭제와 숫자 표기뿐이라 그리드 CSS(`.thanks__grid` 반응형)는 그대로입니다. 360 검증은 24절(v36 이전) 측정값이 유효합니다.
+### 28-3. 검증 — 라이브 `https://yoonjinm.github.io/hanhwa-preview/` (커밋 `b94b0bf`·`c9d8d84` · Pages build `built` 2026-12-03T06:5xZ = 15:5x KST)
+- 파일: 라이브 `index.html` = 배포본 **바이트 동일**(MD5 `a23f24b3be739f83ba71d339a94aa5ae`) · `assets/img/sangga-case-01.jpg` 라이브 서빙 MD5 `e2c95b6c…`(= `thanks-42.jpg`와 동일) · `noindex, nofollow` 유지 · `thanks-42.jpg`는 파일로 남아 있음(HTTP 200, 갤러리 참조 0건).
+- 구조: `data-thanks-total="65"` · li **65개** · `src` **중복 0**(고유 65) · 1번 = `assets/img/thanks-66.jpg` · 끝 = `thanks-64.jpg` · aria 라벨 **(1/65)~(65/65) 연속 일치** · 갤러리 안 `thanks-42` **0건**.
+- **라이브 3폭 실측**(1440×900 · 390×844 · 360×780, 커밋 `c9d8d84` 기준):
+
+| 폭 | 접힌 상태 | 토글 | 펼친 상태 | 가로 넘침 | 깨진 이미지 | 1번 카드 |
+|---|---|---|---|---|---|---|
+| 1440 | 8칸 노출(전체 li 65) | `감사 메시지 전체 보기 (65건)` | 65칸 · 이미지 65/65 로드 | **0px**(scrollW=clientW=1440) | 0 | `thanks-66.jpg` 911×536 |
+| 390 | 8칸 노출 | `…(65건)` | 65칸 · 65/65 로드 | **0px**(390=390) | 0 | `thanks-66.jpg` 911×536 |
+| 360 | 8칸 노출 | `…(65건)` | 65칸 · 65/65 로드 | **0px**(360=360) | 0 | `thanks-66.jpg` 911×536 |
+
+- 라이트박스(3폭 모두): 1번 카드 클릭 → **`1 / 65`** · `thanks-66.jpg` 원본 911×536 표시. 데스크톱 브라우저에서 `←` 키로 **`65 / 65`**(`thanks-64`)까지 확인, ESC 닫힘·포커스 1번 카드 복귀, `접기`로 다시 8칸.
+- 이미지 직접 확인: 1번 카드·라이트박스 모두 `네, 인정하고 말고요.` / `대표님같은 부동산 전문가분은 처음이에요.` / `한화.. 고민해보겠습니다.` 3줄이 잘림 없이 읽힘.
+- 스크린샷: `deploy/preview-shots/212-live-thanks-65-1440.png` · `-390.png` · `-360.png`(접힌 8칸·1번 카톡·토글 65건) · `213-live-thanks-lightbox1-360.png`(라이트박스 1 / 65) · `209-live-thanks-65-preview8-1920.png` · `210-live-thanks-lightbox1-1920.png`(1920 데스크톱 브라우저)
 
 ### 28-4. 동기화·배포·갱신
 - `work/homepage-v3-final` ↔ `deploy/hanhwa-preview`: 13쪽 HTML 전부 robots 메타 한 줄만 다름(`index, follow, max-image-preview:large` ↔ `noindex, nofollow`) · `assets/js/site.js`·`assets/img/sangga-case-01.jpg` 동일.
