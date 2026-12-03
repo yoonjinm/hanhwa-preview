@@ -114,17 +114,43 @@
   }
   .apt-gala__act { margin: clamp(26px, 3.2vw, 34px) 0 0; }
   .apt-gala__btn {
+    position: relative; overflow: hidden;
     width: 100%; min-height: 58px; padding: 16px 22px;
     border-radius: 8px; font-size: clamp(0.98rem, 1.12vw, 1.04rem); font-weight: 600;
     letter-spacing: 0.005em;
+    box-shadow: 0 10px 22px -14px rgba(138, 102, 48, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 0.22s ease, box-shadow 0.24s ease;
+    animation: apt-gala-ring 3.8s ease-in-out infinite;
+  }
+  .apt-gala__btn::after {
+    content: ""; position: absolute; top: -45%; left: 0; width: 34%; height: 190%;
+    pointer-events: none;
+    background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.42) 38%, rgba(255, 253, 246, 0.92) 50%, rgba(255, 250, 238, 0.42) 62%, rgba(255, 250, 238, 0) 100%);
+    transform: skewX(-20deg) translateX(-220%);
+    animation: apt-gala-sheen 3.8s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+  }
+  .apt-gala__btn:hover,
+  .apt-gala__btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -14px rgba(122, 88, 40, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
   .apt-gala__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @keyframes apt-gala-sheen {
+    0%   { transform: skewX(-20deg) translateX(-220%); }
+    24%  { transform: skewX(-20deg) translateX(480%); }
+    100% { transform: skewX(-20deg) translateX(480%); }
+  }
+  @keyframes apt-gala-ring {
+    0%, 100% { box-shadow: 0 10px 22px -14px rgba(138, 102, 48, 0.55), 0 0 0 0 rgba(165, 128, 79, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+    18% { box-shadow: 0 12px 24px -12px rgba(138, 102, 48, 0.68), 0 0 0 8px rgba(165, 128, 79, 0), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+    36% { box-shadow: 0 10px 22px -14px rgba(138, 102, 48, 0.55), 0 0 0 0 rgba(165, 128, 79, 0), inset 0 1px 0 rgba(255, 255, 255, 0.24); }
+  }
   @media (max-width: 880px) {
     .apt-gala__inner { grid-template-columns: 1fr; gap: 0; }
     .apt-gala__btn { max-width: 420px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .apt-gala__btn { transition: none; }
+    .apt-gala__btn, .apt-gala__btn::after { transition: none; animation: none; }
   }
 
   /* ===== 2026-12-03 #46057 — 후기 상단 버튼 2개(플레이스 리뷰·카톡·문자 후기 · #46319로 이름 변경) · 보물창고 자동 슬라이드 ===== */
