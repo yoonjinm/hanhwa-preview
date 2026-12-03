@@ -133,7 +133,7 @@
 
 /* ==========================================================================
    v3 보강 (2026-12-02) — 영업 상태 배지 · 중개보수 계산기 · 전세 위험 점검
-   · 간편 상담 문의(복사 후 카카오톡 채널 열기)
+   · 간편 상담 문의(복사 후 카카오톡 1:1 대화 열기)
    서버 없이 브라우저에서만 계산합니다. 입력값은 어디에도 저장·전송하지 않습니다.
    ========================================================================== */
 (function () {
@@ -595,7 +595,7 @@
   }
 
   /* ---------- 4) 간편 상담 문의 ----------------------------------------
-     입력 내용을 복사한 뒤 카카오톡 채널을 새 창으로 엽니다.
+     입력 내용을 복사한 뒤 카카오톡 1:1 대화를 새 창으로 엽니다.
      서버 전송은 하지 않습니다(정적 사이트). */
   function copyText(text) {
     var ok = false;
@@ -650,18 +650,18 @@
       // 팝업 차단을 피하려고 클릭 처리 안에서 먼저 창을 엽니다.
       // 'noopener'를 세 번째 인자로 넘기면 Chrome이 null을 돌려주며 현재 탭까지 이동하므로,
       // 창을 연 뒤 opener만 끊습니다.
-      var win = window.open('https://pf.kakao.com/_CGJZG', '_blank');
+      var win = window.open('https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-', '_blank');
       if (win) { win.opener = null; }
       var copied = copyText(body);
 
       if (toast) {
         toast.className = 'inquiry-toast is-visible';
         toast.textContent = copied
-          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 채널에서 붙여넣어 보내 주세요.'
-          : '카카오톡 채널을 열었습니다. 아래 내용을 복사해 채널에 붙여넣어 보내 주세요.';
+          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 대화창에서 붙여넣어 보내 주세요.'
+          : '카카오톡 대화창을 열었습니다. 아래 내용을 복사해 붙여넣어 보내 주세요.';
       }
       if (!win && toast) {
-        toast.textContent = '팝업이 막혀 카카오톡 채널을 열지 못했습니다. 내용은 복사해 두었으니 카톡 채널에서 붙여넣어 주세요.';
+        toast.textContent = '팝업이 막혀 카카오톡 대화창을 열지 못했습니다. 내용은 복사해 두었으니 카카오톡에서 붙여넣어 보내 주세요.';
       }
     });
 
@@ -1020,15 +1020,15 @@
         + '연락처 : ' + tel + '\n'
         + '내용 : ' + msg;
 
-      var win = window.open('https://pf.kakao.com/_CGJZG', '_blank');
+      var win = window.open('https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-', '_blank');
       if (win) { win.opener = null; }
       var copied = copyText(body);
 
       if (ctoast) {
         ctoast.className = 'inquiry-toast is-visible';
         ctoast.textContent = copied
-          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 채널에서 붙여넣어 보내 주세요.'
-          : '카카오톡 채널을 열었습니다. 적어 주신 내용을 채널에 붙여넣어 보내 주세요.';
+          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 대화창에서 붙여넣어 보내 주세요.'
+          : '카카오톡 대화창을 열었습니다. 적어 주신 내용을 붙여넣어 보내 주세요.';
       }
     });
 

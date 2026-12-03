@@ -103,7 +103,7 @@
       "sameAs": [
         "https://blog.naver.com/myeongseong23",
         "https://blog.naver.com/s5585333",
-        "https://pf.kakao.com/_CGJZG/chat"
+        "https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-"
       ]
     },
     {
@@ -339,7 +339,11 @@
     .cons-chips--4 .cons-chip { flex: 1 1 calc((100% - 8px) / 2); }
     .cons-chips--5 .cons-chip span,
     .cons-chips--4 .cons-chip span { width: 100%; min-width: 0; padding: 11px 8px; }
-    .cons-close .btn { flex: 1 1 100%; }
+  }
+  /* 2026-12-03: 하단 마무리 버튼 2개(전화·카카오톡)를 폰에서도 한 줄로 */
+  @media (max-width: 560px) {
+    .cons-close .cta-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cons-close .btn { min-width: 0; padding: 13px 8px; font-size: 0.88rem; white-space: nowrap; }
   }
   @media (max-width: 380px) {
     .cons-chips--5 .cons-chip span { font-size: 0.88rem; }
@@ -707,7 +711,7 @@
         <dl class="cons-done__list" data-cons-done-list></dl>
         <div class="cons-done__acts">
           <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
-          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+          <a class="btn btn--outline" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">카톡 상담</a>
           <button class="btn btn--outline" type="button" data-cons-again>돌아가기</button>
         </div>
       </div>
@@ -720,7 +724,7 @@
         <pre class="cons-draft" data-cons-draft></pre>
         <div class="cons-fail__acts">
           <a class="btn btn--gold" href="tel:0313787171">전화 031-378-7171</a>
-          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카톡 상담</a>
+          <a class="btn btn--outline" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">카톡 상담</a>
           <a class="btn btn--outline" data-cons-mail href="mailto:myeongseong23@naver.com">메일로 보내기</a>
           <button class="btn btn--outline" type="button" data-cons-copy>내용 복사</button>
           <button class="btn btn--outline" type="button" data-cons-again>다시 작성</button>
@@ -781,7 +785,7 @@
         <p class="cons-hours">전화·방문 상담은 월~토 09:00~20:00입니다. 일요일, 매월 둘째 주 월요일, 매월 넷째 주 토요일은 휴무입니다.<br>온라인 상담 예약과 매물 접수는 24시간 받습니다.</p>
         <div class="cons-actions">
           <a class="btn btn--navy" href="tel:0313787171">전화 상담</a>
-          <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+          <a class="btn btn--outline" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">카카오톡 상담</a>
           <a class="btn btn--outline" href="https://m.booking.naver.com/booking/10/bizes/1089018" target="_blank" rel="noopener">네이버 예약</a>
         </div>
       </div>
@@ -857,8 +861,7 @@
       </div>
       <div class="cta-actions">
         <a class="btn btn--gold" href="tel:0313787171">전화 상담</a>
-        <a class="btn btn--outline" href="https://pf.kakao.com/_CGJZG/chat" target="_blank" rel="noopener">카카오톡 상담</a>
-        <a class="btn btn--outline" href="https://m.booking.naver.com/booking/10/bizes/1089018" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--outline" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">카카오톡 상담</a>
       </div>
     </div>
   </section>
