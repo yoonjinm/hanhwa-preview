@@ -921,7 +921,7 @@
   }
 
   /* 다른 페이지에서 넘어오는 링크·해시·쿼리를 그대로 받아 유형을 미리 골라 둔다.
-     ?tab=sng-lease · ?tab=visit · #buy · #sell · #sng-in · #sng-out · #apt · #doc · #check */
+     ?tab=sng-lease · ?tab=visit · ?type=임차&prop=상가 · #buy · #sell · #sng-in · #sng-out · #apt · #doc · #check */
   var LINK_MAP = {
     'sng-lease': ['임대', '상가'], 'sng-sell': ['매도', '상가'],
     'sng-rent': ['임차', '상가'], 'sng-buy': ['매수', '상가'],
@@ -936,6 +936,18 @@
     'buy': 1, 'sell': 1, 'apt': 1, 'sng-in': 1, 'sng-out': 1, 'doc': 1, 'check': 1, 'visit': 1
   };
 
+  /* 값이 한글 그대로 와도(?type=임차&prop=상가 · ?type=매수&prop=토지·건축부지) 그대로 골라 둔다. (2026-12-03) */
+  var TYPE_MAP = { sell: '매도', buy: '매수', lease: '임대', rent: '임차', visit: '방문 예약' };
+  var TYPE_KO = {
+    '매도': '매도', '매수': '매수', '임대': '임대', '임차': '임차',
+    '방문예약': '방문 예약', '방문': '방문 예약'
+  };
+  var PROP_MAP = { apt: '아파트', apartment: '아파트', sng: '상가', sangga: '상가', building: '건물', land: '토지·건축부지' };
+  var PROP_KO = {
+    '아파트': '아파트', '상가': '상가', '건물': '건물',
+    '토지·건축부지': '토지·건축부지', '토지': '토지·건축부지', '건축부지': '토지·건축부지', '부지': '토지·건축부지'
+  };
+
   function fromUrl() {
     var q = new URLSearchParams(location.search || '');
     var hash = (location.hash || '').replace(/^#/, '').toLowerCase();
@@ -945,14 +957,14 @@
       checkRadio(typeEls, LINK_MAP[key][0]);
       if (LINK_MAP[key][1]) { checkRadio(propEls, LINK_MAP[key][1]); }
     }
-    /* ?type=sell · ?kind=visit · ?prop=apt 같은 쿼리도 받아 둔다. */
-    var typeMap = { sell: '매도', buy: '매수', lease: '임대', rent: '임차', visit: '방문 예약' };
-    var propMap = { apt: '아파트', apartment: '아파트', sng: '상가', sangga: '상가', building: '건물', land: '토지·건축부지' };
-    var t = (q.get('type') || q.get('kind') || '').toLowerCase();
-    var p = (q.get('prop') || q.get('property') || '').toLowerCase();
+    /* ?type=sell · ?kind=visit · ?prop=apt 같은 영문 값과, ?type=임차 · ?prop=토지·건축부지 같은 한글 값을 모두 받는다. */
+    var tKey = (q.get('type') || q.get('kind') || '').replace(/\s+/g, '');
+    var pKey = (q.get('prop') || q.get('property') || '').replace(/\s+/g, '').replace(/[\u318D\u30FB\uFF65]/g, '·');
+    var tVal = TYPE_MAP[tKey.toLowerCase()] || TYPE_KO[tKey] || '';
+    var pVal = PROP_MAP[pKey.toLowerCase()] || PROP_KO[pKey] || '';
     var typed = false;
-    if (typeMap[t]) { typed = checkRadio(typeEls, typeMap[t]) || typed; }
-    if (propMap[p]) { typed = checkRadio(propEls, propMap[p]) || typed; }
+    if (tVal) { typed = checkRadio(typeEls, tVal) || typed; }
+    if (pVal) { typed = checkRadio(propEls, pVal) || typed; }
 
     render();
     if (key || typed || (hash && SCROLL_KEYS[hash])) { scrollToForm(); }
