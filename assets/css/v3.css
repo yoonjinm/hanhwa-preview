@@ -751,7 +751,7 @@ button.btn { font-family: inherit; }
 .tool-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 
 /* 앵커 이동 시 sticky 헤더에 가리지 않게 */
-.card--route[id], .routes-guide[id], .parking-card[id], section[id] { scroll-margin-top: 88px; }
+.card--route[id], .routes-guide[id], .parking-card[id], section[id], #main { scroll-margin-top: 88px; }
 
 /* ---------- 2열 상담 밴드 (REQUEST · 간편 상담) ---------- */
 /* ---------- PC 우측 고정 사이드바 — 프라이빗 자산관리 톤 (2026-12-02 리뉴얼) ---------- */
