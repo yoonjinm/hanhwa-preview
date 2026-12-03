@@ -173,11 +173,13 @@
 .hero-main .btn-row { margin-top: 96px; gap: 15px; flex-wrap: nowrap; }
 .hero-main .btn { padding: 15px 28px; font-size: 0.95rem; white-space: nowrap; }
 @media (max-width: 640px) {
-  .hero .eyebrow { margin-bottom: 22px; }
-  .hero h1 { line-height: 1.46; margin-bottom: 0.62em; }
-  .hero-copy p.hero-copy__motto { margin-bottom: 30px; }
-  .hero-copy p.hero-copy__line { margin: 30px 0 22px; }
-  .hero-main .btn-row { margin-top: 68px; gap: 8px; }
+  .hero .hero-grid { padding-top: 34px; gap: 56px; }
+  .hero-main { min-height: calc(100svh - 140px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 32px; }
+  .hero .eyebrow { margin-bottom: 24px; }
+  .hero h1 { line-height: 1.48; margin-bottom: 0.68em; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 32px; }
+  .hero-copy p.hero-copy__line { margin: 32px 0 22px; }
+  .hero-main .btn-row { margin-top: 64px; gap: 8px; }
   .hero-main .btn { flex: 1 1 0; min-width: 0; padding: 13px 8px; font-size: 0.86rem; }
 }
 @media (max-width: 420px) {
