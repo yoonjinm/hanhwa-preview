@@ -586,3 +586,28 @@
 - 카드 클릭·좌우 넘기기·ESC·접기 정상. `index.html`의 이미지 1건 깨짐 집계는 라이트박스 빈 `<img>`(src 없음)와 동영상 range 요청 중단이며 실제 404 아님(mp4 206/200 확인).
 - 스크린샷: `deploy/preview-shots/199-live-thanks-preview8-1440.png` · `199-live-thanks-preview8-360.png` · `200-live-thanks-expanded-1440.png` · `200-live-thanks-expanded-360.png` · `201-live-thanks-lightbox7-1440.png` · `201-live-thanks-lightbox7-360.png` · `202-live-thanks-lightbox61-1440.png` · `202-live-thanks-lightbox61-360.png` · `203-live-thanks-card7-360.png` · `203-live-thanks-card8-360.png`
 - 배포본 갱신: `downloads/homepage-v3-final-20261202-v6.zip`(98개 파일, 직전 파일은 `v6.bak28.zip`)
+
+## 24. 대표님 보물창고 66장 — 감사 카톡 1장 추가 (2026-12-03 11:2x · 배포 커밋 `bedcf03`)
+
+대표님 지시: 새로 받은 1장(`attachments/2026-12-03/1000119149-ca64ebb833ec46199f56586ca4a93ef2.jpg`)을 보물창고에 66번으로 추가. 하단에 반쯤 잘린 `오전 11:24` 잔여물만 살짝 크롭.
+
+### 24-1. 중복 대조 — 신규 1장, 기존 65장과 겹침 0장
+- **지각 해시(dHash 16×16, 256bit)**: 65장 전수 대조 → 최근접이 `thanks-21`(거리 86/256), 그다음 `thanks-24`(92) · `thanks-23`(94). 같은 대화를 다시 캡처한 쌍에서 나오는 수준(20 이하)과 거리가 멀어 별개 이미지.
+- **문구 대조**: `네, 인정하고 말고요. / 대표님같은 부동산 전문가분은 처음이에요. / 한화.. 고민해보겠습니다.` — 기존 카드 문구에 없음(README 23절 6장 문구 목록과도 겹치지 않음).
+- **파일 해시**: 원본 MD5 `7ca7079c…`가 `thanks-1~65` 65장과 일치 0건, 크롭본 MD5 `dccea268…`도 `thanks-1~65`와 일치 0건(`thanks-66.jpg` 자신 제외).
+
+### 24-2. 파일·자리
+| 파일 | 원본 | 크기 | 자리(총 66장 기준) |
+|---|---|---|---|
+| `thanks-66.jpg` | `1000119149-…jpg` | 911×**536**(원본 911×559) | 더보기 66번(맨 끝) |
+- 하단 `오전 11:24` 글자가 y=542부터 반쯤 걸쳐 있어 **아래 23px만 잘라냈습니다**(559→536, JPEG q92). 말풍선·본문 4줄 훼손 0, 잘린 시간 잔여물 0.
+- 미리보기 8장은 그대로 = `thanks-42` · `thanks-3` · `thanks-13` · `thanks-7` · `thanks-44` · `thanks-53` · `thanks-65` · `thanks-4`. 새 카드는 더보기 맨 끝.
+- 표기 갱신: `data-thanks-total="66"` · aria `…크게 보기 (n/66)` 66곳 · 토글 `감사 메시지 전체 보기 (66건)` · 라이트박스 초기 `1 / 66` · `site.js` 주석 `전체 66장`.
+
+### 24-3. 검증 (라이브 `https://yoonjinm.github.io/hanhwa-preview/`, 커밋 `bedcf03` · Pages `built` 2026-12-03T02:2xZ)
+- 1440×900 · 360×780: `data-thanks-total=66` · 토글 `감사 메시지 전체 보기 (66건)` · 접힌 상태 **8개만 노출**(전체 li 66) · 가로 넘침 0 · 콘솔 오류 0 · `noindex, nofollow` 유지
+- 펼친 상태: **66장 전부 노출** · 이미지 66/66 로드(깨진 0, `thanks-66.jpg` 원본 911×536) · 펼친 상태 가로 넘침 0
+- 66번 카드 클릭 → 라이트박스 **`66 / 66`** · `←` 키로 `65 / 66` · ESC 닫힘 · 다시 접기 8개
+- 이미지 직접 확인: 하단 잘린 시간 없이 말풍선 4줄(`네, 인정하고 말고요.` / `대표님같은 부동산` / `전문가분은 처음이에요.` / `한화.. 고민해보겠습니다.`) 모두 읽힘
+- 스크린샷: `deploy/preview-shots/205-live-thanks-preview8-1440.png` · `-360.png` · `206-live-thanks-expanded-66-1440.png` · `-360.png` · `207-live-thanks-lightbox66-1440.png` · `-360.png` · `208-live-thanks-gallery-collapsed-1440.png` · `-360.png`
+- 배포본 갱신: `downloads/homepage-v3-final-20261202-v6.zip`(직전 파일은 `v6.bak29.zip`)
