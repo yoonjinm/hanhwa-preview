@@ -6,7 +6,7 @@
 <title>동탄상가·동탄역상가·동탄상가건물·동탄건축부지 | 동탄상가전문부동산 동탄역한화명성부동산</title>
 <meta name="description" content="동탄상가와 동탄역상가, 단지 내 상가, 동탄상가건물과 동탄건축부지를 층·평당 임대료·환산보증금·권리금 기준으로 비교합니다. 동탄상가전문부동산을 찾을 때 먼저 볼 비교 기준과 상가 예상 수익률 점검, 계약 전 확인 서류를 정리했습니다. 예약제 상담.">
 <meta name="author" content="엄윤진">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0f1c2e">
 <link rel="canonical" href="https://hanhwamyeongseong.com/sangga.html">
 <meta property="og:type" content="article">
@@ -130,7 +130,16 @@
     margin: 0; font-family: var(--font-serif); font-size: clamp(1.24rem, 2vw, 1.58rem);
     font-weight: 600; line-height: 1.46; letter-spacing: -0.018em; color: var(--navy);
   }
-  .sngk__sub { margin: 10px 0 0; font-size: 0.98rem; font-weight: 500; letter-spacing: -0.005em; color: #59616e; }
+  .sngk__mark { position: relative; display: inline-block; max-width: 100%; line-height: 1.28; }
+  .sngk__mark-line {
+    position: absolute; left: -1%; top: 100%; width: 102%; height: 10px; max-width: none;
+    object-fit: fill; margin-top: 0.04em; pointer-events: none; -webkit-user-select: none; user-select: none;
+  }
+  @media (max-width: 520px) {
+    .sngk__mark { font-size: clamp(1.06rem, 4.7vw, 1.24rem); white-space: nowrap; }
+    .sngk__mark-line { height: 8px; }
+  }
+  .sngk__sub { margin: 14px 0 0; font-size: 0.98rem; font-weight: 500; letter-spacing: -0.005em; color: #59616e; }
 
   .sngk__grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -968,7 +977,7 @@
       <div class="sngk__box">
         <div class="sngk__head">
           <p class="eyebrow">전문 중개 상담</p>
-          <h2>동탄 상가와 건물, 한화명성이 잘합니다.</h2>
+          <h2><span class="sngk__mark">동탄 상가와 건물, 한화명성이 잘합니다.<img class="sngk__mark-line" src="assets/img/hero-crayon-underline.png" width="411" height="36" alt="" aria-hidden="true" decoding="async" fetchpriority="low"></span></h2>
           <p class="sngk__sub">어떤 도움이 필요하세요?</p>
         </div>
         <div class="sngk__grid">
