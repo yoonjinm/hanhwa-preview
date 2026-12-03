@@ -2829,3 +2829,45 @@ body.thanks-lb-open { overflow: hidden; }
   margin: 0; font-family: var(--font-serif); letter-spacing: -0.02em;
   font-size: clamp(1.18rem, 2.1vw, 1.46rem); color: var(--navy); line-height: 1.45;
 }
+
+/* ===== 서브페이지(.page-head) 글 사이 여백·행간 확대 & 모바일 첫 화면 정돈 (2026-12-04) ===== */
+.page-head:not(.sng-hero):not(.apt-hero) {
+  padding-top: clamp(54px, 6.4vw, 84px);
+  padding-bottom: clamp(58px, 7vw, 90px);
+}
+.page-head:not(.sng-hero):not(.apt-hero) .crumb { margin-bottom: 22px; }
+.page-head:not(.sng-hero):not(.apt-hero) .eyebrow { margin-bottom: 18px; }
+.page-head:not(.sng-hero):not(.apt-hero) h1 {
+  line-height: 1.42;
+  margin-bottom: 24px;
+}
+.page-head:not(.sng-hero):not(.apt-hero) p,
+.page-head:not(.sng-hero):not(.apt-hero) .cons-hero__lead {
+  line-height: 1.95;
+}
+.page-head:not(.sng-hero):not(.apt-hero) .cons-hero__notes {
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .page-head:not(.sng-hero):not(.apt-hero) {
+    min-height: calc(100svh - 140px);
+    display: flex;
+    align-items: center;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+  .page-head:not(.sng-hero):not(.apt-hero) > .wrap { width: 100%; }
+  .page-head:not(.sng-hero):not(.apt-hero) .crumb { margin-bottom: 26px; }
+  .page-head:not(.sng-hero):not(.apt-hero) .eyebrow { margin-bottom: 20px; }
+  .page-head:not(.sng-hero):not(.apt-hero) h1 {
+    line-height: 1.46;
+    margin-bottom: 28px;
+  }
+  .page-head:not(.sng-hero):not(.apt-hero) p,
+  .page-head:not(.sng-hero):not(.apt-hero) .cons-hero__lead {
+    line-height: 2.02;
+  }
+  .page-head:not(.sng-hero):not(.apt-hero) .cons-hero__notes {
+    margin-top: 28px;
+  }
+}
