@@ -105,6 +105,63 @@
     .cases-goal { font-size: 0.92rem; }
     .cases-intro { font-size: 0.9rem; }
   }
+
+  /* ---------- 주요 중개 사례 카드 6장 — sangga.html #sangga-cases와 동일 (2026-12-03) ---------- */
+  .sngc__grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 20px); margin: clamp(24px, 2.8vw, 32px) 0 0; padding: 0; list-style: none;
+  }
+  .sngc-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--line); background: var(--paper);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sngc-card:hover { border-color: var(--gold-soft); box-shadow: 0 26px 44px -38px rgba(15, 28, 46, 0.55); }
+  .sngc-card__media {
+    position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden;
+    background: linear-gradient(135deg, #16273d 0%, #0f1c2e 55%, #1e2a24 100%);
+  }
+  .sngc-card__media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-bottom: 1px solid rgba(195, 162, 115, 0.38);
+    background: radial-gradient(120% 90% at 82% 10%, rgba(195, 162, 115, 0.22), rgba(195, 162, 115, 0) 62%);
+  }
+  .sngc-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sngc-card__body { display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(18px, 2vw, 24px); }
+  .sngc-card__cat {
+    margin: 0 0 10px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; color: var(--gold);
+  }
+  .sngc-card__t {
+    margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+    font-weight: 600; line-height: 1.5; color: var(--navy); letter-spacing: -0.01em;
+  }
+  .sngc-card__num {
+    margin: 0 0 10px; font-family: var(--font-serif); font-size: clamp(1.1rem, 1.45vw, 1.28rem);
+    font-weight: 700; line-height: 1.35; color: #9a7434; letter-spacing: -0.01em;
+  }
+  .sngc-card__lead { margin: 0 0 12px; font-size: 0.83rem; font-weight: 600; line-height: 1.6; color: #8a7554; }
+  .sngc-card__desc { margin: 0 0 16px; font-size: 0.89rem; line-height: 1.85; color: var(--body); }
+  .sngc-card__link {
+    margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-strong);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.86rem; font-weight: 600; color: var(--navy);
+  }
+  .sngc-card__link span { color: var(--gold); transition: transform 0.18s ease; }
+  .sngc-card__link:hover { color: var(--gold); }
+  .sngc-card__link:hover span { transform: translateX(3px); }
+  .sngc-card__link:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+  @media (max-width: 981px) { .sngc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .sngc-card__body { padding: 16px; }
+    .sngc-card__cat { font-size: 0.68rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .sngc-card__t { font-size: 0.96rem; margin-bottom: 10px; }
+    .sngc-card__num { font-size: 1.02rem; }
+    .sngc-card__lead { font-size: 0.78rem; }
+    .sngc-card__desc { font-size: 0.83rem; line-height: 1.8; }
+    .sngc-card__link { font-size: 0.8rem; }
+  }
+  @media (max-width: 399px) { .sngc__grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body id="top">
@@ -547,80 +604,74 @@
           <a class="btn btn--gold btn--motion" href="sangga.html#sangga-cases">동탄 상가·건축부지 중개 사례 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
         </div>
       </div>
-      <div class="case-grid-3">
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">대형상가·상권</span><span class="case-cat case-cat--plain">1층 4개 브랜드</span></span>
-          <h3>불 꺼졌던 1층 공실, 4개 브랜드로 다시 켰습니다</h3>
-          <p>동탄역 그란비아스타 1층 오래된 공실 구간은 동선이 끊겨 어떤 브랜드가 들어와도 버티기 어려운 자리였습니다. 임차인만 채우는 대신 공간기획자 익선다다와 손잡고 상권을 여는 쪽을 택했습니다. 임대인 19명과 1년 넘게 협의해 불도 꺼져 있던 빈 상가의 동선과 매장 구성을 하나의 흐름으로 묶었습니다.</p>
-          <ul class="list-check mt-2">
-            <li>임대인 19명·익선다다·한화명성 협업</li>
-            <li>공실 동선·외부 라인·매장 설계</li>
-            <li>풍뉴·넹무오봉·홉닭·이태리오일장 입점</li>
-          </ul>
-          <p class="case-result">2024년 12월 말 첫 오픈 · 1층 4개 브랜드 입점</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">건축부지·매입</span><span class="case-cat case-cat--plain">약 1천 평</span></span>
-          <h3>대지 1천 평 찜질방 부지, 주차를 먼저 봤습니다</h3>
-          <p>동탄에 들어오는 동탄킹찜질방 부지입니다. 대기표가 나올 만큼 붐비는 다산 매장을 운영하시는 대표님은 주차 때문에 건물과 마찰을 겪어 온 분이라, 주차가 되는 단독 건물이 첫 조건이었습니다. 6개월 넘게 후보지를 함께 다니고 계약 직전 파기까지 겪은 끝에 기흥IC와 동탄역이 가까운 자리를 잡았습니다.</p>
-          <ul class="list-check mt-2">
-            <li>대지 약 1천 평, 8층 규모</li>
-            <li>인피니티풀 포함, 넉넉한 주차</li>
-            <li>급매 잔금 일정까지 맞춘 조건 협의</li>
-          </ul>
-          <p class="case-result">대지 약 1천 평 부지 매수 · 건축허가 후 착공</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">오피스·기업 유치</span><span class="case-cat case-cat--plain">연구소</span></span>
-          <h3>대전 본사 연구소, 동탄테크노밸리로</h3>
-          <p>화장품연구소 (주)세레코가 동탄테크노밸리에 연구소를 열었습니다. 직원 채용과 통근, 복지까지 고려해 대전 본사에서 동탄으로 온 자리였습니다. 대표·부대표·이사 세 분이 직접 와서 보고, 녹지가 내려다보이는 층으로 매수 계약을 마쳤습니다.</p>
-          <ul class="list-check mt-2">
-            <li>대전 본사와 분리된 연구 거점</li>
-            <li>직원 채용·통근·복지까지 본 입지</li>
-            <li>매수로 연구소 설립, 층과 조망 비교</li>
-          </ul>
-          <p class="case-result">현대실리콘앨리 매수 계약 · 연구소 설립</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">대형상가·체육</span><span class="case-cat case-cat--plain">스포츠타운 7층</span></span>
-          <h3>체육용지 5천 평 스포츠타운 7층에 펜싱클럽</h3>
-          <p>동탄역 그란비아스타 스포츠테마파크 7층에 사비오펜싱클럽이 들어왔습니다. 체육용지 5천 평에 주차 900대, 배후에 1만 세대가 넘는 시범단지가 붙은 자리입니다. 원장님은 선수들이 집중할 수 있는 조용한 분위기와 방문 동선을 함께 보셔야 해서, 층을 오래 비교하신 끝에 첫 상담 1년 만에 입점했습니다.</p>
-          <ul class="list-check mt-2">
-            <li>체육용지 5천 평, 주차 900대</li>
-            <li>1만 세대 배후, 트레이더스·리베라CC 인접</li>
-            <li>선수 집중도와 방문 동선을 본 층 선택</li>
-          </ul>
-          <p class="case-result">7층 입점 계약 · 첫 상담 1년 만에</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">상가·메디컬</span><span class="case-cat case-cat--plain">동물병원</span></span>
-          <h3>동탄역 라스플로레스 1층 코너에 동물의료센터</h3>
-          <p>내과·외과 전문의 두 분이 함께 개원한 동탄역 데이즈동물의료센터입니다. 라스플로레스 1층 코너, 롯데백화점 주차 출구 맞은편이라 차로 오는 보호자가 찾기 쉽습니다. 건물 옆 동탄역 공영주차장이 1시간 30분 무료라 진료 시간과 주차 동선을 같이 계산해 자리를 정했습니다.</p>
-          <ul class="list-check mt-2">
-            <li>라스플로레스 1층 코너</li>
-            <li>동탄역 공영주차장 1시간 30분 무료</li>
-            <li>내과·외과 전문의 두 원장, 10년 이상 경력</li>
-          </ul>
-          <p class="case-result">라스플로레스 1층 코너 입점 · 개원 준비까지 함께</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-        <article class="card case-card">
-          <span class="case-cats"><span class="case-cat">대형상가·교육</span><span class="case-cat case-cat--plain">180평</span></span>
-          <h3>180평 입시·재수학원, 인허가부터 확인해 계약</h3>
-          <p>약 180평 대형 상가에 입시·재수학원 다인에듀가 들어왔습니다. 100평이 넘는 자리는 면적과 임대료만 보고 정할 수 없습니다. 학원으로 쓸 수 있는 용도인지, 소방·주차·동선이 되는지, 용도변경이 필요한지를 계약 전에 하나씩 확인했습니다.</p>
-          <ul class="list-check mt-2">
-            <li>건축물 용도와 용도변경 가능 여부</li>
-            <li>소방시설·주차·층고와 동선</li>
-            <li>인허가·시설공사 기간을 반영한 렌트프리 협의</li>
-          </ul>
-          <p class="case-result">임대인·임차인 조건을 조율해 계약 · 2026년 10월 1일 오픈 일정</p>
-          <a class="case-link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄상가블로그 상가·건축부지 성공사례 게시판 새 창으로 열기">상가·건축부지 성공사례 보기 →</a>
-        </article>
-      </div>
+      <ol class="sngc__grid">
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-01.jpg" alt="그란비아스타 1층 상가 상권 활성화 현장" width="1032" height="673" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">상권 활성화</p>
+            <h3 class="sngc-card__t">그란비아스타 1층 상권 활성화</h3>
+            <p class="sngc-card__num">4개 브랜드 입점</p>
+            <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
+            <p class="sngc-card__desc">불도 꺼져 있던 오래된 1층 공실 상가의 활성화를 위해 로컬크리에이터를 유치했습니다. 임대인 19명과 지속적으로 소통하며 동선, 매장 구성, 입점 조건을 조율해 4개 브랜드의 입점을 성사시켰습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="그란비아스타 1층 상권 활성화 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-02.jpg" alt="동탄킹찜질방 건축부지 현장" width="1200" height="392" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">건축부지 매매</p>
+            <h3 class="sngc-card__t">동탄킹찜질방 건축부지</h3>
+            <p class="sngc-card__num">대지 약 1,000평</p>
+            <p class="sngc-card__lead">약 1,000평 건축부지 · 6개월 이상의 부지 선정 과정</p>
+            <p class="sngc-card__desc">고객이 가장 중요하게 생각하신 넉넉한 주차 공간을 확보하기 위해 여러 후보지를 함께 다녔습니다. 사업 규모와 입지, 건축 여건을 살펴보고 매매가격과 잔금 일정까지 세심하게 조율했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄킹찜질방 건축부지 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-03.jpg" alt="화장품 연구소가 들어선 동탄 상가 건물" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">기업 유치</p>
+            <h3 class="sngc-card__t">화장품 연구소 동탄 유치</h3>
+            <p class="sngc-card__num">연구시설 매매</p>
+            <p class="sngc-card__lead">대전 소재 기업의 연구시설 이전 · 기업 맞춤형 입지 선정</p>
+            <p class="sngc-card__desc">연구시설의 업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 기업 관계자들과 여러 공간을 비교하며 연구소 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="화장품 연구소 동탄 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-04.jpg" alt="동탄 대형 펜싱클럽 입점 현장" width="1200" height="1136" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">대형 체육시설</p>
+            <h3 class="sngc-card__t">동탄 대형 펜싱클럽 유치</h3>
+            <p class="sngc-card__num">스포츠타운 7층 입점</p>
+            <p class="sngc-card__lead">전문 체육시설 입점 · 첫 상담부터 약 1년간의 중개</p>
+            <p class="sngc-card__desc">선수들이 훈련에 집중할 수 있는 환경과 방문객의 편의, 주차 여건을 중요하게 살폈습니다. 고객이 만족할 수 있는 공간을 찾기 위해 여러 층과 입지를 비교하며 입점까지 함께했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄 대형 펜싱클럽 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-05.jpg" alt="동탄역 롯데백화점 앞 동물의료센터 상가" width="899" height="1200" loading="lazy" decoding="async" style="object-position:50% 58%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">메디컬 상가</p>
+            <h3 class="sngc-card__t">동탄역 롯데백화점 앞 동물의료센터</h3>
+            <p class="sngc-card__num">1층 코너 상가 입점</p>
+            <p class="sngc-card__lead">전문 의료시설 입점 · 방문객의 편의를 고려한 입지 선정</p>
+            <p class="sngc-card__desc">동물의료센터를 방문하는 보호자들의 입장에서 접근성과 주차 편의, 진료 시간에 따른 주차 여건까지 살펴봤습니다. 의료시설 운영에 적합한 1층 코너 상가를 선정하고 개원 준비까지 함께했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="동탄역 롯데백화점 앞 동물의료센터 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-06.jpg" alt="대형 입시·재수학원이 들어선 상가 강의실" width="748" height="1200" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">대형 교육시설</p>
+            <h3 class="sngc-card__t">대형 입시·재수학원 유치</h3>
+            <p class="sngc-card__num">약 180평 임대</p>
+            <p class="sngc-card__lead">약 180평 대형 상가 · 인허가 검토 및 임대 조건 협의</p>
+            <p class="sngc-card__desc">학원 운영에 필요한 건축물 용도와 소방시설, 주차, 층고, 인허가 요건을 계약 전에 살펴봤습니다. 시설공사와 개원 준비 기간을 고려한 렌트프리 조건까지 임대인과 임차인 사이에서 세심하게 조율했습니다.</p>
+            <a class="sngc-card__link" href="https://blog.naver.com/PostList.naver?blogId=myeongseong23&amp;categoryNo=26" target="_blank" rel="noopener" aria-label="대형 입시·재수학원 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ol>
       <p class="tiny case-note">동탄상가블로그(myeongseong23)의 상가·건축부지 성공사례 게시판이 새 창으로 열립니다.</p>
     </div>
   </section>
