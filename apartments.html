@@ -49,6 +49,110 @@
   @media (max-width: 560px) {
     .apt-hero__blog-btn { display: flex; width: 100%; justify-content: center; min-height: 50px; font-size: 0.95rem; }
   }
+
+  /* ===== 상단 목차 — 새 순서 1→6 · 폰에서 5개가 한 줄에 보이도록 ===== */
+  @media (max-width: 960px) {
+    .apt-tabs .wrap { gap: 4px; }
+    .apt-tabs a { padding: 11px 12px; font-size: 0.86rem; }
+  }
+  @media (max-width: 560px) {
+    .apt-tabs .wrap { gap: 3px; }
+    .apt-tabs a { padding: 11px 9px; font-size: 0.82rem; letter-spacing: -0.01em; }
+  }
+  @media (max-width: 340px) {
+    .apt-tabs a { padding: 11px 7px; font-size: 0.77rem; }
+  }
+
+  /* ===== 2026-12-03 아파트 전문 중개 분야 4개 카드 (히어로 바로 아래) ===== */
+  .aptf__head { max-width: 760px; }
+  .aptf__head h2 { margin: 0; }
+  .aptf__grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 22px);
+  }
+  .aptf-card {
+    display: flex; flex-direction: column;
+    padding: clamp(22px, 2.3vw, 30px) clamp(20px, 2.2vw, 28px);
+    border: 1px solid var(--line); background: var(--paper);
+    transition: border-color 0.18s ease, box-shadow 0.24s ease, transform 0.2s ease;
+  }
+  .aptf-card:hover {
+    border-color: var(--gold-2); transform: translateY(-3px);
+    box-shadow: 0 28px 46px -38px rgba(15, 28, 46, 0.6);
+  }
+  .aptf-card__ico { display: block; width: 26px; height: 26px; color: var(--gold); }
+  .aptf-card__ico svg { display: block; width: 26px; height: 26px; }
+  .aptf-card__t {
+    margin: 13px 0 0; font-family: var(--font-serif);
+    font-size: clamp(1.06rem, 1.4vw, 1.2rem); font-weight: 600;
+    line-height: 1.45; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .aptf-card__lead {
+    margin: 12px 0 0; font-size: 0.95rem; font-weight: 600;
+    line-height: 1.68; color: var(--ink); word-break: keep-all;
+  }
+  .aptf-card__desc {
+    margin: 6px 0 20px; font-size: 0.9rem;
+    line-height: 1.78; color: var(--body); word-break: keep-all;
+  }
+  .aptf-card__btn {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 56px; margin-top: auto; padding: 14px 20px; overflow: hidden;
+    border: 1px solid var(--gold-soft); background: linear-gradient(180deg, #fffdf8 0%, #faf4e8 100%);
+    color: var(--navy); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.01em;
+    text-align: center; -webkit-tap-highlight-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 16px -14px rgba(15, 28, 46, 0.55);
+    transition: background-color 0.22s ease, border-color 0.18s ease, color 0.18s ease,
+      box-shadow 0.24s ease, transform 0.18s ease;
+  }
+  .aptf-card__btn::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    transform: translateX(-130%);
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 62%);
+    transition: transform 0.62s ease;
+  }
+  .aptf-card__btn:hover,
+  .aptf-card__btn:focus-visible {
+    background: var(--navy); border-color: var(--navy); color: #f8f3e7;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 28px -18px rgba(15, 28, 46, 0.8);
+  }
+  .aptf-card__btn:hover::before,
+  .aptf-card__btn:focus-visible::before { transform: translateX(130%); }
+  .aptf-card__btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+  .aptf-card__btn:active {
+    transform: translateY(0); background: var(--navy-700);
+    box-shadow: 0 8px 14px -12px rgba(15, 28, 46, 0.7);
+  }
+  .aptf-card__arrow { flex: none; color: var(--gold); transition: transform 0.22s ease, color 0.18s ease; }
+  .aptf-card__btn:hover .aptf-card__arrow,
+  .aptf-card__btn:focus-visible .aptf-card__arrow { transform: translateX(4px); color: var(--gold-2); }
+  @media (max-width: 760px) {
+    .aptf__grid { grid-template-columns: 1fr; }
+    .aptf-card { padding: 20px 18px; }
+    .aptf-card__btn { min-height: 54px; font-size: 0.95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aptf-card, .aptf-card__btn, .aptf-card__btn::before, .aptf-card__arrow { transition: none; }
+    .aptf-card:hover, .aptf-card__btn:hover, .aptf-card__btn:focus-visible { transform: none; }
+  }
+
+  /* ===== 갈아타기 진행 순서 (독립 섹션 · 아이보리 배경 위 박스) ===== */
+  #steps .note {
+    background: #fffdfa; border-left: 2px solid var(--gold);
+    box-shadow: 0 20px 36px -34px rgba(15, 28, 46, 0.55);
+  }
+  #steps .note--plain { background: #fdfbf6; border-left-color: var(--line-strong); }
+
+  /* ===== 실제 중개 후기 안 방송 출연 띠 (기존 #media) ===== */
+  #review { padding-bottom: 0; }
+  .media-belt {
+    margin-top: clamp(38px, 4.6vw, 60px); padding: clamp(46px, 5.4vw, 76px) 0;
+    background: var(--navy); color: #ddd6c7;
+  }
+  .media-belt h2, .media-belt h3, .media-belt strong { color: #f6f2e9; }
+  .media-belt .eyebrow { color: var(--gold-2); }
+  .media-belt .head .sub { color: #b9b1a0; }
 </style>
 <script type="application/ld+json">
 {
@@ -217,13 +321,55 @@
 
   <nav class="apt-tabs" aria-label="페이지 안 목차">
     <div class="wrap">
-      <a href="#sise">시세상담</a>
-      <a href="#review">중개후기</a>
-      <a href="#faq">자주묻는 질문</a>
+      <a href="#apt-fields">중개분야</a>
+      <a href="#sise">시세</a>
+      <a href="#steps">갈아타기</a>
+      <a href="#review">후기</a>
+      <a href="#faq">질문</a>
     </div>
   </nav>
 
-  <!-- 1. 시세상담 -->
+  <!-- 2. 아파트 전문 중개 분야 4개 카드 (2026-12-03 신설 · 대표님 시안 ced34620) -->
+  <section class="section section--ivory aptf" id="apt-fields">
+    <div class="wrap">
+      <div class="head head--wide aptf__head">
+        <p class="eyebrow">아파트 전문 중개 분야</p>
+        <h2>동탄 아파트, 한화명성이 잘합니다.</h2>
+      </div>
+      <div class="aptf__grid">
+        <article class="aptf-card">
+          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.4 10.7 12 3.6l8.6 7.1"/><path d="M5.7 9.4v10.9h12.6V9.4"/><path d="M9.9 20.3v-5.3h4.2v5.3"/></svg></span>
+          <h3 class="aptf-card__t">내 집 마련</h3>
+          <p class="aptf-card__lead">지금 예산으로 어떤 집을 살 수 있을까요?</p>
+          <p class="aptf-card__desc">자금과 생활 여건에 맞는 아파트를 찾아드립니다.</p>
+          <a class="aptf-card__btn" href="consult.html?type=매수&amp;prop=아파트">아파트 매수 상담<svg class="aptf-card__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
+        </article>
+        <article class="aptf-card">
+          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.6 8.6h13.8"/><path d="m14.1 5.3 3.3 3.3-3.3 3.3"/><path d="M20.4 15.4H6.6"/><path d="m9.9 12.1-3.3 3.3 3.3 3.3"/></svg></span>
+          <h3 class="aptf-card__t">갈아타기·상급지 이동</h3>
+          <p class="aptf-card__lead">지금 집을 팔고 더 좋은 집으로 옮기고 싶으신가요?</p>
+          <p class="aptf-card__desc">매도 시기부터 자금 계획, 입주 일정까지 함께 살펴드립니다.</p>
+          <a class="aptf-card__btn" href="consult.html?type=매도&amp;prop=아파트">갈아타기 상담<svg class="aptf-card__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
+        </article>
+        <article class="aptf-card">
+          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7.9" cy="16.1" r="3.5"/><path d="M10.4 13.6 19.6 4.4"/><path d="m16.6 7.4 2.4 2.4"/><path d="m14.5 9.5 1.9 1.9"/></svg></span>
+          <h3 class="aptf-card__t">아파트 전세·월세</h3>
+          <p class="aptf-card__lead">가족과 함께 지낼 집을 찾고 계신가요?</p>
+          <p class="aptf-card__desc">희망 단지와 예산, 입주 일정에 맞는 집을 찾아드립니다.</p>
+          <a class="aptf-card__btn" href="consult.html?type=임차&amp;prop=아파트">전세·월세 상담<svg class="aptf-card__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
+        </article>
+        <article class="aptf-card">
+          <span class="aptf-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+          <h3 class="aptf-card__t">아파트 매도·임대</h3>
+          <p class="aptf-card__lead">우리 집을 좋은 조건으로 계약하고 싶으신가요?</p>
+          <p class="aptf-card__desc">시세와 우리 집의 장점을 살펴 적합한 고객을 찾아드립니다.</p>
+          <a class="aptf-card__btn" href="consult.html?type=매도&amp;prop=아파트">매도·임대 중개 의뢰<svg class="aptf-card__arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="m12.9 5.9 6.1 6.1-6.1 6.1"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 시세상담 -->
   <section class="section" id="sise">
     <div class="wrap">
       <div class="head head--wide">
@@ -270,10 +416,26 @@
         </article>
       </div>
 
-      <div class="grid-2 split-tight mt-4">
+      <div class="sise-close">
+        <p class="sise-close__note"><span class="sise-close__q" aria-hidden="true">“</span>내 집 마련부터 더 좋은 집으로의 이사까지,<br>첫 상담부터 잔금까지 든든하게 함께하겠습니다.<span class="sise-close__q" aria-hidden="true">”</span></p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="consult.html#buy">시세 상담 신청</a>
+          <a class="btn btn--outline" href="tel:0313787171">전화 031-378-7171</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 갈아타기 진행 순서 (기존 시세상담 안 진행 순서·가격 차이 두 박스를 독립 섹션으로) -->
+  <section class="section section--ivory" id="steps">
+    <div class="wrap">
+      <div class="head head--wide">
+        <p class="eyebrow">갈아타기 진행 순서</p>
+        <h2>갈아타기, 어디서부터 시작할까요?</h2>
+      </div>
+      <div class="grid-2 split-tight">
         <div class="note sise-note">
           <p class="sise-note__label">진행 순서</p>
-          <strong class="sise-note__title">갈아타기, 어디서부터 시작할까요?</strong>
           <ol class="list-num sise-steps mt-2">
             <li><strong>우리 집 시세</strong> — 현재 매도 가능한 가격 살펴보기</li>
             <li><strong>자금 계획</strong> — 대출·취득세·이사 비용 확인</li>
@@ -292,41 +454,10 @@
           </ul>
         </div>
       </div>
-
-      <div class="sise-close">
-        <p class="sise-close__note"><span class="sise-close__q" aria-hidden="true">“</span>내 집 마련부터 더 좋은 집으로의 이사까지,<br>첫 상담부터 잔금까지 든든하게 함께하겠습니다.<span class="sise-close__q" aria-hidden="true">”</span></p>
-        <div class="btn-row">
-          <a class="btn btn--gold" href="consult.html#buy">시세 상담 신청</a>
-          <a class="btn btn--outline" href="tel:0313787171">전화 031-378-7171</a>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 2. 미디어 출연 (2026-12-02 신설 · KB부동산 대장부 동탄편 사진 3장, 영상·유튜브 링크 없음) -->
-  <section class="section section--navy media-feature" id="media">
-    <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">미디어 출연 · KB부동산 대장부 동탄편</p>
-        <h2>동탄역 현장, KB부동산에서 직접 전했습니다</h2>
-        <p class="sub">KB부동산 '대신 임장을 부탁해! 대장부' 동탄편에 출연해 삼성전자·하이닉스 셔세권과 동탄역 아파트 시세·생활환경을 현장에서 직접 설명했습니다.</p>
-      </div>
-      <div class="media-shots">
-        <figure class="media-shot">
-          <img src="assets/img/kb-daejangbu-1.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역에서 한화명성부동산을 운영하고 있는 엄윤진 대표 인터뷰 장면">
-        </figure>
-        <figure class="media-shot">
-          <img src="assets/img/kb-daejangbu-2.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄 지니TV 채널이 방송 화면에 소개된 장면">
-        </figure>
-        <figure class="media-shot">
-          <img src="assets/img/kb-daejangbu-3.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역 광장에서 한화명성부동산 엄윤진 대표와 진행자가 촬영한 장면">
-        </figure>
-      </div>
-      <p class="source media-feature__source"><b>사진</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 방송 화면</p>
-    </div>
-  </section>
-
-  <!-- 3. 중개후기 -->
+  <!-- 5. 중개후기 (아래에 방송 출연 띠 #media 유지 — 2026-12-02 신설) -->
   <section class="section" id="review">
     <div class="wrap">
       <div class="head head--wide">
@@ -349,9 +480,30 @@
         </div>
       </div>
     </div>
+    <div class="media-belt media-feature" id="media">
+      <div class="wrap">
+        <div class="head head--wide">
+          <p class="eyebrow">미디어 출연 · KB부동산 대장부 동탄편</p>
+          <h2>동탄역 현장, KB부동산에서 직접 전했습니다</h2>
+          <p class="sub">KB부동산 '대신 임장을 부탁해! 대장부' 동탄편에 출연해 삼성전자·하이닉스 셔세권과 동탄역 아파트 시세·생활환경을 현장에서 직접 설명했습니다.</p>
+        </div>
+        <div class="media-shots">
+          <figure class="media-shot">
+            <img src="assets/img/kb-daejangbu-1.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역에서 한화명성부동산을 운영하고 있는 엄윤진 대표 인터뷰 장면">
+          </figure>
+          <figure class="media-shot">
+            <img src="assets/img/kb-daejangbu-2.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄 지니TV 채널이 방송 화면에 소개된 장면">
+          </figure>
+          <figure class="media-shot">
+            <img src="assets/img/kb-daejangbu-3.jpg" width="1400" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역 광장에서 한화명성부동산 엄윤진 대표와 진행자가 촬영한 장면">
+          </figure>
+        </div>
+        <p class="source media-feature__source"><b>사진</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 방송 화면</p>
+      </div>
+    </div>
   </section>
 
-  <!-- 4. 자주묻는 질문 -->
+  <!-- 6. 자주묻는 질문 (+ 하단 마무리 CTA) -->
   <section class="section section--ivory" id="faq">
     <div class="wrap">
       <div class="head head--wide">
