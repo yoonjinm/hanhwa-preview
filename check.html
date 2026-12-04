@@ -61,6 +61,33 @@
     .ck-closing { gap: 10px; }
     .ck-closing__text { font-size: 0.98rem; line-height: 1.85; }
   }
+
+  /* 2026-12-04: 계산기 4종 선택 버튼 시인성·클릭 유도 강화 */
+  .ck-picks .ck-pick {
+    border: 1.5px solid rgba(165, 128, 79, 0.55) !important;
+    background: #fffdf9 !important;
+    box-shadow: 0 6px 16px rgba(16, 28, 45, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .ck-picks .ck-pick:hover {
+    transform: translateY(-2px);
+    border-color: #a5804f !important;
+    box-shadow: 0 10px 22px rgba(16, 28, 45, 0.11);
+  }
+  .ck-picks .ck-pick.is-active {
+    background: #101c2d !important;
+    border: 2px solid #d5b578 !important;
+    box-shadow: 0 10px 24px rgba(16, 28, 45, 0.18);
+  }
+  .ck-picks .ck-pick--jump { border-style: solid !important; }
+  .ck-pick__cta {
+    display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
+    background: #f4ecdd; color: #8a6835;
+  }
+  .ck-pick.is-active .ck-pick__cta {
+    background: #d5b578; color: #101c2d;
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -183,8 +210,8 @@
       <div class="ck-calcs" id="calculators">
         <div class="ck-calcs__head">
           <p class="eyebrow">계산기</p>
-          <h2>얼마나 필요할까요?</h2>
-          <p class="ck-calcs__sub">중개보수·대출·취득비용·상가 수익률을 간편하게 계산해 보세요.<br>입력하신 정보는 저장하지 않습니다.</p>
+          <h2>원하는 계산기를 눌러 보세요</h2>
+          <p class="ck-calcs__sub">아래 4가지 계산기를 누르면 바로 입력 화면이 바뀝니다.<br>입력하신 정보는 저장하지 않습니다.</p>
         </div>
 
         <div class="ck-picks" role="group" aria-label="계산기 선택">
@@ -192,21 +219,25 @@
             <span class="ck-pick__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5" width="8" height="4.2" rx="0.6"/><path d="M8 12.6h1.4M11.3 12.6h1.4M14.6 12.6H16M8 15.6h1.4M11.3 15.6h1.4M14.6 15.6H16M8 18.6h1.4M14.6 18.6H16"/></svg></span>
             <strong>중개보수</strong>
             <span class="ck-pick__d">예상 중개비용</span>
+            <span class="ck-pick__cta">눌러서 계산 →</span>
           </button>
           <button class="ck-pick" type="button" aria-pressed="false" aria-controls="calcpanel-loan" data-calc-tab="loan">
             <span class="ck-pick__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.4 10.6v8M10 10.6v8M14 10.6v8M18.6 10.6v8"/><path d="M3.4 20.4h17.2"/></svg></span>
             <strong>대출</strong>
             <span class="ck-pick__d">월 상환액과 이자</span>
+            <span class="ck-pick__cta">눌러서 계산 →</span>
           </button>
           <button class="ck-pick" type="button" aria-pressed="false" aria-controls="calcpanel-tax" data-calc-tab="tax">
             <span class="ck-pick__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h12a1.2 1.2 0 0 1 1.2 1.2v17.2L16 19l-4 2.2L8 19l-3.2 2.2V4A1.2 1.2 0 0 1 6 2.8z"/><path d="M9 7.6h6M9 11.4h6M9 15.2h3.4"/></svg></span>
             <strong>취득비용</strong>
             <span class="ck-pick__d">취득세와 관련 세금</span>
+            <span class="ck-pick__cta">눌러서 계산 →</span>
           </button>
           <a class="ck-pick ck-pick--jump" href="#commercial" data-calc-jump="commercial">
             <span class="ck-pick__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7.4 15.4l3.8-4 3 2.2 4.4-5.6"/><path d="M15.4 7.6h3.6v3.6"/></svg></span>
             <strong>상가 수익률</strong>
             <span class="ck-pick__d">예상 임대수익률</span>
+            <span class="ck-pick__cta">아래로 이동 →</span>
           </a>
         </div>
 

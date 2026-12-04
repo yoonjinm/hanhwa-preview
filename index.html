@@ -234,6 +234,25 @@
     .media-play-btn__circle svg { width: 20px; height: 20px; }
     .media-play-btn__pill { font-size: 0.72rem; padding: 4px 10px; }
   }
+
+  .media-quote-clean {
+    margin: 20px auto 0; max-width: 640px; padding-top: 18px;
+    border-top: 1px solid rgba(201, 164, 104, 0.38);
+    color: #2b3545; font-size: 0.94rem; line-height: 1.8;
+  }
+  .media-quote-clean p { margin: 0 0 10px; }
+  .media-quote-clean p:last-child { margin-bottom: 0; }
+  .media-feature__foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px; margin-top: 12px;
+  }
+  .media-feature__foot .source { margin: 0; }
+  .media-blog-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.88rem; font-weight: 600; color: #8a6835; text-decoration: none;
+    border-bottom: 1px solid rgba(138, 104, 53, 0.4); padding-bottom: 2px;
+  }
+  .media-blog-link:hover { color: #101c2d; border-bottom-color: #101c2d; }
 </style>
 </head>
 <body id="top">
@@ -560,20 +579,27 @@
           <p class="eyebrow">MEDIA &amp; INTERVIEW</p>
           <h2>KB부동산 대장부 동탄편 출연</h2>
           <p class="media-single__lead">동탄을 잘 아는 중개사, 한화명성부동산</p>
-          <p class="sub">KB부동산 '대신 임장을 부탁해! 대장부' 동탄편에 출연해 동탄역 아파트 시세와 입지·생활환경을 현장에서 직접 소개했습니다.</p>
+          <p class="sub">동탄역 아파트의 입지와 시세, 생활환경을<br>현장에서 직접 소개했습니다.</p>
+          <div class="media-quote-clean">
+            <p>평소 고객님들과 집을 보며 이야기 나누는 일은 익숙한데,<br>카메라 앞에서는 제법 긴장되더군요.</p>
+            <p>20년 넘게 살아온 동탄 이야기를 직접 전할 수 있어<br>감사한 시간이었습니다.</p>
+          </div>
         </div>
         <figure class="media-shot media-shot--single" id="kb-video-frame">
-          <button type="button" class="media-play-btn" data-yt-id="Nzi25rQdqfw" data-yt-start="145" aria-label="KB부동산 대장부 동탄편 출연 구간(2분 25초) 영상 재생">
+          <button type="button" class="media-play-btn" data-yt-id="Nzi25rQdqfw" data-yt-start="124" aria-label="KB부동산 대장부 동탄편 출연 구간(2분 4초) 영상 재생">
             <img src="assets/img/kb-daejangbu-3-clean.jpg" width="1160" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역 광장에서 한화명성부동산 엄윤진 대표와 진행자가 촬영한 장면">
             <span class="media-play-btn__overlay" aria-hidden="true">
               <span class="media-play-btn__circle">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#d5b578" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
               </span>
-              <span class="media-play-btn__pill">▶ 출연 구간 보기 (2:25~)</span>
+              <span class="media-play-btn__pill">▶ 출연 구간 보기 (2:04~)</span>
             </span>
           </button>
         </figure>
-        <p class="source media-feature__source"><b>영상</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 출연 구간 (2:25~)</p>
+        <div class="media-feature__foot">
+          <p class="source media-feature__source"><b>영상</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 출연 구간 (2:04~)</p>
+          <a class="media-blog-link" href="https://blog.naver.com/s5585333/224327144729" target="_blank" rel="noopener">촬영 후기 블로그 보기 →</a>
+        </div>
       </div>
     </div>
   </section>
