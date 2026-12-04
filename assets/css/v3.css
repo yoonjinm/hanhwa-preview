@@ -3334,3 +3334,70 @@ body.thanks-lb-open { overflow: hidden; }
   .hero-scroll { bottom: 18px; }
 }
 
+
+/* ==========================================================================
+   2026-12-04 (4차) — 대표님 지시 (첨부 1000119494)
+   "상단 영문 문구 위의 여백이 다소 넓다 / 이 여백을 20~30% 정도 줄이면 모바일에서
+    두 버튼이 더 빠르게 눈에 들어올 것 같고 / 박스가 너무 크다 안에 여백두 /
+    뾰로롱도 넣어"
+   ========================================================================== */
+
+/* ① 히어로 상단 여백 25~30% 축소 --------------------------------------------
+   기존에는 본문 칸이 세로 가운데 정렬이라 화면이 높을수록 영문 eyebrow 위 여백이
+   같이 커졌습니다(390×844 104.5px · 360×780 77.7px · 430×932 ≈150px).
+   모바일은 위쪽 정렬 + 화면 높이 비례 패딩으로 바꿔, 헤더 아래에서 eyebrow까지를
+   어떤 기기에서도 약 76px(±4)로 고정합니다. → 390×844 기준 -26.5%. */
+@media (max-width: 640px) {
+  .hero-main {
+    justify-content: flex-start;
+    padding-top: clamp(46px, 7.2svh, 62px);
+  }
+}
+
+/* PC — 상단 격자 여백을 28 → 22px로 줄이고, 본문 칸 높이 계산도 같은 값으로
+   맞춰 히어로 경계선은 그대로 화면 끝에 둡니다. 픽카드가 슬림해진 만큼 아래
+   패딩을 늘려(78 → 114) 제목 줄이 위로 뜨지 않게 균형을 잡습니다. */
+@media (min-width: 881px) {
+  .hero .hero-grid { padding-top: clamp(14px, 1.6vw, 22px); }
+  .hero-main { min-height: calc(100svh - 88px - 22px); padding-bottom: 114px; }
+}
+/* 낮은 노트북(높이 860 이하)은 위 규칙을 쓰지 않고 기존 압축 배치를 유지.
+   픽카드가 29px 슬림해진 만큼 아래 패딩을 68 → 88px로 받아, 영문 eyebrow 높이가
+   이전과 같은 자리(1280×800에서 헤더 아래 40px)에 오게 합니다. */
+@media (min-width: 881px) and (max-height: 860px) {
+  .hero-main { min-height: calc(100svh - 88px - 20px); padding-bottom: 88px; }
+}
+
+/* ② 픽카드 슬림화 — 78~86px → 64px(모바일) / 71px(PC) ---------------------- */
+.hero-main .hero-pick { gap: 10px; }
+.pick-card {
+  min-height: 70px; padding: 12px 18px; border-radius: 12px;
+  grid-template-columns: 26px minmax(0, 1fr) 15px; column-gap: 14px;
+}
+.pick-card__ico svg { width: 24px; height: 24px; }
+.pick-card__title { font-size: clamp(1rem, 2.2vw, 1.14rem); }
+.pick-card__sub { font-size: 0.8rem; }
+@media (max-width: 640px) {
+  .pick-card {
+    min-height: 64px; padding: 11px 15px; border-radius: 12px;
+    grid-template-columns: 23px minmax(0, 1fr) 14px; column-gap: 12px;
+  }
+  .pick-card__ico svg { width: 21px; height: 21px; }
+  .pick-card__title { font-size: 0.97rem; }
+  .pick-card__sub { font-size: 0.75rem; }
+  .pick-card__go svg { width: 14px; height: 14px; }
+}
+@media (max-width: 380px) {
+  .pick-card { padding: 10px 13px; column-gap: 10px; }
+}
+
+/* ③ 뾰로롱(사선 광택 스윕) — 5.6초 → 3.6초 주기, 밝기 상향, 두 카드 시차 -----
+   키프레임은 다른 버튼과 공유하므로 건드리지 않고 주기·딜레이·광택만 조정. */
+.pick-card::after { animation-duration: 3.6s; }
+.pick-card--sell::after { animation-delay: 0.9s; }
+.pick-card--buy::after {
+  background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.26) 22%, rgba(255, 253, 246, 0.62) 39%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 253, 246, 0.6) 61%, rgba(255, 250, 238, 0.22) 78%, rgba(255, 250, 238, 0) 100%);
+}
+.pick-card--sell::after {
+  background: linear-gradient(100deg, rgba(226, 190, 128, 0) 0%, rgba(226, 190, 128, 0.24) 30%, rgba(244, 228, 196, 0.46) 50%, rgba(226, 190, 128, 0.22) 70%, rgba(226, 190, 128, 0) 100%);
+}
