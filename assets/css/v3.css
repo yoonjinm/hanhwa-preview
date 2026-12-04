@@ -1917,6 +1917,7 @@ button.btn { font-family: inherit; }
 @media (max-width: 880px) {
   .apt-hero__grid { grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
   .apt-hero__copy { align-self: auto; }
+  .apt-hero .apt-hero__copy h1 { margin-bottom: 12px; }
   .apt-hero .apt-hero__strong { margin: 30px 0 20px; }
   .apt-hero h1 { margin-bottom: 12px; }
   .apt-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
