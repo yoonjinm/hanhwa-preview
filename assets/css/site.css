@@ -180,6 +180,7 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 }
 .fav-btn:hover { border-color: var(--gold); background: #fdf8ef; color: var(--gold); }
 .fav-btn svg { flex: none; color: #d9a52a; }
+.fav-btn__star { display: block; }
 
 
 .fav-toast {
@@ -232,8 +233,8 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   .fav-btn { font-size: 0.82rem; padding: 8px 12px 8px 10px; }
 }
 @media (max-width: 1024px) {
-  .fav-btn__label { display: none; }
-  .fav-btn { padding: 9px 10px; }
+  .fav-btn { font-size: 0.8rem; padding: 8px 10px 8px 9px; gap: 5px; }
+  .fav-btn svg { width: 13px; height: 13px; }
   .nav { gap: 18px; }
   .nav a { font-size: 0.96rem; }
   .nav a + a::before { left: -9.5px; }
@@ -262,6 +263,8 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 }
 @media (max-width: 480px) {
   .wrap.header-inner { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .fav-btn { font-size: 0.74rem; padding: 6px 8px; gap: 4px; border-width: 1px; border-radius: 8px; }
+  .fav-btn svg { width: 12px; height: 12px; }
   .brand { gap: 7px; }
   .brand-glyph { width: 32px; height: 34px; }
   .brand-title { gap: 5px; }
@@ -272,12 +275,14 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 @media (max-width: 380px) {
   .brand-title strong { font-size: 0.95rem; }
   .brand-badge { font-size: 0.64rem; padding: 1px 6px 2px; }
+  .fav-btn { font-size: 0.69rem; padding: 5px 7px; }
+  .fav-btn svg { width: 11px; height: 11px; }
 }
 @media (max-width: 340px) {
   .brand-glyph { width: 28px; height: 30px; }
   .brand-title strong { font-size: 0.88rem; }
   .header-cta { gap: 6px; }
-  .fav-btn { padding: 8px 8px; }
+  .fav-btn { padding: 5px 6px; }
   .nav-toggle { width: 34px; height: 34px; }
 }
 
@@ -587,7 +592,35 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   padding: 18px 0 30px; font-size: 0.76rem; color: #7d7769;
 }
 .footer-note { padding: 14px 0 0; font-size: 0.78rem; color: #8f887a; line-height: 1.7; }
-/* 2026-12-04 — 모바일 하단 고정 상담 바(.mobile-bar: 전화 상담·상담 예약 2버튼) 삭제 */
+/* ---------- 모바일 하단 고정 바 (전화 | 카카오톡) ---------- */
+.mobile-bar { display: none; }
+@media (max-width: 860px) {
+  .mobile-bar {
+    display: flex; align-items: stretch;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    height: calc(48px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(13, 24, 40, 0.97);
+    border-top: 1px solid rgba(203, 165, 99, 0.55);
+    box-shadow: 0 -10px 26px rgba(10, 20, 33, 0.16);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .mobile-bar__link {
+    flex: 1 1 0; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    color: #f1ebdd; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-bar__link + .mobile-bar__link { border-left: 1px solid rgba(232, 220, 198, 0.18); }
+  .mobile-bar__link:active { background: rgba(203, 165, 99, 0.13); }
+  .mobile-bar__link:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -3px; }
+  .mobile-bar__ico { display: inline-flex; width: 18px; height: 18px; }
+  .mobile-bar__ico svg { display: block; width: 100%; height: 100%; }
+  .mobile-bar__ico--tel { color: #e2ba6e; }
+  /* 푸터 최하단이 바에 가리지 않도록 */
+  .footer-bottom { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 16px); }
+  .fav-toast { bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 14px); }
+}
 
 /* ---------- helpers ---------- */
 .mt-0 { margin-top: 0; }
@@ -600,5 +633,5 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 .rule { height: 1px; background: var(--line); margin: 40px 0; }
 
 @media print {
-  .site-header, .cta-band { display: none; }
+  .site-header, .cta-band, .mobile-bar { display: none; }
 }

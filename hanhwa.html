@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261204h">
+<link rel="stylesheet" href="assets/css/site.css?v=20261204p">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261204h">
 <script type="application/ld+json">
 {
@@ -215,8 +215,8 @@
     </nav>
     <div class="header-cta">
       <button class="fav-btn" type="button" data-fav-add aria-label="즐겨찾기 추가 방법 안내">
-        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.85 4.6 1.2 6.5L12 17.5 6.15 20.6l1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor"/></svg>
-        <span class="fav-btn__label">즐겨찾기 추가</span>
+        <svg class="fav-btn__star" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.15l2.68 5.56 6.07.84-4.4 4.24 1.07 6.03L12 16.97l-5.42 2.85 1.07-6.03-4.4-4.24 6.07-.84z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="fav-btn__label">즐겨찾기</span>
       </button>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
     </div>
@@ -657,6 +657,18 @@
     </div>
   </div>
 </footer>
+
+<!-- 모바일 하단 고정 바 (전화 | 카카오톡) -->
+<nav class="mobile-bar" aria-label="빠른 상담">
+  <a class="mobile-bar__link" href="tel:031-378-7171">
+    <span class="mobile-bar__ico mobile-bar__ico--tel" aria-hidden="true"><svg viewBox="0 0 512 512"><path fill="currentColor" d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg></span>
+    <span class="mobile-bar__label">전화</span>
+  </a>
+  <a class="mobile-bar__link" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener">
+    <span class="mobile-bar__ico mobile-bar__ico--kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#e2ba6e" d="M12 2.55c-5.52 0-10 3.35-10 7.48 0 2.42 1.62 4.56 4.08 5.94-.18.66-.66 2.06-.76 2.38-.13.42.15.41.31.3.13-.09 2.06-1.4 2.9-1.97.62.09 1.26.14 1.9.14 5.52 0 10-3.35 10-7.48s-4.48-6.79-10-6.79z"/><g fill="#0f1c2e"><circle cx="6.95" cy="9.75" r="1.28"/><circle cx="12" cy="9.75" r="1.28"/><circle cx="17.05" cy="9.75" r="1.28"/></g></svg></span>
+    <span class="mobile-bar__label">카카오톡</span>
+  </a>
+</nav>
 
 <script src="assets/js/site.js" defer></script>
 </body>
