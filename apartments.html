@@ -275,7 +275,7 @@
 
   /* ===== 2026-12-04 — 네이버 플레이스 실제 방문자 리뷰 3건: 화투장 펴놓듯 부채꼴 3장 =====
      리뷰 원문은 2026-12-02 메인(index.html)에 실렸던 네이버 플레이스 방문자 리뷰 그대로 — 문구·방문일·거래 종류를 바꾸지 않았습니다. */
-  .place-fan { margin-top: clamp(20px, 2.6vw, 30px); }
+  .place-fan { margin: clamp(24px, 2.8vw, 32px) 0 clamp(26px, 3vw, 34px); }
   .place-fan__label {
     margin: 0 0 14px; text-align: center;
     font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: #6d5836;
@@ -317,7 +317,9 @@
     margin: 12px 0 0; padding-top: 9px; border-top: 1px dashed #e7dfd1;
     font-size: 0.7rem; letter-spacing: 0.01em; color: #8a8577;
   }
-  .place-fan__note { margin: 14px 0 0; text-align: center; font-size: 0.74rem; color: var(--muted); }
+  .place-fan__note { margin: clamp(34px, 3.4vw, 44px) 0 0; text-align: center; font-size: 0.74rem; color: var(--muted); }
+  /* 박스가 이제 섹션 맨 끝(다짐 밴드 위)에 서므로 아래 숨쉬기 */
+  #review .review-card { margin-bottom: clamp(26px, 3.2vw, 40px); }
 
   /* PC — 3장을 살짝 물리고 각도를 엇갈려 부채처럼 */
   @media (min-width: 861px) {
@@ -717,6 +719,7 @@
         <p class="sub">최근 실거래가와 매물 시세를 함께 살펴보세요.</p>
       </div>
 
+
       <div class="grid-2 split-tight sise-cards">
         <article class="card">
           <div class="sise-card__head">
@@ -765,53 +768,6 @@
         <h2>계약하신 분들의 후기</h2>
         <p class="sub">네이버 플레이스에 남긴 방문자 리뷰와, 계약 후 고객님이 직접 보내주신 감사 문자를 함께 보실 수 있습니다.</p>
       </div>
-      <div class="review-card">
-        <div class="review-card__main">
-          <span class="review-card__ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9.5h8M8 13h5"/></svg></span>
-          <div class="review-card__body">
-            <p class="review-card__label">네이버 플레이스 · 방문자 리뷰</p>
-            <p class="review-card__stars" aria-label="네이버 플레이스 방문자 리뷰"><span aria-hidden="true">★★★★★</span> <span class="review-card__stars-txt">방문자 리뷰</span></p>
-            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점은 네이버 플레이스에서, 계약 후 보내주신 감사 문자는 아래 보물창고에서 보실 수 있습니다.</p>
-          </div>
-        </div>
-        <div class="review-card__actions">
-          <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">플레이스 리뷰 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
-          <a class="btn btn--outline" href="index.html#thanks">카톡·문자 후기</a>
-        </div>
-      </div>
-
-      <!-- 2026-12-04 — 네이버 플레이스 실제 방문자 리뷰 3건을 화투장 펴듯 부채꼴로 (대표님 지시 "후기3개만화투장펴듯")
-           리뷰 문구·방문일·거래 종류는 2026-12-02 메인에 실렸던 네이버 플레이스 방문자 리뷰 원문 그대로 -->
-      <div class="place-fan">
-        <p class="place-fan__label">실제 방문자 리뷰 3건</p>
-        <ul class="place-fan__list">
-          <li class="place-card place-card--1">
-            <p class="place-card__top">
-              <span class="place-card__src">네이버 방문자 리뷰</span>
-              <span class="place-card__deal">아파트 매수</span>
-            </p>
-            <blockquote>네이버 리뷰 보고 예약하고 방문 했습니다! … 조건이 좀 까다로웠는데, 잘 맞춰주시고, … 덕분에 좋은 아파트 찾을 수 있었고 계약때까지 신경써주시고 집 하자도 먼저 찾아서 사진 보내주시는 적극적이신 모습도 보기 좋았습니다!</blockquote>
-            <p class="place-card__foot">방문 2025.11.04 · 네이버 플레이스</p>
-          </li>
-          <li class="place-card place-card--2">
-            <p class="place-card__top">
-              <span class="place-card__src">네이버 방문자 리뷰</span>
-              <span class="place-card__deal">상가 입점</span>
-            </p>
-            <blockquote>좋은 매물 소개해주시고 사후 관리까지 철저하게 잘해주시네요 덕분에 편하게 장사 잘하고 있습니다 감사합니다~</blockquote>
-            <p class="place-card__foot">방문 2025.06.25 · 네이버 플레이스</p>
-          </li>
-          <li class="place-card place-card--3">
-            <p class="place-card__top">
-              <span class="place-card__stars" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><b>5.0</b></span>
-              <span class="place-card__deal">매도 · 전세</span>
-            </p>
-            <blockquote>매수 매도자가 걱정할 부분을 미리 캐치하시고 중간에서 적정한 조율을 잘해주셔서 … 사정상 매도와 전세거래를 함께 진행하게 됐는데 두 건 다 잡음없이 깔끔하게 마무리해주셔서 대만족이었습니다.</blockquote>
-            <p class="place-card__foot">방문 2026.11.06 · 네이버 플레이스</p>
-          </li>
-        </ul>
-        <p class="place-fan__note">리뷰 원문은 네이버 플레이스에서 보실 수 있습니다. 작성자 표기는 생략했습니다.</p>
-      </div>
 
       <!-- 대표님 보물창고 자동 슬라이드 (2026-12-03 #46057)
            2026-12-03 #45976의 정지 3장 배치를 대표님 지시("보물창고 슬라이드로 돌아가면 안 돼?")로 무한 루프 가로 슬라이드로 교체.
@@ -843,6 +799,58 @@
           </div>
         </div>
       </div>
+
+      <!-- 2026-12-05 — 대표님 지시("이박스위에")로 화투장 3장 리뷰를 '네이버 플레이스 · 방문자 리뷰' 박스 아래에서 박스 위(제목·부제 바로 아래)로 이동.
+           가운데 카드는 대표님 지시("왜 아파트에서 상가입점후기를 얘기하냐" · "매매후기로")로 상가 입점 후기를 빼고, 네이버 플레이스 방문자 리뷰 중 아파트 매물 상담·계약 후기(방문 2025.10.24) 원문 그대로 교체.
+           리뷰 문구·방문일은 네이버 플레이스 방문자 리뷰 원문(work/place-check/rev_visitor.html 캐처)과 글자 단위로 맞췄습니다. -->
+      <div class="place-fan">
+        <p class="place-fan__label">실제 방문자 리뷰 3건</p>
+        <ul class="place-fan__list">
+          <li class="place-card place-card--1">
+            <p class="place-card__top">
+              <span class="place-card__src">네이버 방문자 리뷰</span>
+              <span class="place-card__deal">아파트 매수</span>
+            </p>
+            <blockquote>네이버 리뷰 보고 예약하고 방문 했습니다! … 조건이 좀 까다로웠는데, 잘 맞춰주시고, … 덕분에 좋은 아파트 찾을 수 있었고 계약때까지 신경써주시고 집 하자도 먼저 찾아서 사진 보내주시는 적극적이신 모습도 보기 좋았습니다!</blockquote>
+            <p class="place-card__foot">방문 2025.11.04 · 네이버 플레이스</p>
+          </li>
+          <li class="place-card place-card--2">
+            <p class="place-card__top">
+              <span class="place-card__src">네이버 방문자 리뷰</span>
+              <span class="place-card__deal">아파트 매매</span>
+            </p>
+            <blockquote>사장님께서 좋은 매물 잘 찾아주시고, 신중하게 선택을 할 수 있도록 다양한 시각에서의 정보를 주셨습니다. 좋은 매물 계약할 수 있어서 감사했습니다.</blockquote>
+            <p class="place-card__foot">방문 2025.10.24 · 네이버 플레이스</p>
+          </li>
+          <li class="place-card place-card--3">
+            <p class="place-card__top">
+              <span class="place-card__stars" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><b>5.0</b></span>
+              <span class="place-card__deal">매도 · 전세</span>
+            </p>
+            <blockquote>매수 매도자가 걱정할 부분을 미리 캐치하시고 중간에서 적정한 조율을 잘해주셔서 … 사정상 매도와 전세거래를 함께 진행하게 됐는데 두 건 다 잡음없이 깔끔하게 마무리해주셔서 대만족이었습니다.</blockquote>
+            <p class="place-card__foot">방문 2026.11.06 · 네이버 플레이스</p>
+          </li>
+        </ul>
+        <p class="place-fan__note">리뷰 원문은 네이버 플레이스에서 보실 수 있습니다. 작성자 표기는 생략했습니다.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-card__main">
+          <span class="review-card__ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9.5h8M8 13h5"/></svg></span>
+          <div class="review-card__body">
+            <p class="review-card__label">네이버 플레이스 · 방문자 리뷰</p>
+            <p class="review-card__stars" aria-label="네이버 플레이스 방문자 리뷰"><span aria-hidden="true">★★★★★</span> <span class="review-card__stars-txt">방문자 리뷰</span></p>
+            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점은 네이버 플레이스에서, 계약 후 보내주신 감사 문자는 위 보물창고에서 보실 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="review-card__actions">
+          <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">플레이스 리뷰 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+          <a class="btn btn--outline" href="index.html#thanks">카톡·문자 후기</a>
+        </div>
+      </div>
+
+
+
     </div>
   </section>
 
