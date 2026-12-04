@@ -655,6 +655,13 @@
     .lst-modal__acts { flex-direction: column; }
     .lst-modal__cta, .lst-modal__tel { flex: 1 1 auto; width: 100%; }
   }
+  /* 360·320 좁은 화면: 긴 업종명이 화살표와 붙지 않게 한 단계 줄임 */
+  @media (max-width: 380px) {
+    .lst-hero__btn {
+      padding: 10px 14px 10px 5px; font-size: 0.775rem; letter-spacing: -0.035em;
+    }
+    .lst-hero__btn::after { right: 4px; font-size: 0.95rem; }
+  }
   @media (max-width: 420px) {
     .lst-card { border-radius: 12px; }
     .lst-card__body { padding: 16px 15px 0; }
