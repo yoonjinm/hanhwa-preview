@@ -193,6 +193,47 @@
     .hero-tel::after { display: none; }
     .hero-tel:hover, .hero-tel:focus-visible, .hero-tel:active { transform: none; }
   }
+
+  /* ---------- KB부동산 대장부 유튜브 썸네일 플레이어 (2026-12-04) ---------- */
+  .media-shot--single { position: relative; overflow: hidden; }
+  .media-play-btn {
+    position: relative; display: block; width: 100%; padding: 0; border: 0;
+    background: none; cursor: pointer; text-align: left;
+  }
+  .media-play-btn img { display: block; width: 100%; height: auto; transition: transform 0.35s ease, filter 0.35s ease; }
+  .media-play-btn:hover img, .media-play-btn:focus-visible img { transform: scale(1.015); filter: brightness(0.88); }
+  .media-play-btn__overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(180deg, rgba(16, 28, 45, 0.08) 0%, rgba(16, 28, 45, 0.34) 100%);
+    pointer-events: none;
+  }
+  .media-play-btn__circle {
+    width: 68px; height: 68px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 28, 45, 0.84);
+    border: 2px solid #d5b578;
+    box-shadow: 0 10px 28px rgba(16, 28, 45, 0.38);
+    transition: transform 0.22s ease, background-color 0.22s ease;
+  }
+  .media-play-btn:hover .media-play-btn__circle,
+  .media-play-btn:focus-visible .media-play-btn__circle {
+    transform: scale(1.08); background: #101c2d;
+  }
+  .media-play-btn__circle svg { margin-left: 3px; }
+  .media-play-btn__pill {
+    padding: 5px 13px; border-radius: 999px;
+    background: rgba(16, 28, 45, 0.82); color: #f6efdf;
+    border: 1px solid rgba(213, 181, 120, 0.55);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .media-shot--playing { aspect-ratio: 16 / 9; background: #0d1624; }
+  .media-shot--playing iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 640px) {
+    .media-play-btn__circle { width: 54px; height: 54px; }
+    .media-play-btn__circle svg { width: 20px; height: 20px; }
+    .media-play-btn__pill { font-size: 0.72rem; padding: 4px 10px; }
+  }
 </style>
 </head>
 <body id="top">
@@ -521,10 +562,18 @@
           <p class="media-single__lead">동탄을 잘 아는 중개사, 한화명성부동산</p>
           <p class="sub">KB부동산 '대신 임장을 부탁해! 대장부' 동탄편에 출연해 동탄역 아파트 시세와 입지·생활환경을 현장에서 직접 소개했습니다.</p>
         </div>
-        <figure class="media-shot media-shot--single">
-          <img src="assets/img/kb-daejangbu-3-clean.jpg" width="1160" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역 광장에서 한화명성부동산 엄윤진 대표와 진행자가 촬영한 장면">
+        <figure class="media-shot media-shot--single" id="kb-video-frame">
+          <button type="button" class="media-play-btn" data-yt-id="Nzi25rQdqfw" data-yt-start="145" aria-label="KB부동산 대장부 동탄편 출연 구간(2분 25초) 영상 재생">
+            <img src="assets/img/kb-daejangbu-3-clean.jpg" width="1160" height="653" loading="lazy" decoding="async" alt="KB부동산 대장부 동탄편 — 동탄역 광장에서 한화명성부동산 엄윤진 대표와 진행자가 촬영한 장면">
+            <span class="media-play-btn__overlay" aria-hidden="true">
+              <span class="media-play-btn__circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#d5b578" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+              </span>
+              <span class="media-play-btn__pill">▶ 출연 구간 보기 (2:25~)</span>
+            </span>
+          </button>
         </figure>
-        <p class="source media-feature__source"><b>사진</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 방송 화면</p>
+        <p class="source media-feature__source"><b>영상</b> KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 출연 구간 (2:25~)</p>
       </div>
     </div>
   </section>
@@ -852,5 +901,25 @@
 </div>
 
 <script src="assets/js/site.js" defer></script>
+<script>
+(function () {
+  var box = document.getElementById('kb-video-frame');
+  if (!box) return;
+  var btn = box.querySelector('[data-yt-id]');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var vid = btn.getAttribute('data-yt-id');
+    var start = btn.getAttribute('data-yt-start') || '0';
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?start=' + encodeURIComponent(start) + '&autoplay=1&rel=0';
+    iframe.title = "KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 출연 영상";
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    box.classList.add('media-shot--playing');
+    box.innerHTML = '';
+    box.appendChild(iframe);
+  });
+})();
+</script>
 </body>
 </html>
