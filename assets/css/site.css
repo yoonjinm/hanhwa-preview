@@ -619,6 +619,8 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   .mobile-bar__ico--tel { color: #e2ba6e; }
   /* 푸터 최하단이 바에 가리지 않도록 */
   .footer-bottom { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 16px); }
+  /* 첫 화면 스크롤 유도 화살표가 바 뒤로 숨지 않게 */
+  body .hero-scroll { bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 8px); }
   .fav-toast { bottom: calc(48px + env(safe-area-inset-bottom, 0px) + 14px); }
 }
 
