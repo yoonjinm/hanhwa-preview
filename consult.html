@@ -214,9 +214,11 @@
   /* ===== 상담 히어로 — 골드 아이브로우 · 골드 번개 · 컴팩트 여백 (2026-12-05) =====
      v3.css 의 .page-head:not(...) 규칙(첫 화면 100svh 중앙정렬)을 덮으려고 #main 으로 특이성을 올렸습니다. */
   #main .cons-hero {
+    position: relative;
     min-height: 0; display: block;
     padding-top: clamp(30px, 3.8vw, 46px);
-    padding-bottom: clamp(28px, 3.4vw, 42px);
+    /* 아래 동그라미 (↓) 자리를 비워 둡니다 (2026-12-05) */
+    padding-bottom: 70px;
   }
   #main .cons-hero .crumb { margin-bottom: 15px; }
   #main .cons-hero .cons-hero__eyebrow {
@@ -227,6 +229,8 @@
   #main .cons-hero .cons-hero__eyebrow .cons-hero__div { opacity: 0.5; font-weight: 400; }
   #main .cons-hero h1 { margin-bottom: 14px; }
   #main .cons-hero h1 .accent { color: var(--gold-2); }
+  /* 둘째 줄 '한화명성이 함께하겠습니다.' — 한 줄로 유지하며 한 줄 분량(16px) 내려 분리 (2026-12-05) */
+  #main .cons-hero h1 .cons-hero__line2 { display: block; margin-top: 16px; white-space: nowrap; }
   #main .cons-hero .cons-hero__lead { margin-top: 12px; line-height: 1.86; }
   #main .cons-hero .cons-hero__notes { margin-top: 16px; }
 
@@ -259,10 +263,16 @@
     78%, 100% { opacity: 0; transform: translateX(34px) skewX(-12deg); }
   }
   @media (max-width: 640px) {
+    /* 첫 화면 가득 — 메인·상가·아파트와 같게 헤더(78px)·하단 바(48px)를 뺀 높이를
+       딥 네이비로 채워, 아래 흰 '상담 신청' 칸이 첫 화면에 반쯤 걸치지 않게 합니다. */
     #main .cons-hero {
-      min-height: 0; display: block;
-      padding-top: 22px; padding-bottom: 26px;
+      min-height: calc(100vh - 78px - 48px + 6px);
+      min-height: calc(100svh - 78px - 48px + 6px);
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 26px; padding-bottom: 78px;
     }
+    #main .cons-hero > .wrap { width: 100%; }
+    .cons-scroll { bottom: 24px; }
     #main .cons-hero .crumb { margin-bottom: 12px; }
     #main .cons-hero .cons-hero__eyebrow {
       margin-bottom: 12px; font-size: 0.58rem; letter-spacing: 0.1em;
@@ -270,6 +280,8 @@
     }
     #main .cons-hero .cons-hero__eyebrow::before { width: 18px; }
     #main .cons-hero h1 { margin-bottom: 14px; line-height: 1.42; }
+    /* 360·390px에서 둘째 줄이 두 줄로 접히지 않도록 한 줄 폭에 맞춰 살짝 줄입니다 */
+    #main .cons-hero h1 .cons-hero__line2 { font-size: clamp(1.4rem, 7vw, 1.72rem); }
     #main .cons-hero .cons-hero__lead { margin-top: 10px; line-height: 1.92; }
     #main .cons-hero .cons-hero__notes { margin-top: 16px; }
   }
@@ -277,6 +289,32 @@
     .cons-bolt, .cons-bolt__svg, .cons-bolt__sheen { animation: none; }
     .cons-bolt__sheen { opacity: 0; }
     .cons-bolt { filter: drop-shadow(0 0 5px rgba(226, 186, 110, 0.3)); }
+  }
+
+  /* ===== 히어로 아래 스크롤 유도 — 메인과 같은 동그라미 (↓) (2026-12-05, 대표님 지시 "2번") =====
+     누르면 아래 '상담 신청' 접수창(#sng-form)으로 부드럽게 내려갑니다. */
+  .cons-scroll {
+    position: absolute; left: 0; right: 0; bottom: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 8px 0; text-decoration: none;
+  }
+  .cons-scroll__arrow {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 25px; height: 25px;
+    border: 1px solid rgba(213, 180, 128, 0.55); border-radius: 50%;
+    background: rgba(226, 186, 110, 0.08);
+    color: #ecd6ad;
+    animation: cons-scroll-bob 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .cons-scroll__arrow svg { display: block; }
+  .cons-scroll:hover .cons-scroll__arrow { border-color: rgba(232, 205, 158, 0.9); color: #fff8ea; }
+  .cons-scroll:focus-visible { outline: 2px solid rgba(226, 193, 133, 0.75); outline-offset: 5px; }
+  @keyframes cons-scroll-bob {
+    0%, 100% { transform: translateY(-2px); }
+    50% { transform: translateY(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cons-scroll__arrow { animation: none; }
   }
 
   .cons-main { background: var(--paper); }
@@ -681,12 +719,17 @@
     <div class="wrap">
       <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>/</span><span>상담·예약</span></nav>
       <p class="eyebrow cons-hero__eyebrow">한화명성부동산 <span class="cons-hero__div">|</span> PRIVATE INQUIRY</p>
-      <h1><span class="cons-bolt" aria-hidden="true"><svg class="cons-bolt__svg" viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="consBoltGold" x1="0.18" y1="0" x2="0.86" y2="1"><stop offset="0" stop-color="#f9e7c1"/><stop offset="0.35" stop-color="#f4d99b"/><stop offset="0.72" stop-color="#e2ba6e"/><stop offset="1" stop-color="#b8823a"/></linearGradient><clipPath id="consBoltClip"><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z"/></clipPath></defs><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z" fill="url(#consBoltGold)" stroke="#fff6dd" stroke-opacity="0.42" stroke-width="0.5" stroke-linejoin="round"/><g clip-path="url(#consBoltClip)" transform="rotate(16 12 12)"><rect class="cons-bolt__sheen" x="-9" y="-6" width="4.6" height="36" fill="#fffdf2"/></g></svg></span>쉽고 빠르게 문의하세요.<br><span class="accent">한화명성이 함께하겠습니다.</span></h1>
+      <h1><span class="cons-bolt" aria-hidden="true"><svg class="cons-bolt__svg" viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="consBoltGold" x1="0.18" y1="0" x2="0.86" y2="1"><stop offset="0" stop-color="#f9e7c1"/><stop offset="0.35" stop-color="#f4d99b"/><stop offset="0.72" stop-color="#e2ba6e"/><stop offset="1" stop-color="#b8823a"/></linearGradient><clipPath id="consBoltClip"><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z"/></clipPath></defs><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z" fill="url(#consBoltGold)" stroke="#fff6dd" stroke-opacity="0.42" stroke-width="0.5" stroke-linejoin="round"/><g clip-path="url(#consBoltClip)" transform="rotate(16 12 12)"><rect class="cons-bolt__sheen" x="-9" y="-6" width="4.6" height="36" fill="#fffdf2"/></g></svg></span>쉽고 빠르게 문의하세요.<span class="accent cons-hero__line2">한화명성이 함께하겠습니다.</span></h1>
       <p class="cons-hero__lead">아파트 매매·전월세부터 갈아타기,<br>대형 상가·건물·건축부지까지 상담해 드립니다.</p>
       <ul class="cons-hero__notes">
         <li>온라인 상담 예약·매물 접수 24시간 가능</li>
         <li>상담 중일 수 있어 빠른 시간 내에 연락드리겠습니다</li>
       </ul>
+      <a class="cons-scroll" href="#sng-form" aria-label="아래 상담 신청으로 내려가기">
+        <span class="cons-scroll__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4.6v14.2"/><path d="M6.3 13.3 12 19l5.7-5.7"/></svg>
+        </span>
+      </a>
     </div>
   </section>
 
