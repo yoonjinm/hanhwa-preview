@@ -219,13 +219,13 @@
     object-fit: fill; margin-top: 0.04em; pointer-events: none; -webkit-user-select: none; user-select: none;
     /* 2026-12-05 대표님 지시 "흐르지말고 밑줄쫙 느낌으로다가" — 왼쪽에서 오른쪽으로 '쫙' 그어지듯 */
     -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0);
-    animation: sngk-mark-draw 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s infinite;
+    animation: sngk-mark-draw 8s cubic-bezier(0.35, 0.1, 0.45, 1) 0.6s infinite;
   }
   @keyframes sngk-mark-draw {
     0% { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); opacity: 1; }
-    15% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 1; }
-    92% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 1; }
-    97% { opacity: 0; }
+    28% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 1; }
+    90% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 1; }
+    95% { opacity: 0; }
     100% { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); opacity: 0; }
   }
   /* 다 그어진 뒤 금빛으로 은은하게 한 번 반짝 (붓 모양 그대로 마스크) */
@@ -239,12 +239,12 @@
     -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
     opacity: 0;
-    animation: sngk-mark-glow 5.6s ease-in-out 0.6s infinite;
+    animation: sngk-mark-glow 8s ease-in-out 0.6s infinite;
   }
   @keyframes sngk-mark-glow {
-    0%, 15% { opacity: 0; }
-    21% { opacity: 0.70; }
-    34%, 100% { opacity: 0; }
+    0%, 28% { opacity: 0; }
+    33% { opacity: 0.70; }
+    44%, 100% { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sngk__mark-line { animation: none; -webkit-clip-path: none; clip-path: none; opacity: 1; }
