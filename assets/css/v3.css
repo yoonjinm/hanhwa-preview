@@ -3410,3 +3410,37 @@ body.thanks-lb-open { overflow: hidden; }
    +22px를 더했고, 다른 요소·다른 화면은 건드리지 않았습니다. (모바일·PC 공통)
    ========================================================================== */
 .hero-main .hero-pick { margin-top: calc(clamp(30px, 5.6vh, 52px) + 22px); }
+
+/* ==========================================================================
+   2026-12-05 — 모바일 첫 화면 `↓` 화살표가 '부동산 내놓기' 카드 테두리와 겹치던 문제
+   (대표님 캡처 1000119523 · 390×700~760 등 낮은 화면)
+   - 화살표를 히어로 본문 칸 안의 절대 위치에서 흐름(플로우) 안으로 옮겨,
+     카드 아래에 항상 여백을 두고 서게 했습니다. (카드와 겹칠 수 없음)
+   - 본문 칸 높이는 헤더(78px)·하단 바(48px)를 뺀 첫 화면에 맞추고,
+     화살표는 `margin-top:auto`로 칸 맨 아래(첫 화면 하단)에 붙입니다.
+   - 화면이 낮으면(≤700px) 위 여백과 카드 위 간격을 조금 당겨 화살표까지
+     한 화면 안에 들어오게 합니다.
+   ========================================================================== */
+@media (max-width: 860px) {
+  .hero-main {
+    justify-content: flex-start;
+    min-height: calc(100vh - 78px - 48px - 4px);
+    min-height: calc(100svh - 78px - 48px - 4px);
+    padding-bottom: clamp(14px, 6svh, 42px);
+  }
+  /* 카드 아래로는 최소 20px를 띄우고, 남는 여백은 카드 아래(auto)로 몰아
+     화살표가 첫 화면 하단에 서게 합니다. */
+  .hero-main .hero-pick { margin-bottom: auto; }
+  .hero-main .hero-scroll {
+    position: static; left: auto; right: auto; bottom: auto;
+    width: 100%; margin-top: 14px; padding: 6px 0 0;
+  }
+  .hero-main .hero-scroll__arrow { width: 24px; height: 24px; }
+}
+@media (max-width: 860px) and (max-height: 700px) {
+  .hero-main { padding-top: clamp(22px, 4.4svh, 32px); }
+  .hero .eyebrow { margin-bottom: 14px; }
+  .hero h1 { margin-bottom: 16px; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 12px; }
+  .hero-main .hero-pick { margin-top: 26px; }
+}
