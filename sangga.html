@@ -36,7 +36,7 @@
   }
   .sng-hero__copy { max-width: 720px; }
   .sng-hero__kicker {
-    display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px;
+    display: inline-flex; align-items: center; gap: 12px; margin: 0 0 24px;
     font-family: var(--font-serif); font-size: 0.86rem; font-weight: 600;
     letter-spacing: 0.16em; color: #c9a468;
   }
@@ -46,29 +46,30 @@
     letter-spacing: -0.028em; color: #fdfaf4; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
   }
   .sng-hero h1 span {
-    display: block; margin-top: 14px; font-family: var(--font-sans);
+    display: block; margin-top: 17px; font-family: var(--font-sans);
     font-size: clamp(1.02rem, 1.25vw, 1.16rem); font-weight: 500; letter-spacing: 0.005em;
     color: #d1b07b;
   }
   .sng-hero__rule {
-    width: 48px; height: 2px; margin: clamp(24px, 3vw, 32px) 0;
+    width: 48px; height: 2px; margin: clamp(26px, 3.2vw, 34px) 0;
     background: linear-gradient(90deg, #c9a468 0%, rgba(201, 164, 104, 0.2) 100%);
     border: 0;
   }
   .page-head .sng-hero__lead {
     max-width: 30em; margin: 0; color: #e2dbcd; font-size: clamp(1rem, 1.15vw, 1.08rem);
-    line-height: 1.78; letter-spacing: -0.008em;
+    line-height: 1.88; letter-spacing: -0.008em;
   }
   .page-head .sng-hero__lead strong {
-    display: block; font-weight: 700; color: #f8f2e4; margin-bottom: 12px;
+    display: block; font-weight: 700; color: #f8f2e4; margin-bottom: 15px;
   }
   .page-head .sng-hero__lead span {
     display: block; color: rgba(226, 219, 205, 0.84); font-weight: 400;
   }
-  /* 히어로 CTA 2개 — 손가락으로 누르기 좋게 (2026-12-03) */
-  .sng-hero__acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(30px, 3.6vw, 42px); }
+  /* 히어로 CTA 2개 — 손가락으로 누르기 좋게 (2026-12-03)
+     2026-12-05 버튼 슬림화(대표님 지시 "버튼크기 부동산 구하기사이즈 정도로") + 글 사이 여백 확대 */
+  .sng-hero__acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(36px, 4.2vw, 48px); }
   .sng-hero__acts .btn {
-    min-height: 58px; padding: 16px 30px; font-size: 0.99rem; font-weight: 600;
+    min-height: 56px; padding: 14px 30px; font-size: 0.99rem; font-weight: 600;
     letter-spacing: 0.015em; border-radius: 12px; -webkit-tap-highlight-color: transparent;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
                 transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -115,9 +116,28 @@
     box-shadow: 0 1px 0 #070e1c, 0 5px 12px -10px rgba(4, 9, 18, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
   @media (max-width: 560px) {
-    .sng-hero__acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .sng-hero__acts .btn { width: 100%; min-height: 64px; padding: 18px 20px; font-size: 1.03rem; }
-    .sng-hero__acts .btn .btn-arrow__svg { width: 22px; height: 22px; }
+    .sng-hero__acts { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .sng-hero__acts .btn { width: 100%; min-height: 56px; padding: 12px 18px; font-size: 0.98rem; }
+    .sng-hero__acts .btn .btn-arrow__svg { width: 19px; height: 19px; }
+  }
+  /* ===== 2026-12-05 — 모바일 첫 화면 가득 (메인·아파트·상담 페이지와 같게)
+     헤더(78px)와 하단 고정 바(48px)를 뺀 높이를 네이비 히어로가 채워,
+     아래 흰 탭 바가 첫 화면에 반쯤 걸쳐 잘려 보이지 않게 합니다. */
+  @media (max-width: 640px) {
+    .sng-hero { padding-top: 0; padding-bottom: 0; }
+    .sng-hero > .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      min-height: calc(100vh - 78px - 48px + 6px);
+      min-height: calc(100svh - 78px - 48px + 6px);
+      padding-top: clamp(26px, 5.6vw, 44px);
+      padding-bottom: clamp(26px, 5.6vw, 44px);
+    }
+    .sng-hero__copy { width: 100%; }
+    .sng-hero .crumb { margin-bottom: 30px; }
+    .sng-hero__kicker { margin-bottom: 26px; }
+    .sng-hero__rule { margin: clamp(28px, 7vw, 36px) 0; }
+    .page-head .sng-hero__lead { line-height: 1.96; }
+    .sng-hero__acts { margin-top: clamp(40px, 10vw, 50px); }
   }
 
   .sng-toc { padding: 14px 0; }
@@ -166,6 +186,15 @@
   .sng-sec__head { max-width: 720px; }
   .sng-sec__head h2 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.66rem); letter-spacing: -0.01em; }
   .sng-sec__head p { margin: 10px 0 0; font-size: 0.94rem; line-height: 1.75; color: var(--muted); }
+  /* 2026-12-05 — 주요 매물: 제목 두 줄을 위로 올리고, 제목과 네이비 박스 사이는 넓게 (대표님 지시
+     "주요매물 줄글자및 두줄을 좀더 위로 올리고 / 글자들과 박스 사이에 여백좀") */
+  #listings.sng-sec { padding-top: clamp(42px, 4.2vw, 66px); }
+  #listings .sng-sec__head { margin-bottom: clamp(30px, 3vw, 40px); }
+  #listings .lst-hero { margin-top: 0; }
+  @media (max-width: 640px) {
+    #listings.sng-sec { padding-top: 30px; }
+    #listings .sng-sec__head { margin-bottom: 36px; }
+  }
 
   /* ---------- 2. 전문 중개 상담 — 첫 화면 5종 카드 (2026-12-03 v46) ---------- */
   .sngk { padding-top: clamp(22px, 2.8vw, 32px); padding-bottom: clamp(30px, 3.6vw, 44px); }
