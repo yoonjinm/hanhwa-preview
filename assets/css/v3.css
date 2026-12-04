@@ -3184,3 +3184,78 @@ body.thanks-lb-open { overflow: hidden; }
 @media (max-width: 420px) {
   .hero-main .btn-row.hero-ctas { gap: 8px; }
 }
+
+/* ==========================================================================
+   2026-12-04 — 히어로 스크롤 유도 (대표님 지시)
+   "메인화면을 아래로 내리는 줄 몰랐다는 분이 있다" — 모바일 캡처처럼 버튼 아래로
+   상담 카드 윗면이 살짝 걸쳐 보이게, PC에서도 첫 화면 맨 아래에 다음 섹션 윗면이
+   남도록 히어로 위아래 여백을 줄이고, 두 버튼 아래에 골드 스크롤 유도 바를 둡니다.
+   바를 누르면 다음 섹션(#works)으로 부드럽게 내려갑니다(html{scroll-behavior:smooth}).
+   ========================================================================== */
+
+/* ① 히어로 위아래 여백 — 첫 화면 맨 아래에 다음 섹션 윗면이 남도록 */
+.hero .hero-grid { padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(6px, 0.7vw, 10px); }
+
+/* ② 두 버튼 아래 스크롤 유도 바 (샴페인 골드 헤어라인 + 아래 화살표) */
+.hero-scroll {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; max-width: 465px;
+  margin-top: 30px; padding: 8px 0;
+  color: #d3b689; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.1em; line-height: 1; text-decoration: none; white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.hero-scroll__rule {
+  flex: 0 1 68px; min-width: 14px; height: 1px;
+  background: linear-gradient(90deg, rgba(213, 180, 128, 0) 0%, rgba(213, 180, 128, 0.62) 100%);
+}
+.hero-scroll__rule:last-child {
+  background: linear-gradient(90deg, rgba(213, 180, 128, 0.62) 0%, rgba(213, 180, 128, 0) 100%);
+}
+.hero-scroll__arrow {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 25px; height: 25px; border: 1px solid rgba(213, 180, 128, 0.55); border-radius: 50%;
+  background: rgba(226, 186, 110, 0.08);
+  color: #ecd6ad;
+  animation: hero-scroll-bob 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.hero-scroll__arrow svg { display: block; }
+.hero-scroll:hover { color: #f4e4c6; }
+.hero-scroll:hover .hero-scroll__arrow { border-color: rgba(232, 205, 158, 0.9); color: #fff8ea; }
+.hero-scroll:focus-visible { outline: 2px solid rgba(226, 193, 133, 0.75); outline-offset: 5px; }
+@keyframes hero-scroll-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll__arrow { animation: none; }
+}
+
+/* ③ 히어로 상담 카드의 속 여백만 조금 줄여, 노트북 화면에서도 첫 화면 안에 들어오게 */
+.hero-panel { padding-top: clamp(20px, 1.6vw, 24px); padding-bottom: clamp(20px, 1.6vw, 24px); }
+.hero-panel .hero-panel__row:not(:first-child) { padding-top: 14px; padding-bottom: 14px; }
+
+/* ④ 낮은 화면(1280×800 등) — 메시지·버튼·유도 바가 첫 화면 위쪽에 오도록 위 정렬 */
+@media (min-width: 881px) and (max-height: 860px) {
+  .hero > .hero-grid { align-items: start; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 34px; }
+  .hero-copy p.hero-copy__line { margin: 30px 0 24px; }
+  .hero-main .btn-row.hero-ctas { margin-top: 44px; }
+  .hero-scroll { margin-top: 18px; }
+}
+
+/* ⑤ 모바일 — 버튼 아래 유도 바를 두고, 첫 화면 맨 아래에 상담 카드 윗면이 걸치게 */
+@media (max-width: 880px) {
+  .hero-scroll { margin-top: 22px; font-size: 0.76rem; letter-spacing: 0.1em; gap: 10px; }
+  .hero-scroll__rule { flex-basis: 44px; }
+}
+@media (max-width: 640px) {
+  .hero-main { min-height: calc(100svh - 72px - 116px); padding-bottom: 26px; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 30px; }
+  .hero-copy p.hero-copy__line { margin: 28px 0 20px; }
+  .hero-main .btn-row.hero-ctas { margin-top: 42px; }
+  .hero-main .btn-row.hero-ctas .btn { font-size: 0.84rem; padding: 13px 6px; letter-spacing: -0.01em; }
+}
+@media (max-width: 400px) {
+  .hero-main .btn-row.hero-ctas .btn { font-size: 0.8rem; padding: 12px 5px; }
+}
