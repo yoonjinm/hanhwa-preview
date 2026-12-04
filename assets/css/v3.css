@@ -285,11 +285,26 @@
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .kakao-btn svg { flex: none; }
-.hero-panel .kakao-btn { margin-top: 16px; color: #101d2c; }
+.hero-panel .kakao-btn { margin-top: 10px; color: #101d2c; }
 .hero-panel .kakao-btn:hover { background: #d5b98f; border-color: #d5b98f; color: #0b1626; }
+
+/* ---------- 히어로 상담 카드: 전화 버튼 (2026-12-04, 카톡 바로 위) ---------- */
+.hero-panel .hero-tel-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; margin-top: 16px; padding: 14px 18px;
+  border: 1px solid rgba(226, 193, 133, 0.6); border-radius: var(--radius);
+  color: #f7f1e4; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hero-panel .hero-tel-btn svg { flex: none; }
+.hero-panel .hero-tel-btn:hover { border-color: var(--gold-2); color: #fffaf0; }
+/* 카톡·길찾기 아이콘을 꽉 찬 컬러 SVG로 교체하며 크기·정렬 통일 */
+.hero-panel .hero-panel__ico { display: block; flex: none; width: 20px; height: 20px; }
 @media (max-width: 880px) {
   .hero-panel__row { flex-wrap: wrap; }
-  .hero-panel .kakao-btn { flex: 1 0 100%; margin-top: 10px; padding: 12px 16px; font-size: 0.9rem; }
+  .hero-panel .kakao-btn { flex: 1 0 100%; margin-top: 8px; padding: 12px 16px; font-size: 0.9rem; }
+  .hero-panel .hero-tel-btn { flex: 1 0 100%; margin-top: 10px; padding: 12px 16px; font-size: 0.9rem; }
 }
 
 /* ---------- 예약 채널 카드: 마지막 한 장이 남을 때는 한 줄로 펼침 ---------- */
@@ -3082,6 +3097,41 @@ body.thanks-lb-open { overflow: hidden; }
 .kakao-btn.btn--emboss::after {
   background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 32%, rgba(255, 255, 252, 0.8) 50%, rgba(255, 255, 255, 0.3) 68%, rgba(255, 255, 255, 0) 100%);
   animation-delay: 1.2s;
+}
+/* 2026-12-04 추가 — 홈 히어로 상담 카드 전화 버튼(.hero-tel-btn) : 카톡 위
+   어두운 패널 위에서도 버튼 윤곽이 서도록 네이비 3D 립 + 골드 헤어라인 */
+.hero-tel-btn.btn--emboss,
+.hero-panel .hero-tel-btn.btn--emboss {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(6, 13, 24, 0.3) 100%),
+    linear-gradient(180deg, #27405f 0%, #1a2c45 52%, #12203a 100%);
+  border-color: rgba(226, 193, 133, 0.62); color: #f7f1e4;
+  box-shadow:
+    0 4px 0 #091422,
+    0 12px 20px -14px rgba(3, 8, 16, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.16) inset;
+}
+.hero-panel .hero-tel-btn.btn--emboss:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(6, 13, 24, 0.26) 100%),
+    linear-gradient(180deg, #2e4a6d 0%, #1f334f 52%, #16263f 100%);
+  border-color: #d9bd8f; color: #fffaf0;
+  box-shadow:
+    0 4px 0 #091422,
+    0 14px 22px -14px rgba(3, 8, 16, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+}
+.hero-tel-btn.btn--emboss:active,
+.hero-panel .hero-tel-btn.btn--emboss:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #091422,
+    0 5px 12px -10px rgba(3, 8, 16, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+.hero-tel-btn.btn--emboss::after {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.12) 32%, rgba(255, 250, 235, 0.42) 50%, rgba(255, 255, 255, 0.12) 68%, rgba(255, 255, 255, 0) 100%);
+  animation-delay: 2.4s;
 }
 @media (prefers-reduced-motion: reduce) {
   .btn--emboss::after { animation: none; display: none; }
