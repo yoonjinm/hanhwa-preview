@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/v3.css?v=20261204c">
+<link rel="stylesheet" href="assets/css/v3.css?v=20261204d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,35 +164,7 @@
     .sngc-card__link { font-size: 0.8rem; }
   }
   @media (max-width: 399px) { .sngc__grid { grid-template-columns: 1fr; } }
-  /* ===== 히어로 전화 상담 버튼 — 주기적 금빛 쉬머 + 호버 리프트 (2026-12-03 #45514) ===== */
-  .hero-tel {
-    position: relative; overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
-    box-shadow: 0 10px 22px -18px rgba(122, 88, 40, 0.85);
-  }
-  .hero-tel::after {
-    content: ""; position: absolute; top: -45%; left: 0; width: 34%; height: 190%;
-    pointer-events: none;
-    background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.42) 38%, rgba(255, 253, 246, 0.9) 50%, rgba(255, 250, 238, 0.42) 62%, rgba(255, 250, 238, 0) 100%);
-    transform: skewX(-20deg) translateX(-220%);
-    animation: hero-tel-sheen 4.2s cubic-bezier(0.42, 0, 0.28, 1) infinite;
-  }
-  .hero-tel:hover,
-  .hero-tel:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 28px -14px rgba(122, 88, 40, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
-  .hero-tel:active { transform: translateY(-1px); box-shadow: 0 8px 16px -14px rgba(122, 88, 40, 0.7); }
-  @keyframes hero-tel-sheen {
-    0%   { transform: skewX(-20deg) translateX(-220%); }
-    22%  { transform: skewX(-20deg) translateX(480%); }
-    100% { transform: skewX(-20deg) translateX(480%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-tel, .hero-tel::after { animation: none; }
-    .hero-tel::after { display: none; }
-    .hero-tel:hover, .hero-tel:focus-visible, .hero-tel:active { transform: none; }
-  }
+  /* ===== 히어로 버튼(전화 상담·상담 예약·매물 접수) — 입체 립·눌림·광택은 v3.css .btn--emboss 로 통일 (2026-12-04) ===== */
 
   /* ---------- KB부동산 대장부 유튜브 썸네일 플레이어 (2026-12-04) ---------- */
   .media-shot--single { position: relative; overflow: hidden; }
@@ -324,9 +296,9 @@
           <p class="hero-copy__line"><span class="hero-highlight">동탄 상가와 아파트, <span class="hero-highlight__key">한화명성</span>이 잘합니다.</span></p>
         </div>
         <div class="btn-row">
-          <a class="btn btn--gold hero-tel" href="tel:0313787171">전화 상담</a>
-          <a class="btn btn--outline" href="consult.html">상담 예약</a>
-          <a class="btn btn--outline" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매물 접수</a>
+          <a class="btn btn--gold hero-tel btn--emboss" href="tel:0313787171">전화 상담</a>
+          <a class="btn btn--outline btn--emboss" href="consult.html">상담 예약</a>
+          <a class="btn btn--outline btn--emboss" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매물 접수</a>
         </div>
       </div>
       <aside class="hero-panel" aria-label="상담 안내 요약">
@@ -381,7 +353,7 @@
         <div class="hero-panel__row">
           <span class="hero-panel__label">상담 안내</span>
           <p><a class="tel" href="tel:0313787171">031-378-7171</a><br><span class="sub">월~토 09:00~20:00<br>일요일 · 매월 둘째 주 월요일<br>넷째 주 토요일 휴무</span></p>
-          <a class="kakao-btn" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener" aria-label="카톡 상담 (새 창)">
+          <a class="kakao-btn btn--emboss" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener" aria-label="카톡 상담 (새 창)">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>카톡 상담</span>
           </a>

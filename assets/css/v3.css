@@ -2987,7 +2987,8 @@ body.thanks-lb-open { overflow: hidden; }
 .btn--emboss.btn--outline,
 .page-head .btn--emboss.btn--outline,
 .apt-hero .btn--emboss.btn--outline,
-.sng-hero .btn--emboss.btn--outline {
+.sng-hero .btn--emboss.btn--outline,
+.hero .btn--emboss.btn--outline {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(7, 14, 28, 0.24) 100%);
   border-color: rgba(218, 182, 118, 0.68); color: #f4eee2;
   box-shadow:
@@ -2998,7 +2999,8 @@ body.thanks-lb-open { overflow: hidden; }
 .btn--emboss.btn--outline:hover,
 .page-head .btn--emboss.btn--outline:hover,
 .apt-hero .btn--emboss.btn--outline:hover,
-.sng-hero .btn--emboss.btn--outline:hover {
+.sng-hero .btn--emboss.btn--outline:hover,
+.hero .btn--emboss.btn--outline:hover {
   background: linear-gradient(180deg, rgba(201, 166, 107, 0.22) 0%, rgba(201, 166, 107, 0.09) 52%, rgba(7, 14, 28, 0.2) 100%);
   border-color: #d9bd8f; color: #fffaf0;
   box-shadow:
@@ -3007,7 +3009,9 @@ body.thanks-lb-open { overflow: hidden; }
     0 1px 0 rgba(255, 255, 255, 0.18) inset;
 }
 .btn--emboss.btn--outline:active,
-.btn--emboss.btn--navy:active {
+.btn--emboss.btn--navy:active,
+.hero .btn--emboss.btn--outline:active,
+.hero .btn--emboss.btn--navy:active {
   transform: translateY(2px);
   box-shadow:
     0 1px 0 #070e1c,
@@ -3017,6 +3021,63 @@ body.thanks-lb-open { overflow: hidden; }
 /* 히어로 화살표는 기존 btn--motion과 같은 잔잔한 움직임을 유지 */
 .btn--emboss .btn-arrow { display: inline-flex; align-items: center; animation: btn-arrow 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
 .btn--emboss .btn-arrow__svg { display: block; width: 20px; height: 20px; }
+
+/* 2026-12-04 추가 — 홈 첫 화면 히어로 3버튼(전화 상담·상담 예약·매물 접수)
+   어두운 네이비 바탕(#0f1c2e) 위에서는 갈색 그림자가 탁해 보여 낙차 그림자만 네이비 톤으로 바꿈 */
+.hero .btn--emboss.btn--gold {
+  box-shadow:
+    0 4px 0 #6f5229,
+    0 14px 24px -14px rgba(3, 8, 16, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+.hero .btn--emboss.btn--gold:hover {
+  box-shadow:
+    0 4px 0 #6f5229,
+    0 16px 26px -14px rgba(3, 8, 16, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.34) inset;
+}
+.hero .btn--emboss.btn--gold:active {
+  box-shadow:
+    0 1px 0 #6f5229,
+    0 5px 12px -10px rgba(3, 8, 16, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.26) inset;
+}
+
+/* 2026-12-04 추가 — 홈 히어로 카톡 상담 버튼(.kakao-btn)
+   샴페인 골드 톤은 그대로 두고 아래쪽 3D 립(머스터드) + 상단 하이라이트 + 눌림 + 은은한 광택 */
+.kakao-btn.btn--emboss,
+.hero-panel .kakao-btn.btn--emboss {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 38%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #efdfba 0%, #e3ca97 52%, #d6b97f 100%);
+  border-color: #c3a168; color: #101d2c;
+  box-shadow:
+    0 4px 0 #a8863f,
+    0 12px 20px -14px rgba(3, 8, 16, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.58) inset;
+}
+.hero-panel .kakao-btn.btn--emboss:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.2) 38%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #f4e6c6 0%, #e8d1a1 52%, #dcc088 100%);
+  border-color: #cbab73; color: #0b1626;
+  box-shadow:
+    0 4px 0 #a8863f,
+    0 14px 22px -14px rgba(3, 8, 16, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.62) inset;
+}
+.kakao-btn.btn--emboss:active,
+.hero-panel .kakao-btn.btn--emboss:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #a8863f,
+    0 5px 12px -10px rgba(3, 8, 16, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+.kakao-btn.btn--emboss::after {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 32%, rgba(255, 255, 252, 0.8) 50%, rgba(255, 255, 255, 0.3) 68%, rgba(255, 255, 255, 0) 100%);
+  animation-delay: 1.2s;
+}
 @media (prefers-reduced-motion: reduce) {
   .btn--emboss::after { animation: none; display: none; }
   .btn--emboss .btn-arrow { animation: none; }
