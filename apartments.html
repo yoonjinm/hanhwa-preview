@@ -250,24 +250,9 @@
   /* 섹션 사이 여백 축소 */
   #sise, #faq { padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 72px); }
   #review { padding-top: clamp(44px, 5vw, 72px); }
-  @media (max-width: 560px) {
-    .sise-close__sign { font-size: 0.98rem; }
-  }
-
-  /* ===== 2026-12-04 — 시세상담 마무리: '시세 상담 신청' 버튼 대신 대표님이 건네는 한 줄 서명 (대표님 지시 "시세상담신청이 생뚱맞아 / 없애고 / 말하는것처럼") ===== */
-  .sise-close__sign {
-    margin: 6px auto 0; max-width: 34em;
-    font-family: var(--font-serif); font-size: clamp(0.98rem, 1.3vw, 1.06rem);
-    line-height: 1.9; color: #4a3f2e; letter-spacing: -0.01em; word-break: keep-all;
-  }
-  .sise-close__sign-name {
-    display: inline-block; margin-left: 2px;
-    font-size: 0.92em; letter-spacing: 0.02em; color: #8a6a3c; white-space: nowrap;
-  }
-  .sise-close__sign-name::before {
-    content: ""; display: inline-block; width: 14px; height: 1px; margin-right: 7px;
-    background: #c0a97e; vertical-align: 0.32em;
-  }
+  /* ===== 2026-12-04 — 하단 마무리: 본문 2문단 구성 (문단 사이 한 줄 띄움 / 마지막 문단 아래 여백 없음) ===== */
+  .sise-close__note + .sise-close__note { margin-top: 0; }
+  .sise-close__note:last-child { margin-bottom: 0; }
 
   /* ===== 2026-12-04 — 시세상담 카드 밋밋함 보강 (대표님 지시 "요거 밋밋하지않게") ===== */
   /* 카드 외곽: 위에서 빛이 내리쬐는 샴페인 톤 그라데이션 + 은은한 낙차 그림자 */
@@ -633,10 +618,11 @@
         </article>
       </div>
 
+      <!-- 2026-12-04 — 하단 마무리 문구·구성 교체 (대표님 지시 "이렇게 바꿔줘" 이미지 그대로) -->
       <div class="sise-close">
-        <h2 class="sise-close__title">내 집 마련부터 더 좋은 집으로의 이사까지</h2>
-        <p class="sise-close__note">좋은 집을 찾는 일도, 좋은 조건으로 내 집을 파는 일도 정성을 다하겠습니다.<br>첫 상담부터 잔금까지 든든하게 함께하겠습니다.</p>
-        <p class="sise-close__sign">편하게 이야기 나눠 보세요. <span class="sise-close__sign-name">동탄역 한화명성부동산</span></p>
+        <h2 class="sise-close__title">내 집 마련부터<br>더 좋은 집으로의 이사까지</h2>
+        <p class="sise-close__note">좋은 집을 찾는 일도,<br>좋은 조건으로 내 집을 파는 일도<br>정성을 다하겠습니다.</p>
+        <p class="sise-close__note">첫 상담부터 잔금까지<br>든든하게 함께하겠습니다.</p>
       </div>
     </div>
   </section>
