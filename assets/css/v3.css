@@ -690,15 +690,7 @@ button.btn { font-family: inherit; }
 .parking-shot.has-photo { border-style: solid; padding: 0; }
 .parking-shot.has-photo figcaption { display: none; }
 
-/* 히어로 상담 카드: 네이버 예약 버튼 */
-.hero-panel .reserve-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; margin-top: 8px; padding: 12px 18px;
-  border: 1px solid rgba(232, 220, 198, 0.42); border-radius: var(--radius);
-  color: #f3ede0; font-size: 0.9rem; font-weight: 500; line-height: 1.25; text-align: center;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.hero-panel .reserve-btn:hover { border-color: var(--gold-2); color: var(--gold-2); background: rgba(255, 255, 255, 0.04); }
+/* 2026-12-04 — 외부 네이버 예약 버튼 삭제(홈페이지 내 상담 접수로 통일) */
 
 /* 히어로 상담 카드: 길찾기 버튼 (주소 표기 대체, about.html#way)
    2026-12-02: 네이버 예약 바로 아래 같은 그룹으로 붙임 ---------------------- */
