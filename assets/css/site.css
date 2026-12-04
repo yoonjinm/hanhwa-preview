@@ -587,23 +587,7 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
   padding: 18px 0 30px; font-size: 0.76rem; color: #7d7769;
 }
 .footer-note { padding: 14px 0 0; font-size: 0.78rem; color: #8f887a; line-height: 1.7; }
-@media (max-width: 860px) {
-  .footer-bottom { padding-bottom: 96px; }
-}
-
-/* ---------- mobile fixed bar ---------- */
-.mobile-bar {
-  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  background: rgba(255, 253, 249, 0.98); border-top: 1px solid var(--line);
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  gap: 10px; backdrop-filter: blur(8px);
-}
-.mobile-bar .btn { flex: 1; padding: 13px 10px; font-size: 0.9rem; }
-@media (max-width: 860px) {
-  .mobile-bar { display: flex; transform: translateY(115%); transition: transform 0.25s ease; }
-  .mobile-bar.is-visible { transform: none; }
-  body { padding-bottom: 0; }
-}
+/* 2026-12-04 — 모바일 하단 고정 상담 바(.mobile-bar: 전화 상담·상담 예약 2버튼) 삭제 */
 
 /* ---------- helpers ---------- */
 .mt-0 { margin-top: 0; }
@@ -616,5 +600,5 @@ h4 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; }
 .rule { height: 1px; background: var(--line); margin: 40px 0; }
 
 @media print {
-  .site-header, .mobile-bar, .cta-band { display: none; }
+  .site-header, .cta-band { display: none; }
 }

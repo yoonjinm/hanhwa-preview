@@ -22,16 +22,7 @@
     years[i].textContent = new Date().getFullYear();
   }
 
-  // 모바일 하단 상담 바: 첫 화면에서는 숨기고 스크롤하면 올라옵니다.
-  var bar = document.querySelector('.mobile-bar');
-  if (bar) {
-    var onScroll = function () {
-      if (window.scrollY > 260) { bar.classList.add('is-visible'); }
-      else { bar.classList.remove('is-visible'); }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  // 2026-12-04 — 모바일 하단 고정 상담 바 삭제에 따라 스크롤 표시 로직 제거
 
   /* ---------- 길찾기 ----------------------------------------------------
      사무소 좌표는 카카오·구글 지도에서 확인한 값입니다.

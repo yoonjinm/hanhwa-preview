@@ -3095,3 +3095,50 @@ body.thanks-lb-open { overflow: hidden; }
   .btn--emboss::after { animation: none; display: none; }
   .btn--emboss .btn-arrow { animation: none; }
 }
+
+/* ===== 2026-12-04 — 홈 히어로 버튼을 2개로 (상담 예약 골드 · 매물 접수 네이비) =====
+   전화 상담 버튼 삭제 지시 반영. PC·모바일 모두 가로 2칸이 같은 폭으로 서도록
+   flex 대신 2열 grid로 잡고, 두 버튼의 높이·글자 크기를 같게 맞춤. */
+.hero-main .btn-row.hero-ctas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 460px;
+  flex-wrap: nowrap;
+}
+.hero-main .btn-row.hero-ctas .btn { width: 100%; }
+/* 보조 버튼 — 어두운 히어로 바탕에서도 형태가 보이도록 네이비 그라데이션 + 골드 헤어라인 */
+.hero .btn--emboss.hero-cta-sub {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(6, 13, 24, 0.28) 100%),
+    linear-gradient(180deg, #22354f 0%, #17263c 52%, #101c2e 100%);
+  border-color: rgba(218, 182, 118, 0.5);
+  color: #f4eee2;
+  box-shadow:
+    0 4px 0 #070e1c,
+    0 14px 24px -14px rgba(3, 8, 16, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+.hero .btn--emboss.hero-cta-sub:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(6, 13, 24, 0.26) 100%),
+    linear-gradient(180deg, #2b4364 0%, #1d3250 52%, #142239 100%);
+  border-color: #d9bd8f;
+  color: #fffaf0;
+  box-shadow:
+    0 4px 0 #070e1c,
+    0 16px 26px -14px rgba(3, 8, 16, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.16) inset;
+}
+.hero .btn--emboss.hero-cta-sub:active {
+  box-shadow:
+    0 1px 0 #070e1c,
+    0 5px 12px -10px rgba(3, 8, 16, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+@media (max-width: 640px) {
+  .hero-main .btn-row.hero-ctas { gap: 10px; max-width: none; }
+}
+@media (max-width: 420px) {
+  .hero-main .btn-row.hero-ctas { gap: 8px; }
+}
