@@ -3248,6 +3248,8 @@ body.thanks-lb-open { overflow: hidden; }
    태블릿(한 칸 배치)은 본문 아래 여백을 넉넉히 두고 화살표를 낮춥니다. */
 @media (min-width: 881px) {
   .hero-main { align-self: stretch; padding-bottom: 40px; }
+  /* 화살표는 두 버튼(최대 460px) 기둥의 가운데에 맞춰 타이틀·버튼 줄과 한 줄로 서게 */
+  .hero-scroll { right: auto; width: 460px; max-width: 100%; }
 }
 @media (min-width: 641px) and (max-width: 880px) {
   .hero-main { justify-content: flex-start; padding-bottom: 96px; }
