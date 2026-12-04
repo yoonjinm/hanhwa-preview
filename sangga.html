@@ -750,14 +750,48 @@
   .sngc-card__link:hover span { transform: translateX(3px); }
   .sngc-card__link:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 
-  .sngc__outro {
-    margin-top: clamp(28px, 3.2vw, 38px); padding-top: clamp(24px, 2.8vw, 32px);
-    border-top: 1px solid var(--line); text-align: center;
+  /* ===== 2026-12-04 — 중개 사례 아래 다짐 밴드: 딥 네이비 임팩트 (대표님 지시 "버튼없애고 대화톤 / 임팩트") ===== */
+  .sng-vow {
+    position: relative; margin: 0; overflow: hidden;
+    padding: clamp(40px, 4.6vw, 62px) 20px;
+    background:
+      radial-gradient(120% 92% at 50% -14%, rgba(195, 162, 115, 0.12) 0%, rgba(195, 162, 115, 0) 60%),
+      linear-gradient(155deg, #0d1828 0%, #16263d 100%);
   }
-  .sngc__outro p { margin: 0; font-size: 0.93rem; line-height: 1.85; color: var(--body); text-wrap: balance; }
-  .sngc__outro p + p { margin-top: 8px; }
-  .sngc__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-  .sngc__acts .btn { min-height: 52px; padding: 14px 28px; font-size: 0.94rem; font-weight: 600; }
+  /* 상하 얇은 곱드 헤어라인 — 가운데가 또렷하고 양끝은 사라짐 */
+  .sng-vow::before,
+  .sng-vow::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, rgba(226, 186, 110, 0) 0%, rgba(226, 186, 110, 0.4) 24%, rgba(240, 226, 196, 0.92) 50%, rgba(226, 186, 110, 0.4) 76%, rgba(226, 186, 110, 0) 100%);
+  }
+  .sng-vow::before { top: 0; }
+  .sng-vow::after { bottom: 0; }
+  /* 카드 끝과 네이비 밴드 사이에 얇은 숨쉬기 */
+  #sangga-cases { padding-bottom: clamp(26px, 3vw, 34px); }
+  .sng-vow__in { margin: 0 auto; text-align: center; }
+  /* 네이비 위 짧은 금선 — 위에서 문장을 받침 */
+  .sng-vow__in::before {
+    content: ""; display: block; width: 54px; height: 1px; margin: 0 auto 15px;
+    background: linear-gradient(90deg, rgba(226, 186, 110, 0) 0%, #e2ba6e 50%, rgba(226, 186, 110, 0) 100%);
+    box-shadow: 0 0 12px rgba(226, 186, 110, 0.45);
+  }
+  .sng-vow__title {
+    margin: 0 auto 9px; color: #e2ba6e;
+    font-family: var(--font-serif); font-size: clamp(1.16rem, 1.9vw, 1.55rem); font-weight: 600;
+    line-height: 1.42; letter-spacing: -0.01em;
+  }
+  .sng-vow__note {
+    margin: 0 auto 12px; color: rgba(241, 235, 221, 0.9);
+    font-family: var(--font-serif); font-weight: 500;
+    font-size: clamp(0.96rem, 1.5vw, 1.1rem); line-height: 1.7;
+  }
+  .sng-vow__note + .sng-vow__note { margin-top: 0; }
+  .sng-vow__note:last-child { margin-bottom: 0; }
+  @media (max-width: 560px) {
+    .sng-vow { padding: 34px 20px 36px; }
+    .sng-vow__title { font-size: 1.14rem; line-height: 1.4; margin-bottom: 8px; }
+    .sng-vow__note { font-size: 0.95rem; line-height: 1.66; margin-bottom: 10px; }
+  }
   @media (max-width: 981px) { .sngc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) {
     .sngc-card__body { padding: 16px; }
@@ -771,8 +805,6 @@
   @media (max-width: 399px) { .sngc__grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
     .sngc__cta .btn { width: 100%; min-height: 60px; padding: 16px 20px; font-size: 0.93rem; }
-    .sngc__acts { display: grid; grid-template-columns: 1fr; }
-    .sngc__acts .btn { width: 100%; }
   }
 
   /* ---------- 7. 마무리 ---------- */
@@ -1343,12 +1375,16 @@
         </li>
       </ol>
 
-      <div class="sngc__outro">
-        <p>좋은 자리를 찾는 일부터<br>서로의 조건을 세심하게 조율하는 일까지.</p>
-        <p>고객이 만족할 수 있는 계약을 위해<br>마지막까지 정성을 다하는 것,<br><strong>한화명성부동산이 중개하는 방식입니다.</strong></p>
-        <div class="sngc__acts">
-          <a class="btn btn--gold" href="consult.html?type=임차&amp;prop=상가">상가·건물·건축부지 중개 상담</a>
-        </div>
+    </div>
+  </section>
+
+  <!-- 4-2. 다짐 밴드 — 2026-12-04 대표님 지시("버튼없애고 대화톤 / 임팩트")로 딥 네이비 임팩트 · 버튼 삭제 -->
+  <section class="sng-vow" aria-label="동탄역한화명성부동산이 중개하는 방식">
+    <div class="wrap">
+      <div class="sng-vow__in">
+        <h2 class="sng-vow__title">자리 하나 고르는 일,<br>같이 하겠습니다</h2>
+        <p class="sng-vow__note">임대 조건도, 인허가도, 시설공사도<br>계약 전에 챙길 것이 꽤 많습니다.</p>
+        <p class="sng-vow__note">헷갈리는 부분은 편하게 물어보세요.<br>맞는 자리까지 함께 찾아보겠습니다.</p>
       </div>
     </div>
   </section>
