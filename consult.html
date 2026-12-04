@@ -211,6 +211,74 @@
   .cons-hero__notes li { position: relative; padding-left: 15px; }
   .cons-hero__notes li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 1px; background: var(--gold-2); }
 
+  /* ===== 상담 히어로 — 골드 아이브로우 · 골드 번개 · 컴팩트 여백 (2026-12-05) =====
+     v3.css 의 .page-head:not(...) 규칙(첫 화면 100svh 중앙정렬)을 덮으려고 #main 으로 특이성을 올렸습니다. */
+  #main .cons-hero {
+    min-height: 0; display: block;
+    padding-top: clamp(30px, 3.8vw, 46px);
+    padding-bottom: clamp(28px, 3.4vw, 42px);
+  }
+  #main .cons-hero .crumb { margin-bottom: 15px; }
+  #main .cons-hero .cons-hero__eyebrow {
+    margin: 0 0 14px; color: var(--gold-2);
+    font-size: 0.66rem; letter-spacing: 0.18em; white-space: nowrap;
+  }
+  #main .cons-hero .cons-hero__eyebrow::before { background: var(--gold-2); width: 24px; }
+  #main .cons-hero .cons-hero__eyebrow .cons-hero__div { opacity: 0.5; font-weight: 400; }
+  #main .cons-hero h1 { margin-bottom: 14px; }
+  #main .cons-hero h1 .accent { color: var(--gold-2); }
+  #main .cons-hero .cons-hero__lead { margin-top: 12px; line-height: 1.86; }
+  #main .cons-hero .cons-hero__notes { margin-top: 16px; }
+
+  /* 골드 번개 — 은은한 glow + pulse + sheen */
+  .cons-bolt {
+    display: inline-block; width: 0.88em; height: 1.02em; margin-right: 0.14em;
+    vertical-align: -0.08em;
+    filter: drop-shadow(0 0 5px rgba(226, 186, 110, 0.32));
+    animation: cons-bolt-glow 4.2s ease-in-out infinite;
+  }
+  .cons-bolt__svg {
+    display: block; width: 100%; height: 100%; overflow: visible;
+    transform-origin: 50% 56%; animation: cons-bolt-pulse 4.2s ease-in-out infinite;
+  }
+  .cons-bolt__sheen { opacity: 0; animation: cons-bolt-sheen 4.2s ease-in-out infinite; }
+  @keyframes cons-bolt-glow {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(226, 186, 110, 0.26)); }
+    42% { filter: drop-shadow(0 0 8px rgba(244, 217, 155, 0.62)) drop-shadow(0 0 18px rgba(226, 186, 110, 0.3)); }
+    58% { filter: drop-shadow(0 0 7px rgba(244, 217, 155, 0.5)) drop-shadow(0 0 15px rgba(226, 186, 110, 0.24)); }
+  }
+  @keyframes cons-bolt-pulse {
+    0%, 100% { transform: scale(1); }
+    44% { transform: scale(1.07); }
+    60% { transform: scale(0.99); }
+  }
+  @keyframes cons-bolt-sheen {
+    0%, 46% { opacity: 0; transform: translateX(-2px) skewX(-12deg); }
+    50% { opacity: 0.85; }
+    72% { opacity: 0.85; transform: translateX(34px) skewX(-12deg); }
+    78%, 100% { opacity: 0; transform: translateX(34px) skewX(-12deg); }
+  }
+  @media (max-width: 640px) {
+    #main .cons-hero {
+      min-height: 0; display: block;
+      padding-top: 22px; padding-bottom: 26px;
+    }
+    #main .cons-hero .crumb { margin-bottom: 12px; }
+    #main .cons-hero .cons-hero__eyebrow {
+      margin-bottom: 12px; font-size: 0.58rem; letter-spacing: 0.1em;
+      gap: 8px;
+    }
+    #main .cons-hero .cons-hero__eyebrow::before { width: 18px; }
+    #main .cons-hero h1 { margin-bottom: 14px; line-height: 1.42; }
+    #main .cons-hero .cons-hero__lead { margin-top: 10px; line-height: 1.92; }
+    #main .cons-hero .cons-hero__notes { margin-top: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cons-bolt, .cons-bolt__svg, .cons-bolt__sheen { animation: none; }
+    .cons-bolt__sheen { opacity: 0; }
+    .cons-bolt { filter: drop-shadow(0 0 5px rgba(226, 186, 110, 0.3)); }
+  }
+
   .cons-main { background: var(--paper); }
   .cons-inner { max-width: 900px; }
   .cons-head { margin-bottom: clamp(24px, 3vw, 34px); }
@@ -637,10 +705,12 @@
   <section class="page-head cons-hero">
     <div class="wrap">
       <nav class="crumb" aria-label="위치"><a href="index.html">홈</a><span>/</span><span>상담·예약</span></nav>
-      <h1>쉽고 빠르게 문의하세요.<br>한화명성이 함께하겠습니다.</h1>
+      <p class="eyebrow cons-hero__eyebrow">한화명성부동산 <span class="cons-hero__div">|</span> PRIVATE INQUIRY</p>
+      <h1><span class="cons-bolt" aria-hidden="true"><svg class="cons-bolt__svg" viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="consBoltGold" x1="0.18" y1="0" x2="0.86" y2="1"><stop offset="0" stop-color="#f9e7c1"/><stop offset="0.35" stop-color="#f4d99b"/><stop offset="0.72" stop-color="#e2ba6e"/><stop offset="1" stop-color="#b8823a"/></linearGradient><clipPath id="consBoltClip"><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z"/></clipPath></defs><path d="M13.9 1.5 3.2 13.2h6.1l-1.6 9.3L20.9 9.7h-6.2z" fill="url(#consBoltGold)" stroke="#fff6dd" stroke-opacity="0.42" stroke-width="0.5" stroke-linejoin="round"/><g clip-path="url(#consBoltClip)" transform="rotate(16 12 12)"><rect class="cons-bolt__sheen" x="-9" y="-6" width="4.6" height="36" fill="#fffdf2"/></g></svg></span>쉽고 빠르게 문의하세요.<br><span class="accent">한화명성이 함께하겠습니다.</span></h1>
       <p class="cons-hero__lead">아파트 매매·전월세부터 갈아타기,<br>대형 상가·건물·건축부지까지 상담해 드립니다.</p>
       <ul class="cons-hero__notes">
         <li>온라인 상담 예약·매물 접수 24시간 가능</li>
+        <li>상담 중일 수 있어 빠른 시간 내에 연락드리겠습니다</li>
       </ul>
     </div>
   </section>
