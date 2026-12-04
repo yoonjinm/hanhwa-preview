@@ -667,13 +667,6 @@
   }
 
   /* ---------- 5. 수익률 계산기 ---------- */
-  .tools-block + .tools-block { margin-top: clamp(34px, 4.4vw, 54px); }
-  .tools-t {
-    display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px;
-    font-family: var(--font-serif); font-size: clamp(1.08rem, 1.5vw, 1.22rem);
-    font-weight: 600; color: var(--navy); letter-spacing: -0.01em;
-  }
-  .tools-t span { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; color: var(--gold); }
   /* ---------- 4. 주요 중개 사례 — 6대 사례 사진 카드 (2026-12-03) ---------- */
   .sngc { padding-top: clamp(40px, 4.6vw, 60px); padding-bottom: clamp(40px, 4.6vw, 60px); }
   .sngc::before {
@@ -845,6 +838,280 @@
   }
   @media (prefers-reduced-motion: reduce) {
     #faq .faq details > .answer { animation: none; }
+  }
+
+  /* ============================================================
+     상가·건물 수익률 계산기 — 시안 (2026-12-04)
+     톤: 다크 네이비 #142338 · 샴페인 골드 #c99d4b · 웜 아이보리 #faf7f0
+     접두어 scalc- (sangga calculator). sangga.html #tools 자리 교체용.
+     ============================================================ */
+  .scalc-sec { --sc-navy: #142338; --sc-gold: #c99d4b; --sc-gold-d: #8a6528; --sc-ivory: #faf7f0; }
+
+  .scalc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(30px, 4.4vw, 64px);
+    margin-top: clamp(26px, 3.2vw, 38px);
+  }
+  .scalc-side { display: flex; flex-direction: column; gap: clamp(22px, 2.8vw, 34px); min-width: 0; }
+  .scalc-head { max-width: 30em; }
+  .scalc-head h2 {
+    margin: 0; font-family: var(--font-serif); font-size: clamp(1.34rem, 2.1vw, 1.72rem);
+    line-height: 1.46; letter-spacing: -0.018em; color: #142338;
+  }
+  .scalc-head__lead {
+    margin: 14px 0 0; font-size: clamp(0.95rem, 1.15vw, 1.02rem); line-height: 1.8; color: #5b6472;
+  }
+
+  /* ---------- 계산기 본체 ---------- */
+  .scalc {
+    justify-self: end; width: 100%; max-width: 560px;
+    border: 1px solid #e4ddcf; border-radius: 18px; overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 34px 64px -52px rgba(20, 35, 56, 0.62),
+      0 2px 6px rgba(20, 35, 56, 0.04);
+  }
+
+  /* 상단 네이비 플레이트 */
+  .scalc__top {
+    position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center; gap: 14px;
+    padding: clamp(18px, 2.2vw, 24px) clamp(18px, 2.4vw, 26px);
+    color: #f6efe0;
+    background:
+      radial-gradient(120% 150% at 90% -30%, rgba(201, 157, 75, 0.34) 0%, rgba(201, 157, 75, 0) 58%),
+      linear-gradient(158deg, #192c44 0%, #142338 52%, #0e1a2a 100%);
+  }
+  .scalc__top::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, rgba(201, 157, 75, 0) 0%, rgba(201, 157, 75, 0.9) 34%, rgba(232, 204, 152, 0.95) 62%, rgba(201, 157, 75, 0) 100%);
+  }
+  .scalc__icon {
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px;
+    border: 1px solid rgba(214, 175, 105, 0.5);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 14px -10px rgba(0, 0, 0, 0.8);
+    color: #e2c187;
+  }
+  .scalc__icon svg { width: 25px; height: 25px; }
+  .scalc__titles { min-width: 0; }
+  .scalc__titles h3 {
+    margin: 0; font-family: var(--font-serif); font-weight: 600;
+    font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.4; letter-spacing: -0.012em; color: #fbf6ea;
+  }
+  .scalc__titles p {
+    margin: 6px 0 0; font-size: 0.76rem; line-height: 1.62; letter-spacing: -0.002em;
+    color: rgba(233, 224, 205, 0.76);
+  }
+
+  /* 입력부 */
+  .scalc__body { padding: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 24px) clamp(16px, 2vw, 20px); }
+  .scalc-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 0; border-bottom: 1px dashed #ece6d9;
+  }
+  .scalc-line:first-child { padding-top: 2px; }
+  .scalc-line__l { font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; color: #1b2431; }
+  .scalc-line__l i {
+    font-style: normal; margin-left: 5px; font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0; color: #8b8374;
+  }
+  .scalc-field {
+    position: relative; display: block; flex: 0 1 51%; max-width: 230px; min-width: 0;
+  }
+  /* 계산기 숫자창 — 살짝 들어간 스크린 느낌 */
+  .scalc-in {
+    width: 100%; height: 46px; padding: 0 40px 0 12px;
+    border: 1px solid #ded5c3; border-radius: 10px;
+    background: linear-gradient(180deg, #fdfbf6 0%, #f6f1e6 100%);
+    box-shadow: inset 0 2px 3px rgba(20, 35, 56, 0.07), 0 1px 0 #fff;
+    font-family: var(--font-sans); font-size: 1.02rem; font-weight: 600;
+    font-variant-numeric: tabular-nums; letter-spacing: 0.005em;
+    color: #142338; text-align: right;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  .scalc-in::placeholder { color: #a09a8c; font-weight: 500; letter-spacing: 0.01em; }
+  .scalc-in:hover { border-color: #cdc3ad; }
+  .scalc-in:focus {
+    outline: none; border-color: #c99d4b;
+    background: linear-gradient(180deg, #fffdf8 0%, #faf5e9 100%);
+    box-shadow: inset 0 1px 2px rgba(20, 35, 56, 0.05), 0 0 0 3px rgba(201, 157, 75, 0.2);
+  }
+  .scalc-unit {
+    position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 0.74rem; font-weight: 500; color: #756e60; pointer-events: none;
+  }
+  .scalc-hint {
+    margin: 10px 0 0; font-size: 0.74rem; line-height: 1.6; color: #756e60;
+  }
+
+  /* 샴페인 골드 입체 버튼 */
+  .scalc-btn {
+    position: relative; overflow: hidden; width: 100%; min-height: 56px; margin-top: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    border: 0; border-radius: 12px; cursor: pointer;
+    font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: 0.005em;
+    color: #2b1d06;
+    background: linear-gradient(180deg, #faeecb 0%, #f0d9a4 24%, #ddb771 58%, #c79c4c 100%);
+    box-shadow:
+      0 4px 0 #8a682c,
+      0 14px 22px -14px rgba(110, 82, 32, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62),
+      inset 0 -1px 0 rgba(110, 80, 26, 0.28);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.34);
+    transition: filter 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .scalc-btn svg { width: 20px; height: 20px; flex: none; }
+  .scalc-btn:hover { filter: brightness(1.045); }
+  .scalc-btn:focus-visible { outline: 2px solid #8a6528; outline-offset: 3px; }
+  .scalc-btn:active,
+  .scalc-btn.is-pressed {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 #7f5f26,
+      0 6px 12px -10px rgba(110, 82, 32, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  /* 눌릴 때 한 번 지나가는 빛(뾰로롱) */
+  .scalc-btn__sheen {
+    position: absolute; top: 0; bottom: 0; left: -40%; width: 34%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-16deg); opacity: 0; pointer-events: none;
+  }
+  .scalc-btn.is-pressed .scalc-btn__sheen { animation: scalc-sheen 0.62s ease-out; }
+  @keyframes scalc-sheen {
+    0% { left: -40%; opacity: 0; }
+    22% { opacity: 1; }
+    100% { left: 108%; opacity: 0; }
+  }
+
+  /* 결과 */
+  .scalc-out {
+    position: relative; margin: 2px clamp(12px, 1.6vw, 16px) clamp(12px, 1.6vw, 16px);
+    padding: clamp(14px, 1.8vw, 18px);
+    border: 1px solid #e7dcc4; border-radius: 14px;
+    background:
+      radial-gradient(90% 130% at 100% 0%, rgba(201, 157, 75, 0.13) 0%, rgba(201, 157, 75, 0) 60%),
+      linear-gradient(180deg, #fdfbf6 0%, #f7f2e6 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 10px 22px -22px rgba(20, 35, 56, 0.5);
+  }
+  .scalc-out__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .scalc-out__t {
+    margin: 0; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; color: #142338;
+  }
+  .scalc-out__t::before { content: ""; width: 14px; height: 2px; background: #c99d4b; }
+  .scalc-out__tag {
+    padding: 3px 8px; border: 1px solid rgba(201, 157, 75, 0.42); border-radius: 999px;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; color: #8a6528;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .scalc-rows { margin: 12px 0 0; }
+  .scalc-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid rgba(214, 203, 182, 0.65);
+  }
+  .scalc-row:last-child { border-bottom: 0; }
+  .scalc-row dt { font-size: 0.86rem; font-weight: 600; letter-spacing: -0.008em; color: #404a58; }
+  .scalc-row dt span { display: block; margin-top: 2px; font-size: 0.71rem; font-weight: 400; color: #756e60; letter-spacing: 0; }
+  .scalc-row dd {
+    margin: 0; flex: none; font-size: 0.98rem; font-weight: 700; color: #142338;
+    font-variant-numeric: tabular-nums;
+  }
+  .scalc-row dd small { margin-left: 3px; font-size: 0.74rem; font-weight: 500; color: #7b8593; }
+
+  .scalc-key {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 12px; padding: 12px 14px; border-radius: 11px;
+    border: 1px solid rgba(201, 157, 75, 0.4);
+    background: linear-gradient(90deg, rgba(201, 157, 75, 0.2) 0%, rgba(201, 157, 75, 0.08) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+  .scalc-key__t { margin: 0; font-size: 0.92rem; font-weight: 700; letter-spacing: -0.01em; color: #142338; }
+  .scalc-key__t span { font-size: 0.76rem; font-weight: 600; color: #8a6528; }
+  .scalc-key__d { margin: 3px 0 0; font-size: 0.72rem; color: #6f7784; font-variant-numeric: tabular-nums; }
+  .scalc-key__d b { font-weight: 600; color: #4a5361; }
+  .scalc-key__v {
+    margin: 0; padding-right: 2px; flex: none; display: inline-flex; align-items: baseline; gap: 2px;
+    font-variant-numeric: tabular-nums; color: #8a6528; line-height: 1;
+  }
+  .scalc-key__v b {
+    font-family: var(--font-sans); font-size: clamp(1.86rem, 3.4vw, 2.3rem);
+    font-weight: 700; letter-spacing: -0.03em;
+  }
+  .scalc-key__v span { font-size: 0.98rem; font-weight: 700; }
+  .scalc-key__v.is-pop b { animation: scalc-pop 0.46s cubic-bezier(0.24, 1.7, 0.44, 1); }
+  @keyframes scalc-pop {
+    0% { transform: scale(0.9); opacity: 0.55; }
+    60% { transform: scale(1.045); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .scalc-key__v b { display: inline-block; transform-origin: 100% 62%; }
+
+  .scalc-key__v.is-empty b { font-size: 1.45rem; font-weight: 600; color: #a9a190; }
+  .scalc-key__v.is-empty span { display: none; }
+
+  .scalc-formula {
+    margin: 9px 0 0; font-size: 0.72rem; letter-spacing: 0.01em; color: #756e60;
+    font-variant-numeric: tabular-nums;
+  }
+  .scalc-basis { margin: 4px 0 0; font-size: 0.72rem; line-height: 1.62; color: #67707d; }
+  .scalc-basis b { font-weight: 700; color: #8a6528; font-variant-numeric: tabular-nums; }
+  .scalc-warn { margin: 4px 0 0; font-size: 0.72rem; line-height: 1.62; color: #a4593a; }
+
+  /* 참고하세요 */
+  .scalc-note {
+    max-width: 34em;
+    padding: clamp(14px, 1.8vw, 18px) clamp(15px, 2vw, 20px);
+    border: 1px solid #e7dcc4; border-radius: 12px;
+    background: linear-gradient(180deg, #fbf8f1 0%, #f7f2e6 100%);
+  }
+  .scalc-note__t {
+    margin: 0 0 8px; display: flex; align-items: center; gap: 7px;
+    font-size: 0.84rem; font-weight: 700; letter-spacing: -0.005em; color: #8a6528;
+  }
+  .scalc-note__t svg { width: 16px; height: 16px; flex: none; }
+  .scalc-note ul { display: grid; gap: 5px; }
+  .scalc-note li {
+    position: relative; padding-left: 11px; font-size: 0.78rem; line-height: 1.7; color: #5b6472;
+  }
+  .scalc-note li::before {
+    content: ""; position: absolute; left: 0; top: 0.62em; width: 3px; height: 3px;
+    border-radius: 50%; background: #c9a468;
+  }
+
+  @media (min-width: 901px) {
+    .scalc-side { position: sticky; top: 96px; }
+  }
+  @media (max-width: 900px) {
+    .scalc-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* 모바일: 제목 → 계산기 → 참고 순서로 (side를 풀어 head·note를 직접 정렬) */
+    .scalc-side { display: contents; }
+    .scalc-head { order: 1; }
+    .scalc { order: 2; justify-self: stretch; max-width: none; }
+    .scalc-note { order: 3; max-width: none; margin-top: 2px; }
+  }
+  @media (max-width: 420px) {
+    .scalc { border-radius: 16px; }
+    .scalc__top { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+    .scalc__icon { width: 42px; height: 42px; border-radius: 11px; }
+    .scalc__icon svg { width: 23px; height: 23px; }
+    .scalc__titles p { font-size: 0.72rem; }
+    .scalc-line { gap: 8px; }
+    .scalc-line__l { font-size: 0.88rem; }
+    .scalc-field { flex-basis: 54%; }
+    .scalc-in { height: 44px; font-size: 0.98rem; padding-right: 36px; }
+    .scalc-key { padding: 11px 12px; }
+    .scalc-key__v b { font-size: 1.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scalc-btn, .scalc-in { transition: none; }
+    .scalc-btn.is-pressed .scalc-btn__sheen { animation: none; }
+    .scalc-key__v.is-pop b { animation: none; }
   }
 </style>
 <script type="application/ld+json">
@@ -1389,146 +1656,117 @@
     </div>
   </section>
 
-  <!-- 5. 임대수익률 계산기 -->
-  <section class="section section--ivory sng-sec" id="tools">
+  <!-- ===== 5. 수익률 계산기 — 2026-12-04 시안 반영 (work/homepage-test/sangga-calc-block.html) ===== -->
+  <section class="section section--ivory sng-sec scalc-sec" id="tools">
     <div class="wrap">
-      <div class="sng-sec__head">
-        <p class="eyebrow">수익률 계산기</p>
-        <h2>상가 투자, 수익률부터 살펴보세요</h2>
-        <p>예상 임대수익과 투자 비용을 미리 계산해 보세요.<br>좋은 조건으로 투자하실 수 있도록 함께 살펴드립니다.</p>
-      </div>
+      <div class="scalc-grid">
 
-      <div class="tools-block" id="yield" style="margin-top:clamp(26px,3vw,38px)">
-        <h3 class="tools-t">임대수익률 계산기</h3>
-<div class="ycalc" data-yield>
-        <div class="ycalc__head">
-          <p class="ycalc__kicker">HANWHA MYEONGSEONG · REAL ESTATE</p>
-          <h3>상가 예상 수익률 점검</h3>
-          <p class="ycalc__sub">매매가격과 임대료, 대출 조건을 입력하시면 예상 수익률과 월 순수익을 확인하실 수 있습니다.</p>
+        <div class="scalc-side">
+          <div class="scalc-head">
+            <p class="eyebrow">수익률 계산기</p>
+            <h2>상가 투자, 수익률부터 살펴보세요</h2>
+            <p class="scalc-head__lead">매입가와 임대 조건을 넣으면 연 임대수익과 투자수익률이 바로 나옵니다.</p>
+          </div>
+
+          <aside class="scalc-note" aria-label="계산 참고 사항">
+            <p class="scalc-note__t">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 10.6v6"/><path d="M12 7.4h.01"/></svg>
+              참고하세요
+            </p>
+            <ul>
+              <li>계산 결과는 입력하신 조건을 기준으로 한 단순 추정치입니다.</li>
+              <li>대출이 있는 경우, 이자 비용을 반영하면 실수익률이 달라집니다.</li>
+              <li>실제 투자 전에는 세금·공실·유지비 등도 함께 검토하시기 바랍니다.</li>
+            </ul>
+          </aside>
         </div>
 
-        <div class="ycalc__body">
-          <div class="ycalc__in">
-            <p class="ycalc__label">금액 입력 <span>단위: 만원</span></p>
-            <div class="yfields">
-              <div class="yfield">
-                <label for="y-price">매매가격</label>
-                <div class="yfield__box">
-                  <input id="y-price" data-in="price" type="text" inputmode="numeric" autocomplete="off" value="80,000">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-deposit">임대보증금</label>
-                <div class="yfield__box">
-                  <input id="y-deposit" data-in="deposit" type="text" inputmode="numeric" autocomplete="off" value="5,000">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-monthly">월 임대료</label>
-                <div class="yfield__box">
-                  <input id="y-monthly" data-in="monthly" type="text" inputmode="numeric" autocomplete="off" value="300">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-loan">대출금</label>
-                <div class="yfield__box">
-                  <input id="y-loan" data-in="loan" type="text" inputmode="numeric" autocomplete="off" value="30,000">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-rate">대출금리 <span class="yfield__hint">(%)</span></label>
-                <div class="yfield__box">
-                  <input id="y-rate" data-in="rate" type="text" inputmode="decimal" autocomplete="off" value="4.5">
-                  <span class="unit">%</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-cost">취득세 등 초기 부대비용</label>
-                <div class="yfield__box">
-                  <input id="y-cost" data-in="cost" type="text" inputmode="numeric" autocomplete="off" value="0">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-              <div class="yfield">
-                <label for="y-upcost">연간 유지비용 <span class="yfield__hint">(세금·수선비 등)</span></label>
-                <div class="yfield__box">
-                  <input id="y-upcost" data-in="upcost" type="text" inputmode="numeric" autocomplete="off" value="0">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
-            </div>
-            <p class="yfields__note">초기 부대비용에는 취득세·법무 비용·중개보수를, 유지비용에는 재산세·보험·수선비를 넣습니다.</p>
-
-            <div class="yvac">
-              <div class="yvac__top">
-                <label for="y-vac">예상 연간 공실 기간</label>
-                <output class="yvac__val" data-out="vacLabel" for="y-vac">0개월</output>
-              </div>
-              <input id="y-vac" data-in="vac" type="range" min="0" max="12" step="1" value="0" aria-valuetext="0개월">
-              <div class="yvac__scale" aria-hidden="true"><span>0개월</span><span>6개월</span><span>12개월</span></div>
-              <p class="yvac__note">공실이 길어질수록 그 기간의 월 임대료만큼 수익이 줄어듭니다. 입력한 값은 브라우저에서만 계산하고 저장하거나 전송하지 않습니다.</p>
-            </div>
-            <div class="ycalc__acts ycalc__acts--in">
-              <button type="button" class="ybtn-reset" data-yield-reset>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.2 4.2v4.6h4.6"/></svg>
-                초기화
-              </button>
-              <p class="ycalc__live" data-out="status" role="status" aria-live="polite"></p>
+        <div class="scalc" role="group" aria-labelledby="scalc-t">
+          <div class="scalc__top">
+            <span class="scalc__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2.2"/>
+                <rect x="7.4" y="5.6" width="9.2" height="3.4" rx="0.9" fill="currentColor" opacity="0.22"/>
+                <path d="M8 12.9h.01M12 12.9h.01M16 12.9h.01M8 16.4h.01M12 16.4h.01M16 16.4h.01M8 19.4h4.6" stroke-width="2.1"/>
+              </svg>
+            </span>
+            <div class="scalc__titles">
+              <h3 id="scalc-t">상가·건물 수익률 계산기</h3>
+              <p>매입가·임대 조건을 입력하면 수익률과 연수익이 자동으로 계산됩니다.</p>
             </div>
           </div>
 
-          <div class="ycalc__out">
-            <div class="yout-top">
-              <div class="yout-card yout-card--equity">
-                <p class="yout-card__t">자기자본 수익률</p>
-                <strong class="yout-card__v" data-out="equity">—</strong>
-                <p class="yout-card__d">대출이자·공실·비용 반영</p>
-              </div>
-              <div class="yout-card yout-card--surface">
-                <p class="yout-card__t">표면 수익률</p>
-                <strong class="yout-card__v" data-out="surface">—</strong>
-                <p class="yout-card__d">매매가격 대비 임대수익</p>
-              </div>
+          <form class="scalc__body" id="scalc-form" novalidate>
+            <div class="scalc-line">
+              <label class="scalc-line__l" for="sc-price">매입가</label>
+              <span class="scalc-field">
+                <input class="scalc-in" id="sc-price" data-in="price" type="text" inputmode="numeric" autocomplete="off" placeholder="380,000" value="380,000">
+                <span class="scalc-unit">만원</span>
+              </span>
+            </div>
+            <div class="scalc-line">
+              <label class="scalc-line__l" for="sc-deposit">보증금</label>
+              <span class="scalc-field">
+                <input class="scalc-in" id="sc-deposit" data-in="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="10,000" value="10,000">
+                <span class="scalc-unit">만원</span>
+              </span>
+            </div>
+            <div class="scalc-line">
+              <label class="scalc-line__l" for="sc-monthly">월세</label>
+              <span class="scalc-field">
+                <input class="scalc-in" id="sc-monthly" data-in="monthly" type="text" inputmode="numeric" autocomplete="off" placeholder="700" value="700">
+                <span class="scalc-unit">만원</span>
+              </span>
+            </div>
+            <div class="scalc-line">
+              <label class="scalc-line__l" for="sc-cost">관리비<i>(선택)</i></label>
+              <span class="scalc-field">
+                <input class="scalc-in" id="sc-cost" data-in="cost" type="text" inputmode="numeric" autocomplete="off" placeholder="100" value="100">
+                <span class="scalc-unit">만원</span>
+              </span>
             </div>
 
-            <dl class="yrows">
-              <div class="yrow"><dt>실제 투자금</dt><dd data-out="invest">—</dd></div>
-              <div class="yrow"><dt>연간 임대수익 <span class="yrow__hint">공실 전</span></dt><dd data-out="income">—</dd></div>
-              <div class="yrow"><dt>연간 대출이자</dt><dd data-out="interest">—</dd></div>
-              <div class="yrow"><dt>연간 공실 손실</dt><dd data-out="vacancy">—</dd></div>
-              <div class="yrow"><dt>연간 유지비용</dt><dd data-out="upcost">—</dd></div>
-              <div class="yrow"><dt>예상 연간 순수익</dt><dd data-out="net">—</dd></div>
-              <div class="yrow yrow--key"><dt>월평균 예상 순수익</dt><dd data-out="monthly">—</dd></div>
+            <p class="scalc-hint">입력하는 대로 바로 계산됩니다. 단위는 만원입니다.</p>
+
+            <button class="scalc-btn" type="submit" id="sc-calc">
+              <span class="scalc-btn__sheen" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2.2"/>
+                <path d="M7.6 6.4h8.8M7.9 11.6h.01M11.6 11.6h.01M15.3 11.6h.01M7.9 15.2h.01M11.6 15.2h.01M15.3 15.2h.01M7.9 18.4h3.7" stroke-width="1.9"/>
+              </svg>
+              <span>수익률 계산하기</span>
+            </button>
+          </form>
+
+          <div class="scalc-out" id="scalc-out" role="status" aria-live="polite">
+            <div class="scalc-out__top">
+              <p class="scalc-out__t">계산 결과</p>
+              <span class="scalc-out__tag">단위 만원</span>
+            </div>
+            <dl class="scalc-rows">
+              <div class="scalc-row">
+                <dt>연 임대수익<span>월세 × 12</span></dt>
+                <dd><b data-out="income">8,400</b><small>만원</small></dd>
+              </div>
+              <div class="scalc-row">
+                <dt>실수익<span>(월세 − 관리비) × 12</span></dt>
+                <dd><b data-out="net">7,200</b><small>만원</small></dd>
+              </div>
             </dl>
-
-            <div class="ybar-block">
-              <p class="ybar__title">연간 임대수익 배분</p>
-              <div class="ybar" data-out="bar" role="img" aria-label="연간 임대수익 배분">
-                <span class="ybar__seg ybar__seg--net" data-bar="net"></span>
-                <span class="ybar__seg ybar__seg--interest" data-bar="interest"></span>
-                <span class="ybar__seg ybar__seg--vacancy" data-bar="vacancy"></span>
-                <span class="ybar__seg ybar__seg--cost" data-bar="cost"></span>
+            <div class="scalc-key">
+              <div>
+                <p class="scalc-key__t">투자수익률 <span>(연)</span></p>
+                <p class="scalc-key__d">실투자금 <b data-out="invest">370,000</b><span data-out="investUnit">만 원 기준</span></p>
               </div>
-              <ul class="ybar__legend">
-                <li><i class="ybar__dot ybar__dot--net" aria-hidden="true"></i>순수익</li>
-                <li><i class="ybar__dot ybar__dot--interest" aria-hidden="true"></i>대출이자</li>
-                <li><i class="ybar__dot ybar__dot--vacancy" aria-hidden="true"></i>공실 손실</li>
-                <li><i class="ybar__dot ybar__dot--cost" aria-hidden="true"></i>유지비용</li>
-              </ul>
-              <p class="ycalc__note" data-out="note" hidden></p>
+              <p class="scalc-key__v" data-out-wrap="yield"><b data-out="yield">1.95</b><span>%</span></p>
             </div>
-
+            <p class="scalc-formula" data-out="formula">7,200 ÷ (380,000 − 10,000) × 100</p>
+            <p class="scalc-basis" data-out="basis"><b>1.89%</b>는 매입가 전체 금액 기준입니다. 상가 수익률은 보증금을 뺀 실투자금 기준으로 봅니다.</p>
+            <p class="scalc-warn" data-out="warn" hidden>관리비가 월세보다 커서 실수익이 마이너스로 계산됩니다.</p>
           </div>
         </div>
 
-        <p class="ycalc__disc">계산 결과는 투자 검토용이며, 실제 수익은 세금과 공실, 대출 조건 등에 따라 달라질 수 있습니다.</p>
       </div>
-      </div>
-
     </div>
   </section>
 
@@ -1758,5 +1996,111 @@
 </nav>
 
 <script src="assets/js/site.js" defer></script>
+<script>
+(function () {
+  var root = document.getElementById('tools');
+  if (!root) return;
+
+  var ins = root.querySelectorAll('.scalc-in');
+  var btn = document.getElementById('sc-calc');
+  var out = function (name) { return root.querySelector('[data-out="' + name + '"]'); };
+  var yieldWrap = root.querySelector('[data-out-wrap="yield"]');
+  var basis = root.querySelector('[data-out="basis"]');
+  var formula = root.querySelector('[data-out="formula"]');
+  var warn = root.querySelector('[data-out="warn"]');
+  var investUnit = root.querySelector('[data-out="investUnit"]');
+  var last = {};
+
+  function digits(el) { return el.value.replace(/[^0-9]/g, '').slice(0, 12); }
+  function comma(n) { return n.toLocaleString('ko-KR'); }
+  function signed(n) { return (n < 0 ? '−' : '') + comma(Math.abs(n)); }
+  function pct(v) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }
+  function num(el) { var d = digits(el); return d ? parseInt(d, 10) : 0; }
+
+  function format(el, keepCaret) {
+    var raw = digits(el);
+    if (!raw) { el.value = ''; return; }
+    var v = parseInt(raw, 10);
+    var caretFromEnd = el.value.length - (el.selectionStart == null ? 0 : el.selectionStart);
+    el.value = comma(v);
+    if (keepCaret) {
+      var pos = Math.max(0, el.value.length - caretFromEnd);
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+  }
+
+  function calc(silent) {
+    var price = num(root.querySelector('[data-in="price"]'));
+    var deposit = num(root.querySelector('[data-in="deposit"]'));
+    var monthly = num(root.querySelector('[data-in="monthly"]'));
+    var cost = num(root.querySelector('[data-in="cost"]'));
+
+    var income = monthly * 12;
+    var net = (monthly - cost) * 12;
+    var invest = price - deposit;
+    var hasYield = invest > 0 && price > 0;
+
+    out('income').textContent = comma(income);
+    out('net').textContent = signed(net);
+    out('invest').textContent = price ? comma(Math.max(invest, 0)) : '—';
+    investUnit.hidden = !price;
+    warn.hidden = true;
+
+    if (hasYield) {
+      var y = net / invest * 100;
+      var yp = net / price * 100;
+      out('yield').textContent = pct(y);
+      yieldWrap.classList.remove('is-empty');
+      formula.hidden = false;
+      basis.hidden = false;
+      formula.textContent = signed(net) + ' ÷ (' + comma(price) + ' − ' + comma(deposit) + ') × 100  =  ' + pct(y) + '%';
+      basis.innerHTML = '<b>' + pct(yp) + '%</b>는 매입가 전체 금액 기준입니다. 상가 수익률은 보증금을 뺀 실투자금 기준으로 봅니다.';
+      if (net < 0) { warn.hidden = false; basis.hidden = true; }
+    } else {
+      out('yield').textContent = '—';
+      yieldWrap.classList.add('is-empty');
+      if (!price) {
+        formula.hidden = true;
+        basis.hidden = false;
+        basis.textContent = '매입가·보증금·월세를 입력하시면 바로 계산됩니다.';
+      } else {
+        formula.hidden = false;
+        formula.textContent = '보증금이 매입가보다 커서 실투자금이 없습니다.';
+        basis.hidden = true;
+      }
+    }
+
+    // 값이 바뀔 때만 결과 숫자를 톡 튀게
+    var key = [income, net, invest, hasYield ? out('yield').textContent : '—'].join('|');
+    if (!silent && key !== last.key) {
+      yieldWrap.classList.remove('is-pop');
+      void yieldWrap.offsetWidth;
+      yieldWrap.classList.add('is-pop');
+      last.key = key;
+    }
+  }
+
+  ins.forEach(function (el) {
+    el.addEventListener('input', function () { format(el, true); calc(true); });
+    el.addEventListener('blur', function () { calc(true); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); press(); }
+    });
+  });
+
+  function press() {
+    btn.classList.remove('is-pressed');
+    void btn.offsetWidth;
+    btn.classList.add('is-pressed');
+    calc(false);
+    setTimeout(function () { btn.classList.remove('is-pressed'); }, 640);
+  }
+
+  btn.addEventListener('click', function (e) { e.preventDefault(); press(); });
+
+  root.querySelectorAll('.scalc-in').forEach(function (el) { format(el, false); });
+  calc(true);
+})();
+</script>
 </body>
 </html>
