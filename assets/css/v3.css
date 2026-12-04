@@ -942,7 +942,7 @@ button.btn { font-family: inherit; }
 .request-card__btn .btn-arrow { justify-self: end; font-size: 1rem; line-height: 1; opacity: 0.72; }
 /* 광택 스윕(뾰로롱): 3.8초에 한 번, 사선 빛줄기가 버튼을 스르륵 지나간다 */
 .request-card__btn::after {
-  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 58%;
+  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 64%;
   pointer-events: none; transform: translateX(-170%) skewX(-18deg);
   animation: btn-emboss-sheen 3.8s cubic-bezier(0.42, 0, 0.28, 1) infinite;
 }
@@ -963,7 +963,7 @@ button.btn { font-family: inherit; }
     0 1px 0 rgba(255, 255, 255, 0.65) inset;
 }
 .request-card__btn--gold::after {
-  background: linear-gradient(100deg, rgba(255, 253, 246, 0) 0%, rgba(255, 253, 246, 0.38) 36%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 253, 246, 0.36) 64%, rgba(255, 253, 246, 0) 100%);
+  background: linear-gradient(100deg, rgba(255, 253, 246, 0) 0%, rgba(255, 253, 246, 0.2) 24%, rgba(255, 255, 255, 0.68) 41%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0.66) 59%, rgba(255, 253, 246, 0.18) 76%, rgba(255, 253, 246, 0) 100%);
 }
 .request-card__btn--gold:hover {
   color: #0f1e36; border-color: #cfa86a;
@@ -2943,12 +2943,12 @@ body.thanks-lb-open { overflow: hidden; }
   -webkit-tap-highlight-color: transparent;
 }
 .btn--emboss::after {
-  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 52%;
+  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 56%;
   pointer-events: none; transform: translateX(-170%) skewX(-18deg);
   animation: btn-emboss-sheen 3.8s cubic-bezier(0.42, 0, 0.28, 1) infinite;
 }
 .btn--emboss.btn--gold::after {
-  background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.32) 36%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 250, 238, 0.3) 64%, rgba(255, 250, 238, 0) 100%);
+  background: linear-gradient(100deg, rgba(255, 250, 238, 0) 0%, rgba(255, 250, 238, 0.18) 24%, rgba(255, 253, 246, 0.62) 41%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 253, 246, 0.6) 59%, rgba(255, 250, 238, 0.16) 76%, rgba(255, 250, 238, 0) 100%);
 }
 /* 골드: 밝은 상단 베벨 + 아래쪽 3D 립 */
 .btn--emboss.btn--gold {
