@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/v3.css?v=20261204d">
+<link rel="stylesheet" href="assets/css/v3.css?v=20261204e">
 <style>
   /* 히어로 — 아파트 전문 블로그 바로가기 (2026-12-03 #46176 · 상담 버튼 2개 바로 위) */
   .apt-hero__blog { margin: 0; }
@@ -147,6 +147,38 @@
   @media (max-width: 880px) {
     .apt-gala__inner { grid-template-columns: 1fr; gap: 0; }
     .apt-gala__btn { max-width: 420px; }
+    .apt-gala__contact { max-width: 420px; }
+  }
+  /* ===== 2026-12-04 — ‘갈아타기·우리 집 시세 상담’ 아래 전화·카톡 바로 연결 버튼 2개 ===== */
+  .apt-gala__contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .apt-gala__contact .btn {
+    min-height: 52px; padding: 12px 14px; border-radius: 8px; gap: 7px;
+    font-size: 0.96rem; font-weight: 600; letter-spacing: 0.01em;
+  }
+  .apt-gala__contact .btn svg { flex: none; width: 16px; height: 16px; }
+  /* 아이보리 바탕 — 니다운 덮은 밝은 입체 아우트라인(금테 + 아래쪽 베이지 립) */
+  .apt-gala__contact .btn--emboss.btn--outline {
+    background: linear-gradient(180deg, #fffdf9 0%, #faf5ec 52%, #f3ece0 100%);
+    border-color: #d8c39c; color: var(--navy);
+    box-shadow: 0 3px 0 #dccdb3, 0 10px 18px -14px rgba(120, 95, 55, 0.55), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  }
+  .apt-gala__contact .btn--emboss.btn--outline:hover,
+  .apt-gala__contact .btn--emboss.btn--outline:focus-visible {
+    background: linear-gradient(180deg, #fffefb 0%, #fbf7ef 52%, #f6efe3 100%);
+    border-color: var(--gold); color: #8a6a3c;
+    box-shadow: 0 3px 0 #dccdb3, 0 12px 20px -14px rgba(120, 95, 55, 0.6), 0 1px 0 #fff inset;
+  }
+  .apt-gala__contact .btn--emboss.btn--outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .apt-gala__contact .btn--emboss.btn--outline:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #dccdb3, 0 5px 12px -10px rgba(120, 95, 55, 0.5), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  }
+  .apt-gala__contact .btn--emboss::after {
+    background: linear-gradient(100deg, rgba(201, 166, 107, 0) 0%, rgba(201, 166, 107, 0.16) 38%, rgba(232, 205, 159, 0.52) 50%, rgba(201, 166, 107, 0.16) 62%, rgba(201, 166, 107, 0) 100%);
+    animation-delay: 1.8s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .apt-gala__contact .btn--emboss::after { animation: none; display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .apt-gala__btn, .apt-gala__btn::after { transition: none; animation: none; }
@@ -469,6 +501,16 @@
             <li>매도·매수 일정은 어떻게 맞출까요?</li>
           </ul>
           <p class="apt-gala__act"><a class="btn btn--gold apt-gala__btn" href="consult.html?prop=아파트&amp;type=갈아타기">갈아타기·우리 집 시세 상담</a></p>
+          <div class="apt-gala__contact">
+            <a class="btn btn--outline btn--emboss" href="tel:0313787171" aria-label="전화 상담 031-378-7171">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>전화</span>
+            </a>
+            <a class="btn btn--outline btn--emboss" href="https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-" target="_blank" rel="noopener" aria-label="카톡 상담 (새 창)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>카톡</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

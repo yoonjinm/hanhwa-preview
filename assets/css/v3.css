@@ -1877,6 +1877,9 @@ button.btn { font-family: inherit; }
   font-size: 0.8rem; letter-spacing: 0.05em;
 }
 .apt-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 26px 56px; align-items: center; }
+/* 2026-12-04 — 제목과 아래 버튼 사이 수직 여백 정중앙에 '동탄 아파트 갈아타기' 문구가 오도록 */
+.apt-hero__copy { display: flex; flex-direction: column; align-self: stretch; }
+.apt-hero .apt-hero__copy h1 { margin-bottom: 0; }
 .apt-hero h1 {
   margin: 0 0 14px; font-size: clamp(1.44rem, 2.35vw, 2.04rem);
   line-height: 1.44; letter-spacing: -0.02em; word-break: keep-all;
@@ -1886,8 +1889,8 @@ button.btn { font-family: inherit; }
   margin: 0; color: #c3bcac; font-size: 0.98rem; line-height: 1.78;
   max-width: 40em; word-break: keep-all;
 }
-.apt-hero__strong {
-  margin: 14px 0 0; color: #f4efe3; font-size: 0.97rem; font-weight: 600;
+.apt-hero .apt-hero__strong {
+  margin: auto 0; color: #f4efe3; font-size: 0.97rem; font-weight: 600;
   letter-spacing: 0.005em; word-break: keep-all;
 }
 .apt-hero__util { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(232, 220, 198, 0.26); }
@@ -1913,6 +1916,8 @@ button.btn { font-family: inherit; }
 .apt-hero .btn--outline:hover { border-color: var(--gold-2); color: var(--gold-2); }
 @media (max-width: 880px) {
   .apt-hero__grid { grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
+  .apt-hero__copy { align-self: auto; }
+  .apt-hero .apt-hero__strong { margin: 30px 0 20px; }
   .apt-hero h1 { margin-bottom: 12px; }
   .apt-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .apt-hero__blog { grid-column: 1 / -1; }
