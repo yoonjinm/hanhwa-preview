@@ -937,7 +937,7 @@
     var vid = btn.getAttribute('data-yt-id');
     var start = btn.getAttribute('data-yt-start') || '0';
     var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?start=' + encodeURIComponent(start) + '&autoplay=1&rel=0';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?start=' + encodeURIComponent(start) + '&autoplay=1&rel=0&cc_load_policy=0&iv_load_policy=3';
     iframe.title = "KB부동산 '대신 임장을 부탁해! 대장부' 동탄편 출연 영상";
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
