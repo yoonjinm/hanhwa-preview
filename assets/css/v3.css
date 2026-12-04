@@ -3437,10 +3437,23 @@ body.thanks-lb-open { overflow: hidden; }
   }
   .hero-main .hero-scroll__arrow { width: 24px; height: 24px; }
 }
+/* 2026-12-05 (2차) — 모바일 전 화면 공통 최소 간격 보장
+   "잘합니다." ↔ 선택 카드 사이가 어떤 모바일 높이에서도 58px 밑으로
+   내려가지 않게 합니다. (390×680 네이버 앱 · 390×844 · 360×780 등) */
+@media (max-width: 860px) {
+  .hero-main .hero-pick { margin-top: max(58px, calc(clamp(30px, 5.6vh, 52px) + 22px)); }
+}
+
 @media (max-width: 860px) and (max-height: 700px) {
-  .hero-main { padding-top: clamp(22px, 4.4svh, 32px); }
-  .hero .eyebrow { margin-bottom: 14px; }
-  .hero h1 { margin-bottom: 16px; }
-  .hero-copy p.hero-copy__motto { margin-bottom: 12px; }
-  .hero-main .hero-pick { margin-top: 26px; }
+  /* 2026-12-05 (2차) — 대표님 지시 "왜또 니맘대로 잘합니다하고 버튼하고 딱붙여놨냐??
+     여백 띄우라고!! 많이" (캡처 1000119543)
+     위의 26px 축소 규칙이 네이버 앱(390×680)에서 '잘합니다.' 아래를 다시 붙여
+     놓았습니다. 낮은 화면에서도 그 사이는 최소 58~68px를 비우고, 대신
+     영문 eyebrow 위 여백·문단 간격·본문 칸 아래 패딩에서 높이를 당겨
+     ↓ 화살표가 카드·하단 고정 바와 겹치지 않고 첫 화면 안에 서게 합니다. */
+  .hero-main { padding-top: clamp(10px, 2.4svh, 18px); padding-bottom: clamp(26px, 4.4svh, 34px); }
+  .hero .eyebrow { margin-bottom: 12px; }
+  .hero h1 { margin-bottom: 14px; }
+  .hero-copy p.hero-copy__motto { margin-bottom: 10px; }
+  .hero-main .hero-pick { margin-top: clamp(58px, 9.4svh, 68px); }
 }
