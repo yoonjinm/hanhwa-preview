@@ -1314,13 +1314,20 @@ button.btn { font-family: inherit; }
 .works-card__btn {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 56px; padding: 14px 16px;
-  border: 1px solid var(--line-strong); border-radius: 10px; background: #fff;
+  border: 1px solid rgba(193, 154, 92, 0.55); border-radius: 10px; background: #fff;
   color: var(--navy); font-size: 0.98rem; font-weight: 600; line-height: 1.35;
   text-align: center; word-break: keep-all;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  /* 2026-12-04 담백한 입체감 — 밝은 바탕 위 연한 샴페인 테두리 + 읽은 3D 립(광택 스윕 없음) */
+  box-shadow: 0 2.5px 0 rgba(193, 154, 92, 0.35), 0 6px 14px -10px rgba(22, 37, 61, 0.16);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.16s ease, transform 0.12s ease;
 }
 .works-card__btn:hover, .works-card__btn:focus-visible {
   border-color: var(--gold); background: #fbf7ef; color: var(--gold);
+  box-shadow: 0 2.5px 0 rgba(193, 154, 92, 0.45), 0 8px 16px -10px rgba(22, 37, 61, 0.18);
+}
+.works-card__btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(193, 154, 92, 0.3), 0 3px 8px -8px rgba(22, 37, 61, 0.14);
 }
 .works-card__arrow { flex: none; font-size: 0.95em; transition: transform 0.2s ease; }
 .works-card__btn:hover .works-card__arrow,
