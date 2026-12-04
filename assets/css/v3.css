@@ -1664,14 +1664,41 @@ button.btn { font-family: inherit; }
   border: 1px solid var(--line-strong); background: var(--paper);
 }
 .ck-tab {
+  position: relative; overflow: hidden;
   font: inherit; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em;
   color: #5b6472; background: var(--paper); border: 0;
   padding: 15px 30px; cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 .ck-tab + .ck-tab { border-left: 1px solid var(--line); }
 .ck-tab:hover { color: var(--navy); background: #fdfaf3; }
-.ck-tab.is-active { background: var(--navy); color: #f7f3ea; }
+/* 선택된(활성) 탭 — 차분한 다크 네이비, 광택 없음 */
+.ck-tab.is-active { background: var(--navy); color: #f7f3ea; box-shadow: none; }
+/* 선택되지 않은 탭 — 누를 수 있는 버튼임이 바로 보이도록
+   은은한 샴페인 골드 테두리 + 살짝 입체 + 뾰로롱 광택 스윕 */
+.ck-tab:not(.is-active) {
+  color: #525b69;
+  background: linear-gradient(180deg, #fffdf7 0%, #f9f1e0 58%, #f0e4cb 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(191, 155, 97, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(181, 143, 85, 0.3);
+}
+.ck-tab:not(.is-active):hover {
+  color: var(--navy);
+  background: linear-gradient(180deg, #fffefa 0%, #fcf6ea 60%, #f6eedb 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 135, 74, 0.74),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(166, 126, 66, 0.38);
+}
+.ck-tab:not(.is-active)::after {
+  content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 58%;
+  pointer-events: none; transform: translateX(-170%) skewX(-18deg);
+  background: linear-gradient(100deg, rgba(188, 147, 84, 0) 0%, rgba(188, 147, 84, 0.26) 30%, rgba(255, 247, 226, 0.8) 47%, rgba(255, 255, 255, 0.88) 50%, rgba(255, 247, 226, 0.8) 53%, rgba(188, 147, 84, 0.24) 70%, rgba(188, 147, 84, 0) 100%);
+  animation: btn-emboss-sheen 3.8s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+}
 .ck-tab:focus-visible { outline: 2px solid #c9a66b; outline-offset: -3px; }
 @media (max-width: 640px) {
   .ck-tabs { width: 100%; }
@@ -3135,6 +3162,7 @@ body.thanks-lb-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn--emboss::after { animation: none; display: none; }
+  .ck-tab:not(.is-active)::after { animation: none; display: none; }
   .btn--emboss .btn-arrow { animation: none; }
 }
 
