@@ -78,28 +78,42 @@
   .sng-hero__acts .btn:hover { transform: translateY(-2px); }
   .sng-hero__acts .btn:hover .btn-arrow__svg,
   .sng-hero__acts .btn:hover .btn-arrow { transform: translateX(4px); }
+  /* 2026-12-04 입체 엣지·눌림 손맛 — 아래쪽 3D 립 + 밝은 상단 베벨 */
   .sng-hero__acts .btn--gold {
-    background: linear-gradient(180deg, #c8a970 0%, #a5804f 100%);
-    box-shadow: 0 18px 30px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(180deg, #b8935f 0%, #a5804f 52%, #94703f 100%);
+    box-shadow: 0 4px 0 #6f5229, 0 14px 24px -14px rgba(111, 82, 41, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
   .sng-hero__acts .btn--gold:hover {
     filter: brightness(1.06);
-    box-shadow: 0 24px 36px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    box-shadow: 0 4px 0 #6f5229, 0 16px 26px -14px rgba(111, 82, 41, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
   .sng-hero__acts .btn--outline {
-    border-color: rgba(232, 220, 198, 0.48); border-width: 1.5px;
-    background: rgba(255, 255, 255, 0.035); color: #f5efe3;
+    border-color: rgba(218, 182, 118, 0.68); border-width: 1px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(7, 14, 28, 0.24) 100%);
+    color: #f4eee2;
+    box-shadow: 0 3px 0 #070e1c, 0 10px 18px -12px rgba(4, 9, 18, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
   .sng-hero__acts .btn--outline:hover,
   .sng-hero__acts .btn--outline:focus-visible {
-    border-color: #d8bb86; background-color: rgba(195, 162, 115, 0.18); color: #f6e2b8;
-    box-shadow: 0 20px 32px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: #d9bd8f; background-color: rgba(195, 162, 115, 0.16); color: #fffaf0;
+    box-shadow: 0 3px 0 #070e1c, 0 12px 20px -12px rgba(4, 9, 18, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
+  /* 립이 땅에 닿아 있으니 호버에서는 들지 않고, 누르면 립만큼 내려앉는다 */
+  .sng-hero__acts .btn--emboss:hover { transform: none; }
   .sng-hero__acts .btn-ext { display: inline-flex; align-items: center; margin-left: -1px; opacity: 0.8; }
   .sng-hero__acts .btn-ext__svg { display: block; width: 14px; height: 14px; }
   .sng-hero__acts .btn .btn-arrow__svg { width: 21px; height: 21px; }
   .sng-hero__acts .btn:focus-visible { outline: 2px solid #e6c98f; outline-offset: 3px; }
-  .sng-hero__acts .btn--motion:active { transform: translateY(1px) scale(0.994); }
+  .sng-hero__acts .btn--gold:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #6f5229, 0 5px 12px -10px rgba(111, 82, 41, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+  .sng-hero__acts .btn--outline:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #070e1c, 0 5px 12px -10px rgba(4, 9, 18, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
   @media (max-width: 560px) {
     .sng-hero__acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .sng-hero__acts .btn { width: 100%; min-height: 64px; padding: 18px 20px; font-size: 1.03rem; }
