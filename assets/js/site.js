@@ -641,7 +641,7 @@
       // 팝업 차단을 피하려고 클릭 처리 안에서 먼저 창을 엽니다.
       // 'noopener'를 세 번째 인자로 넘기면 Chrome이 null을 돌려주며 현재 탭까지 이동하므로,
       // 창을 연 뒤 opener만 끊습니다.
-      var win = window.open('https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-', '_blank');
+      var win = window.open('https://open.kakao.com/o/sZyjerOf', '_blank');
       if (win) { win.opener = null; }
       var copied = copyText(body);
 
@@ -1011,7 +1011,7 @@
         + '연락처 : ' + tel + '\n'
         + '내용 : ' + msg;
 
-      var win = window.open('https://qr.kakao.com/talk/BMyPv8_9XV5NwqkywhwI8gryg7k-', '_blank');
+      var win = window.open('https://open.kakao.com/o/sZyjerOf', '_blank');
       if (win) { win.opener = null; }
       var copied = copyText(body);
 
