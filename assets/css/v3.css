@@ -1408,145 +1408,212 @@ button.btn { font-family: inherit; }
 }
 
 /* ---------- 사무소 소개: 오시는 길 ---------- */
-/* 2026-12-03 3차(대표님 #45851): 모바일 분량 절반 압축 · 네이비·골드 한 카드
-   PC: 왼쪽(네이비 헤더 + 실제 사무소 정면 사진) / 오른쪽(길찾기·도보/차로·전화) 좌우 2단
-   폰: 위에서 아래로 — 네이비 헤더 → 사진 → 안내 (시안 순서 그대로) */
+/* 2026-12-05 5차(대표님 2번 안 #1000119586): 흰 둥근 카드 한 장.
+   위 = 딥네이비 배너(왼쪽 오시는 길·상호·단지 / 오른쪽 우리 슬로건 + 골드 라인)
+   아래 = 왼쪽 사무소 정면 사진 / 오른쪽 주소·영업시간·휴무·방문안내 4행 + 도보/차로 카드 + 길찾기 2단 + 마무리
+   사진은 원본 900×980 비율 그대로(잘림 없음). 981px부터 2단, 980px 이하는 위에서 아래로. */
 .wloc {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "head guide" "photo guide";
   background: var(--paper);
   border: 1px solid var(--line);
-  box-shadow: 0 34px 70px -60px rgba(15, 28, 46, 0.5);
+  border-radius: clamp(14px, 1.6vw, 20px);
   overflow: hidden;
+  box-shadow: 0 44px 80px -72px rgba(15, 28, 46, 0.55);
 }
-.wloc__head {
-  grid-area: head;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-  padding: clamp(26px, 3vw, 38px) clamp(24px, 2.8vw, 38px);
+
+/* 상단 딥네이비 배너 */
+.wloc__banner {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(26px, 3vw, 40px) clamp(22px, 3.4vw, 46px) clamp(24px, 2.8vw, 34px);
   background:
-    radial-gradient(120% 150% at 100% 0%, rgba(195, 162, 115, 0.18) 0%, rgba(195, 162, 115, 0) 62%),
-    var(--navy);
+    radial-gradient(120% 160% at 100% 0%, rgba(195, 162, 115, 0.16) 0%, rgba(195, 162, 115, 0) 60%),
+    linear-gradient(180deg, #16263c 0%, #0f1c2e 100%);
   color: #f2ede2;
 }
-.wloc__meta {
-  padding-top: 16px; border-top: 1px solid rgba(195, 162, 115, 0.25);
-  display: grid; gap: 6px; font-size: 0.84rem; line-height: 1.55;
-  color: rgba(242, 237, 226, 0.85);
-}
-.wloc__meta p { margin: 0; }
-.wloc__meta strong {
-  display: inline-block; min-width: 58px; margin-right: 6px;
-  font-weight: 600; color: var(--gold-2);
-}
+.wloc__id { min-width: 0; }
 .wloc__eyebrow {
-  margin: 0 0 9px; font-size: 0.76rem; font-weight: 600;
-  letter-spacing: 0.14em; color: var(--gold-2);
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 clamp(10px, 1.2vw, 14px);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; color: var(--gold-2);
+}
+.wloc__pin { display: grid; place-items: center; flex: none; line-height: 0; color: var(--gold-2); }
+.wloc__pin svg { display: block; width: 17px; height: 17px; }
+.wloc__rule {
+  display: block; width: clamp(70px, 13vw, 210px); height: 1px;
+  background: linear-gradient(90deg, rgba(195, 162, 115, 0.85) 0%, rgba(195, 162, 115, 0) 100%);
 }
 .wloc__title {
   margin: 0; font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.28;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.2;
   letter-spacing: -0.02em; color: #fbf8f1;
 }
 .wloc__lead {
-  margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5;
-  letter-spacing: -0.01em; color: var(--gold-2);
+  margin: 9px 0 0; font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.5; letter-spacing: -0.01em; color: rgba(242, 237, 226, 0.88);
 }
-.wloc__addr {
-  margin: 9px 0 0; font-size: 0.84rem; line-height: 1.55;
-  color: rgba(242, 237, 226, 0.82);
+.wloc__slogan {
+  flex: none; max-width: 44%; margin: 0 0 4px; text-align: right;
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.45;
+  letter-spacing: 0.005em; color: #faf6ee;
 }
-.wloc__photo { grid-area: photo; margin: 0; line-height: 0; background: #0a1421; }
-/* 2026-12-05: 사무소 정면 사진(원본 900×980)을 잘라 내지 않고 원본 비율 그대로 노출합니다.
-   간판과 1층 출입구가 한 장에 모두 보이고, 넘침·가로 잘림이 없습니다. */
+.wloc__slogan::after {
+  content: ""; display: block; width: min(100%, 230px); height: 2px;
+  margin: 11px 0 0 auto; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(195, 162, 115, 0) 0%, var(--gold-2) 55%, var(--gold) 100%);
+}
+
+/* 사진 + 안내 2단 */
+.wloc__body {
+  display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: stretch;
+}
+.wloc__photo { margin: 0; line-height: 0; background: var(--ivory); }
+/* 사무소 정면 사진은 자르지 않고 원본 비율 그대로 노출합니다(간판·1층 출입구 모두 보임). */
 .wloc__photo img {
   display: block; width: 100%; height: auto; max-width: 100%;
   object-fit: contain; object-position: 50% 50%;
 }
 
 .wloc__guide {
-  grid-area: guide;
-  display: flex; flex-direction: column; justify-content: space-evenly;
-  padding: clamp(18px, 2.2vw, 30px) clamp(18px, 2.6vw, 36px);
-  gap: clamp(12px, 1.4vw, 16px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 34px) clamp(20px, 3vw, 44px) clamp(22px, 2.6vw, 34px);
 }
-.wloc__maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.wloc__map {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 13px 8px; border: 1px solid transparent; border-radius: 4px;
-  font-family: inherit; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em;
-  color: #fff; cursor: pointer; white-space: nowrap;
-  transition: transform 0.15s ease, filter 0.2s ease;
-}
-.wloc__map:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.07); }
-.wloc__map-ico { display: grid; place-items: center; flex: none; width: 17px; height: 17px; opacity: 0.92; }
-.wloc__map-ico svg { display: block; width: 17px; height: 17px; }
-.wloc__map--kakao { background: linear-gradient(180deg, #22364f 0%, #101f33 100%); box-shadow: 0 12px 22px -18px rgba(15, 28, 46, 0.9); }
-.wloc__map--naver { background: linear-gradient(180deg, #06c85c 0%, #02a94c 100%); box-shadow: 0 12px 22px -18px rgba(3, 169, 76, 0.9); }
 
-.wloc__mode { padding-top: clamp(11px, 1.3vw, 15px); border-top: 1px solid var(--line); }
+/* 주소·영업시간·정기휴무·방문안내 4행 */
+.wloc__facts { margin: 0; padding: 0; list-style: none; }
+.wloc__facts li {
+  display: grid; grid-template-columns: 22px clamp(68px, 6.4vw, 92px) minmax(0, 1fr);
+  align-items: start; column-gap: clamp(10px, 1.2vw, 16px);
+  padding: clamp(9px, 1.05vw, 12px) 0;
+  border-top: 1px solid var(--line);
+}
+.wloc__facts li:first-child { border-top: 0; padding-top: 0; }
+.wloc__facts li:last-child { padding-bottom: 0; }
+.wloc__fact-ico { line-height: 0; color: var(--gold); padding-top: 2px; }
+.wloc__fact-ico svg { display: block; width: 19px; height: 19px; }
+.wloc__fact-label {
+  font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; color: var(--gold);
+}
+.wloc__fact-value {
+  font-size: 0.92rem; line-height: 1.55; font-weight: 500;
+  color: var(--navy); word-break: keep-all; text-wrap: pretty;
+}
+.wloc__keep { white-space: nowrap; }
+
+/* 도보·차량 안내 카드 */
+.wloc__modes {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.2vw, 14px);
+  margin-top: clamp(16px, 2vw, 22px);
+}
+.wloc__mode {
+  min-width: 0;
+  padding: clamp(15px, 1.7vw, 22px) clamp(14px, 1.6vw, 20px);
+  background: #f9f4e9;
+  border: 1px solid #efe6d3;
+  border-radius: 10px;
+}
 .wloc__mode-title {
-  display: flex; align-items: center; gap: 9px; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; margin: 0 0 9px;
   font-family: var(--font-serif); font-weight: 600; font-size: 1rem;
-  letter-spacing: -0.02em; color: var(--navy);
+  letter-spacing: -0.02em; color: var(--gold);
 }
 .wloc__ico { flex: none; line-height: 0; color: var(--gold); }
-.wloc__ico svg { display: block; width: 20px; height: 20px; }
-.wloc__step { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--body); }
-.wloc__step + .wloc__step { margin-top: 1px; }
+.wloc__ico svg { display: block; width: 19px; height: 19px; }
+.wloc__step { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--body); word-break: keep-all; }
+.wloc__step + .wloc__step { margin-top: 2px; }
 .wloc__more {
-  display: inline-block; margin-top: 5px; font-size: 0.84rem; color: var(--gold);
+  display: inline-block; margin-top: 7px; font-size: 0.82rem; color: var(--gold);
   border-bottom: 1px solid rgba(165, 128, 79, 0.35);
 }
 .wloc__more:hover { color: var(--navy); border-bottom-color: var(--navy); }
 
-.wloc__close { padding-top: clamp(11px, 1.3vw, 15px); border-top: 1px solid var(--line); }
-.wloc__close-text { margin: 0 0 10px; font-size: 0.86rem; line-height: 1.55; color: var(--muted); text-align: center; }
-.wloc__tel {
+/* 길찾기 버튼 2단 */
+.wloc__maps {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px; margin-top: clamp(16px, 2vw, 22px);
+}
+.wloc__map {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px 12px; border-radius: 4px;
-  background: var(--gold); color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.005em;
-  box-shadow: 0 14px 26px -20px rgba(165, 128, 79, 0.95);
-  transition: background 0.2s ease, transform 0.15s ease;
+  width: 100%; padding: 15px 12px;
+  border: 1px solid transparent; border-radius: 8px;
+  font-family: inherit; font-size: 0.95rem; font-weight: 700; letter-spacing: -0.02em;
+  color: #fff; cursor: pointer; white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.2s ease;
 }
-.wloc__tel:hover { background: #8f6d42; color: #fff; transform: translateY(-1px); }
-.wloc__tel-ico { line-height: 0; }
-.wloc__tel-ico svg { display: block; width: 17px; height: 17px; }
+.wloc__map-ico { display: grid; place-items: center; flex: none; width: 18px; height: 18px; }
+.wloc__map-ico svg { display: block; width: 18px; height: 18px; }
+.wloc__map-arrow { margin-left: 1px; font-size: 1.15em; line-height: 1; opacity: 0.85; }
+.wloc__map--kakao {
+  background: linear-gradient(180deg, #1d3149 0%, #0f1c2e 100%);
+  box-shadow: 0 16px 28px -22px rgba(15, 28, 46, 0.95);
+}
+.wloc__map--kakao .wloc__map-ico { color: var(--gold-2); }
+.wloc__map--kakao:hover { transform: translateY(-1px); filter: brightness(1.09); }
+.wloc__map--naver {
+  background: linear-gradient(180deg, #05c25a 0%, #02a94c 100%);
+  box-shadow: 0 16px 28px -22px rgba(3, 169, 76, 0.9);
+}
+.wloc__map--naver:hover { transform: translateY(-1px); filter: brightness(1.06); }
+/* 네이버 'N' 표식 — 흰 사각형 안에 초록 N */
+.wloc__map-n {
+  display: grid; place-items: center; flex: none;
+  width: 19px; height: 19px; border-radius: 4px;
+  background: #fff; color: #02a94c;
+  font-family: var(--font-sans); font-size: 0.78rem; font-weight: 800; line-height: 1;
+}
 
-/* 2026-12-05: 사무소 정면 사진(원본 900×980 세로형)을 자르지 않고 그대로 쓰면 PC에서 카드가 900px 넘게
-   높아집니다. 그 상태에서 오른쪽 안내가 space-evenly로 늘어나 길찾기 버튼·걸어서·차로·마무리 안내
-   사이에 큰 빈칸이 생겼습니다. 왼쪽 칸을 조금 좁혀 카드 높이를 낮추고, 오른쪽 안내는 한 덩어리로
-   가운데 정렬해 길찾기 → 걸어서 → 차로 → 마무리 안내가 자연스러운 간격으로 이어지게 했습니다. */
-@media (min-width: 981px) {
-  .wloc { grid-template-columns: clamp(380px, 38%, 440px) minmax(0, 1fr); }
-  .wloc__guide { justify-content: center; gap: clamp(18px, 2vw, 26px); }
-  .wloc__close { margin-top: clamp(6px, 0.9vw, 12px); }
+/* 마무리 한 줄 */
+.wloc__close { margin-top: clamp(12px, 1.6vw, 18px); }
+.wloc__close-text {
+  margin: 0; font-size: 0.85rem; line-height: 1.55;
+  color: var(--muted); text-align: center;
 }
+
+/* 981~1176px: 카드 폭이 줄어 오른쪽 안내가 사진보다 길어지면 사진 아래에 빈 띠가 남습니다.
+   이 구간만 안내 여백을 조금 조여 사진 높이에 맞춥니다. */
+@media (min-width: 981px) and (max-width: 1176px) {
+  .wloc__guide { padding: 18px clamp(20px, 2.6vw, 30px) 20px; }
+  .wloc__facts li { padding: 9px 0; }
+  .wloc__modes { margin-top: 16px; }
+  .wloc__mode { padding: 16px 16px; }
+  .wloc__maps { margin-top: 14px; }
+  .wloc__close { margin-top: 12px; }
+}
+/* 980px 이하: 배너 → 사진 → 안내 순서로 한 줄씩 */
 @media (max-width: 980px) {
-  .wloc {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto;
-    grid-template-areas: "head" "photo" "guide";
-  }
+  .wloc__banner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .wloc__slogan { max-width: none; text-align: left; margin: 0; font-size: 1.02rem; }
+  .wloc__slogan::after { margin-left: 0; width: 120px; }
+  .wloc__body { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) {
-  .wloc__head { padding: 20px 18px 17px; }
-  .wloc__title { font-size: 1.42rem; }
-  .wloc__lead { font-size: 0.86rem; margin-top: 6px; }
-  .wloc__addr { font-size: 0.8rem; margin-top: 7px; }
-  .wloc__guide { padding: 16px 16px 17px; gap: 11px; }
-  .wloc__map { font-size: 0.84rem; padding: 12px 6px; gap: 5px; }
-  .wloc__map-ico, .wloc__map-ico svg { width: 15px; height: 15px; }
-  .wloc__mode-title { font-size: 0.95rem; margin-bottom: 5px; }
+@media (max-width: 640px) {
+  .wloc__banner { padding: 22px 18px 20px; }
+  .wloc__title { font-size: 1.6rem; }
+  .wloc__lead { font-size: 0.88rem; margin-top: 7px; }
+  .wloc__slogan { font-size: 0.95rem; }
+  .wloc__guide { padding: 18px 18px 22px; }
+  .wloc__facts li { grid-template-columns: 19px 62px minmax(0, 1fr); column-gap: 9px; padding: 10px 0; }
+  .wloc__fact-ico svg { width: 17px; height: 17px; }
+  .wloc__fact-label { font-size: 0.84rem; }
+  .wloc__fact-value { font-size: 0.86rem; line-height: 1.5; }
+  .wloc__modes { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 16px; }
+  .wloc__mode { padding: 15px 16px; }
+  .wloc__mode-title { font-size: 0.95rem; margin-bottom: 7px; }
   .wloc__step { font-size: 0.85rem; line-height: 1.55; }
-  .wloc__more { font-size: 0.8rem; }
-  .wloc__close-text { font-size: 0.81rem; margin-bottom: 8px; }
-  .wloc__tel { padding: 13px 10px; font-size: 0.95rem; }
+  .wloc__maps { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+  .wloc__map { padding: 14px 10px; font-size: 0.9rem; }
+  .wloc__close { margin-top: 14px; }
+  .wloc__close-text { font-size: 0.82rem; }
 }
 @media (max-width: 380px) {
-  .wloc__map { font-size: 0.8rem; letter-spacing: -0.03em; }
-  .wloc__map-ico { display: none; }
-  .wloc__step { font-size: 0.82rem; }
+  .wloc__fact-value { font-size: 0.83rem; }
+  .wloc__map { font-size: 0.86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wloc__map:hover { transform: none; }
 }
 
 /* 기존 길찾기 공통 부품(입력·힌트) — 다른 페이지와 함께 사용 */
