@@ -165,13 +165,19 @@
     return m.toLocaleString('ko-KR') + '만원';
   }
 
+  var chipQuery = null;   /* 칩을 누르면 짧은 라벨을 입력창에 보여주고, 검색은 원자료 단지명으로 */
+
   function renderSearch() {
     if (!input || !resultBox) { return; }
-    var q = norm(input.value);
+    var q = norm(chipQuery || input.value);
     if (clearBtn) { clearBtn.hidden = !input.value; }
     if (!q) { resultBox.hidden = true; return; }
+    function rank(r) {           // 정확히 같은 이름 → 앞부분 일치 → 부분 일치 순
+      var n = norm(r.n);
+      return n === q ? 0 : (n.indexOf(q) === 0 ? 1 : 2);
+    }
     var hits = rows.filter(function (r) { return norm(r.n).indexOf(q) !== -1; })
-      .sort(function (a, b) { return (b.n12 + b.n3) - (a.n12 + a.n3); });
+      .sort(function (a, b) { return rank(a) - rank(b) || (b.n12 + b.n3) - (a.n12 + a.n3); });
     var tbody = resultBox.querySelector('tbody');
     resultBox.hidden = false;
     if (!hits.length) {
@@ -195,12 +201,14 @@
   }
 
   if (input) {
-    input.addEventListener('input', renderSearch);
-    input.addEventListener('search', renderSearch);
+    input.addEventListener('input', function () { chipQuery = null; renderSearch(); });
+    input.addEventListener('search', function () { chipQuery = null; renderSearch(); });
   }
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
       input.value = '';
+      chipQuery = null;
+      Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (c) { c.classList.remove('is-active'); });
       renderSearch();
       input.focus();
     });
@@ -208,7 +216,8 @@
   if (card) {
     Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (chip) {
       chip.addEventListener('click', function () {
-        input.value = chip.getAttribute('data-q') || chip.textContent;
+        chipQuery = chip.getAttribute('data-q') || chip.textContent.trim();
+        input.value = chip.textContent.trim();
         Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (c) {
           c.classList.toggle('is-active', c === chip);
         });
