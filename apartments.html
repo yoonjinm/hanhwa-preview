@@ -705,6 +705,128 @@
   @media (max-width: 380px) {
     .apt-tabs .apt-tabs__chip { padding: 0 5px; font-size: 0.7rem; }
   }
+
+  /* ===== 2026-12-09 (#60006) — 한화명성 블로그 최신 소식 (동탄 부동산 소식 하단) =====
+     대표님 시안 요청: 블로그 최신 글 3건 + 아파트 전문 블로그 더보기.
+     기존 네이비(#0f1c2e)·골드(#a5804f/#c3a273) 디자인 언어 유지, 초록 blog 아이콘 대신 골드 선형 아이콘. */
+  .blog-feed {
+    margin: clamp(30px, 3.6vw, 44px) 0 0;
+    padding: clamp(18px, 2.2vw, 26px) clamp(17px, 2.2vw, 26px) clamp(16px, 1.9vw, 22px);
+    background: #ffffff; border: 1px solid #e6dcc6; border-radius: 16px;
+    box-shadow: 0 22px 44px -40px rgba(12, 24, 42, 0.55);
+  }
+  .blog-feed__head {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: clamp(12px, 1.4vw, 16px); border-bottom: 1px solid #efe6d4;
+  }
+  .blog-feed__ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #f7f0e1; border: 1px solid #e4d4b4; color: #a5804f;
+  }
+  .blog-feed__ico svg { display: block; width: 20px; height: 20px; }
+  .blog-feed__copy { min-width: 0; }
+  .blog-feed__title {
+    margin: 0; font-family: var(--font-serif); font-weight: 700;
+    font-size: clamp(1.02rem, 1.5vw, 1.14rem); line-height: 1.35;
+    letter-spacing: -0.02em; color: var(--navy); word-break: keep-all;
+  }
+  .blog-feed__sub {
+    margin: 3px 0 0; font-size: 0.82rem; line-height: 1.45;
+    letter-spacing: 0.005em; color: #8a6636; word-break: keep-all;
+  }
+  .blog-feed__list { list-style: none; margin: 0; padding: 0; }
+  .blog-feed__row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: clamp(12px, 1.6vw, 20px); padding: 15px 0;
+    color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .blog-feed__list > li + li .blog-feed__row { border-top: 1px solid #f0e8d8; }
+  .blog-feed__body { display: block; min-width: 0; }
+  .blog-feed__post-title {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    margin: 0; font-size: 1.03rem; line-height: 1.46; font-weight: 700;
+    letter-spacing: -0.015em; color: var(--navy); word-break: keep-all;
+    transition: color 0.18s ease;
+  }
+  .blog-feed__sum {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+    margin: 6px 0 0; font-size: 0.86rem; line-height: 1.55; color: #586172; word-break: keep-all;
+  }
+  .blog-feed__date {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+    font-size: 0.78rem; letter-spacing: 0.01em; color: #837a6b; font-variant-numeric: tabular-nums;
+  }
+  .blog-feed__cal { flex: none; width: 13px; height: 13px; color: #a5804f; }
+  .blog-feed__thumb {
+    display: block; width: clamp(98px, 13vw, 168px); aspect-ratio: 4 / 3;
+    border-radius: 10px; overflow: hidden; background: #f1ece1; border: 1px solid #e8dfcd;
+  }
+  .blog-feed__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .blog-feed__row:hover .blog-feed__post-title,
+  .blog-feed__row:focus-visible .blog-feed__post-title { color: #8a6a3c; }
+  .blog-feed__row:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+  .blog-feed__more {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: clamp(14px, 1.6vw, 18px); min-height: 50px; padding: 12px 18px;
+    border: 1px solid #d8c39c; border-radius: 10px; background: #fffdf8;
+    color: var(--navy); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .blog-feed__more:hover, .blog-feed__more:focus-visible { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .blog-feed__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .blog-feed__more-arrow { color: var(--gold); line-height: 1; }
+  @media (max-width: 640px) {
+    .blog-feed { padding: 15px 14px 14px; border-radius: 13px; margin-top: 26px; }
+    .blog-feed__head { gap: 10px; padding-bottom: 11px; }
+    .blog-feed__ico { width: 32px; height: 32px; border-radius: 9px; }
+    .blog-feed__ico svg { width: 18px; height: 18px; }
+    .blog-feed__title { font-size: 1rem; }
+    .blog-feed__sub { font-size: 0.75rem; letter-spacing: -0.015em; }
+    .blog-feed__row { gap: 12px; padding: 13px 0; }
+    .blog-feed__post-title { font-size: 0.95rem; line-height: 1.44; }
+    .blog-feed__sum { margin-top: 5px; font-size: 0.8rem; -webkit-line-clamp: 2; }
+    .blog-feed__date { margin-top: 7px; font-size: 0.74rem; }
+    .blog-feed__thumb { width: 92px; border-radius: 9px; }
+    .blog-feed__more { min-height: 48px; font-size: 0.9rem; }
+  }
+  @media (max-width: 400px) {
+    .blog-feed__thumb { width: 84px; }
+    .blog-feed__post-title { font-size: 0.92rem; }
+  }
+
+  /* ===== 2026-12-09 (#60058) — 긴 고객 후기 접기(기본 5줄 + '전문 보기')
+     리뷰 원문 문구·방문일·거래 종류는 1글자도 바꾸지 않고, 보이는 높이만 줄입니다. */
+  .place-card blockquote { position: relative; }
+  .place-card.is-clamped blockquote {
+    max-height: calc(5 * 1.72em); overflow: hidden;
+  }
+  .place-card.is-clamped blockquote::after {
+    content: ""; position: absolute; left: 0; right: -1px; bottom: -1px; height: 2.4em;
+    background: linear-gradient(180deg, rgba(250, 246, 237, 0) 0%, rgba(250, 246, 237, 0.9) 30%, rgba(250, 246, 237, 0.985) 56%, rgba(250, 246, 237, 0.985) 100%);
+    pointer-events: none;
+  }
+  .place-card.is-open blockquote { max-height: none; overflow: visible; }
+  .place-card.is-open blockquote::after { display: none; }
+  .place-card__more {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
+    margin: 11px 0 2px; padding: 7px 13px 6px;
+    border: 1px solid #ded0b5; border-radius: 999px; background: #fffdf8; color: #6d5836;
+    font-family: inherit; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.4;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .place-card__more:hover,
+  .place-card__more:focus-visible { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .place-card__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .place-card__more[hidden] { display: none; }
+  .place-card__more-chev { transition: transform 0.2s ease; }
+  .place-card.is-open .place-card__more-chev { transform: rotate(180deg); }
+  @media (max-width: 860px) {
+    .place-card.is-clamped blockquote { max-height: calc(5 * 1.7em); }
+    .place-card__more { margin-top: 10px; padding: 7px 12px 6px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -1010,12 +1132,16 @@
               <span class="place-card__src">네이버 방문자 리뷰</span>
               <span class="place-card__deal">아파트 매수</span>
             </p>
-            <blockquote>
+            <blockquote id="review-quote-1">
               <p>네이버 리뷰 보고 예약하고 방문 했습니다!</p>
               <p>친절하게 동탄 주변 지도로 동네에 대해서 친절하게 설명해주셨고, 저희가 보고 싶은 아파트에 물건들도 세심하게 찾아서 보여주셨어요! 조건이 좀 까다로웠는데, 잘 맞춰주시고, 멀리서 왔다고 하나라도 더 물건 보여주려고 노력해 주셔서 감동이었습니다!</p>
               <p>덕분에 좋은 아파트 찾을 수 있었고 계약때까지 신경써주시고 집 하자도 먼저 찾아서 사진 보내주시는 적극적이신 모습도 보기 좋았습니다!</p>
               <p>사업 언제나 번창하시길 바랄께요!</p>
             </blockquote>
+            <button type="button" class="place-card__more" data-review-toggle aria-expanded="false" hidden aria-controls="review-quote-1">
+              <span data-review-toggle-text>전문 보기</span>
+              <svg class="place-card__more-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <p class="place-card__foot">방문 2025.11.04 · 네이버 플레이스</p>
           </li>
           <li class="place-card place-card--2">
@@ -1023,9 +1149,13 @@
               <span class="place-card__src">네이버 방문자 리뷰</span>
               <span class="place-card__deal">아파트 매매</span>
             </p>
-            <blockquote>
+            <blockquote id="review-quote-2">
               <p>사장님께서 좋은 매물 잘 찾아주시고, 신중하게 선택을 할 수 있도록 다양한 시각에서의 정보를 주셨습니다. 좋은 매물 계약할 수 있어서 감사했습니다.</p>
             </blockquote>
+            <button type="button" class="place-card__more" data-review-toggle aria-expanded="false" hidden aria-controls="review-quote-2">
+              <span data-review-toggle-text>전문 보기</span>
+              <svg class="place-card__more-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <p class="place-card__foot">방문 2025.10.24 · 네이버 플레이스</p>
           </li>
           <li class="place-card place-card--3">
@@ -1033,10 +1163,14 @@
               <span class="place-card__stars" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><b>5.0</b></span>
               <span class="place-card__deal">매도 · 전세</span>
             </p>
-            <blockquote>
+            <blockquote id="review-quote-3">
               <p>부동산거래를 할때 어느 부동산에 가야하나가 항상 고민이 되는 부분일텐데 이번에 진행한 명성부동산사장님은 매수 매도자가 걱정할 부분을 미리 캐치하시고 중간에서 적정한 조율을 잘해주셔서 어려운 거래를 불쾌하지 않게 이끌어내신다는 인상을 받았습니다. 부동산거래는 사실 계약서 작성이 어렵다기 보다 날짜나 여타 부수조건등 당사자간의 중간 조율과정이 참 어렵고 힘든건데 이런 걱정되는 요소들을 저희 못지않게 챙겨주셔서 안심하고 거래할수 있었습니다 ^^ 사정상 매도와 전세거래를 함께 진행하게 됐는데 두 건 다 잡음없이 깔끔하게 마무리해주셔서 대만족이었습니다.</p>
               <p>저도 주변지인소개로 알게된 부동산이고 거래했던 지인분들이 좋아서 많이 소개하시는걸로 압니다. 이 주변에 부동산이 많지만 한화명성에 오시면 정말 후회없는 거래 하실수 있으리라 생각합니다. 사장님께서도 어려운 거래 풀어내시느라 그동안 고생많으셨고 감사합니다! 항상 좋은일만 있으시길 바라겠습니다.</p>
             </blockquote>
+            <button type="button" class="place-card__more" data-review-toggle aria-expanded="false" hidden aria-controls="review-quote-3">
+              <span data-review-toggle-text>전문 보기</span>
+              <svg class="place-card__more-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <p class="place-card__foot">방문 2026.11.06 · 네이버 플레이스</p>
           </li>
         </ul>
@@ -1099,24 +1233,7 @@
     <!-- TRADES-DASH:START -->
     <!-- trades.html 대시보드 내장 — 매일 아침 work/gen_trades_dashboard.py 가 이 구간을 갱신합니다.
          손으로 고치지 마세요. 원본은 trades.html / 디자인은 assets/css/trades-preview.css 입니다. -->
-<section class="room-banner" aria-label="동탄 실거래소식방 안내">
-  <div class="wrap">
-    <div class="room-banner__inner">
-      <div class="room-banner__copy">
-        <p class="room-banner__eyebrow"><span class="room-banner__label">실거래 소식</span> 동탄 실거래소식방 · 매일 아침</p>
-        <h2 class="room-banner__title">매일 아침, <em>동탄 부동산 소식</em></h2>
-      </div>
-      <div class="room-banner__side">
-        <div class="room-banner__btns">
-          <a class="btn btn--gold btn--motion btn--emboss" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">동탄 실거래·소식방 참여하기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
-        </div>
-        <div class="room-banner__meta">
-          <p class="room-banner__code">참여코드 <b>7171</b></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 
 <section class="page-head page-head--market sise-hero">
@@ -1614,6 +1731,26 @@
       </div>
     </section>
 
+<!-- 2026-12-09 (#60058) — 실거래 소식방 배너를 순위·청약 아래 · 동탄 부동산 뉴스 위로 이동 -->
+<section class="room-banner" aria-label="동탄 실거래소식방 안내">
+  <div class="wrap">
+    <div class="room-banner__inner">
+      <div class="room-banner__copy">
+        <p class="room-banner__eyebrow"><span class="room-banner__label">실거래 소식</span> 동탄 실거래소식방 · 매일 아침</p>
+        <h2 class="room-banner__title">매일 아침, <em>동탄 부동산 소식</em></h2>
+      </div>
+      <div class="room-banner__side">
+        <div class="room-banner__btns">
+          <a class="btn btn--gold btn--motion btn--emboss" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">동탄 실거래·소식방 참여하기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+        </div>
+        <div class="room-banner__meta">
+          <p class="room-banner__code">참여코드 <b>7171</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--ivory" id="news">
   <div class="wrap">
     <div class="sec-head">
@@ -1764,6 +1901,52 @@
     </div>
     <p class="news-list__note">기사 제목을 누르면 언론사 원문으로 이동합니다.</p>
     <p class="news-list__fine">기사에 적힌 수치는 각 언론사가 국토교통부 실거래가 공개시스템·한국부동산원 자료를 분석한 값으로, 이 페이지의 표와 집계 기준이 달라 다를 수 있습니다.</p>
+
+    <!-- BLOG-FEED:START — 2026-12-09 #60006 · 매일 자동 갱신이 내장 구간을 통째로 바꿔도 이 카드는 유지됩니다(마커 사이만 옮겨 넣음) -->
+    <!-- 2026-12-09 (#60006) — 한화명성 블로그 최신 소식 · 시안 (승인 전 배포 금지) -->
+    <div class="blog-feed" id="blog-feed" aria-labelledby="blog-feed-title">
+      <div class="blog-feed__head">
+        <span class="blog-feed__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.4 5.6h9.4a2 2 0 0 1 2 2v11H7.4a2 2 0 0 1-2-2V5.6Z"/><path d="M16.8 9.6h1.2a1.8 1.8 0 0 1 1.8 1.8v7.2a1.8 1.8 0 0 1-1.8 1.8"/><path d="M8.4 9.2h5.4M8.4 12.4h5.4M8.4 15.6h3.2"/></svg></span>
+        <div class="blog-feed__copy">
+          <h3 class="blog-feed__title" id="blog-feed-title">한화명성 블로그 최신 소식</h3>
+          <p class="blog-feed__sub">동탄 아파트 시세·실거래·갈아타기 핵심 정리를 전해드립니다.</p>
+        </div>
+      </div>
+      <ul class="blog-feed__list">
+        <li>
+          <a class="blog-feed__row" href="https://blog.naver.com/s5585333/224500720027" target="_blank" rel="noopener" aria-label="동탄역한화꿈에그린 33평·39평 실거래, 44평·48평·51평까지 찾는 이유 — 한화명성 블로그 원문 새 창">
+            <span class="blog-feed__body">
+              <span class="blog-feed__post-title">동탄역한화꿈에그린 33평·39평 실거래, 44평·48평·51평까지 찾는 이유</span>
+              <span class="blog-feed__sum">33·39평 실거래와 44·48·51평 대형 평형을 함께 정리했습니다.</span>
+              <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-12-02">2026.12.02</time></span>
+            </span>
+            <span class="blog-feed__thumb"><img src="assets/img/og-cover.png" alt="한화명성부동산 블로그 커버 이미지" width="118" height="89" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li>
+          <a class="blog-feed__row" href="https://blog.naver.com/s5585333/224494497968" target="_blank" rel="noopener" aria-label="동탄역부동산, 동탄역한화꿈에그린부터 동탄역아파트 내 집 마련까지 — 한화명성 블로그 원문 새 창">
+            <span class="blog-feed__body">
+              <span class="blog-feed__post-title">동탄역부동산, 동탄역한화꿈에그린부터 동탄역아파트 내 집 마련까지</span>
+              <span class="blog-feed__sum">동탄역한화꿈에그린부터 동탄역 아파트까지, 내 집 마련 순서.</span>
+              <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-11-27">2026.11.27</time></span>
+            </span>
+            <span class="blog-feed__thumb"><img src="assets/img/office-exterior.jpg" alt="동탄역한화명성부동산 사무소 외부" width="118" height="89" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li>
+          <a class="blog-feed__row" href="https://blog.naver.com/s5585333/224490914127" target="_blank" rel="noopener" aria-label="동탄 아파트 신고가 21건! 동탄역한화33평 18억 4,800만 원 — 한화명성 블로그 원문 새 창">
+            <span class="blog-feed__body">
+              <span class="blog-feed__post-title">동탄 아파트 신고가 21건! 동탄역한화33평 18억 4,800만 원</span>
+              <span class="blog-feed__sum">11월 25일 실거래 신고가 21건과 33평 18억 4,800만 원.</span>
+              <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-11-25">2026.11.25</time></span>
+            </span>
+            <span class="blog-feed__thumb"><img src="assets/img/listing-gtower.jpg" alt="동탄테크노밸리 G타워 건물 외관" width="118" height="89" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+      </ul>
+      <a class="blog-feed__more" href="https://blog.naver.com/s5585333" target="_blank" rel="noopener">아파트 전문 블로그 더보기 <span class="blog-feed__more-arrow" aria-hidden="true">&#8594;</span></a>
+    </div>
+    <!-- BLOG-FEED:END -->
   </div>
 </section>
 
@@ -2671,6 +2854,32 @@
     });
     window.addEventListener('resize', spy);
     spy();
+  })();
+</script>
+<script>
+  /* 2026-12-09 (#60058) — 긴 고객 후기 접기: 5줄만 보이고 '전문 보기'로 펼칩니다.
+     리뷰 원문은 그대로 두고 보이는 높이(class)만 바꿉니다. 짧은 후기는 버튼을 숨깁니다. */
+  (function () {
+    var cards = document.querySelectorAll('#review .place-card');
+    Array.prototype.forEach.call(cards, function (card) {
+      var quote = card.querySelector('blockquote');
+      var btn = card.querySelector('[data-review-toggle]');
+      if (!quote || !btn) { return; }
+      var label = btn.querySelector('[data-review-toggle-text]');
+      card.classList.add('is-clamped');
+      if (quote.scrollHeight - quote.clientHeight <= 2) {
+        card.classList.remove('is-clamped');
+        return;
+      }
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = card.classList.toggle('is-open');
+        card.classList.toggle('is-clamped', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        label.textContent = open ? '\uC811\uAE30' : '\uC804\uBB38 \uBCF4\uAE30';
+        if (!open) { card.scrollIntoView({ block: 'nearest' }); }
+      });
+    });
   })();
 </script>
 </body>

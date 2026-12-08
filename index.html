@@ -391,6 +391,24 @@
   @media (max-width: 620px) {
     #review .thanks__more > * { flex: 1 1 100%; max-width: none; }
   }
+  /* 2026-12-09 #60079 — '대표님 보물창고'에도 '네이버 리뷰 바로가기'와 같은 뾰로롱 곡선 화살표를
+     반대 방향(위로 솟는 곡선 ↔ 아래로 내려앉는 곡선)으로 넣는다. 색은 버튼 글자색(네이비 / 호버 골드)을 그대로 따른다. */
+  #review .thanks__more .tr-toggle .btn-arrow {
+    display: inline-flex; align-items: center; flex: none;
+    animation: tr-arrow-dip 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+  #review .thanks__more .tr-toggle .btn-arrow__svg {
+    display: block; width: 20px; height: 20px;
+    transform: rotate(90deg);   /* 위로 솟던 '뾰로롱' 곡선을 90° 돌려 아래로 내려앉게 */
+  }
+  @keyframes tr-arrow-dip {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(3px); }
+    62% { transform: translateY(2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #review .thanks__more .tr-toggle .btn-arrow { animation: none; }
+  }
   .tr-all .thanks__grid { margin-top: clamp(20px, 2.4vw, 28px); }
   .tr-slide { margin-top: clamp(12px, 1.6vw, 18px); }
   .tr-slide__viewport {
@@ -1181,6 +1199,7 @@
           <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 리뷰 바로가기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
           <button type="button" class="btn btn--outline thanks__toggle tr-toggle" data-tr-toggle aria-expanded="false" aria-controls="reviewMore">
             <span data-tr-toggle-label>대표님 보물창고</span>
+            <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span>
           </button>
         </div>
 

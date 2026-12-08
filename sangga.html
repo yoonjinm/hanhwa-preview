@@ -1184,6 +1184,100 @@
     .scalc-btn.is-pressed .scalc-btn__sheen { animation: none; }
     .scalc-key__v.is-pop b { animation: none; }
   }
+
+  /* ===== 2026-12-09 (#60033) — 한화명성 상가 블로그 소식 (수익률 계산기 다음 · 자주 묻는 질문 앞) =====
+     아파트 페이지(#60006) '한화명성 블로그 최신 소식'과 같은 카드 디자인.
+     기존 네이비(#0f1c2e)·골드(#a5804f/#c3a273) 언어 유지, 초록 blog 아이콘 대신 골드 선형 아이콘. */
+  .blog-feed {
+    margin: clamp(30px, 3.6vw, 44px) 0 0;
+    padding: clamp(18px, 2.2vw, 26px) clamp(17px, 2.2vw, 26px) clamp(16px, 1.9vw, 22px);
+    background: #ffffff; border: 1px solid #e6dcc6; border-radius: 16px;
+    box-shadow: 0 22px 44px -40px rgba(12, 24, 42, 0.55);
+  }
+  .blog-feed__head {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: clamp(12px, 1.4vw, 16px); border-bottom: 1px solid #efe6d4;
+  }
+  .blog-feed__ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #f7f0e1; border: 1px solid #e4d4b4; color: #a5804f;
+  }
+  .blog-feed__ico svg { display: block; width: 20px; height: 20px; }
+  .blog-feed__copy { min-width: 0; }
+  .blog-feed__title {
+    margin: 0; font-family: var(--font-serif); font-weight: 700;
+    font-size: clamp(1.02rem, 1.5vw, 1.14rem); line-height: 1.35;
+    letter-spacing: -0.02em; color: var(--navy); word-break: keep-all;
+  }
+  .blog-feed__sub {
+    margin: 3px 0 0; font-size: 0.82rem; line-height: 1.45;
+    letter-spacing: 0.005em; color: #8a6636; word-break: keep-all;
+  }
+  .blog-feed__list { list-style: none; margin: 0; padding: 0; }
+  .blog-feed__row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: clamp(12px, 1.6vw, 20px); padding: 15px 0;
+    color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .blog-feed__list > li + li .blog-feed__row { border-top: 1px solid #f0e8d8; }
+  .blog-feed__body { display: block; min-width: 0; }
+  .blog-feed__post-title {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    margin: 0; font-size: 1.03rem; line-height: 1.46; font-weight: 700;
+    letter-spacing: -0.015em; color: var(--navy); word-break: keep-all;
+    transition: color 0.18s ease;
+  }
+  .blog-feed__sum {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+    margin: 6px 0 0; font-size: 0.86rem; line-height: 1.55; color: #586172; word-break: keep-all;
+  }
+  .blog-feed__date {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+    font-size: 0.78rem; letter-spacing: 0.01em; color: #837a6b; font-variant-numeric: tabular-nums;
+  }
+  .blog-feed__cal { flex: none; width: 13px; height: 13px; color: #a5804f; }
+  .blog-feed__thumb {
+    display: block; width: clamp(96px, 11vw, 132px); aspect-ratio: 4 / 3;
+    border-radius: 10px; overflow: hidden; background: #f1ece1; border: 1px solid #e8dfcd;
+  }
+  .blog-feed__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* 3번 쌈네일(sangga-case-01.jpg)은 원본 사진 아래에 카톡 캐션 스티커가 같이 찍혀 있어
+     작은 쌈네일에서도 글자가 또렸이 보입니다. 같은 사진 상단부만 보이도록 살짝 확대해
+     스티커가 프레임 밖으로 나가게 했습니다. 원본 그대로 보이려면 이 클래스만 빼세요. */
+  .blog-feed__thumb--top img { transform: scale(1.39); transform-origin: 50% 0%; }
+  .blog-feed__row:hover .blog-feed__post-title,
+  .blog-feed__row:focus-visible .blog-feed__post-title { color: #8a6a3c; }
+  .blog-feed__row:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+  .blog-feed__more {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: clamp(14px, 1.6vw, 18px); min-height: 50px; padding: 12px 18px;
+    border: 1px solid #d8c39c; border-radius: 10px; background: #fffdf8;
+    color: var(--navy); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .blog-feed__more:hover, .blog-feed__more:focus-visible { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .blog-feed__more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .blog-feed__more-arrow { color: var(--gold); line-height: 1; }
+  @media (max-width: 640px) {
+    .blog-feed { padding: 15px 14px 14px; border-radius: 13px; margin-top: 26px; }
+    .blog-feed__head { gap: 10px; padding-bottom: 11px; }
+    .blog-feed__ico { width: 32px; height: 32px; border-radius: 9px; }
+    .blog-feed__ico svg { width: 18px; height: 18px; }
+    .blog-feed__title { font-size: 1rem; }
+    .blog-feed__sub { font-size: 0.75rem; letter-spacing: -0.015em; }
+    .blog-feed__row { gap: 12px; padding: 13px 0; }
+    .blog-feed__post-title { font-size: 0.95rem; line-height: 1.44; }
+    .blog-feed__sum { margin-top: 5px; font-size: 0.8rem; -webkit-line-clamp: 2; }
+    .blog-feed__date { margin-top: 7px; font-size: 0.74rem; }
+    .blog-feed__thumb { width: 92px; border-radius: 9px; }
+    .blog-feed__more { min-height: 48px; font-size: 0.9rem; }
+  }
+  @media (max-width: 400px) {
+    .blog-feed__thumb { width: 84px; }
+    .blog-feed__post-title { font-size: 0.92rem; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -1835,6 +1929,50 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- 5-1. 한화명성 상가 블로그 소식 — 2026-12-09 (#60033 시안 · 대표님 승인 전 배포 금지) -->
+      <div class="blog-feed" id="blog-feed" aria-labelledby="blog-feed-title">
+        <div class="blog-feed__head">
+          <span class="blog-feed__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.4 5.6h9.4a2 2 0 0 1 2 2v11H7.4a2 2 0 0 1-2-2V5.6Z"/><path d="M16.8 9.6h1.2a1.8 1.8 0 0 1 1.8 1.8v7.2a1.8 1.8 0 0 1-1.8 1.8"/><path d="M8.4 9.2h5.4M8.4 12.4h5.4M8.4 15.6h3.2"/></svg></span>
+          <div class="blog-feed__copy">
+            <h3 class="blog-feed__title" id="blog-feed-title">한화명성 상가 블로그 소식</h3>
+            <p class="blog-feed__sub">동탄 상가 임대·입점·상권 중개 현장의 기록을 전해드립니다.</p>
+          </div>
+        </div>
+        <ul class="blog-feed__list">
+          <li>
+            <a class="blog-feed__row" href="https://blog.naver.com/myeongseong23/224445717198" target="_blank" rel="noopener" aria-label="동탄메디피움재활병원 1층 상가 임대 안내 — 한화명성 블로그 원문 새 창">
+              <span class="blog-feed__body">
+                <span class="blog-feed__post-title">동탄메디피움재활병원 1층 상가 임대 안내</span>
+                <span class="blog-feed__sum">메디피움 1층 대로변 코너, 전용 100~170평 임대 조건 안내.</span>
+                <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-11">2026.11</time></span>
+              </span>
+              <span class="blog-feed__thumb"><img src="assets/img/listing-medipium.jpg" alt="메디피움 동탄재활병원 건물 외관" width="118" height="89" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+          <li>
+            <a class="blog-feed__row" href="https://blog.naver.com/myeongseong23/224424514126" target="_blank" rel="noopener" aria-label="유명 대형 입시·재수학원 유치 중개 이야기 — 한화명성 블로그 원문 새 창">
+              <span class="blog-feed__body">
+                <span class="blog-feed__post-title">유명 대형 입시·재수학원 유치 중개 이야기</span>
+                <span class="blog-feed__sum">약 200평 학원 입점까지 용도·인허가와 렌트프리 협의 과정.</span>
+                <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-11">2026.11</time></span>
+              </span>
+              <span class="blog-feed__thumb"><img src="assets/img/sangga-case-06.jpg" alt="대형 입시·재수학원이 들어선 상가 강의실" width="118" height="89" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+          <li>
+            <a class="blog-feed__row" href="https://blog.naver.com/myeongseong23/224055739120" target="_blank" rel="noopener" aria-label="동탄역 1층 공실상가 상권 만들기 중개 이야기 — 한화명성 블로그 원문 새 창">
+              <span class="blog-feed__body">
+                <span class="blog-feed__post-title">동탄역 1층 공실상가 상권 만들기 중개 이야기</span>
+                <span class="blog-feed__sum">불 꺼진 상가에 로컬크리에이터 4개 브랜드를 유치한 과정.</span>
+                <span class="blog-feed__date"><svg class="blog-feed__cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.2"/><path d="M8 3.6v3.6M16 3.6v3.6M3.6 10.2h16.8"/></svg><time datetime="2026-10">2026.10</time></span>
+              </span>
+              <span class="blog-feed__thumb blog-feed__thumb--top"><img src="assets/img/sangga-case-01.jpg" alt="동탄역 1층 공실상가 상권 활성화 현장" width="118" height="89" loading="lazy" decoding="async"></span>
+            </a>
+          </li>
+        </ul>
+        <a class="blog-feed__more" href="https://blog.naver.com/myeongseong23" target="_blank" rel="noopener">상가 전문 블로그 더보기 <span class="blog-feed__more-arrow" aria-hidden="true">&#8594;</span></a>
       </div>
     </div>
   </section>
