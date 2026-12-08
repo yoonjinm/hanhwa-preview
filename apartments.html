@@ -568,6 +568,70 @@
     #faq .sec-head__title { font-size: 1rem; }
     #faq .sec-head__sub { font-size: 0.74rem; }
   }
+  /* ===== 2026-12-08 (#58436) — 통합 고객 후기: 제목 배너 + 대표 후기 3건 + '후기 더보기' 인라인 토글 ===== */
+  /* 섹션 끝에 시세(#sise) 네이비 배너가 바로 오므로 아래 여백을 정상으로 되돌림(옛 #review{padding-bottom:0} 덮음) */
+  #review { padding-bottom: clamp(44px, 5vw, 72px); }
+  #review .sec-head {
+    display: flex; align-items: center; gap: 13px;
+    margin: 0 0 clamp(18px, 2.2vw, 24px); padding: 11px 16px 12px;
+    background: #0f1c2e; border: 1px solid #16263c; border-radius: 12px;
+  }
+  #review .sec-head__ico { flex: none; width: 26px; height: 26px; color: #d9b97a; }
+  #review .sec-head__ico svg { display: block; width: 100%; height: 100%; }
+  #review .sec-head__body { min-width: 0; }
+  #review .sec-head__title {
+    margin: 0; font-family: var(--font-serif); font-weight: 700;
+    font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.015em; color: #ffffff; word-break: keep-all;
+  }
+  #review .sec-head__sub {
+    margin: 2px 0 0; font-size: 0.78rem; line-height: 1.45; color: #d8bb85; word-break: keep-all;
+  }
+  #review .place-fan { margin: clamp(8px, 1.2vw, 12px) 0 clamp(2px, 0.8vw, 6px); }
+  #review .place-fan__note a {
+    color: #6d5836; text-decoration: underline;
+    text-decoration-color: #c9b48d; text-underline-offset: 3px;
+  }
+  #review .place-fan__note a:hover, #review .place-fan__note a:focus-visible { color: var(--navy); }
+  .review-more__act { margin: clamp(22px, 2.6vw, 30px) 0 0; text-align: center; }
+  .review-more__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 24px;
+    border: 1px solid #ded0b5; border-radius: 999px; background: #fffdf8; color: #33415a;
+    font-family: inherit; font-size: 0.93rem; font-weight: 600; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .review-more__btn:hover,
+  .review-more__btn:focus-visible { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .review-more__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .review-more__btn[aria-expanded="true"] {
+    border-color: var(--navy); background: var(--navy); color: #f7f2e6;
+    box-shadow: 0 6px 14px -10px rgba(10, 20, 33, 0.7);
+  }
+  .review-more__chev { transition: transform 0.2s ease; }
+  .review-more__btn[aria-expanded="true"] .review-more__chev { transform: rotate(180deg); }
+  .review-more { margin-top: clamp(20px, 2.4vw, 28px); }
+  .review-more .review-treasure { margin-top: 0; }
+  .review-more .review-card { margin-top: clamp(26px, 3.2vw, 34px); }
+  @media (max-width: 640px) {
+    #review .sec-head { gap: 11px; padding: 10px 13px 11px; border-radius: 10px; }
+    #review .sec-head__ico { width: 22px; height: 22px; }
+    #review .sec-head__title { font-size: 1rem; }
+    #review .sec-head__sub { font-size: 0.74rem; }
+    .review-more__btn { min-height: 46px; padding: 0 20px; font-size: 0.9rem; }
+  }
+
+  /* ===== 2026-12-08 (#58436) — 상단 칩 4개 글자가 길어져 모바일에서 한 줄에 다 들어오도록 크기 조정 ===== */
+  @media (max-width: 960px) {
+    .apt-tabs .apt-tabs__chip { padding: 0 10px; font-size: 0.82rem; letter-spacing: -0.02em; }
+  }
+  @media (max-width: 560px) {
+    .apt-tabs .wrap { gap: 5px; padding-top: 8px; padding-bottom: 8px; }
+    .apt-tabs .apt-tabs__chip { flex: 1 1 auto; padding: 0 7px; font-size: 0.76rem; letter-spacing: -0.03em; }
+  }
+  @media (max-width: 380px) {
+    .apt-tabs .apt-tabs__chip { padding: 0 5px; font-size: 0.7rem; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -792,62 +856,51 @@
 
   <nav class="apt-tabs" aria-label="페이지 안 목차">
     <div class="wrap">
-      <a class="apt-tabs__chip" href="#review">후기</a>
-      <a class="apt-tabs__chip" href="#sise">실거래</a>
-      <a class="apt-tabs__chip" href="#news">부동산소식</a>
-      <a class="apt-tabs__chip" href="#faq">FAQ</a>
+      <a class="apt-tabs__chip" href="#gala">갈아타기 상담</a>
+      <a class="apt-tabs__chip" href="#review">고객 후기</a>
+      <a class="apt-tabs__chip" href="#sise">실거래가 조회</a>
+      <a class="apt-tabs__chip" href="#news">부동산 소식</a>
     </div>
   </nav>
 
-  <!-- 2. 중개후기 (2026-12-08 #58372 — 히어로 바로 아래로 이동) -->
+  <!-- 2. 아파트 갈아타기 상담 (2026-12-08 #58436 — 히어로 바로 아래 · 2026-12-03 상단 통합 시안) -->
+  <section class="section section--ivory apt-gala" id="gala">
+    <div class="wrap">
+      <div class="apt-gala__inner">
+        <div class="apt-gala__main">
+          <p class="apt-gala__label">갈아타기·상급지 이동 전문</p>
+          <h2 class="apt-gala__title">동탄역 한화꿈에그린부터<br>동탄 전 지역 아파트까지.</h2>
+        </div>
+        <div class="apt-gala__side">
+          <ul class="apt-gala__list">
+            <li>지금 집을 먼저 팔아야 할까요?</li>
+            <li>추가 자금은 얼마나 필요할까요?</li>
+            <li>매도·매수 일정은 어떻게 맞출까요?</li>
+          </ul>
+          <p class="apt-gala__act"><a class="btn btn--gold apt-gala__btn" href="consult.html?prop=아파트&amp;type=갈아타기">갈아타기·우리 집 시세 상담</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 고객 후기 — 보물창고·계약 후기 통합 (2026-12-08 #58436) -->
   <section class="section" id="review">
     <div class="wrap">
-      <div class="head head--wide review-head--eyebrow">
-        <p class="eyebrow">중개후기</p>
-      </div>
-
-      <!-- 대표님 보물창고 자동 슬라이드 (2026-12-03 #46057)
-           2026-12-03 #45976의 정지 3장 배치를 대표님 지시("보물창고 슬라이드로 돌아가면 안 돼?")로 무한 루프 가로 슬라이드로 교체.
-           글씨가 선명하고 하단 잘림이 없는 감사 카톡만 골라 15장 — 직전 3장(thanks-66·63·23) 포함, 카드 틀은 12px 흰 매트·1px #e7dfd1 테두리·12px 라운드·이미지 칸 1.72 그대로 -->
-      <div class="review-treasure">
-        <div class="review-treasure__head">
-          <p class="review-treasure__label">대표님 보물창고</p>
-          <p class="review-treasure__desc">고객님들이 보내주신 감사 카톡입니다. 사진을 누르면 보물창고 전체가 있는 고객 후기 페이지로 이동합니다.</p>
+      <!-- 2026-12-08 #58436 — 각각 따로 있던 보물창고·계약 후기를 한 영역으로 통합.
+           제목·설명은 한 번만 두고, 대표 후기 3건만 먼저 보인 뒤 나머지는 '후기 더보기'로 접습니다. -->
+      <div class="sec-head">
+        <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.4l2.34 4.74 5.23.76-3.78 3.69.89 5.21L12 16.34l-4.68 2.46.89-5.21-3.78-3.69 5.23-.76z"/></svg></span>
+        <div class="sec-head__body">
+          <h2 class="sec-head__title">한화명성을 찾아주신 고객님들의 후기</h2>
+          <p class="sec-head__sub">네이버 플레이스 방문자 리뷰 · 계약 후 보내주신 감사 카톡</p>
         </div>
-        <div class="review-treasure__marquee" data-treasure-marquee role="region" aria-label="대표님 보물창고 — 고객 감사 카톡 15장 자동 슬라이드">
-          <div class="review-treasure__strip" data-treasure-strip>
-          <ul class="review-treasure__track" data-treasure-track>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-39.jpg" width="866" height="512" loading="lazy" decoding="async" alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-33.jpg" width="806" height="467" loading="lazy" decoding="async" alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-6.jpg" width="1080" height="671" loading="lazy" decoding="async" alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-24.jpg" width="787" height="419" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-31.jpg" width="789" height="430" loading="lazy" decoding="async" alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-50.jpg" width="1079" height="527" loading="lazy" decoding="async" alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-28.jpg" width="935" height="681" loading="lazy" decoding="async" alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-17.jpg" width="994" height="529" loading="lazy" decoding="async" alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-21.jpg" width="759" height="476" loading="lazy" decoding="async" alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-34.jpg" width="747" height="465" loading="lazy" decoding="async" alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-61.jpg" width="1080" height="436" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-52.jpg" width="739" height="599" loading="lazy" decoding="async" alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡"></a></li>
-          </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2026-12-05 — 대표님 지시("이거는 슬라이드아래")로 제목·부제를 보물창고 슬라이드 아래, 화투장 3장 바로 위로 이동 -->
-      <div class="head head--wide review-lede">
-        <h2>계약하신 분들의 후기</h2>
-        <p class="sub">네이버 플레이스에 남긴 방문자 리뷰와, 계약 후 고객님이 직접 보내주신 감사 문자를 함께 보실 수 있습니다.</p>
       </div>
 
       <!-- 2026-12-05 — 대표님 지시("이박스위에")로 화투장 3장 리뷰를 '네이버 플레이스 · 방문자 리뷰' 박스 아래에서 박스 위(제목·부제 바로 아래)로 이동.
            가운데 카드는 대표님 지시("왜 아파트에서 상가입점후기를 얘기하냐" · "매매후기로")로 상가 입점 후기를 빼고, 네이버 플레이스 방문자 리뷰 중 아파트 매물 상담·계약 후기(방문 2025.10.24) 원문 그대로 교체.
            리뷰 문구·방문일은 네이버 플레이스 방문자 리뷰 원문(work/place-check/rev_visitor.html 캐처)과 글자 단위로 맞췄습니다. -->
       <div class="place-fan">
-        <p class="place-fan__label">실제 방문자 리뷰 3건</p>
+        <p class="place-fan__label">대표 후기 3건</p>
         <ul class="place-fan__list">
           <li class="place-card place-card--1">
             <p class="place-card__top">
@@ -874,7 +927,46 @@
             <p class="place-card__foot">방문 2026.11.06 · 네이버 플레이스</p>
           </li>
         </ul>
-        <p class="place-fan__note">리뷰 원문은 네이버 플레이스에서 보실 수 있습니다. 작성자 표기는 생략했습니다.</p>
+        <p class="place-fan__note">리뷰 원문은 <a href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 플레이스</a>에서 보실 수 있습니다. 작성자 표기는 생략했습니다.</p>
+      </div>
+
+      <div class="review-more__act">
+        <button type="button" class="review-more__btn" aria-expanded="false" aria-controls="reviewMore">
+          <span class="review-more__btn-txt">후기 더보기</span>
+          <svg class="review-more__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="review-more" id="reviewMore" hidden>
+      <!-- 대표님 보물창고 자동 슬라이드 (2026-12-03 #46057)
+           2026-12-03 #45976의 정지 3장 배치를 대표님 지시("보물창고 슬라이드로 돌아가면 안 돼?")로 무한 루프 가로 슬라이드로 교체.
+           글씨가 선명하고 하단 잘림이 없는 감사 카톡만 골라 15장 — 직전 3장(thanks-66·63·23) 포함, 카드 틀은 12px 흰 매트·1px #e7dfd1 테두리·12px 라운드·이미지 칸 1.72 그대로 -->
+      <div class="review-treasure">
+        <div class="review-treasure__head">
+          <p class="review-treasure__label">대표님 보물창고</p>
+          <p class="review-treasure__desc">고객님이 보내주신 감사 카톡 15장입니다. 사진을 누르면 전체 보기로 이동합니다.</p>
+        </div>
+        <div class="review-treasure__marquee" data-treasure-marquee role="region" aria-label="대표님 보물창고 — 고객 감사 카톡 15장 자동 슬라이드">
+          <div class="review-treasure__strip" data-treasure-strip>
+          <ul class="review-treasure__track" data-treasure-track>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-39.jpg" width="866" height="512" loading="lazy" decoding="async" alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-33.jpg" width="806" height="467" loading="lazy" decoding="async" alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-6.jpg" width="1080" height="671" loading="lazy" decoding="async" alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-24.jpg" width="787" height="419" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-31.jpg" width="789" height="430" loading="lazy" decoding="async" alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-50.jpg" width="1079" height="527" loading="lazy" decoding="async" alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-28.jpg" width="935" height="681" loading="lazy" decoding="async" alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-17.jpg" width="994" height="529" loading="lazy" decoding="async" alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-21.jpg" width="759" height="476" loading="lazy" decoding="async" alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-34.jpg" width="747" height="465" loading="lazy" decoding="async" alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-61.jpg" width="1080" height="436" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡"></a></li>
+            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-52.jpg" width="739" height="599" loading="lazy" decoding="async" alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡"></a></li>
+          </ul>
+          </div>
+        </div>
       </div>
 
       <div class="review-card">
@@ -894,25 +986,6 @@
 
 
 
-    </div>
-  </section>
-
-  <!-- 3. 갈아타기·상급지 이동 전문 (2026-12-03 상단 통합 · 대표님 시안 1000119219) -->
-  <section class="section section--ivory apt-gala" id="gala">
-    <div class="wrap">
-      <div class="apt-gala__inner">
-        <div class="apt-gala__main">
-          <p class="apt-gala__label">갈아타기·상급지 이동 전문</p>
-          <h2 class="apt-gala__title">동탄역 한화꿈에그린부터<br>동탄 전 지역 아파트까지.</h2>
-        </div>
-        <div class="apt-gala__side">
-          <ul class="apt-gala__list">
-            <li>지금 집을 먼저 팔아야 할까요?</li>
-            <li>추가 자금은 얼마나 필요할까요?</li>
-            <li>매도·매수 일정은 어떻게 맞출까요?</li>
-          </ul>
-          <p class="apt-gala__act"><a class="btn btn--gold apt-gala__btn" href="consult.html?prop=아파트&amp;type=갈아타기">갈아타기·우리 집 시세 상담</a></p>
-        </div>
       </div>
     </div>
   </section>
@@ -2211,6 +2284,32 @@
     mq.addEventListener('pointercancel', function () { resume(800); }, { passive: true });
     mq.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') resume(0); }, { passive: true });
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setSpeed, 200); });
+  })();
+</script>
+
+<script>
+  /* 2026-12-08 (#58436) — '후기 더보기': 다른 페이지로 보내지 않고 이 자리에서 펼치고 접습니다.
+     접힌 동안은 hidden 이라 이미지·링크가 탭 순서에 들어오지 않고, 펼칠 때 보물창고 슬라이드 속도를 다시 계산합니다. */
+  (function () {
+    var btn = document.querySelector('.review-more__btn');
+    var box = document.getElementById('reviewMore');
+    if (!btn || !box) return;
+    var txt = btn.querySelector('.review-more__btn-txt');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (open) {
+        box.hidden = true;
+        txt.textContent = '후기 더보기';
+        btn.setAttribute('aria-label', '고객 후기 더 보기');
+      } else {
+        box.hidden = false;
+        txt.textContent = '후기 접기';
+        btn.setAttribute('aria-label', '고객 후기 접기');
+        window.dispatchEvent(new Event('resize'));
+      }
+    });
+    btn.setAttribute('aria-label', '고객 후기 더 보기');
   })();
 </script>
 
