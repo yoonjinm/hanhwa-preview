@@ -371,9 +371,19 @@
     font-size: 0.84rem; font-weight: 600; line-height: 1.62; color: #6f5a38; word-break: keep-all;
   }
 
-  /* ---------- ⑥ 하단 외부 검색 ---------- */
-  .idx-search { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(24px, 3vw, 38px) 0; }
-  .idx-search .search-card { max-width: 480px; margin: 0 auto; padding: 14px 16px 15px; }
+  /* ---------- ⑥ 외부 검색 (후기 아래 · 한화명성 소개 위) ---------- */
+  .idx-search {
+    background: #fbf8f2; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: clamp(26px, 3.2vw, 42px) 0;
+  }
+  .idx-search .search-card {
+    max-width: 560px; margin: 0 auto; padding: 18px 20px 18px;
+    box-shadow: 0 14px 30px -26px rgba(12, 24, 42, 0.6);
+  }
+  .idx-search .s-logo { font-size: 1rem; }
+  .idx-search .search-card__field { padding: 11px 14px; font-size: 0.95rem; }
+  .idx-search .search-card__foot p { font-size: 0.78rem; }
+  .idx-search .search-card__foot a { font-size: 0.76rem; }
 
   /* ---------- ⑦ 섹션 여백·명암 통일 ---------- */
   #request.section, #cases.section, #works.section, #review.section {
@@ -893,6 +903,27 @@
 
 </main>
 
+
+  <!-- 7. 외부 검색 (2026-12-08 #58652 → #58777 — 공공정보가 있던 자리, 후기 아래·소개 위) -->
+  <section class="idx-search" aria-label="외부 검색">
+    <div class="wrap">
+      <div class="search-card">
+        <div class="search-card__logos" aria-hidden="true">
+          <span class="s-logo s-logo--naver">NAVER</span>
+          <span class="s-logo s-logo--daum">Daum</span>
+        </div>
+        <a class="search-card__field" href="https://search.naver.com/search.naver?query=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버에서 한화명성부동산 검색 (새 창)">
+          <span class="search-card__word">한화명성부동산</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
+        </a>
+        <div class="search-card__foot">
+          <p>한화명성부동산을 검색하세요!</p>
+          <a href="https://search.daum.net/search?q=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">Daum에서 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT US 축약 (2026-12-08 시안 · 공공기관 띠 아래 / 1:1 상담 띠 위) -->
   <section class="about-strip" id="about-us" aria-labelledby="about-us-title">
     <div class="wrap">
@@ -945,6 +976,17 @@
     </div>
   </section>
 
+  <section class="kakao-strip" aria-label="1:1 중개 상담">
+    <div class="wrap inner">
+      <div class="kakao-strip__copy">
+        <strong>정직한 과정, 중개에 진심!</strong>
+        <span>상담 중이면 빠른 시간 내 답변드리겠습니다.</span>
+      </div>
+      <a class="btn-kakao" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">1:1 중개 상담하기</a>
+    </div>
+  </section>
+
+  <!-- 8. 공공 부동산 정보 (2026-12-08 #58777 — 페이지 제일 하단·푸터 위) -->
   <section class="public-links" aria-label="공공 부동산 정보 바로가기">
     <div class="wrap">
       <div class="public-links__head">
@@ -1022,35 +1064,7 @@
     </div>
   </section>
 
-  <!-- 8. 기타 안내 — 외부 검색 (2026-12-08 #58652 · 네이버·다음 검색창을 페이지 맨 아래로) -->
-  <section class="idx-search" aria-label="외부 검색">
-    <div class="wrap">
-      <div class="search-card">
-        <div class="search-card__logos" aria-hidden="true">
-          <span class="s-logo s-logo--naver">NAVER</span>
-          <span class="s-logo s-logo--daum">Daum</span>
-        </div>
-        <a class="search-card__field" href="https://search.naver.com/search.naver?query=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버에서 한화명성부동산 검색 (새 창)">
-          <span class="search-card__word">한화명성부동산</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
-        </a>
-        <div class="search-card__foot">
-          <p>한화명성부동산을 검색하세요!</p>
-          <a href="https://search.daum.net/search?q=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">Daum에서 보기 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="kakao-strip" aria-label="1:1 중개 상담">
-    <div class="wrap inner">
-      <div class="kakao-strip__copy">
-        <strong>정직한 과정, 중개에 진심!</strong>
-        <span>상담 중이면 빠른 시간 내 답변드리겠습니다.</span>
-      </div>
-      <a class="btn-kakao" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">1:1 중개 상담하기</a>
-    </div>
-  </section>
 
 
 <footer class="site-footer">
