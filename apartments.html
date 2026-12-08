@@ -65,8 +65,10 @@
       width: 100%;
       min-height: calc(100vh - 78px - 48px + 6px);
       min-height: calc(100svh - 78px - 48px + 6px);
-      padding-top: clamp(24px, 5.6vw, 44px);
-      padding-bottom: clamp(24px, 5.6vw, 44px);
+      /* 2026-12-08 #58372 — 블로그 버튼을 빼고, 남는 네이비 빈 여백 없이 다음 섹션이 이어지게 */
+      min-height: 0;
+      padding-top: clamp(30px, 7.4vw, 46px);
+      padding-bottom: clamp(30px, 7.4vw, 46px);
     }
     .apt-hero > .wrap > .apt-hero__badge { align-self: flex-start; }
   }
@@ -542,6 +544,10 @@
     #sise.apt-trades, .trades-embed section[id], .trades-embed div[id^="apt-"] { scroll-margin-top: 156px; }
   }
 
+  /* ===== 2026-12-08 v7b (#58372) — 히어로 브레드크럼을 네이비 위에서 밝게 ===== */
+  .apt-hero .crumb, .apt-hero .crumb a { color: rgba(255, 255, 255, 0.82); }
+  .apt-hero .crumb span { color: rgba(255, 255, 255, 0.62); opacity: 1; }
+  .apt-hero .crumb a:hover, .apt-hero .crumb a:focus-visible { color: #ffffff; }
   /* ===== 2026-12-08 v7 (#58330) — 자주 묻는 질문 제목을 실거래 페이지와 같은 네이비 배너로 통일 ===== */
   #faq .sec-head {
     display: flex; align-items: center; gap: 13px;
@@ -779,7 +785,6 @@
         <div class="apt-hero__actions">
           <a class="btn btn--gold btn--emboss" href="consult.html#buy">매수·임차 상담</a>
           <a class="btn btn--outline btn--emboss" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매도·임대 의뢰</a>
-          <p class="apt-hero__blog"><a class="apt-hero__blog-btn" href="https://blog.naver.com/s5585333" target="_blank" rel="noopener noreferrer" aria-label="아파트 전문 블로그 바로가기 (새 창)" title="아파트 전문 블로그로 이동 (새 창)">아파트 전문 블로그 바로가기<span class="apt-hero__blog-ext" aria-hidden="true"><svg class="apt-hero__blog-ext__svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></svg></span></a></p>
         </div>
       </div>
     </div>
@@ -794,28 +799,7 @@
     </div>
   </nav>
 
-  <!-- 2. 갈아타기·상급지 이동 전문 (2026-12-03 상단 통합 · 대표님 시안 1000119219) -->
-  <section class="section section--ivory apt-gala" id="gala">
-    <div class="wrap">
-      <div class="apt-gala__inner">
-        <div class="apt-gala__main">
-          <p class="apt-gala__label">갈아타기·상급지 이동 전문</p>
-          <h2 class="apt-gala__title">동탄역 한화꿈에그린부터<br>동탄 전 지역 아파트까지.</h2>
-          <p class="apt-gala__sub">우리 집 시세부터 매도 시기, 자금 계획과 새로운 집 찾기까지 함께하겠습니다.</p>
-        </div>
-        <div class="apt-gala__side">
-          <ul class="apt-gala__list">
-            <li>지금 집을 먼저 팔아야 할까요?</li>
-            <li>추가 자금은 얼마나 필요할까요?</li>
-            <li>매도·매수 일정은 어떻게 맞출까요?</li>
-          </ul>
-          <p class="apt-gala__act"><a class="btn btn--gold apt-gala__btn" href="consult.html?prop=아파트&amp;type=갈아타기">갈아타기·우리 집 시세 상담</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 중개후기 (2026-12-08 #58318 — 갈아타기 바로 아래로 이동 · 상단 칩도 후기가 맨 앞) -->
+  <!-- 2. 중개후기 (2026-12-08 #58372 — 히어로 바로 아래로 이동) -->
   <section class="section" id="review">
     <div class="wrap">
       <div class="head head--wide review-head--eyebrow">
@@ -913,6 +897,26 @@
     </div>
   </section>
 
+  <!-- 3. 갈아타기·상급지 이동 전문 (2026-12-03 상단 통합 · 대표님 시안 1000119219) -->
+  <section class="section section--ivory apt-gala" id="gala">
+    <div class="wrap">
+      <div class="apt-gala__inner">
+        <div class="apt-gala__main">
+          <p class="apt-gala__label">갈아타기·상급지 이동 전문</p>
+          <h2 class="apt-gala__title">동탄역 한화꿈에그린부터<br>동탄 전 지역 아파트까지.</h2>
+        </div>
+        <div class="apt-gala__side">
+          <ul class="apt-gala__list">
+            <li>지금 집을 먼저 팔아야 할까요?</li>
+            <li>추가 자금은 얼마나 필요할까요?</li>
+            <li>매도·매수 일정은 어떻게 맞출까요?</li>
+          </ul>
+          <p class="apt-gala__act"><a class="btn btn--gold apt-gala__btn" href="consult.html?prop=아파트&amp;type=갈아타기">갈아타기·우리 집 시세 상담</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. 시세상담 (상단 3카드 섹션은 2026-12-03 #46122 지시로 중복이라 삭제) -->
   <section id="sise" class="apt-trades" aria-label="동탄 아파트 실거래·시세">
     <div class="trades-embed">
@@ -930,6 +934,7 @@
         <p class="room-banner__code">참여코드 : <b>7171</b></p>
         <div class="room-banner__btns">
           <a class="btn btn--gold btn--motion btn--emboss" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">동탄 실거래·소식방 참여하기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+          <a class="room-banner__blog" href="https://blog.naver.com/s5585333" target="_blank" rel="noopener noreferrer" aria-label="아파트 전문 블로그 바로가기 (새 창)">아파트 전문 블로그 바로가기 <span class="room-banner__blog-ext" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/></svg></span></a>
         </div>
       </div>
     </div>

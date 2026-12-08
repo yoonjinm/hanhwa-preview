@@ -1572,6 +1572,25 @@ body.aptmodal-open { overflow: hidden; }
 .news-more[aria-expanded="true"] .news-more__ico { transform: rotate(180deg); }
 .news-more__cnt { color: #8a6636; font-weight: 700; }
 
+/* ---------- ②-1 단톡방 배너 안 '아파트 전문 블로그 바로가기' (2026-12-08 #58372) ----------
+   히어로에서 빼고 단톡방 배너 아래쪽으로 옮긴 보조 버튼. 배너 톤(아이보리·골드 테두리) 유지. */
+.room-banner__blog {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; min-height: 38px; padding: 8px 14px;
+  background: #fffdf8; border: 1px solid #d6bd92; border-radius: 2px;
+  color: #6d5836; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.01em;
+  text-decoration: none; white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.room-banner__blog:hover, .room-banner__blog:focus-visible {
+  background: #fbf4e6; border-color: #a5804f; color: #5a4526; outline: none;
+}
+.room-banner__blog-ext { display: inline-flex; align-items: center; color: #a5804f; }
+.room-banner__blog-ext svg { display: block; }
+@media (max-width: 640px) {
+  .room-banner__blog { min-height: 40px; font-size: 0.82rem; }
+}
+
 /* ---------- ③ 청약 카드 — 날짜가 지나면 마감 표시 ---------- */
 .supply-hit__top .tag { letter-spacing: 0.06em; }
 .supply-hit__top .tag.is-today {
