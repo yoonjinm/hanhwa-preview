@@ -65,12 +65,20 @@
     return document.getElementById((a.getAttribute('href') || '').replace(/^#/, ''));
   }).filter(Boolean);
   var siteHeader = document.querySelector('.site-header');
+  var tabBar = document.querySelector('.apt-tabs');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var spyHoldUntil = 0;
   var settleTimer = null;
 
   function headerOffset() {
     var h = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+    /* apartments.html 처럼 페이지 안 목차 바가 고정되어 있으면 그 높이까지 더합니다 (trades.html 은 0) */
+    if (tabBar) {
+      var cs = window.getComputedStyle(tabBar);
+      if (cs.position === 'sticky' || cs.position === 'fixed') {
+        h += tabBar.getBoundingClientRect().height;
+      }
+    }
     return h + 14;
   }
 

@@ -704,10 +704,21 @@ section[id], div[id^="apt-"] { scroll-margin-top: 96px; }
 .aptmodal__col h4 span { font-size: 0.68rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
 .aptmodal__col .tbl { min-width: 0; font-size: 0.8rem; }
 .aptmodal__col .tbl th, .aptmodal__col .tbl td { padding: 8px 6px; }
-.aptmodal__facts { margin: 0; display: grid; gap: 8px; }
-.aptmodal__facts div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
-.aptmodal__facts dt { font-size: 0.72rem; color: #7d5c31; font-weight: 600; line-height: 1.5; }
-.aptmodal__facts dd { margin: 0; font-size: 0.8rem; color: var(--body); line-height: 1.62; word-break: keep-all; }
+.aptmodal__facts-block { margin-top: clamp(18px, 2.2vw, 24px); }
+.aptmodal__facts-block h4 {
+  margin: 0 0 4px; font-size: 0.88rem; color: var(--navy);
+}
+.aptmodal__facts-block h4 span { font-size: 0.68rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+/* 단지 특징 — 라벨이 위, 내용이 아래로 오는 세로 블록형 + 항목 사이 사은 구분선 (2026-12-08 #57974) */
+.aptmodal__facts {
+  margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(22px, 3.2vw, 44px);
+}
+.aptmodal__facts > div { padding: 13px 0 14px; border-top: 1px solid #eae2d2; }
+.aptmodal__facts dt { margin: 0 0 7px; font-size: 0.84rem; font-weight: 700; color: #8a6a3c; letter-spacing: -0.005em; }
+.aptmodal__facts dd { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--body); word-break: keep-all; }
+.aptmodal__facts dd span { display: block; }
+.aptmodal__facts dd span + span { margin-top: 3px; }
 .aptmodal__src { margin: 16px 0 0; padding-top: 10px; border-top: 1px dotted var(--line-strong); font-size: 0.7rem; line-height: 1.6; color: var(--muted); }
 .aptmodal__cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 body.aptmodal-open { overflow: hidden; }
@@ -761,8 +772,7 @@ body.aptmodal-open { overflow: hidden; }
   .news-grid { grid-template-columns: minmax(0, 1fr); }
   .aptmodal { padding: 0; }
   .aptmodal__panel { width: 100%; max-height: 94vh; padding: 18px 16px 22px; }
-  .aptmodal__facts div { grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
-  .aptmodal__facts dd { font-size: 0.78rem; }
+  .aptmodal__facts { grid-template-columns: minmax(0, 1fr); }
   .apt-search__bar { flex-direction: row; flex-wrap: wrap; }
   .apt-search__toggle { width: 100%; }
 }
@@ -843,6 +853,7 @@ body.aptmodal-open { overflow: hidden; }
 
 /* 모달 왼쪽: 평형별 표 아래 1년 가격 추이 */
 .aptmodal__trend { margin-top: 16px; }
+.aptmodal__col .aptmodal__trend { margin-top: 0; }
 .aptmodal__trend > p { margin: 0 0 6px; font-size: 0.72rem; color: var(--muted); }
 .aptmodal__trend > p span { color: #7d5c31; margin-left: 6px; }
 .aptmodal__trend .spark { height: 88px; }

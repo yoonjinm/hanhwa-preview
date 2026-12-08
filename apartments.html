@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=20261204r">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/trades-preview-embed.css?v=20261208b">
 <style>
   /* 히어로 — 아파트 전문 블로그 바로가기 (2026-12-03 #46176 · 상담 버튼 2개 바로 위) */
   .apt-hero__blog { margin: 0; }
@@ -300,11 +301,11 @@
   }
   .sise-more:hover { color: var(--navy); }
   /* 작은 금색 라벨을 밝은 배경에서 읽기 좋은 다크 브라운으로 (히어로·네이비 띠는 그대로) */
-  #sise .eyebrow, #review .eyebrow, #faq .eyebrow { color: #6d5836; }
-  #sise .eyebrow::before, #review .eyebrow::before, #faq .eyebrow::before { background: #c0a97e; }
+  #review .eyebrow, #faq .eyebrow { color: #6d5836; }
+  #review .eyebrow::before, #faq .eyebrow::before { background: #c0a97e; }
   .sise-cards .tag { color: #6d5836; border-color: #d8c9ab; background: #fbf7ee; }
   /* 섹션 사이 여백 축소 */
-  #sise, #faq { padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 72px); }
+  #faq { padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 72px); }
   #review { padding-top: clamp(44px, 5vw, 72px); }
   /* ===== 2026-12-04 — 하단 마무리: 본문 2문단 구성 (문단 사이 한 줄 띄움 / 마지막 문단 아래 여백 없음) ===== */
   .sise-close__note + .sise-close__note { margin-top: 0; }
@@ -492,6 +493,53 @@
   }
   @media (prefers-reduced-motion: reduce) {
     #sise .sise-cards .btn--emboss::after { animation: none; display: none; }
+  }
+
+  /* ===== 2026-12-08 (#57953) — 상단 고정 앵커 바: 손가락·마우스로 누르기 쉬운 버튼형 칩 4개 ===== */
+  .apt-tabs .wrap { gap: 8px; padding-top: 9px; padding-bottom: 9px; }
+  .apt-tabs .apt-tabs__chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 18px;
+    border: 1px solid #ded0b5; border-radius: 999px; background: #fffdf8; color: #33415a;
+    font-size: 0.93rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .apt-tabs .apt-tabs__chip:hover { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .apt-tabs .apt-tabs__chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); color: #8a6a3c; }
+  .apt-tabs .apt-tabs__chip.is-active {
+    border-color: var(--navy); background: var(--navy); color: #f7f2e6;
+    box-shadow: 0 6px 14px -10px rgba(10, 20, 33, 0.7);
+  }
+  @media (max-width: 960px) {
+    .apt-tabs .wrap { gap: 7px; }
+    .apt-tabs .apt-tabs__chip { padding: 0 15px; font-size: 0.9rem; }
+  }
+  @media (max-width: 560px) {
+    .apt-tabs .wrap { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+    .apt-tabs .apt-tabs__chip { flex: 1 1 auto; padding: 0 12px; font-size: 0.86rem; }
+  }
+  @media (max-width: 380px) {
+    .apt-tabs .apt-tabs__chip { padding: 0 10px; font-size: 0.8rem; }
+  }
+
+  /* ===== 2026-12-08 — #sise 안 실거래·시세 대시보드(trades.html) 내장 보정 =====
+     내장본 CSS 는 assets/css/trades-preview-embed.css (.trades-embed 하위로 격리) */
+  #sise.apt-trades { padding: 0; }
+  .trades-embed .page-head--market .page-head__text h2.page-head__title {
+    margin: 0 0 6px; color: #fdfaf3; font-family: var(--font-serif); font-weight: 700;
+    font-size: clamp(1.58rem, 2.7vw, 2.2rem); line-height: 1.3; letter-spacing: -0.028em;
+    max-width: 24em; word-break: keep-all; text-wrap: balance;
+  }
+  /* 고정 헤더(약 88px) + 상단 칩 바(약 62px) 아래에 제목이 앉도록 */
+  #sise.apt-trades,
+  .trades-embed section[id],
+  .trades-embed div[id^="apt-"] { scroll-margin-top: 170px; }
+  @media (max-width: 960px) {
+    #sise.apt-trades, .trades-embed section[id], .trades-embed div[id^="apt-"] { scroll-margin-top: 160px; }
+  }
+  @media (max-width: 560px) {
+    #sise.apt-trades, .trades-embed section[id], .trades-embed div[id^="apt-"] { scroll-margin-top: 156px; }
   }
 </style>
 <script type="application/ld+json">
@@ -718,10 +766,10 @@
 
   <nav class="apt-tabs" aria-label="페이지 안 목차">
     <div class="wrap">
-      <a href="#gala">갈아타기</a>
-      <a href="#sise">시세</a>
-      <a href="#review">후기</a>
-      <a href="#faq">질문</a>
+      <a class="apt-tabs__chip" href="#sise">실거래</a>
+      <a class="apt-tabs__chip" href="#news">부동산소식</a>
+      <a class="apt-tabs__chip" href="#review">후기</a>
+      <a class="apt-tabs__chip" href="#faq">FAQ</a>
     </div>
   </nav>
 
@@ -747,52 +795,1524 @@
   </section>
 
   <!-- 3. 시세상담 (상단 3카드 섹션은 2026-12-03 #46122 지시로 중복이라 삭제) -->
-  <section class="section" id="sise">
-    <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">시세상담</p>
-        <h2>동탄 아파트 시세와 실거래 소식</h2>
-        <p class="sub">최근 실거래가와 매물 시세를 함께 살펴보세요.</p>
+  <section id="sise" class="apt-trades" aria-label="동탄 아파트 실거래·시세">
+    <div class="trades-embed">
+    <!-- TRADES-DASH:START -->
+    <!-- trades.html 대시보드 내장 — 매일 아침 work/gen_trades_dashboard.py 가 이 구간을 갱신합니다.
+         손으로 고치지 마세요. 원본은 trades.html / 디자인은 assets/css/trades-preview.css 입니다. -->
+<section class="room-banner" aria-label="동탄 실거래소식방 안내">
+  <div class="wrap">
+    <div class="room-banner__inner">
+      <div class="room-banner__copy">
+        <p class="room-banner__eyebrow"><span class="room-banner__label">실거래 소식</span> 동탄 실거래소식방 · 매일 아침</p>
+        <h2 class="room-banner__title">매일 아침, <em>동탄 부동산 소식</em></h2>
+        <p class="room-banner__desc">새로 신고된 실거래와 정책·지역 소식을 정리해 카톡 오픈채팅방에서 매일 아침 전해드립니다.</p>
+        <ul class="room-banner__list">
+          <li>새로 공개된 아파트 실거래가</li>
+          <li>최근 12개월 최고가·급매 매물과 시세 변화</li>
+          <li>부동산 정책과 동탄 지역 소식</li>
+        </ul>
       </div>
+      <div class="room-banner__side">
+        <p class="room-banner__code">참여코드 : <b>7171</b></p>
+        <div class="room-banner__btns">
+          <a class="btn btn--gold btn--motion btn--emboss" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">동탄 실거래·소식방 참여하기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
-      <div class="grid-2 split-tight sise-cards">
-        <article class="card">
-          <div class="sise-card__head">
-            <span class="sise-card__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 11.8c0 3.9-3.8 7-8.5 7-1 0-2-.1-2.9-.4L4.7 20.7l1.2-3.3c-1.5-1.3-2.4-3.1-2.4-5.6 0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7z"/><path d="M8.6 10.2h6.8"/><path d="M8.6 13.6h4.4"/></svg></span>
-            <span class="tag">실거래 소식</span>
-          </div>
-          <h3>매일 아침, 동탄 부동산 소식</h3>
-          <p>새로 공개된 실거래와 정책·지역 소식을 정리해 전해드립니다.</p>
-          <ul class="list-check mt-2">
-            <li>새롭게 공개된 아파트 실거래가</li>
-            <li>신규 매물과 시세 변화</li>
-            <li>부동산 정책과 동탄 지역 소식</li>
-          </ul>
-          <div class="sise-cta-block">
-            <p class="sise-cards__hint">새로 공개된 실거래가와 소식을 카톡 오픈채팅방에서 받아보세요.</p>
-            <p class="join-code">참여코드 : <b>7171</b></p>
-            <p class="sise-cards__cta"><a class="btn btn--gold btn--motion btn--emboss" href="https://open.kakao.com/o/gVW5PMXi" target="_blank" rel="noopener">동탄 실거래·소식방 참여하기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a></p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="sise-card__head">
-            <span class="sise-card__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4"/><path d="M13.5 3.5 19 9v2.6"/><path d="M13.5 3.5V9H19"/><circle cx="16" cy="16.1" r="3"/><path d="m18.2 18.3 2.5 2.5"/></svg></span>
-            <span class="tag">원문 확인</span>
-          </div>
-          <h3>관심 아파트 실거래가 확인</h3>
-          <p>국토교통부 실거래가 공개시스템에서 관심 아파트의 거래 내역을 직접 확인하실 수 있습니다.</p>
-          <ul class="list-check mt-2">
-            <li>단지별·평형별 실거래가</li>
-            <li>계약일·거래 금액·층수</li>
-            <li>과거 거래 내역</li>
-          </ul>
-          <div class="sise-cards__cta sise-cards__cta--stack">
-            <a class="btn btn--outline btn--emboss sise-btn-ext" href="trades.html">아파트 실거래가 조회 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10v5.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 15.5v-8A1.5 1.5 0 0 1 4.5 6H10"/><path d="M14.5 3.5h6v6"/><path d="M20.5 3.5 12 12"/></svg></a>
-            <a class="sise-more" href="trades.html">조회 방법 보기</a>
-          </div>
-        </article>
+<section class="page-head page-head--market">
+  <div class="wrap">
+    <div class="page-head__box">
+      <div class="page-head__row">
+        <div class="page-head__text">
+          <h2 class="page-head__title">한눈에 보는 동탄 아파트 실거래·시세</h2>
+          <p class="page-head__sub"><span class="lead-full">국토교통부 실거래가 공개시스템에 신고된 동탄 아파트 매매를 직접 집계했습니다.</span><span class="lead-short">국토부 실거래 신고분을 직접 집계했습니다.</span></p>
+        </div>
+        <div class="page-head__meta">
+          <span class="tag">국토교통부 실거래 매매 · 신고 기준</span>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="toc-dash" aria-label="페이지 목차">
+    <p class="toc-dash__label">원하시는 정보를 선택하세요.</p>
+    <div class="toc-dash__grid">
+      <a class="toc-btn is-active" href="#market" data-toc aria-current="true"><span class="toc-btn__text">실거래·시세</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="toc-btn" href="#rank" data-toc><span class="toc-btn__text">아파트 실거래 순위</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="toc-btn" href="#apts" data-toc><span class="toc-btn__text">관심 아파트 6곳</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="toc-btn" href="#apt-details" data-toc><span class="toc-btn__text">단지 상세 정보</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="toc-btn" href="#search" data-toc><span class="toc-btn__text">단지 검색</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="toc-btn" href="#news" data-toc><span class="toc-btn__text">동탄 부동산 소식</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+  </nav>
+</div>
+
+
+<section class="section section--tight dash-section" id="market">
+  <div class="wrap">
+    <div class="dash-basis">
+      <p class="dash-basis__stamp"><span>마지막 업데이트</span> <b>2026.12.08 06:15</b></p>
+      <ul class="dash-basis__list">
+        <li><span>계약일 기준</span> <b>2025.12.08 ~ 2026.12.08</b></li>
+        <li><span>국토부 공개시스템 조회일</span> <b>2026.12.08</b></li>
+        <li><span>집계</span> <b>해제 551건 제외 · 정정 반영(총 8,813건)</b></li>
+      </ul>
+    </div>
+
+    <div class="dash-kpis">
+      <article class="kpi">
+        <p class="kpi__label">최근 3개월 거래량</p>
+        <p class="kpi__num">1,117<small>건</small></p>
+        <p class="kpi__desc">2026.09.08~12.08 계약 · 해제 제외</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi__label">거래가격 중앙값</p>
+        <p class="kpi__num">8억 3,000<small>만원</small></p>
+        <p class="kpi__desc">최근 3개월 1,117건 기준 · 전용 3.3㎡당 3,592만원</p>
+      </article>
+      <article class="kpi kpi--warn">
+        <p class="kpi__label">초기 3개월 대비 변화</p>
+        <p class="kpi__num kpi__num--up">+19.5<small>%</small></p>
+        <p class="kpi__desc">2025.12.08~2026.03.07 → 2026.09.08~12.08 · 전용 <span class="nowrap">3.3㎡당</span> 가격 중앙값</p>
+        <p class="kpi__flag">동일 기간 전년 대비 수치가 아닙니다 · 단순 거래가격 중앙값 변화로, 동탄 전체 시세 상승률도 아닙니다</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi__label">최근 7일 내 최고가</p>
+        <p class="kpi__num">14<small>건</small></p>
+        <p class="kpi__desc">12.02~12.08 계약 중 같은 단지·전용면적의 <b>최근 12개월 최고가</b>를 넘은 거래</p>
+      </article>
+    </div>
+
+    <div class="dash-grid">
+    <section class="dash-col dash-rank" id="rank" aria-labelledby="rank-title">
+      <div class="dash-col__head">
+        <div>
+          <p class="dash-col__eyebrow">국토부 실거래 신고 기준</p>
+          <h2 class="dash-col__title" id="rank-title">동탄 아파트 실거래 순위</h2>
+        </div>
+        <span class="dash-col__tag">동탄구</span>
+      </div>
+      <div class="drank__tabs" role="tablist" aria-label="순위 기준">
+        <button class="drank__tab is-active" type="button" role="tab" aria-selected="true" data-rtab="sigo">최근 12개월 최고가</button>
+        <button class="drank__tab" type="button" role="tab" aria-selected="false" data-rtab="many">거래 많은</button>
+        <button class="drank__tab" type="button" role="tab" aria-selected="false" data-rtab="risen">초기 3개월보다 오른</button>
+        <button class="drank__tab" type="button" role="tab" aria-selected="false" data-rtab="pricey">전용 3.3㎡당 높은</button>
+      </div>
+      <ol class="drank__list is-active" id="drank-sigo" role="tabpanel">
+        <li>
+          <span class="drank__no">01</span>
+          <span class="drank__body">
+            <b class="drank__name">나루마을한화꿈에그린</b>
+            <span class="drank__sub">전용 113.61㎡ · 12.05 계약</span>
+          </span>
+          <span class="drank__val">11억 4,000만원<em class="drank__up">+2억 3,000만</em></span>
+        </li>
+        <li>
+          <span class="drank__no">02</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역포레너스</b>
+            <span class="drank__sub">전용 60.38㎡ · 12.05 계약</span>
+          </span>
+          <span class="drank__val">7억 9,500만원<em class="drank__up">+500만원</em></span>
+        </li>
+        <li>
+          <span class="drank__no">03</span>
+          <span class="drank__body">
+            <b class="drank__name">자연앤데시앙</b>
+            <span class="drank__sub">전용 74.60㎡ · 12.05 계약</span>
+          </span>
+          <span class="drank__val">7억 1,500만원<em class="drank__up">+500만원</em></span>
+        </li>
+        <li>
+          <span class="drank__no">04</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄2아이파크1단지</b>
+            <span class="drank__sub">전용 96.95㎡ · 12.05 계약</span>
+          </span>
+          <span class="drank__val">6억 9,500만원<em class="drank__up">+500만원</em></span>
+        </li>
+        <li>
+          <span class="drank__no">05</span>
+          <span class="drank__body">
+            <b class="drank__name">엔에이치에프엘크루</b>
+            <span class="drank__sub">전용 84.90㎡ · 12.05 계약</span>
+          </span>
+          <span class="drank__val">6억 3,000만원<em class="drank__up">+400만원</em></span>
+        </li>
+        <li>
+          <span class="drank__no">06</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역시범리슈빌아파트</b>
+            <span class="drank__sub">전용 84.74㎡ · 12.03 계약</span>
+          </span>
+          <span class="drank__val">15억 7,000만원<em class="drank__up">+8,000만원</em></span>
+        </li>
+      </ol>
+      <ol class="drank__list" id="drank-many" role="tabpanel">
+        <li>
+          <span class="drank__no">01</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄2하우스디더레이크</b>
+            <span class="drank__sub">12개월 184건 · 3개월 32건</span>
+          </span>
+          <span class="drank__val">9억 5,500만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+        <li>
+          <span class="drank__no">02</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역포레너스</b>
+            <span class="drank__sub">12개월 158건 · 3개월 21건</span>
+          </span>
+          <span class="drank__val">8억 5,000만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+        <li>
+          <span class="drank__no">03</span>
+          <span class="drank__body">
+            <b class="drank__name">그린힐 반도유보라 아이비파크 10(1단지)</b>
+            <span class="drank__sub">12개월 145건 · 3개월 21건</span>
+          </span>
+          <span class="drank__val">5억 5,000만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+        <li>
+          <span class="drank__no">04</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역센트럴푸르지오</b>
+            <span class="drank__sub">12개월 144건 · 3개월 19건</span>
+          </span>
+          <span class="drank__val">10억 7,000만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+        <li>
+          <span class="drank__no">05</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄호수자이파밀리에</b>
+            <span class="drank__sub">12개월 144건 · 3개월 26건</span>
+          </span>
+          <span class="drank__val">6억 4,500만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+        <li>
+          <span class="drank__no">06</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄시범다은마을 월드메르디앙 반도유보라</b>
+            <span class="drank__sub">12개월 143건 · 3개월 29건</span>
+          </span>
+          <span class="drank__val">9억 8,000만원<em class="drank__side">3개월 중앙</em></span>
+        </li>
+      </ol>
+      <ol class="drank__list" id="drank-risen" role="tabpanel">
+        <li>
+          <span class="drank__no">01</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역센트럴자이(A-10)</b>
+            <span class="drank__sub">4,018 → 6,033만</span>
+          </span>
+          <span class="drank__val">+50.1%</span>
+        </li>
+        <li>
+          <span class="drank__no">02</span>
+          <span class="drank__body">
+            <b class="drank__name">시범한빛마을케이씨씨스위첸</b>
+            <span class="drank__sub">2,538 → 3,803만</span>
+          </span>
+          <span class="drank__val">+49.8%</span>
+        </li>
+        <li>
+          <span class="drank__no">03</span>
+          <span class="drank__body">
+            <b class="drank__name">시범다은마을우남퍼스트빌</b>
+            <span class="drank__sub">2,816 → 4,214만</span>
+          </span>
+          <span class="drank__val">+49.7%</span>
+        </li>
+        <li>
+          <span class="drank__no">04</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 반도유보라 아이비파크6.0</b>
+            <span class="drank__sub">4,712 → 6,952만</span>
+          </span>
+          <span class="drank__val">+47.5%</span>
+        </li>
+        <li>
+          <span class="drank__no">05</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역동원로얄듀크1차</b>
+            <span class="drank__sub">3,526 → 5,175만</span>
+          </span>
+          <span class="drank__val">+46.8%</span>
+        </li>
+        <li>
+          <span class="drank__no">06</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 호반 써밋</b>
+            <span class="drank__sub">3,767 → 5,514만</span>
+          </span>
+          <span class="drank__val">+46.4%</span>
+        </li>
+      </ol>
+      <ol class="drank__list" id="drank-pricey" role="tabpanel">
+        <li>
+          <span class="drank__no">01</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 반도유보라 아이비파크6.0</b>
+            <span class="drank__sub">6개월 7건 · 가운데 값 14억원</span>
+          </span>
+          <span class="drank__val">7,558만원</span>
+        </li>
+        <li>
+          <span class="drank__no">02</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 시범우남퍼스트빌아파트</b>
+            <span class="drank__sub">6개월 13건 · 가운데 값 15억 6,000만원</span>
+          </span>
+          <span class="drank__val">7,464만원</span>
+        </li>
+        <li>
+          <span class="drank__no">03</span>
+          <span class="drank__body">
+            <b class="drank__name">더샵센트럴시티</b>
+            <span class="drank__sub">6개월 8건 · 가운데 값 21억원</span>
+          </span>
+          <span class="drank__val">6,902만원</span>
+        </li>
+        <li>
+          <span class="drank__no">04</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 반도유보라 아이비파크 8.0</b>
+            <span class="drank__sub">6개월 6건 · 가운데 값 14억 5,000만원</span>
+          </span>
+          <span class="drank__val">6,452만원</span>
+        </li>
+        <li>
+          <span class="drank__no">05</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역예미지시그너스</b>
+            <span class="drank__sub">6개월 10건 · 가운데 값 16억 6,000만원</span>
+          </span>
+          <span class="drank__val">6,372만원</span>
+        </li>
+        <li>
+          <span class="drank__no">06</span>
+          <span class="drank__body">
+            <b class="drank__name">동탄역 시범한화 꿈에그린 프레스티지</b>
+            <span class="drank__sub">6개월 12건 · 가운데 값 18억 4,900만원</span>
+          </span>
+          <span class="drank__val">6,190만원</span>
+        </li>
+      </ol>
+      <p class="dash-col__note">'최근 12개월 최고가'는 이 자료(계약일 2025.12.08 이후) 안에서 같은 단지·전용면적의 직전 최고가를 넘은 거래입니다. 12개월 이전과 비교한 역대 최고가가 아닙니다. '초기 3개월보다 오른'은 2025.12.08~2026.03.07과 2026.09.08~12.08의 전용 3.3㎡당 중앙값 비교로, 같은 기간 전년 대비 수치가 아닙니다.</p>
+    </section>
+    <section class="dash-col dash-supply" id="supply" aria-labelledby="supply-title">
+      <div class="dash-col__head">
+        <div>
+          <p class="dash-col__eyebrow">동탄·화성</p>
+          <h2 class="dash-col__title" id="supply-title">현재 접수 중인 청약</h2>
+        </div>
+        <span class="dash-col__tag">2026.12.08</span>
+      </div>
+
+      <article class="supply-hit">
+        <div class="supply-hit__top">
+          <span class="tag">오늘 서류 접수</span>
+          <span class="supply-hit__left">계약 12.10</span>
+        </div>
+        <h3>금강펜테리움 7차 센트럴파크(2차)</h3>
+        <p class="supply-hit__where">화성시 동탄구 동탄신도시</p>
+        <dl class="supply-hit__data">
+          <div><dt>공급</dt><dd>4세대</dd></div>
+          <div><dt>서류 접수</dt><dd>12.08</dd></div>
+          <div><dt>분양가</dt><dd>5억 5,320만~5억 5,810만원</dd></div>
+          <div><dt>입주</dt><dd>2027년 1월 예정</dd></div>
+        </dl>
+        <a class="dash-col__link" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">공고 원문 확인하기 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <ul class="supply-list">
+        <li>
+          <span class="supply-list__body">
+            <b>아크메르 동탄 99</b>
+            <span>무순위 371세대 · 접수 마감 12.07</span>
+          </span>
+          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
+        </li>
+        <li>
+          <span class="supply-list__body">
+            <b>아크메르 동탄 95</b>
+            <span>무순위 182세대 · 접수 마감 12.07</span>
+          </span>
+          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
+        </li>
+        <li>
+          <span class="supply-list__body">
+            <b>동탄지역 LH 행복주택 8개 블록</b>
+            <span>당첨자 발표일</span>
+          </span>
+          <span class="supply-list__when">12.09</span>
+        </li>
+      </ul>
+      <p class="dash-col__note">청약홈(한국부동산원) 공고 기준입니다. 접수 마감 건은 발표·계약 일정만 남았습니다. 자격·금액은 공고문 원문을 다시 확인하세요.</p>
+    </section>
+    <section class="dash-col dash-market" id="market-status" aria-labelledby="market-title">
+      <div class="dash-col__head">
+        <div>
+          <p class="dash-col__eyebrow">2026년 계약일 기준</p>
+          <h2 class="dash-col__title" id="market-title">동탄 시장 현황</h2>
+        </div>
+        <span class="dash-col__tag">월별 거래</span>
+      </div>
+      <p class="dash-market__lead">9월 246건 → 10월 366건 → 11월 509건으로 석 달 연속 늘었습니다. 12월은 12.01~12.07 계약분만 들어 있습니다.</p>
+      <div class="mchart" role="img" aria-label="2026년 1월 961건에서 12월 44건까지 월별 거래 건수 막대그래프">
+<div class="mchart__col"><span class="mchart__val">961</span><span class="mchart__bar" style="--h:50.3"></span><span class="mchart__m">1</span></div>
+<div class="mchart__col"><span class="mchart__val">777</span><span class="mchart__bar" style="--h:40.7"></span><span class="mchart__m">2</span></div>
+<div class="mchart__col"><span class="mchart__val">964</span><span class="mchart__bar" style="--h:50.4"></span><span class="mchart__m">3</span></div>
+<div class="mchart__col"><span class="mchart__val">955</span><span class="mchart__bar" style="--h:50.0"></span><span class="mchart__m">4</span></div>
+<div class="mchart__col"><span class="mchart__val">1,258</span><span class="mchart__bar" style="--h:65.8"></span><span class="mchart__m">5</span></div>
+<div class="mchart__col"><span class="mchart__val">1,911</span><span class="mchart__bar" style="--h:100.0"></span><span class="mchart__m">6</span></div>
+<div class="mchart__col"><span class="mchart__val">153</span><span class="mchart__bar" style="--h:8.0"></span><span class="mchart__m">7</span></div>
+<div class="mchart__col"><span class="mchart__val">139</span><span class="mchart__bar" style="--h:7.3"></span><span class="mchart__m">8</span></div>
+<div class="mchart__col"><span class="mchart__val">246</span><span class="mchart__bar" style="--h:12.9"></span><span class="mchart__m">9</span></div>
+<div class="mchart__col"><span class="mchart__val">366</span><span class="mchart__bar" style="--h:19.2"></span><span class="mchart__m">10</span></div>
+<div class="mchart__col"><span class="mchart__val">509</span><span class="mchart__bar" style="--h:26.6"></span><span class="mchart__m">11</span></div>
+<div class="mchart__col"><span class="mchart__val">44</span><span class="mchart__bar is-partial" style="--h:2.3"></span><span class="mchart__m">12</span></div>
+      </div>
+      <div class="table-wrap dash-market__tbl">
+        <table class="tbl tbl--compact">
+          <thead><tr><th>달</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">전용 3.3㎡당</th></tr></thead>
+          <tbody>
+<tr><th>9월</th><td class="num">246</td><td class="num">7억 7,400만원</td><td class="num">3,364만</td></tr>
+<tr><th>10월</th><td class="num">366</td><td class="num">8억 2,750만원</td><td class="num">3,557만</td></tr>
+<tr><th>11월</th><td class="num">509</td><td class="num">8억 5,000만원</td><td class="num">3,746만</td></tr>
+<tr><th>12월<span class="tbl-sub"> (진행)</span></th><td class="num">44</td><td class="num">7억 4,250만원</td><td class="num">3,487만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dash-col__note">해제 거래 제외. 신고는 계약 후 30일 안에 이뤄지므로 최근 달은 다음 조회에서 늘어날 수 있습니다.</p>
+    </section>
+    </div>
+    <div class="source source--block">
+      <p><b>자료 기준</b> 국토교통부 실거래가 공개시스템 아파트 매매 신고분 · <b>마지막 업데이트 2026.12.08 06:15</b> · <b>계약일 기준 2025.12.08~2026.12.08</b>(국토부 공개시스템 조회일 2026.12.08) · <b>해제 551건 제외 · 정정 반영(총 8,813건)</b> · 12월 계약분은 12.01~12.07까지.</p>
+      <p><b>평당가</b> 모든 평당가는 <b>전용면적 기준(전용 3.3㎡당)</b>으로, 거래금액을 전용면적(3.3㎡)으로 나눈 값입니다. 공급면적 기준이 아닙니다.</p>
+      <p><b>초기 3개월 대비 +19.5% 해석 주의</b> 이 값은 자료에서 확보된 <b>초기 3개월(2025.12.08~2026.03.07, 2,490건)</b>과 <b>최근 3개월(2026.09.08~12.08, 1,117건)</b>의 <b>전용 3.3㎡당 거래가격 중앙값</b>(3,005만원 → 3,592만원) 변화입니다. <b>같은 기간의 전년 대비 수치가 아니며</b>(원자료가 2025.12.08부터 시작해 1년 전 같은 기간이 없습니다), 두 기간에 실제로 거래된 단지·평형 구성이 달라지면 값이 움직입니다. <b>동탄 아파트 전체 가격이 19.5% 올랐다거나, 모든 단지가 같은 폭으로 올랐다는 뜻이 아닙니다.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apts">
+  <div class="wrap">
+    <div class="head head--wide">
+      <p class="eyebrow">관심 아파트 6곳</p>
+      <h2>관심 아파트 6곳 바로보기</h2>
+      <p class="sub">카드를 누르면 평형별 실거래가와 입주 연도·세대수·학군·동탄역 도보 거리·주차·커뮤니티·조경·장단점을 한 번에 보실 수 있습니다.</p>
+    </div>
+    <div class="apt-cards">
+        <button class="apt-card" type="button" data-modal="apt-modal-0" aria-haspopup="dialog" aria-label="동탄역시범한화꿈에그린프레스티지 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">청계동 · 2015년 준공</span>
+            
+          </span>
+          <span class="apt-card__name">동탄역시범한화꿈에그린프레스티지</span>
+          <span class="apt-card__price">20억 9,000만원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.11.27 · 전용 113.7㎡ · 33층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 5개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,53.5 L28.5,58.0 L51.1,57.6 L73.6,48.4 L96.2,50.3 L118.7,32.9 L118.7,64 L6.0,64 Z"></path>
+            <path class="spark__line" d="M6.0,53.5 L28.5,58.0 L51.1,57.6 L73.6,48.4 L96.2,50.3 L118.7,32.9"></path>
+            <path class="spark__gap" d="M118.7,32.9 L231.5,6.0"></path>
+            <circle class="spark__dot" cx="6.0" cy="53.5" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="57.6" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="48.4" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="50.3" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="32.9" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="6.0" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 3개월 6건 · 가운데 값 18억 7,900만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 5개월</span></span>
+        </button>
+        <button class="apt-card" type="button" data-modal="apt-modal-1" aria-haspopup="dialog" aria-label="동탄역롯데캐슬 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">여울동 · 2021년 준공</span>
+            <span class="apt-card__warn">최근 3개월 신고 0건</span>
+          </span>
+          <span class="apt-card__name">동탄역롯데캐슬</span>
+          <span class="apt-card__price">26억 2,000만원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.08.28 · 전용 102.7㎡ · 37층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 4개월은 빈 구간.">
+            <path class="spark__area" d="M6.0,55.0 L28.5,48.6 L51.1,58.0 L73.6,51.3 L96.2,47.2 L118.7,6.0 L141.3,24.0 L163.8,26.1 L163.8,64 L6.0,64 Z"></path>
+            <path class="spark__line" d="M6.0,55.0 L28.5,48.6 L51.1,58.0 L73.6,51.3 L96.2,47.2 L118.7,6.0 L141.3,24.0 L163.8,26.1"></path>
+            
+            <circle class="spark__dot" cx="6.0" cy="55.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="48.6" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="51.3" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="47.2" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="24.0" r="1.7"></circle><circle class="spark__dot" cx="163.8" cy="26.1" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 12개월 50건 · 가운데 값 19억 7,750만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 4개월</span></span>
+        </button>
+        <button class="apt-card" type="button" data-modal="apt-modal-2" aria-haspopup="dialog" aria-label="동탄역시범더샵센트럴시티 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">청계동 · 2015년 준공</span>
+            
+          </span>
+          <span class="apt-card__name">동탄역시범더샵센트럴시티</span>
+          <span class="apt-card__price">20억 4,000만원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.11.26 · 전용 97.0㎡ · 13층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 3개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,57.4 L51.1,54.0 L73.6,48.6 L96.2,46.1 L118.7,20.8 L141.3,6.0 L141.3,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,23.5 L231.5,11.0 L231.5,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,57.4 L51.1,54.0 L73.6,48.6 L96.2,46.1 L118.7,20.8 L141.3,6.0"></path><path class="spark__line" d="M208.9,23.5 L231.5,11.0"></path>
+            <path class="spark__gap" d="M141.3,6.0 L208.9,23.5"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="57.4" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="54.0" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="48.6" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="46.1" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="20.8" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="23.5" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="11.0" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 3개월 3건 · 가운데 값 21억 8,000만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 3개월</span></span>
+        </button>
+        <button class="apt-card" type="button" data-modal="apt-modal-3" aria-haspopup="dialog" aria-label="동탄역시범우남퍼스트빌 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">청계동 · 2015년 준공</span>
+            
+          </span>
+          <span class="apt-card__name">동탄역시범우남퍼스트빌</span>
+          <span class="apt-card__price">14억 8,500만원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.11.27 · 전용 60.0㎡ · 6층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 2개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,34.8 L51.1,40.9 L73.6,51.4 L96.2,41.6 L118.7,27.4 L141.3,19.6 L163.8,37.8 L163.8,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,25.4 L231.5,6.0 L231.5,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,34.8 L51.1,40.9 L73.6,51.4 L96.2,41.6 L118.7,27.4 L141.3,19.6 L163.8,37.8"></path><path class="spark__line" d="M208.9,25.4 L231.5,6.0"></path>
+            <path class="spark__gap" d="M163.8,37.8 L208.9,25.4"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="34.8" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="40.9" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="51.4" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="41.6" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="27.4" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="19.6" r="1.7"></circle><circle class="spark__dot" cx="163.8" cy="37.8" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="25.4" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="6.0" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 3개월 9건 · 가운데 값 15억 4,300만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 2개월</span></span>
+        </button>
+        <button class="apt-card" type="button" data-modal="apt-modal-4" aria-haspopup="dialog" aria-label="동탄역린스트라우스 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">여울동 · 2018년 준공</span>
+            
+          </span>
+          <span class="apt-card__name">동탄역린스트라우스</span>
+          <span class="apt-card__price">16억 2,000만원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.11.12 · 전용 93.8㎡ · 5층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 3개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,49.1 L51.1,52.4 L73.6,44.6 L96.2,46.2 L118.7,35.7 L118.7,64 L6.0,64 Z"></path><path class="spark__area" d="M186.4,26.6 L208.9,6.0 L231.5,33.5 L231.5,64 L186.4,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,49.1 L51.1,52.4 L73.6,44.6 L96.2,46.2 L118.7,35.7"></path><path class="spark__line" d="M186.4,26.6 L208.9,6.0 L231.5,33.5"></path>
+            <path class="spark__gap" d="M118.7,35.7 L186.4,26.6"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="49.1" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="52.4" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="44.6" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="46.2" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="35.7" r="1.7"></circle><circle class="spark__dot" cx="186.4" cy="26.6" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="33.5" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 3개월 3건 · 가운데 값 15억 2,500만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 3개월</span></span>
+        </button>
+        <button class="apt-card" type="button" data-modal="apt-modal-5" aria-haspopup="dialog" aria-label="동탄역시범호반써밋 자세히 보기">
+          <span class="apt-card__top">
+            <span class="apt-card__where">청계동 · 2015년 준공</span>
+            
+          </span>
+          <span class="apt-card__name">동탄역시범호반써밋</span>
+          <span class="apt-card__price">15억원</span>
+          <span class="apt-card__meta">최근 거래 ‘26.12.02 · 전용 85.0㎡ · 16층</span>
+          <span class="apt-card__spark">
+            <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 2개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,53.2 L51.1,55.7 L73.6,50.5 L96.2,45.3 L118.7,21.8 L141.3,26.2 L141.3,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,9.7 L231.5,11.0 L254.0,6.0 L254.0,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,53.2 L51.1,55.7 L73.6,50.5 L96.2,45.3 L118.7,21.8 L141.3,26.2"></path><path class="spark__line" d="M208.9,9.7 L231.5,11.0 L254.0,6.0"></path>
+            <path class="spark__gap" d="M141.3,26.2 L208.9,9.7"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="53.2" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="55.7" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="50.5" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="45.3" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="21.8" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="26.2" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="9.7" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="11.0" r="1.7"></circle><circle class="spark__dot" cx="254.0" cy="6.0" r="1.7"></circle>
+          </svg>
+          </span>
+          <span class="apt-card__foot">
+            <span>최근 3개월 9건 · 가운데 값 14억 7,000만원</span>
+            <span class="apt-card__more">자세히 <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="apt-card__gapnote"><span class="apt-card__gap">거래 없는 달 2개월</span></span>
+        </button>
+    </div>
+    <div class="spark-legend">
+      <span><i class="spark-legend__solid" aria-hidden="true"></i> 실선 = 거래가 있는 달</span>
+      <span><i class="spark-legend__dash" aria-hidden="true"></i> 점선 = 거래가 없는 달(직전 값을 이어 그린 것이 아닙니다)</span>
+    </div>
+    <p class="source">미니 그래프는 월별 거래의 <b>전용 3.3㎡당 가격 중앙값</b>입니다. <b>거래가 없는 달은 값을 이어 붙이지 않고 점선(빈 구간)으로만 표시</b>해, 실제 거래가 있었던 것으로 보이지 않게 했습니다. 단지 정보는 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료를 우선</b>해 2026.12.08 기준으로 정리했고, 입주민 후기는 <b>일부 후기 기반으로 전체 만족도를 대표하지 않습니다</b>.</p>
+  </div>
+</section>
+
+<section class="section section--tight" id="apt-details">
+  <div class="wrap">
+    <div class="head head--wide">
+      <p class="eyebrow">관심 아파트 6곳 상세 정보</p>
+      <h2>단지 특징·평형별 실거래 한눈에 보기</h2>
+      <p class="sub">카드로 여는 내용을 검색엔진과 화면 낭독기에서도 읽을 수 있도록 본문에 그대로 담았습니다. 단지명을 누르면 펼쳐집니다. 2026.12.08 기준 · 공식 자료(K-apt·학구도안내서비스) 우선.</p>
+    </div>
+    <div class="apt-detail-list">
+    <details class="apt-detail" id="apt-detail-0">
+      <summary>
+        <span class="apt-detail__no">01</span>
+        <span class="apt-detail__name">동탄역시범한화꿈에그린프레스티지</span>
+        <span class="apt-detail__meta">청계동 · 2015년 준공 · 최근 실거래 20억 9,000만원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2015년 9월 입주(사용승인 2015.09.25) · 1,817세대(25개동, 최고 35층·지하 2층)</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>전용 84㎡ 695 · 101~102㎡ 560 · 114㎡ 424 · 125~129㎡ 138(K-apt 면적별) — 중대형 비중이 높습니다.</dd></div>
+<div><dt>초·중·고 학군</dt><dd>화성청계초 도보 약 4분 · 청계중 약 300m · 동탄중앙고 인접 · 단지 내 시립어린이집·시립유치원. 배정은 계약 전 교육지원청 확인.</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역까지 약 700m대 · 도보 10~14분(평탄한 길)</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>총 2,881대(지상 3·지하 2,878) · 세대당 1.59대 (K-apt 기준)</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>스포츠센터(헬스장·골프연습장·사우나) · 도서관 · 독서실 · 키즈룸 · 사랑채(게스트하우스)</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>송월정원 · 실개천 · 가족운동마당 · 100% 지하주차로 지상은 산책로</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>주차가 넉넉하고 단지 안에서 사우나·스포츠센터를 이용한다는 평이 많습니다. 다만 동탄역까지 도보 10~14분으로 6곳 가운데 먼 편입니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">3건</td><td class="num">18억 4,000만원</td><td class="num">18억 4,800만원</td></tr>
+<tr><th>전용 101㎡<span class="tbl-sub"> (30.6평)</span></th><td class="num">2건</td><td class="num">19억 8,250만원</td><td class="num">20억 5,500만원</td></tr>
+<tr><th>전용 114㎡<span class="tbl-sub"> (34.5평)</span></th><td class="num">1건</td><td class="num">20억 9,000만원</td><td class="num">20억 9,000만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 3개월 거래</dt><dd>6건</dd></div>
+            <div><dt>가운데 값</dt><dd>18억 7,900만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>20억 9,000만원</dd></div>
+            <div><dt>최고가 경신</dt><dd>49건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-0">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    <details class="apt-detail" id="apt-detail-1">
+      <summary>
+        <span class="apt-detail__no">02</span>
+        <span class="apt-detail__name">동탄역롯데캐슬</span>
+        <span class="apt-detail__meta">여울동 · 2021년 준공 · 최근 실거래 26억 2,000만원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2021년 7월 입주 · 아파트 940세대(4개동, 최고 49층) · 오피스텔 757실 별도</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>27평(65㎡) 282 · 34평(84㎡) 376 · 41평(102㎡) 282</dd></div>
+<div><dt>초·중·고 학군</dt><dd>화성청계초 약 400m·도보 8분(여울초 공동학구) · 청계중 약 480m · 치동고·동탄중앙고 권역 · 단지 내 시립어린이집</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역까지 약 170~240m · 도보 1~3분 · 동탄역·롯데백화점과 지하로 연결</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>아파트 1,340대(전부 지하) · 세대당 1.43대 (K-apt 기준)</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>헬스장 · 골프연습장 · 독서실 · 코인세탁실</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>단지 면적은 좁은 편. 여울공원·치동천·경부고속도로 상부공원과 맞닿아 있습니다.</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>비·눈을 피해 역과 백화점을 오갈 수 있고 고층 조망이 장점입니다. 단지 안 산책 공간과 놀이터(1개)가 작은 점은 취향이 갈립니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 12개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 66㎡<span class="tbl-sub"> (20.0평)</span></th><td class="num">13건</td><td class="num">15억 7,000만원</td><td class="num">20억원</td></tr>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">16건</td><td class="num">18억 6,000만원</td><td class="num">22억 2,500만원</td></tr>
+<tr><th>전용 103㎡<span class="tbl-sub"> (31.2평)</span></th><td class="num">21건</td><td class="num">21억 8,000만원</td><td class="num">26억 5,000만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 12개월 거래</dt><dd>50건</dd></div>
+            <div><dt>가운데 값</dt><dd>19억 7,750만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>26억 5,000만원</dd></div>
+            <div><dt>최고가 경신</dt><dd>19건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-1">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    <details class="apt-detail" id="apt-detail-2">
+      <summary>
+        <span class="apt-detail__no">03</span>
+        <span class="apt-detail__name">동탄역시범더샵센트럴시티</span>
+        <span class="apt-detail__meta">청계동 · 2015년 준공 · 최근 실거래 20억 4,000만원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2015년 8~9월 입주 · 874세대(8개동, 최고 34층)</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>34평(84㎡) 208 · 38평(97㎡) 516(주력) · 41평(106㎡) 108 · 1층 복층 45·50평</dd></div>
+<div><dt>초·중·고 학군</dt><dd>화성청계초 150~190m·도보 3분 · 청계중 약 230m · 동탄중앙고 도보권. 배정은 계약 전 교육지원청 확인.</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역까지 약 450~530m · 도보 6~8분 · 동서보행로(지하보도)로 신호등 없이 롯데백화점·동탄역</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>총 1,248대(지상 4·지하 1,244) · 세대당 1.43대 (K-apt 기준)</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>헬스장 · 스크린골프·GDR · 탁구장 · 작은도서관 · 독서실 · 키즈플레이룸 · 여름 물놀이장 · 코인세탁실</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>중앙 잔디광장·석가산·수경시설, 청계중앙공원과 바로 연결</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>역·학교·공원이 고르게 가깝습니다. 세대수는 874세대로 6곳 가운데 린스트라우스 다음으로 적습니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 97㎡<span class="tbl-sub"> (29.3평)</span></th><td class="num">2건</td><td class="num">21억 1,000만원</td><td class="num">21억 8,000만원</td></tr>
+<tr><th>전용 107㎡<span class="tbl-sub"> (32.4평)</span></th><td class="num">1건</td><td class="num">21억 8,000만원</td><td class="num">21억 8,000만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 3개월 거래</dt><dd>3건</dd></div>
+            <div><dt>가운데 값</dt><dd>21억 8,000만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>21억 8,000만원</dd></div>
+            <div><dt>최고가 경신</dt><dd>25건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-2">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    <details class="apt-detail" id="apt-detail-3">
+      <summary>
+        <span class="apt-detail__no">04</span>
+        <span class="apt-detail__name">동탄역시범우남퍼스트빌</span>
+        <span class="apt-detail__meta">청계동 · 2015년 준공 · 최근 실거래 14억 8,500만원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2015년 2월 입주 · 1,442세대(16개동, 최고 37층)</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>25평(59㎡) 360 · 28~29평(69·73㎡) 396 · 33평(84㎡) 686</dd></div>
+<div><dt>초·중·고 학군</dt><dd>아인초 490~600m·도보 9~10분 · 청계중 약 500m · 다원중·동탄중앙고 권역</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역까지 약 530~600m · 도보 10~12분 · 길 건너 롯데백화점·CGV</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>총 1,740대(지상 9·지하 1,731) · 세대당 1.21대 (K-apt 기준) · 6곳 가운데 가장 빠듯합니다.</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>무료 헬스장 · 골프연습장 · 독서실 · 도서관 · 키즈카페 · 유아 전용 수영장</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>용적률 171%·건폐율 13%, 전 동 1층 필로티 · 나눔마당 연못·정자 · 치동천·청계중앙공원 인접</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>중소형 평형 선택 폭이 넓고 동간 거리가 여유롭습니다. 주차는 세대당 1.21대로 6곳 가운데 가장 빠듯합니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 60㎡<span class="tbl-sub"> (18.2평)</span></th><td class="num">5건</td><td class="num">15억 3,000만원</td><td class="num">15억 4,300만원</td></tr>
+<tr><th>전용 70㎡<span class="tbl-sub"> (21.2평)</span></th><td class="num">1건</td><td class="num">15억 8,000만원</td><td class="num">15억 8,000만원</td></tr>
+<tr><th>전용 74㎡<span class="tbl-sub"> (22.4평)</span></th><td class="num">2건</td><td class="num">15억 7,250만원</td><td class="num">15억 8,500만원</td></tr>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">1건</td><td class="num">17억원</td><td class="num">17억원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 3개월 거래</dt><dd>9건</dd></div>
+            <div><dt>가운데 값</dt><dd>15억 4,300만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>17억원</dd></div>
+            <div><dt>최고가 경신</dt><dd>46건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-3">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    <details class="apt-detail" id="apt-detail-4">
+      <summary>
+        <span class="apt-detail__no">05</span>
+        <span class="apt-detail__name">동탄역린스트라우스</span>
+        <span class="apt-detail__meta">여울동 · 2018년 준공 · 최근 실거래 16억 2,000만원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2018년 9월 입주(사용승인 2018.09.06) · 617세대(3개동, 최고 44층) · 주상복합, 오피스텔 262실 별도</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>전용 74.9·84.9·93.8㎡(공급 102~129㎡) 3개 타입 · 60~85㎡ 433세대, 85~135㎡ 184세대</dd></div>
+<div><dt>초·중·고 학군</dt><dd>배정 화성청계초 509~747m·도보 8~13분 · 청계중 594m·도보 9분 · 이산중 953m · 이산고 1.1km·동탄중앙고 1.2km</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역 2번 출구까지 실제 보행 약 330m · 도보 약 6분(SRT 동탄역 406m)</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>총 811대(전부 지하) · 세대당 1.31대 (K-apt 기준)</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>헬스장·골프연습장·독서실·게스트하우스(입주민 제공 정보) · 어린이놀이터·유치원·보육시설·문고·경로당(K-apt)</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>용적률 400%·건폐율 43.97%의 44층 주상복합 3개동, 지하주차 100% · 지하 분리수거장·다이소 입점. 지상 조경은 넓지 않은 구조입니다.</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>후기 31건: 보안·관리 친절, 주차 여유, 지하 분리수거장·다이소, 동탄역·M버스 접근성이 좋다는 평. 아쉬움은 현관문 방음, 단열(겨울 춥고 여름 더움)·관리비입니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 75㎡<span class="tbl-sub"> (22.7평)</span></th><td class="num">1건</td><td class="num">15억 2,500만원</td><td class="num">15억 2,500만원</td></tr>
+<tr><th>전용 84㎡<span class="tbl-sub"> (25.4평)</span></th><td class="num">1건</td><td class="num">15억 2,000만원</td><td class="num">15억 2,000만원</td></tr>
+<tr><th>전용 94㎡<span class="tbl-sub"> (28.4평)</span></th><td class="num">1건</td><td class="num">16억 2,000만원</td><td class="num">16억 2,000만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 3개월 거래</dt><dd>3건</dd></div>
+            <div><dt>가운데 값</dt><dd>15억 2,500만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>16억 2,000만원</dd></div>
+            <div><dt>최고가 경신</dt><dd>19건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-4">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    <details class="apt-detail" id="apt-detail-5">
+      <summary>
+        <span class="apt-detail__no">06</span>
+        <span class="apt-detail__name">동탄역시범호반써밋</span>
+        <span class="apt-detail__meta">청계동 · 2015년 준공 · 최근 실거래 15억원</span>
+        <span class="apt-detail__more"><span class="when-closed">펼치기</span><span class="when-open">접기</span></span>
+      </summary>
+      <div class="apt-detail__body">
+        <div class="apt-detail__col">
+          <h3>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h3>
+          <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd>2015년 2월 입주(2015.02.12) · 1,002세대(13개동, 7~29층)</dd></div>
+<div><dt>주요 평형 · 타입</dt><dd>전용 84.95~84.99㎡ 단일(공급 108~109㎡, 32~33평) · 60~85㎡ 1,002세대</dd></div>
+<div><dt>초·중·고 학군</dt><dd>배정 동탄중앙초 도보 1분(24~33m) · 청계중 383m·도보 6분 · 동탄중 452m · 동탄중앙고 468m·도보 8분</dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd>동탄역 1번 출구까지 실제 보행 약 1.2km · 도보 약 20분</dd></div>
+<div><dt>주차대수 · 세대당</dt><dd>총 1,328대(전부 지하) · 세대당 1.33대 (K-apt 기준)</dd></div>
+<div><dt>커뮤니티 시설</dt><dd>헬스장·골프연습장·독서실(입주민 제공) · 어린이놀이터·유치원·경로당·문고·보육시설(K-apt) · 도보권 이음터 도서관·행정복지센터 수영장</dd></div>
+<div><dt>조경 · 생활환경</dt><dd>용적률 173%·건폐율 15.7%, 청계중앙공원 바로 옆, 일부 동 리베라CC 조망 · 단지 내 산책로·공원, 일부 동은 도로변 소음</dd></div>
+<div><dt>입주민 후기 장단점</dt><dd>후기 37건: 카림상가·학원·도서관·행정복지센터 도보권, 초중고가 가깝고 조용, 관리·조경·채광 만족. 아쉬움은 밤 주차가 빠듯한 동, 일부 동 도로 소음, 서울행 버스 접근, 층간소음은 의견이 갈립니다. 일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</dd></div>
+          </dl>
+        </div>
+        <div class="apt-detail__col">
+          <h3>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h3>
+          <div class="table-wrap">
+            <table class="tbl tbl--compact">
+              <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+              <tbody>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">9건</td><td class="num">14억 7,000만원</td><td class="num">15억원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="apt-detail__stats">
+            <div><dt>최근 3개월 거래</dt><dd>9건</dd></div>
+            <div><dt>가운데 값</dt><dd>14억 7,000만원</dd></div>
+            <div><dt>최근 12개월 최고가</dt><dd>15억원</dd></div>
+            <div><dt>최고가 경신</dt><dd>22건</dd></div>
+          </dl>
+          <p class="apt-detail__note">입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+          <button class="btn btn--outline apt-detail__btn" type="button" data-modal="apt-modal-5">그래프·상담 카드로 보기</button>
+        </div>
+      </div>
+    </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="search">
+  <div class="wrap">
+    <div class="head head--wide">
+      <p class="eyebrow">동탄구 전체 141개 단지</p>
+      <h2>단지 검색</h2>
+      <p class="sub">이번 12개월 동안 거래가 있었던 동탄구 아파트입니다. 단지 이름 일부만 넣어도 찾을 수 있고, 표는 기본 5줄만 보이다가 필요할 때 펼칩니다.</p>
+    </div>
+    <div class="apt-search" id="aptSearchBox" data-expanded="false">
+      <div class="apt-search__bar">
+        <input type="search" id="aptSearch" class="apt-search__input" placeholder="단지 이름 검색 (예: 프레스티지, 호반, 더샵)" aria-label="단지 이름 검색" autocomplete="off">
+        <span class="apt-search__count" id="aptCount" aria-live="polite">141개 단지</span>
+        <button class="apt-search__toggle" type="button" id="aptToggle" aria-expanded="false" aria-controls="aptTableWrap">전체 보기</button>
+      </div>
+      <div class="table-wrap apt-search__list" id="aptTableWrap">
+        <p class="tbl-cap">동탄구 아파트 단지별 거래 현황 — 최근 12개월 거래 많은 순 · 평당가는 전용면적 기준(전용 3.3㎡당)</p>
+        <table class="tbl tbl--compact" id="aptTable">
+          <thead>
+            <tr>
+              <th>단지</th>
+              <th class="hide-sm">위치</th>
+              <th class="num hide-sm">12개월</th>
+              <th class="num">3개월</th>
+              <th class="num">가운데 값</th>
+              <th class="num hide-sm">전용 3.3㎡당</th>
+              <th class="num hide-sm">최근 계약</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr data-name="동탄2하우스디더레이크"><th>동탄2하우스디더레이크</th><td class="hide-sm">송동</td><td class="num hide-sm">184건</td><td class="num">32건</td><td class="num">9억 5,500만원</td><td class="num hide-sm">5,188만</td><td class="num hide-sm">2026-11-29</td></tr>
+<tr data-name="동탄역포레너스"><th>동탄역포레너스</th><td class="hide-sm">영천동</td><td class="num hide-sm">158건</td><td class="num">21건</td><td class="num">8억 5,000만원</td><td class="num hide-sm">3,540만</td><td class="num hide-sm">2026-12-05</td></tr>
+<tr data-name="그린힐 반도유보라 아이비파크 10(1단지)"><th>그린힐 반도유보라 아이비파크 10(1단지)</th><td class="hide-sm">산척동</td><td class="num hide-sm">145건</td><td class="num">21건</td><td class="num">5억 5,000만원</td><td class="num hide-sm">2,998만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄역센트럴푸르지오"><th>동탄역센트럴푸르지오</th><td class="hide-sm">청계동</td><td class="num hide-sm">144건</td><td class="num">19건</td><td class="num">10억 7,000만원</td><td class="num hide-sm">5,933만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄호수자이파밀리에"><th>동탄호수자이파밀리에</th><td class="hide-sm">장지동</td><td class="num hide-sm">144건</td><td class="num">26건</td><td class="num">6억 4,500만원</td><td class="num hide-sm">3,913만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄시범다은마을 월드메르디앙 반도유보라"><th>동탄시범다은마을 월드메르디앙 반도유보라</th><td class="hide-sm">반송동</td><td class="num hide-sm">143건</td><td class="num">29건</td><td class="num">9억 8,000만원</td><td class="num hide-sm">5,317만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="호반베르디움센트럴포레"><th>호반베르디움센트럴포레</th><td class="hide-sm">목동</td><td class="num hide-sm">140건</td><td class="num">13건</td><td class="num">8억원</td><td class="num hide-sm">3,102만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="동탄2디에트르포레"><th>동탄2디에트르포레</th><td class="hide-sm">신동</td><td class="num hide-sm">136건</td><td class="num">17건</td><td class="num">5억 7,000만원</td><td class="num hide-sm">3,367만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="레이크힐 반도유보라 아이비파크 10.2"><th>레이크힐 반도유보라 아이비파크 10.2</th><td class="hide-sm">산척동</td><td class="num hide-sm">132건</td><td class="num">19건</td><td class="num">6억 3,000만원</td><td class="num hide-sm">2,326만</td><td class="num hide-sm">2026-12-04</td></tr>
+<tr data-name="자연앤데시앙"><th>자연앤데시앙</th><td class="hide-sm">능동</td><td class="num hide-sm">130건</td><td class="num">17건</td><td class="num">7억 1,000만원</td><td class="num hide-sm">3,058만</td><td class="num hide-sm">2026-12-05</td></tr>
+<tr data-name="이편한세상동탄"><th>이편한세상동탄</th><td class="hide-sm">목동</td><td class="num hide-sm">129건</td><td class="num">19건</td><td class="num">7억 5,000만원</td><td class="num hide-sm">2,976만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄역 시범한화 꿈에그린 프레스티지"><th>동탄역 시범한화 꿈에그린 프레스티지</th><td class="hide-sm">청계동</td><td class="num hide-sm">122건</td><td class="num">6건</td><td class="num">18억 7,900만원</td><td class="num hide-sm">6,845만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="힐스테이트동탄"><th>힐스테이트동탄</th><td class="hide-sm">목동</td><td class="num hide-sm">120건</td><td class="num">16건</td><td class="num">11억원</td><td class="num hide-sm">4,520만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄역센트럴상록아파트"><th>동탄역센트럴상록아파트</th><td class="hide-sm">영천동</td><td class="num hide-sm">117건</td><td class="num">15건</td><td class="num">11억 9,900만원</td><td class="num hide-sm">6,559만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="산척동,동탄호수공원금강펜테리움센트럴파크Ⅱ"><th>산척동,동탄호수공원금강펜테리움센트럴파크Ⅱ</th><td class="hide-sm">산척동</td><td class="num hide-sm">115건</td><td class="num">9건</td><td class="num">6억 9,800만원</td><td class="num hide-sm">2,723만</td><td class="num hide-sm">2026-11-14</td></tr>
+<tr data-name="푸르지오"><th>푸르지오</th><td class="hide-sm">석우동</td><td class="num hide-sm">111건</td><td class="num">22건</td><td class="num">7억 7,000만원</td><td class="num hide-sm">4,149만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="동탄금강펜테리움센트럴파크Ⅳ"><th>동탄금강펜테리움센트럴파크Ⅳ</th><td class="hide-sm">목동</td><td class="num hide-sm">109건</td><td class="num">13건</td><td class="num">7억 4,000만원</td><td class="num hide-sm">3,091만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="동탄2신도시 베라체"><th>동탄2신도시 베라체</th><td class="hide-sm">목동</td><td class="num hide-sm">109건</td><td class="num">27건</td><td class="num">6억 7,700만원</td><td class="num hide-sm">3,582만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="푸른마을모아미래도"><th>푸른마을모아미래도</th><td class="hide-sm">능동</td><td class="num hide-sm">107건</td><td class="num">15건</td><td class="num">5억 8,500만원</td><td class="num hide-sm">3,264만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄역 시범우남퍼스트빌아파트"><th>동탄역 시범우남퍼스트빌아파트</th><td class="hide-sm">청계동</td><td class="num hide-sm">107건</td><td class="num">9건</td><td class="num">15억 4,300만원</td><td class="num hide-sm">8,047만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="금호어울림레이크"><th>금호어울림레이크</th><td class="hide-sm">장지동</td><td class="num hide-sm">107건</td><td class="num">22건</td><td class="num">9억 4,750만원</td><td class="num hide-sm">4,578만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄2신도시호반베르디움22단지"><th>동탄2신도시호반베르디움22단지</th><td class="hide-sm">목동</td><td class="num hide-sm">105건</td><td class="num">17건</td><td class="num">7억 9,000만원</td><td class="num hide-sm">4,855만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄 더샵 레이크에듀타운"><th>동탄 더샵 레이크에듀타운</th><td class="hide-sm">산척동</td><td class="num hide-sm">105건</td><td class="num">18건</td><td class="num">11억 8,950만원</td><td class="num hide-sm">4,627만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="더레이크시티부영6단지"><th>더레이크시티부영6단지</th><td class="hide-sm">산척동</td><td class="num hide-sm">103건</td><td class="num">11건</td><td class="num">7억 3,500만원</td><td class="num hide-sm">3,857만</td><td class="num hide-sm">2026-12-07</td></tr>
+<tr data-name="동탄파크한양수자인"><th>동탄파크한양수자인</th><td class="hide-sm">영천동</td><td class="num hide-sm">103건</td><td class="num">15건</td><td class="num">4억 8,000만원</td><td class="num hide-sm">2,936만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="롯데캐슬 알바트로스"><th>롯데캐슬 알바트로스</th><td class="hide-sm">청계동</td><td class="num hide-sm">98건</td><td class="num">11건</td><td class="num">12억 4,000만원</td><td class="num hide-sm">4,023만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="호수공원역 센트럴시티"><th>호수공원역 센트럴시티</th><td class="hide-sm">산척동</td><td class="num hide-sm">97건</td><td class="num">9건</td><td class="num">10억 8,000만원</td><td class="num hide-sm">4,693만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="더레이크시티부영1단지"><th>더레이크시티부영1단지</th><td class="hide-sm">산척동</td><td class="num hide-sm">96건</td><td class="num">14건</td><td class="num">8억 3,750만원</td><td class="num hide-sm">4,257만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="우미린제일풍경채"><th>우미린제일풍경채</th><td class="hide-sm">석우동</td><td class="num hide-sm">90건</td><td class="num">16건</td><td class="num">8억 3,500만원</td><td class="num hide-sm">3,592만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="반도유보라아이비파크3"><th>반도유보라아이비파크3</th><td class="hide-sm">여울동</td><td class="num hide-sm">88건</td><td class="num">6건</td><td class="num">8억 3,650만원</td><td class="num hide-sm">4,610만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="동탄숲속마을 모아미래도1단지"><th>동탄숲속마을 모아미래도1단지</th><td class="hide-sm">능동</td><td class="num hide-sm">86건</td><td class="num">16건</td><td class="num">6억 9,250만원</td><td class="num hide-sm">3,593만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="포스코더샵2차"><th>포스코더샵2차</th><td class="hide-sm">능동</td><td class="num hide-sm">85건</td><td class="num">14건</td><td class="num">7억 2,000만원</td><td class="num hide-sm">2,818만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="더레이크시티부영5단지"><th>더레이크시티부영5단지</th><td class="hide-sm">산척동</td><td class="num hide-sm">81건</td><td class="num">9건</td><td class="num">9억 4,000만원</td><td class="num hide-sm">3,782만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="롯데캐슬"><th>롯데캐슬</th><td class="hide-sm">석우동</td><td class="num hide-sm">80건</td><td class="num">14건</td><td class="num">9억 5,000만원</td><td class="num hide-sm">3,166만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="제일풍경채에듀앤파크"><th>제일풍경채에듀앤파크</th><td class="hide-sm">장지동</td><td class="num hide-sm">80건</td><td class="num">21건</td><td class="num">6억원</td><td class="num hide-sm">3,218만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="동탄역 호반 써밋"><th>동탄역 호반 써밋</th><td class="hide-sm">청계동</td><td class="num hide-sm">79건</td><td class="num">5건</td><td class="num">10억원</td><td class="num hide-sm">5,514만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄역반도유보라아이비파크2.0"><th>동탄역반도유보라아이비파크2.0</th><td class="hide-sm">영천동</td><td class="num hide-sm">78건</td><td class="num">3건</td><td class="num">9억원</td><td class="num hide-sm">3,645만</td><td class="num hide-sm">2026-11-11</td></tr>
+<tr data-name="동탄역 더 힐"><th>동탄역 더 힐</th><td class="hide-sm">청계동</td><td class="num hide-sm">76건</td><td class="num">4건</td><td class="num">8억 5,900만원</td><td class="num hide-sm">3,346만</td><td class="num hide-sm">2026-11-19</td></tr>
+<tr data-name="동탄린스트라우스더레이크"><th>동탄린스트라우스더레이크</th><td class="hide-sm">송동</td><td class="num hide-sm">75건</td><td class="num">8건</td><td class="num">15억 6,500만원</td><td class="num hide-sm">4,888만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄역이지더원"><th>동탄역이지더원</th><td class="hide-sm">영천동</td><td class="num hide-sm">75건</td><td class="num">3건</td><td class="num">8억 2,400만원</td><td class="num hide-sm">4,464만</td><td class="num hide-sm">2026-10-09</td></tr>
+<tr data-name="동탄파크푸르지오"><th>동탄파크푸르지오</th><td class="hide-sm">영천동</td><td class="num hide-sm">75건</td><td class="num">11건</td><td class="num">7억원</td><td class="num hide-sm">2,795만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="푸른마을두산위브"><th>푸른마을두산위브</th><td class="hide-sm">능동</td><td class="num hide-sm">73건</td><td class="num">9건</td><td class="num">6억 6,800만원</td><td class="num hide-sm">2,684만</td><td class="num hide-sm">2026-12-07</td></tr>
+<tr data-name="동탄동원로얄듀크2차"><th>동탄동원로얄듀크2차</th><td class="hide-sm">목동</td><td class="num hide-sm">73건</td><td class="num">10건</td><td class="num">8억 3,350만원</td><td class="num hide-sm">3,298만</td><td class="num hide-sm">2026-11-24</td></tr>
+<tr data-name="동탄역푸르지오"><th>동탄역푸르지오</th><td class="hide-sm">영천동</td><td class="num hide-sm">72건</td><td class="num">10건</td><td class="num">11억 5,000만원</td><td class="num hide-sm">4,817만</td><td class="num hide-sm">2026-11-28</td></tr>
+<tr data-name="한화 포레나 동탄호수"><th>한화 포레나 동탄호수</th><td class="hide-sm">장지동</td><td class="num hide-sm">70건</td><td class="num">7건</td><td class="num">9억 8,000만원</td><td class="num hide-sm">3,920만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄푸른마을신일해피트리"><th>동탄푸른마을신일해피트리</th><td class="hide-sm">능동</td><td class="num hide-sm">69건</td><td class="num">13건</td><td class="num">5억 6,900만원</td><td class="num hide-sm">3,092만</td><td class="num hide-sm">2026-11-24</td></tr>
+<tr data-name="동탄역신안인스빌리베라2차"><th>동탄역신안인스빌리베라2차</th><td class="hide-sm">청계동</td><td class="num hide-sm">69건</td><td class="num">2건</td><td class="num">9억 8,500만원</td><td class="num hide-sm">5,430만</td><td class="num hide-sm">2026-11-07</td></tr>
+<tr data-name="금호어울림레이크2차"><th>금호어울림레이크2차</th><td class="hide-sm">장지동</td><td class="num hide-sm">69건</td><td class="num">9건</td><td class="num">8억 3,500만원</td><td class="num hide-sm">3,346만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="동탄역시범반도유보라아이비파크1.0"><th>동탄역시범반도유보라아이비파크1.0</th><td class="hide-sm">청계동</td><td class="num hide-sm">69건</td><td class="num">2건</td><td class="num">14억 5,000만원</td><td class="num hide-sm">5,640만</td><td class="num hide-sm">2026-11-11</td></tr>
+<tr data-name="동탄역반도유보라아이비파크7.0"><th>동탄역반도유보라아이비파크7.0</th><td class="hide-sm">여울동</td><td class="num hide-sm">68건</td><td class="num">3건</td><td class="num">14억 9,000만원</td><td class="num hide-sm">6,465만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="한신더휴"><th>한신더휴</th><td class="hide-sm">목동</td><td class="num hide-sm">67건</td><td class="num">9건</td><td class="num">9억원</td><td class="num hide-sm">3,592만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="KCC스위첸아파트"><th>KCC스위첸아파트</th><td class="hide-sm">청계동</td><td class="num hide-sm">67건</td><td class="num">7건</td><td class="num">9억 4,800만원</td><td class="num hide-sm">3,726만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄역자이"><th>동탄역자이</th><td class="hide-sm">영천동</td><td class="num hide-sm">67건</td><td class="num">4건</td><td class="num">9억 7,750만원</td><td class="num hide-sm">3,241만</td><td class="num hide-sm">2026-10-26</td></tr>
+<tr data-name="시범한빛마을동탄아이파크"><th>시범한빛마을동탄아이파크</th><td class="hide-sm">반송동</td><td class="num hide-sm">67건</td><td class="num">9건</td><td class="num">12억 2,500만원</td><td class="num hide-sm">4,883만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="동탄2신도시금강펜테리움센트럴파크Ⅰ"><th>동탄2신도시금강펜테리움센트럴파크Ⅰ</th><td class="hide-sm">여울동</td><td class="num hide-sm">66건</td><td class="num">13건</td><td class="num">7억 7,500만원</td><td class="num hide-sm">3,057만</td><td class="num hide-sm">2026-11-29</td></tr>
+<tr data-name="동탄역대방디엠시티더센텀"><th>동탄역대방디엠시티더센텀</th><td class="hide-sm">영천동</td><td class="num hide-sm">66건</td><td class="num">9건</td><td class="num">9억 3,000만원</td><td class="num hide-sm">5,279만</td><td class="num hide-sm">2026-11-16</td></tr>
+<tr data-name="시범반도유보라아이비파크4.0"><th>시범반도유보라아이비파크4.0</th><td class="hide-sm">청계동</td><td class="num hide-sm">64건</td><td class="num">5건</td><td class="num">15억 7,500만원</td><td class="num hide-sm">5,810만</td><td class="num hide-sm">2026-12-04</td></tr>
+<tr data-name="동탄역시범호반써밋"><th>동탄역시범호반써밋</th><td class="hide-sm">청계동</td><td class="num hide-sm">64건</td><td class="num">9건</td><td class="num">14억 7,000만원</td><td class="num hide-sm">5,719만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄역동원로얄듀크1차"><th>동탄역동원로얄듀크1차</th><td class="hide-sm">영천동</td><td class="num hide-sm">63건</td><td class="num">8건</td><td class="num">9억 3,500만원</td><td class="num hide-sm">5,175만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄역신안인스빌리베라1차"><th>동탄역신안인스빌리베라1차</th><td class="hide-sm">청계동</td><td class="num hide-sm">63건</td><td class="num">5건</td><td class="num">9억 7,000만원</td><td class="num hide-sm">3,618만</td><td class="num hide-sm">2026-11-06</td></tr>
+<tr data-name="동탄역대원칸타빌포레지움"><th>동탄역대원칸타빌포레지움</th><td class="hide-sm">청계동</td><td class="num hide-sm">62건</td><td class="num">4건</td><td class="num">9억 5,000만원</td><td class="num hide-sm">3,037만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="동탄역센트럴자이(A-10)"><th>동탄역센트럴자이(A-10)</th><td class="hide-sm">영천동</td><td class="num hide-sm">61건</td><td class="num">7건</td><td class="num">13억 5,000만원</td><td class="num hide-sm">6,033만</td><td class="num hide-sm">2026-11-18</td></tr>
+<tr data-name="동탄레이크자연앤푸르지오"><th>동탄레이크자연앤푸르지오</th><td class="hide-sm">장지동</td><td class="num hide-sm">60건</td><td class="num">6건</td><td class="num">11억원</td><td class="num hide-sm">4,284만</td><td class="num hide-sm">2026-11-20</td></tr>
+<tr data-name="힐스테이트동탄역"><th>힐스테이트동탄역</th><td class="hide-sm">영천동</td><td class="num hide-sm">60건</td><td class="num">7건</td><td class="num">7억원</td><td class="num hide-sm">4,248만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="동탄 더 레이크 팰리스"><th>동탄 더 레이크 팰리스</th><td class="hide-sm">산척동</td><td class="num hide-sm">60건</td><td class="num">9건</td><td class="num">12억 9,000만원</td><td class="num hide-sm">4,946만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="중흥에스클래스에듀하이"><th>중흥에스클래스에듀하이</th><td class="hide-sm">산척동</td><td class="num hide-sm">59건</td><td class="num">12건</td><td class="num">8억 4,750만원</td><td class="num hide-sm">3,375만</td><td class="num hide-sm">2026-11-24</td></tr>
+<tr data-name="METAPOLIS"><th>METAPOLIS</th><td class="hide-sm">반송동</td><td class="num hide-sm">58건</td><td class="num">2건</td><td class="num">13억 1,750만원</td><td class="num hide-sm">3,887만</td><td class="num hide-sm">2026-10-24</td></tr>
+<tr data-name="동탄역 신미주"><th>동탄역 신미주</th><td class="hide-sm">여울동</td><td class="num hide-sm">58건</td><td class="num">4건</td><td class="num">7억 2,650만원</td><td class="num hide-sm">2,829만</td><td class="num hide-sm">2026-11-13</td></tr>
+<tr data-name="더샵센트럴시티"><th>더샵센트럴시티</th><td class="hide-sm">청계동</td><td class="num hide-sm">57건</td><td class="num">3건</td><td class="num">21억 8,000만원</td><td class="num hide-sm">6,949만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄역시범리슈빌아파트"><th>동탄역시범리슈빌아파트</th><td class="hide-sm">청계동</td><td class="num hide-sm">57건</td><td class="num">1건</td><td class="num">15억 7,000만원</td><td class="num hide-sm">6,125만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="동탄역더샵센트럴시티2차"><th>동탄역더샵센트럴시티2차</th><td class="hide-sm">여울동</td><td class="num hide-sm">57건</td><td class="num">4건</td><td class="num">9억 8,625만원</td><td class="num hide-sm">3,875만</td><td class="num hide-sm">2026-11-19</td></tr>
+<tr data-name="동탄센트럴포레스트"><th>동탄센트럴포레스트</th><td class="hide-sm">반송동</td><td class="num hide-sm">56건</td><td class="num">5건</td><td class="num">7억 3,000만원</td><td class="num hide-sm">3,099만</td><td class="num hide-sm">2026-11-11</td></tr>
+<tr data-name="시범다은마을포스코더샵"><th>시범다은마을포스코더샵</th><td class="hide-sm">반송동</td><td class="num hide-sm">56건</td><td class="num">7건</td><td class="num">9억 9,500만원</td><td class="num hide-sm">3,716만</td><td class="num hide-sm">2026-11-17</td></tr>
+<tr data-name="동탄역에일린의뜰"><th>동탄역에일린의뜰</th><td class="hide-sm">여울동</td><td class="num hide-sm">56건</td><td class="num">4건</td><td class="num">8억 8,650만원</td><td class="num hide-sm">3,449만</td><td class="num hide-sm">2026-11-20</td></tr>
+<tr data-name="시범다은마을우남퍼스트빌"><th>시범다은마을우남퍼스트빌</th><td class="hide-sm">반송동</td><td class="num hide-sm">54건</td><td class="num">8건</td><td class="num">8억 8,500만원</td><td class="num hide-sm">4,214만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="르파비스"><th>르파비스</th><td class="hide-sm">목동</td><td class="num hide-sm">54건</td><td class="num">9건</td><td class="num">7억원</td><td class="num hide-sm">3,306만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄역 반도유보라 아이비파크5.0"><th>동탄역 반도유보라 아이비파크5.0</th><td class="hide-sm">여울동</td><td class="num hide-sm">54건</td><td class="num">4건</td><td class="num">13억 7,000만원</td><td class="num hide-sm">6,249만</td><td class="num hide-sm">2026-11-16</td></tr>
+<tr data-name="시범한빛마을삼부르네상스"><th>시범한빛마을삼부르네상스</th><td class="hide-sm">반송동</td><td class="num hide-sm">53건</td><td class="num">9건</td><td class="num">10억원</td><td class="num hide-sm">3,900만</td><td class="num hide-sm">2026-11-16</td></tr>
+<tr data-name="능동마을이지더원"><th>능동마을이지더원</th><td class="hide-sm">능동</td><td class="num hide-sm">53건</td><td class="num">14건</td><td class="num">7억 2,300만원</td><td class="num hide-sm">2,952만</td><td class="num hide-sm">2026-11-21</td></tr>
+<tr data-name="동탄퍼스트파크"><th>동탄퍼스트파크</th><td class="hide-sm">영천동</td><td class="num hide-sm">53건</td><td class="num">8건</td><td class="num">5억 7,500만원</td><td class="num hide-sm">2,618만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="동탄2아이파크2단지"><th>동탄2아이파크2단지</th><td class="hide-sm">장지동</td><td class="num hide-sm">52건</td><td class="num">19건</td><td class="num">6억원</td><td class="num hide-sm">2,217만</td><td class="num hide-sm">2026-11-23</td></tr>
+<tr data-name="나루마을한화꿈에그린"><th>나루마을한화꿈에그린</th><td class="hide-sm">반송동</td><td class="num hide-sm">52건</td><td class="num">3건</td><td class="num">11억 1,000만원</td><td class="num hide-sm">3,229만</td><td class="num hide-sm">2026-12-05</td></tr>
+<tr data-name="시범한빛마을케이씨씨스위첸"><th>시범한빛마을케이씨씨스위첸</th><td class="hide-sm">반송동</td><td class="num hide-sm">51건</td><td class="num">6건</td><td class="num">9억 7,500만원</td><td class="num hide-sm">3,803만</td><td class="num hide-sm">2026-11-24</td></tr>
+<tr data-name="동탄역롯데캐슬"><th>동탄역롯데캐슬</th><td class="hide-sm">여울동</td><td class="num hide-sm">50건</td><td class="num">0건</td><td class="num">26억 3,500만원</td><td class="num hide-sm">8,481만</td><td class="num hide-sm">2026-08-28</td></tr>
+<tr data-name="동탄숲속마을자연앤경남아너스빌(1115-0)"><th>동탄숲속마을자연앤경남아너스빌(1115-0)</th><td class="hide-sm">능동</td><td class="num hide-sm">49건</td><td class="num">4건</td><td class="num">7억 9,000만원</td><td class="num hide-sm">3,264만</td><td class="num hide-sm">2026-10-19</td></tr>
+<tr data-name="엔에이치에프경남아너스빌"><th>엔에이치에프경남아너스빌</th><td class="hide-sm">목동</td><td class="num hide-sm">49건</td><td class="num">8건</td><td class="num">6억 350만원</td><td class="num hide-sm">3,315만</td><td class="num hide-sm">2026-11-20</td></tr>
+<tr data-name="더레이크시티부영2단지"><th>더레이크시티부영2단지</th><td class="hide-sm">산척동</td><td class="num hide-sm">48건</td><td class="num">2건</td><td class="num">9억 5,500만원</td><td class="num hide-sm">3,658만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="레이크반도유보라아이비파크9.0"><th>레이크반도유보라아이비파크9.0</th><td class="hide-sm">장지동</td><td class="num hide-sm">47건</td><td class="num">13건</td><td class="num">7억 5,000만원</td><td class="num hide-sm">2,415만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="동탄역 반도유보라 아이비파크6.0"><th>동탄역 반도유보라 아이비파크6.0</th><td class="hide-sm">여울동</td><td class="num hide-sm">46건</td><td class="num">4건</td><td class="num">14억 9,000만원</td><td class="num hide-sm">6,952만</td><td class="num hide-sm">2026-11-11</td></tr>
+<tr data-name="동탄역 반도유보라 아이비파크 8.0"><th>동탄역 반도유보라 아이비파크 8.0</th><td class="hide-sm">여울동</td><td class="num hide-sm">46건</td><td class="num">4건</td><td class="num">14억 9,400만원</td><td class="num hide-sm">6,487만</td><td class="num hide-sm">2026-11-21</td></tr>
+<tr data-name="시범한빛마을금호어울림"><th>시범한빛마을금호어울림</th><td class="hide-sm">반송동</td><td class="num hide-sm">45건</td><td class="num">4건</td><td class="num">11억원</td><td class="num hide-sm">4,299만</td><td class="num hide-sm">2026-10-31</td></tr>
+<tr data-name="동탄역예미지시그너스"><th>동탄역예미지시그너스</th><td class="hide-sm">여울동</td><td class="num hide-sm">45건</td><td class="num">3건</td><td class="num">16억원</td><td class="num hide-sm">6,247만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="동탄숲속마을 능동역 리체 더 포레스트"><th>동탄숲속마을 능동역 리체 더 포레스트</th><td class="hide-sm">능동</td><td class="num hide-sm">45건</td><td class="num">7건</td><td class="num">6억 5,000만원</td><td class="num hide-sm">2,196만</td><td class="num hide-sm">2026-11-27</td></tr>
+<tr data-name="동탄2아이파크1단지"><th>동탄2아이파크1단지</th><td class="hide-sm">장지동</td><td class="num hide-sm">45건</td><td class="num">15건</td><td class="num">6억 5,000만원</td><td class="num hide-sm">2,337만</td><td class="num hide-sm">2026-12-05</td></tr>
+<tr data-name="동탄역센트럴예미지"><th>동탄역센트럴예미지</th><td class="hide-sm">영천동</td><td class="num hide-sm">44건</td><td class="num">1건</td><td class="num">12억 8,000만원</td><td class="num hide-sm">4,979만</td><td class="num hide-sm">2026-10-28</td></tr>
+<tr data-name="동탄역중흥에스클래스"><th>동탄역중흥에스클래스</th><td class="hide-sm">여울동</td><td class="num hide-sm">43건</td><td class="num">5건</td><td class="num">8억원</td><td class="num hide-sm">3,186만</td><td class="num hide-sm">2026-11-12</td></tr>
+<tr data-name="시범다은마을삼성래미안"><th>시범다은마을삼성래미안</th><td class="hide-sm">반송동</td><td class="num hide-sm">42건</td><td class="num">3건</td><td class="num">10억 4,000만원</td><td class="num hide-sm">4,063만</td><td class="num hide-sm">2026-11-03</td></tr>
+<tr data-name="시범한빛마을한화꿈에그린"><th>시범한빛마을한화꿈에그린</th><td class="hide-sm">반송동</td><td class="num hide-sm">42건</td><td class="num">9건</td><td class="num">11억 1,000만원</td><td class="num hide-sm">4,327만</td><td class="num hide-sm">2026-11-20</td></tr>
+<tr data-name="동탄역린스트라우스"><th>동탄역린스트라우스</th><td class="hide-sm">여울동</td><td class="num hide-sm">42건</td><td class="num">3건</td><td class="num">15억 2,500만원</td><td class="num hide-sm">5,963만</td><td class="num hide-sm">2026-11-12</td></tr>
+<tr data-name="동탄2신도시호반베르디움33단지"><th>동탄2신도시호반베르디움33단지</th><td class="hide-sm">장지동</td><td class="num hide-sm">41건</td><td class="num">5건</td><td class="num">5억 9,000만원</td><td class="num hide-sm">2,461만</td><td class="num hide-sm">2026-11-30</td></tr>
+<tr data-name="동탄숲속마을자연앤경남아너스빌(1124-0)"><th>동탄숲속마을자연앤경남아너스빌(1124-0)</th><td class="hide-sm">능동</td><td class="num hide-sm">41건</td><td class="num">8건</td><td class="num">7억 2,850만원</td><td class="num hide-sm">3,100만</td><td class="num hide-sm">2026-11-19</td></tr>
+<tr data-name="동탄역모아미래도"><th>동탄역모아미래도</th><td class="hide-sm">청계동</td><td class="num hide-sm">41건</td><td class="num">3건</td><td class="num">11억 1,500만원</td><td class="num hide-sm">4,337만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄2엘에이치26단지아파트(에이65블록)"><th>동탄2엘에이치26단지아파트(에이65블록)</th><td class="hide-sm">송동</td><td class="num hide-sm">41건</td><td class="num">4건</td><td class="num">9억 1,000만원</td><td class="num hide-sm">3,541만</td><td class="num hide-sm">2026-11-17</td></tr>
+<tr data-name="동탄호수하우스디"><th>동탄호수하우스디</th><td class="hide-sm">장지동</td><td class="num hide-sm">38건</td><td class="num">6건</td><td class="num">7억 8,500만원</td><td class="num hide-sm">3,283만</td><td class="num hide-sm">2026-11-13</td></tr>
+<tr data-name="솔빛마을쌍용예가"><th>솔빛마을쌍용예가</th><td class="hide-sm">반송동</td><td class="num hide-sm">38건</td><td class="num">8건</td><td class="num">9억 8,900만원</td><td class="num hide-sm">3,887만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄역시범예미지아파트"><th>동탄역시범예미지아파트</th><td class="hide-sm">청계동</td><td class="num hide-sm">38건</td><td class="num">1건</td><td class="num">13억원</td><td class="num hide-sm">5,732만</td><td class="num hide-sm">2026-09-08</td></tr>
+<tr data-name="동탄역헤리엇"><th>동탄역헤리엇</th><td class="hide-sm">여울동</td><td class="num hide-sm">37건</td><td class="num">2건</td><td class="num">10억 8,250만원</td><td class="num hide-sm">3,498만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="솔빛마을신도브래뉴"><th>솔빛마을신도브래뉴</th><td class="hide-sm">반송동</td><td class="num hide-sm">37건</td><td class="num">5건</td><td class="num">10억 2,000만원</td><td class="num hide-sm">4,174만</td><td class="num hide-sm">2026-11-13</td></tr>
+<tr data-name="신일유토빌"><th>신일유토빌</th><td class="hide-sm">석우동</td><td class="num hide-sm">36건</td><td class="num">3건</td><td class="num">9억 7,000만원</td><td class="num hide-sm">2,768만</td><td class="num hide-sm">2026-11-21</td></tr>
+<tr data-name="서희스타힐스엔에이치에프"><th>서희스타힐스엔에이치에프</th><td class="hide-sm">산척동</td><td class="num hide-sm">36건</td><td class="num">7건</td><td class="num">7억 5,000만원</td><td class="num hide-sm">3,015만</td><td class="num hide-sm">2026-11-19</td></tr>
+<tr data-name="동탄역유림노르웨이숲"><th>동탄역유림노르웨이숲</th><td class="hide-sm">여울동</td><td class="num hide-sm">35건</td><td class="num">2건</td><td class="num">14억 4,000만원</td><td class="num hide-sm">5,634만</td><td class="num hide-sm">2026-11-07</td></tr>
+<tr data-name="나루마을한화꿈에그린우림필유"><th>나루마을한화꿈에그린우림필유</th><td class="hide-sm">반송동</td><td class="num hide-sm">35건</td><td class="num">8건</td><td class="num">9억 6,850만원</td><td class="num hide-sm">3,768만</td><td class="num hide-sm">2026-12-03</td></tr>
+<tr data-name="나루마을월드메르디앙반도유보라"><th>나루마을월드메르디앙반도유보라</th><td class="hide-sm">반송동</td><td class="num hide-sm">35건</td><td class="num">0건</td><td class="num">8억 8,000만원</td><td class="num hide-sm">2,442만</td><td class="num hide-sm">2026-06-24</td></tr>
+<tr data-name="나루마을신도브래뉴"><th>나루마을신도브래뉴</th><td class="hide-sm">반송동</td><td class="num hide-sm">35건</td><td class="num">2건</td><td class="num">10억 6,000만원</td><td class="num hide-sm">2,737만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="솔빛마을경남아너스빌"><th>솔빛마을경남아너스빌</th><td class="hide-sm">반송동</td><td class="num hide-sm">35건</td><td class="num">2건</td><td class="num">10억 4,000만원</td><td class="num hide-sm">2,970만</td><td class="num hide-sm">2026-10-29</td></tr>
+<tr data-name="동탄시범다은마을센트럴파크뷰"><th>동탄시범다은마을센트럴파크뷰</th><td class="hide-sm">반송동</td><td class="num hide-sm">33건</td><td class="num">1건</td><td class="num">6억 9,000만원</td><td class="num hide-sm">2,857만</td><td class="num hide-sm">2026-09-18</td></tr>
+<tr data-name="솔빛마을서해그랑블"><th>솔빛마을서해그랑블</th><td class="hide-sm">반송동</td><td class="num hide-sm">32건</td><td class="num">6건</td><td class="num">12억 7,500만원</td><td class="num hide-sm">3,553만</td><td class="num hide-sm">2026-11-26</td></tr>
+<tr data-name="동탄나루마을동탄역U.BORA여울숲1.0"><th>동탄나루마을동탄역U.BORA여울숲1.0</th><td class="hide-sm">반송동</td><td class="num hide-sm">32건</td><td class="num">4건</td><td class="num">8억 6,500만원</td><td class="num hide-sm">3,647만</td><td class="num hide-sm">2026-11-13</td></tr>
+<tr data-name="동탄역시범대원칸타빌아파트"><th>동탄역시범대원칸타빌아파트</th><td class="hide-sm">청계동</td><td class="num hide-sm">30건</td><td class="num">1건</td><td class="num">15억 1,000만원</td><td class="num hide-sm">5,887만</td><td class="num hide-sm">2026-10-23</td></tr>
+<tr data-name="동탄시범다은마을 메타역 롯데캐슬"><th>동탄시범다은마을 메타역 롯데캐슬</th><td class="hide-sm">반송동</td><td class="num hide-sm">29건</td><td class="num">4건</td><td class="num">10억 1,500만원</td><td class="num hide-sm">3,652만</td><td class="num hide-sm">2026-12-01</td></tr>
+<tr data-name="동탄역파라곤"><th>동탄역파라곤</th><td class="hide-sm">여울동</td><td class="num hide-sm">29건</td><td class="num">2건</td><td class="num">13억 7,500만원</td><td class="num hide-sm">5,755만</td><td class="num hide-sm">2026-11-24</td></tr>
+<tr data-name="동탄역경남아너스빌"><th>동탄역경남아너스빌</th><td class="hide-sm">영천동</td><td class="num hide-sm">29건</td><td class="num">4건</td><td class="num">10억 8,000만원</td><td class="num hide-sm">4,249만</td><td class="num hide-sm">2026-11-10</td></tr>
+<tr data-name="엔에이치에프엘크루"><th>엔에이치에프엘크루</th><td class="hide-sm">장지동</td><td class="num hide-sm">26건</td><td class="num">14건</td><td class="num">5억 7,250만원</td><td class="num hide-sm">2,810만</td><td class="num hide-sm">2026-12-05</td></tr>
+<tr data-name="동탄역삼정그린코아"><th>동탄역삼정그린코아</th><td class="hide-sm">여울동</td><td class="num hide-sm">23건</td><td class="num">1건</td><td class="num">15억 3,000만원</td><td class="num hide-sm">6,228만</td><td class="num hide-sm">2026-11-12</td></tr>
+<tr data-name="동탄숲속마을모아미래도2단지"><th>동탄숲속마을모아미래도2단지</th><td class="hide-sm">능동</td><td class="num hide-sm">23건</td><td class="num">4건</td><td class="num">6억 9,000만원</td><td class="num hide-sm">2,253만</td><td class="num hide-sm">2026-11-25</td></tr>
+<tr data-name="화성동탄2센트럴힐즈동탄아파트"><th>화성동탄2센트럴힐즈동탄아파트</th><td class="hide-sm">여울동</td><td class="num hide-sm">23건</td><td class="num">1건</td><td class="num">6억 9,000만원</td><td class="num hide-sm">3,042만</td><td class="num hide-sm">2026-10-10</td></tr>
+<tr data-name="동탄숲속마을 광명메이루즈"><th>동탄숲속마을 광명메이루즈</th><td class="hide-sm">능동</td><td class="num hide-sm">21건</td><td class="num">1건</td><td class="num">8억원</td><td class="num hide-sm">3,140만</td><td class="num hide-sm">2026-11-11</td></tr>
+<tr data-name="동탄역동원로얄듀크비스타3차"><th>동탄역동원로얄듀크비스타3차</th><td class="hide-sm">여울동</td><td class="num hide-sm">20건</td><td class="num">1건</td><td class="num">14억원</td><td class="num hide-sm">4,872만</td><td class="num hide-sm">2026-10-23</td></tr>
+<tr data-name="동탄역시범금강펜테리움센트럴파크3"><th>동탄역시범금강펜테리움센트럴파크3</th><td class="hide-sm">청계동</td><td class="num hide-sm">19건</td><td class="num">0건</td><td class="num">13억 5,700만원</td><td class="num hide-sm">4,830만</td><td class="num hide-sm">2026-06-06</td></tr>
+<tr data-name="동탄플래티넘"><th>동탄플래티넘</th><td class="hide-sm">반송동</td><td class="num hide-sm">15건</td><td class="num">1건</td><td class="num">6억 7,000만원</td><td class="num hide-sm">1,808만</td><td class="num hide-sm">2026-11-18</td></tr>
+<tr data-name="동탄2신도시4차동원로얄듀크포레"><th>동탄2신도시4차동원로얄듀크포레</th><td class="hide-sm">영천동</td><td class="num hide-sm">14건</td><td class="num">1건</td><td class="num">5억 5,000만원</td><td class="num hide-sm">3,081만</td><td class="num hide-sm">2026-09-18</td></tr>
+<tr data-name="동탄하이페리온"><th>동탄하이페리온</th><td class="hide-sm">반송동</td><td class="num hide-sm">10건</td><td class="num">3건</td><td class="num">6억 5,500만원</td><td class="num hide-sm">2,021만</td><td class="num hide-sm">2026-12-02</td></tr>
+<tr data-name="동탄파라곤"><th>동탄파라곤</th><td class="hide-sm">반송동</td><td class="num hide-sm">7건</td><td class="num">0건</td><td class="num">8억 7,250만원</td><td class="num hide-sm">1,672만</td><td class="num hide-sm">2026-06-24</td></tr>
+<tr data-name="센트럴S타운"><th>센트럴S타운</th><td class="hide-sm">반송동</td><td class="num hide-sm">7건</td><td class="num">1건</td><td class="num">3,100만원</td><td class="num hide-sm">770만</td><td class="num hide-sm">2026-10-03</td></tr>
+<tr data-name="동탄파라곤II"><th>동탄파라곤II</th><td class="hide-sm">반송동</td><td class="num hide-sm">6건</td><td class="num">2건</td><td class="num">6억 5,000만원</td><td class="num hide-sm">1,858만</td><td class="num hide-sm">2026-10-26</td></tr>
+<tr data-name="동탄위버폴리스"><th>동탄위버폴리스</th><td class="hide-sm">반송동</td><td class="num hide-sm">6건</td><td class="num">2건</td><td class="num">7억 2,000만원</td><td class="num hide-sm">1,958만</td><td class="num hide-sm">2026-11-21</td></tr>
+<tr data-name="서해더블루(90-2)"><th>서해더블루(90-2)</th><td class="hide-sm">반송동</td><td class="num hide-sm">3건</td><td class="num">1건</td><td class="num">5억 8,000만원</td><td class="num hide-sm">1,773만</td><td class="num hide-sm">2026-11-16</td></tr>
+<tr data-name="서해더블루(106-7)"><th>서해더블루(106-7)</th><td class="hide-sm">반송동</td><td class="num hide-sm">3건</td><td class="num">0건</td><td class="num">6억 7,000만원</td><td class="num hide-sm">2,005만</td><td class="num hide-sm">2026-06-14</td></tr>
+<tr data-name="서해더블루(93-8)"><th>서해더블루(93-8)</th><td class="hide-sm">반송동</td><td class="num hide-sm">1건</td><td class="num">0건</td><td class="num">5억 9,000만원</td><td class="num hide-sm">1,453만</td><td class="num hide-sm">2025-12-13</td></tr>
+<tr data-name="동탄파크릭스A55BL아파트"><th>동탄파크릭스A55BL아파트</th><td class="hide-sm">신동</td><td class="num hide-sm">1건</td><td class="num">0건</td><td class="num">7억 7,830만원</td><td class="num hide-sm">2,324만</td><td class="num hide-sm">2026-02-10</td></tr>
+<tr data-name="풍림아이원THELAKE"><th>풍림아이원THELAKE</th><td class="hide-sm">장지동</td><td class="num hide-sm">1건</td><td class="num">1건</td><td class="num">6억 5,000만원</td><td class="num hide-sm">3,603만</td><td class="num hide-sm">2026-11-06</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="apt-search__note">3개월 거래가 없는 단지는 최근 12개월 값으로 표시했습니다. 평당가는 전용면적 기준(전용 3.3㎡당)입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ivory" id="news">
+  <div class="wrap">
+    <div class="page-head__box news-head">
+      <p class="news-head__eyebrow">언론사 원문 · 최근 사흘 12.06~12.08</p>
+      <div class="page-head__row">
+        <div class="page-head__text">
+          <h2 class="news-head__title">동탄 부동산 소식</h2>
+          <p class="news-head__sub"><span class="nws-full">숫자로 확인되는 기사만 골랐습니다. 제목을 누르면 원문이 새 창으로 열립니다.</span><span class="nws-short">숫자로 확인되는 기사만 골랐습니다.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.hankyung.com/article/2026120872491" target="_blank" rel="noopener" aria-label="토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다 — 한국경제 · 2026.12.08 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">실거래</span>
+            <span class="news-card__src">한국경제 · 2026.12.08</span>
+          </span>
+          <h3 class="news-card__title">토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">지난달 동탄 아파트 신고가 거래는 170건으로 10월(127건)을 넘어섰고, 7월 34건 → 11월 170건으로 넉 달 연속 늘었습니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.fnnews.com/news/202612080530542870" target="_blank" rel="noopener" aria-label="집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 — 뉴시스 · 파이낸셜뉴스 · 2026.12.08 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">거래 주의</span>
+            <span class="news-card__src">뉴시스 · 파이낸셜뉴스 · 2026.12.08</span>
+          </span>
+          <h3 class="news-card__title">집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">4~6월 계약된 동탄구 아파트 매매 4,122건 중 514건(12.47%)이 12월 3일까지 등기가 안 됐습니다. 경기 전체(2.96%)의 4배가 넘습니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.mt.co.kr/estate/2026/12/06/2026120410484167631" target="_blank" rel="noopener" aria-label="서울·경기 아파트값 상승세 둔화…동탄구는 0.45% 올라 — 머니투데이 · 2026.12.06 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">집값 지표</span>
+            <span class="news-card__src">머니투데이 · 2026.12.06</span>
+          </span>
+          <h3 class="news-card__title">서울·경기 아파트값 상승세 둔화…동탄구는 0.45% 올라</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">KB부동산 11월 5주차 조사에서 경기 아파트 매매가격은 0.12% 올랐고, 화성시 동탄구는 0.45%로 경기에서 가장 높은 상승률을 기록했습니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.hani.co.kr/arti/economy/property/1290863.html" target="_blank" rel="noopener" aria-label="서울 전세값 폭등 풍선효과…하남·구리 등 ‘전세 고점’ 돌파 — 한겨레 · 2026.12.07 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">전세</span>
+            <span class="news-card__src">한겨레 · 2026.12.07</span>
+          </span>
+          <h3 class="news-card__title">서울 전세값 폭등 풍선효과…하남·구리 등 ‘전세 고점’ 돌파</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">동탄 전세가격지수는 11월 다섯째 주 107.9로 화성 평균(105.8)을 웃돌며 화성 전체 전셋값 상승을 이끌었습니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.chosun.com/economy/real_estate/2026/12/06/ME4TMNBQMM3DAYZTMI4GGMJYMI/" target="_blank" rel="noopener" aria-label="전국 트램 개통 아직 0곳…동탄 트램은 우선 구간 착공 — 조선비즈 · 2026.12.06 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">교통</span>
+            <span class="news-card__src">조선비즈 · 2026.12.06</span>
+          </span>
+          <h3 class="news-card__title">전국 트램 개통 아직 0곳…동탄 트램은 우선 구간 착공</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">동탄 도시철도(34.4㎞)는 시공사 입찰이 거듭 유찰된 끝에 지난달 우선 시공 구간 공사에 들어갔고, 개통 목표는 2031년 12월입니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+      <article class="news-card">
+        <a class="news-card__hit" href="https://www.wikitree.co.kr/articles/1180933" target="_blank" rel="noopener" aria-label="실거주 의무 없는 ‘아크메르 동탄 99’ 무순위…분양가는 — 위키트리 · 2026.12.07 원문 새 창">
+          <span class="news-card__top">
+            <span class="tag">청약</span>
+            <span class="news-card__src">위키트리 · 2026.12.07</span>
+          </span>
+          <h3 class="news-card__title">실거주 의무 없는 ‘아크메르 동탄 99’ 무순위…분양가는</h3>
+          <span class="news-card__rule" aria-hidden="true"></span>
+          <p class="news-card__text">반송동 아크메르 동탄(996세대)이 잔여 371세대 무순위 공고를 냈습니다. 접수 12.07, 발표 12.10, 계약 12.12입니다.</p>
+          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
+        </a>
+      </article>
+    </div>
+    <p class="source">기사에 적힌 수치는 각 언론사가 국토교통부 실거래가 공개시스템·한국부동산원 자료를 분석한 값입니다. 이 페이지의 표와 집계 기준이 달라 숫자가 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="section section--navy" id="guide">
+  <div class="wrap guide">
+    <div class="guide__main">
+      <p class="eyebrow">국토교통부 공개시스템</p>
+      <h2>원문은 직접 확인하실 수 있습니다</h2>
+      <p>실거래가는 계약이 신고될 때마다 바뀝니다. 이 페이지 숫자도 <b>마지막 업데이트 2026.12.08 06:15</b> 기준이니, 계약 전에는 원문에서 단지·평형·계약일을 다시 확인하시길 권합니다.</p>
+      <ol class="list-num mt-2">
+        <li><strong>접속</strong> — rt.molit.go.kr → 부동산 거래 → 아파트 매매</li>
+        <li><strong>지역</strong> — 경기도 화성시 동탄구</li>
+        <li><strong>단지·기간</strong> — 단지명과 계약일 범위(최근 3개월부터)</li>
+        <li><strong>확인</strong> — 전용면적을 맞춰 층·금액 비교</li>
+      </ol>
+      <a class="btn btn--outline mt-3" href="https://rt.molit.go.kr" target="_blank" rel="noopener">실거래가 공개시스템 열기</a>
+    </div>
+    <aside class="guide__cta">
+      <h3>단지·평형을 알려주시면 표로 정리해 드립니다</h3>
+      <p>같은 평형 최근 거래와 지금 나온 매물을 함께 놓고 봅니다. 매도하실 집은 동·호수와 입주 가능일까지 주시면 좋습니다.</p>
+      <div class="guide__btns">
+        <a class="btn btn--gold" href="tel:0313787171">031-378-7171</a>
+        <a class="btn btn--outline" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">1:1 카톡 상담</a>
+        <a class="btn btn--outline" href="consult.html">상담 예약</a>
+      </div>
+      <p class="guide__note">방문 상담은 예약제입니다.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="aptmodal" id="apt-modal-0" role="dialog" aria-modal="true" aria-labelledby="apt-modal-0-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 청계동 · 동탄대로시범길 20 · 2015년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-0-title">동탄역시범한화꿈에그린프레스티지</h3>
+    
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>20억 9,000만원</strong>
+      <em>‘26.11.27 계약 · 전용 113.72㎡ · 33층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 3개월 거래</dt><dd>6건</dd></div>
+      <div><dt>가운데 값</dt><dd>18억 7,900만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>20억 9,000만원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>49건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">3건</td><td class="num">18억 4,000만원</td><td class="num">18억 4,800만원</td></tr>
+<tr><th>전용 101㎡<span class="tbl-sub"> (30.6평)</span></th><td class="num">2건</td><td class="num">19억 8,250만원</td><td class="num">20억 5,500만원</td></tr>
+<tr><th>전용 114㎡<span class="tbl-sub"> (34.5평)</span></th><td class="num">1건</td><td class="num">20억 9,000만원</td><td class="num">20억 9,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 5,046만~6,845만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 5개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,53.5 L28.5,58.0 L51.1,57.6 L73.6,48.4 L96.2,50.3 L118.7,32.9 L118.7,64 L6.0,64 Z"></path>
+            <path class="spark__line" d="M6.0,53.5 L28.5,58.0 L51.1,57.6 L73.6,48.4 L96.2,50.3 L118.7,32.9"></path>
+            <path class="spark__gap" d="M118.7,32.9 L231.5,6.0"></path>
+            <circle class="spark__dot" cx="6.0" cy="53.5" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="57.6" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="48.4" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="50.3" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="32.9" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="6.0" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 점선 = 앞뒤 거래 사이의 거래 없는 달(5개월) · 거래 없는 달 값을 이어 그리지 않았습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2015년 9월 입주</span><span>1,817세대 · 25개동 · 최고 35층</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>전용 84㎡ 695 · 101~102㎡ 560</span><span>114㎡ 424 · 125~129㎡ 138</span><span>중대형 비중이 높습니다</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>화성청계초 도보 약 4분</span><span>청계중 약 300m · 동탄중앙고 인접</span><span>단지 내 시립어린이집·시립유치원</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역까지 약 700m대</span><span>도보 10~14분 · 평탄한 길</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>총 2,881대 · 세대당 1.59대</span><span>지상 3 · 지하 2,878 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>헬스장 · 골프연습장 · 사우나</span><span>도서관 · 독서실 · 키즈룸</span><span>게스트하우스(사랑채)</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>송월정원 · 실개천 · 가족운동마당</span><span>100% 지하주차 · 지상은 산책로</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>주차가 넉넉하고 단지 안 사우나·스포츠센터 이용</span><span>동탄역 도보 10~14분으로 6곳 가운데 먼 편</span><span>일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+<div class="aptmodal" id="apt-modal-1" role="dialog" aria-modal="true" aria-labelledby="apt-modal-1-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 여울동 · 동탄역로 150 · 2021년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-1-title">동탄역롯데캐슬</h3>
+    <p class="aptmodal__warn">최근 3개월 신고분이 없어 최근 12개월 거래로 표시했습니다.</p>
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>26억 2,000만원</strong>
+      <em>‘26.08.28 계약 · 전용 102.71㎡ · 37층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 12개월 거래</dt><dd>50건</dd></div>
+      <div><dt>가운데 값</dt><dd>19억 7,750만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>26억 5,000만원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>19건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 12개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 66㎡<span class="tbl-sub"> (20.0평)</span></th><td class="num">13건</td><td class="num">15억 7,000만원</td><td class="num">20억원</td></tr>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">16건</td><td class="num">18억 6,000만원</td><td class="num">22억 2,500만원</td></tr>
+<tr><th>전용 103㎡<span class="tbl-sub"> (31.2평)</span></th><td class="num">21건</td><td class="num">21억 8,000만원</td><td class="num">26억 5,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 6,976만~9,353만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 4개월은 빈 구간.">
+            <path class="spark__area" d="M6.0,55.0 L28.5,48.6 L51.1,58.0 L73.6,51.3 L96.2,47.2 L118.7,6.0 L141.3,24.0 L163.8,26.1 L163.8,64 L6.0,64 Z"></path>
+            <path class="spark__line" d="M6.0,55.0 L28.5,48.6 L51.1,58.0 L73.6,51.3 L96.2,47.2 L118.7,6.0 L141.3,24.0 L163.8,26.1"></path>
+            
+            <circle class="spark__dot" cx="6.0" cy="55.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="48.6" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="51.3" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="47.2" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="24.0" r="1.7"></circle><circle class="spark__dot" cx="163.8" cy="26.1" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 거래 없는 달(4개월)은 비워 두었습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2021년 7월 입주</span><span>아파트 940세대 · 4개동 · 최고 49층</span><span>오피스텔 757실 별도</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>27평(65㎡) 282 · 34평(84㎡) 376</span><span>41평(102㎡) 282</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>화성청계초 약 400m · 도보 8분(여울초 공동학구)</span><span>청계중 약 480m · 치동고·동탄중앙고 권역</span><span>단지 내 시립어린이집</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역까지 약 170~240m · 도보 1~3분</span><span>동탄역·롯데백화점과 지하로 연결</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>아파트 1,340대 · 전부 지하</span><span>세대당 1.43대 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>헬스장 · 골프연습장</span><span>독서실 · 코인세탁실</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>단지 면적은 좁은 편</span><span>여울공원·치동천·경부고속도로 상부공원과 맞닿음</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>비·눈을 피해 역과 백화점을 오갈 수 있음</span><span>고층 조망이 장점 · 산책 공간과 놀이터는 작음</span><span>일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+<div class="aptmodal" id="apt-modal-2" role="dialog" aria-modal="true" aria-labelledby="apt-modal-2-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 청계동 · 동탄대로시범길 19 · 2015년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-2-title">동탄역시범더샵센트럴시티</h3>
+    
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>20억 4,000만원</strong>
+      <em>‘26.11.26 계약 · 전용 97.05㎡ · 13층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 3개월 거래</dt><dd>3건</dd></div>
+      <div><dt>가운데 값</dt><dd>21억 8,000만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>21억 8,000만원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>25건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 97㎡<span class="tbl-sub"> (29.3평)</span></th><td class="num">2건</td><td class="num">21억 1,000만원</td><td class="num">21억 8,000만원</td></tr>
+<tr><th>전용 107㎡<span class="tbl-sub"> (32.4평)</span></th><td class="num">1건</td><td class="num">21억 8,000만원</td><td class="num">21억 8,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 5,589만~7,359만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 3개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,57.4 L51.1,54.0 L73.6,48.6 L96.2,46.1 L118.7,20.8 L141.3,6.0 L141.3,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,23.5 L231.5,11.0 L231.5,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,57.4 L51.1,54.0 L73.6,48.6 L96.2,46.1 L118.7,20.8 L141.3,6.0"></path><path class="spark__line" d="M208.9,23.5 L231.5,11.0"></path>
+            <path class="spark__gap" d="M141.3,6.0 L208.9,23.5"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="57.4" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="54.0" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="48.6" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="46.1" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="20.8" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="23.5" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="11.0" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 점선 = 앞뒤 거래 사이의 거래 없는 달(3개월) · 거래 없는 달 값을 이어 그리지 않았습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2015년 8~9월 입주</span><span>874세대 · 8개동 · 최고 34층</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>34평(84㎡) 208</span><span>38평(97㎡) 516 (주력)</span><span>41평(106㎡) 108 · 1층 복층 45·50평</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>화성청계초 150~190m · 도보 3분</span><span>청계중 약 230m · 동탄중앙고 도보권</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역까지 약 450~530m · 도보 6~8분</span><span>동서보행로(지하보도)로 신호등 없이</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>총 1,248대 · 세대당 1.43대</span><span>지상 4 · 지하 1,244 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>헬스장 · 스크린골프·GDR · 탁구장</span><span>작은도서관 · 독서실 · 키즈플레이룸</span><span>여름 물놀이장 · 코인세탁실</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>중앙 잔디광장 · 석가산 · 수경시설</span><span>청계중앙공원과 바로 연결</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>역·학교·공원이 고르게 가깝습니다</span><span>874세대로 6곳 가운데 린스트라우스 다음으로 적음</span><span>일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+<div class="aptmodal" id="apt-modal-3" role="dialog" aria-modal="true" aria-labelledby="apt-modal-3-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 청계동 · 동탄대로시범길 276 · 2015년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-3-title">동탄역시범우남퍼스트빌</h3>
+    
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>14억 8,500만원</strong>
+      <em>‘26.11.27 계약 · 전용 59.99㎡ · 6층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 3개월 거래</dt><dd>9건</dd></div>
+      <div><dt>가운데 값</dt><dd>15억 4,300만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>17억원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>46건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 60㎡<span class="tbl-sub"> (18.2평)</span></th><td class="num">5건</td><td class="num">15억 3,000만원</td><td class="num">15억 4,300만원</td></tr>
+<tr><th>전용 70㎡<span class="tbl-sub"> (21.2평)</span></th><td class="num">1건</td><td class="num">15억 8,000만원</td><td class="num">15억 8,000만원</td></tr>
+<tr><th>전용 74㎡<span class="tbl-sub"> (22.4평)</span></th><td class="num">2건</td><td class="num">15억 7,250만원</td><td class="num">15억 8,500만원</td></tr>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">1건</td><td class="num">17억원</td><td class="num">17억원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 5,350만~8,115만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 2개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,34.8 L51.1,40.9 L73.6,51.4 L96.2,41.6 L118.7,27.4 L141.3,19.6 L163.8,37.8 L163.8,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,25.4 L231.5,6.0 L231.5,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,34.8 L51.1,40.9 L73.6,51.4 L96.2,41.6 L118.7,27.4 L141.3,19.6 L163.8,37.8"></path><path class="spark__line" d="M208.9,25.4 L231.5,6.0"></path>
+            <path class="spark__gap" d="M163.8,37.8 L208.9,25.4"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="34.8" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="40.9" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="51.4" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="41.6" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="27.4" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="19.6" r="1.7"></circle><circle class="spark__dot" cx="163.8" cy="37.8" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="25.4" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="6.0" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 점선 = 앞뒤 거래 사이의 거래 없는 달(2개월) · 거래 없는 달 값을 이어 그리지 않았습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2015년 2월 입주</span><span>1,442세대 · 16개동 · 최고 37층</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>25평(59㎡) 360 · 28~29평(69·73㎡) 396</span><span>33평(84㎡) 686</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>아인초 490~600m · 도보 9~10분</span><span>청계중 약 500m · 다원중·동탄중앙고 권역</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역까지 약 530~600m · 도보 10~12분</span><span>길 건너 롯데백화점 · CGV</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>총 1,740대 · 세대당 1.21대</span><span>6곳 가운데 가장 빠듯 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>무료 헬스장 · 골프연습장</span><span>독서실 · 도서관 · 키즈카페</span><span>유아 전용 수영장</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>용적률 171% · 건폐율 13%</span><span>전 동 1층 필로티 · 나눔마당 연못·정자</span><span>치동천·청계중앙공원 인접</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>중소형 평형 선택 폭이 넓음</span><span>동간 거리는 여유 · 주차 1.21대로 가장 빠듯</span><span>일부 입주민 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다.</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+<div class="aptmodal" id="apt-modal-4" role="dialog" aria-modal="true" aria-labelledby="apt-modal-4-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 여울동 · 동탄역로 102 · 2018년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-4-title">동탄역린스트라우스</h3>
+    
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>16억 2,000만원</strong>
+      <em>‘26.11.12 계약 · 전용 93.80㎡ · 5층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 3개월 거래</dt><dd>3건</dd></div>
+      <div><dt>가운데 값</dt><dd>15억 2,500만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>16억 2,000만원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>19건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 75㎡<span class="tbl-sub"> (22.7평)</span></th><td class="num">1건</td><td class="num">15억 2,500만원</td><td class="num">15억 2,500만원</td></tr>
+<tr><th>전용 84㎡<span class="tbl-sub"> (25.4평)</span></th><td class="num">1건</td><td class="num">15억 2,000만원</td><td class="num">15억 2,000만원</td></tr>
+<tr><th>전용 94㎡<span class="tbl-sub"> (28.4평)</span></th><td class="num">1건</td><td class="num">16억 2,000만원</td><td class="num">16억 2,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 4,807만~6,720만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 3개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,49.1 L51.1,52.4 L73.6,44.6 L96.2,46.2 L118.7,35.7 L118.7,64 L6.0,64 Z"></path><path class="spark__area" d="M186.4,26.6 L208.9,6.0 L231.5,33.5 L231.5,64 L186.4,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,49.1 L51.1,52.4 L73.6,44.6 L96.2,46.2 L118.7,35.7"></path><path class="spark__line" d="M186.4,26.6 L208.9,6.0 L231.5,33.5"></path>
+            <path class="spark__gap" d="M118.7,35.7 L186.4,26.6"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="49.1" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="52.4" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="44.6" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="46.2" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="35.7" r="1.7"></circle><circle class="spark__dot" cx="186.4" cy="26.6" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="6.0" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="33.5" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 점선 = 앞뒤 거래 사이의 거래 없는 달(3개월) · 거래 없는 달 값을 이어 그리지 않았습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2018년 9월 입주</span><span>617세대 · 3개동 · 최고 44층</span><span>주상복합 · 오피스텔 262실 별도</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>전용 74.9·84.9·93.8㎡ 3개 타입</span><span>60~85㎡ 433세대 · 85~135㎡ 184세대</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>화성청계초 509~747m · 도보 8~13분</span><span>청계중 594m · 도보 9분</span><span>이산중 953m · 이산고·동탄중앙고 1.1~1.2km</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역 2번 출구까지 실제 보행 약 330m</span><span>도보 약 6분 · SRT 동탄역 406m</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>총 811대 · 전부 지하</span><span>세대당 1.31대 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>헬스장·골프연습장·독서실</span><span>게스트하우스 · 어린이놀이터·유치원</span><span>보육시설·문고·경로당(K-apt)</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>용적률 400% · 건폐율 43.97%</span><span>44층 주상복합 3개동 · 지하주차 100%</span><span>다이소 입점 · 지상 조경은 넓지 않음</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>후기 31건: 보안·관리 친절, 주차 여유</span><span>동탄역·M버스 접근성이 좋음</span><span>아쉬움은 현관문 방음, 단열, 관리비</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+<div class="aptmodal" id="apt-modal-5" role="dialog" aria-modal="true" aria-labelledby="apt-modal-5-title" hidden>
+  <div class="aptmodal__backdrop" data-modal-close></div>
+  <div class="aptmodal__panel">
+    <button class="aptmodal__close" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="aptmodal__loc">화성시 동탄구 청계동 · 동탄대로시범길 122 · 2015년 준공</p>
+    <h3 class="aptmodal__title" id="apt-modal-5-title">동탄역시범호반써밋</h3>
+    
+    <div class="aptmodal__price">
+      <span>최근 거래</span>
+      <strong>15억원</strong>
+      <em>‘26.12.02 계약 · 전용 84.95㎡ · 16층</em>
+    </div>
+    <dl class="aptmodal__stats">
+      <div><dt>최근 3개월 거래</dt><dd>9건</dd></div>
+      <div><dt>가운데 값</dt><dd>14억 7,000만원</dd></div>
+      <div><dt>최근 12개월 최고가</dt><dd>15억원</dd></div>
+      <div><dt>최근 12개월 최고가 경신</dt><dd>22건</dd></div>
+    </dl>
+    <div class="aptmodal__cols">
+      <div class="aptmodal__col">
+        <h4>평형별 실거래가 <span>최근 3개월 신고분 · 전용면적 기준</span></h4>
+        <div class="table-wrap">
+          <table class="tbl tbl--compact">
+            <thead><tr><th>전용면적</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">최고가</th></tr></thead>
+            <tbody>
+<tr><th>전용 85㎡<span class="tbl-sub"> (25.7평)</span></th><td class="num">9건</td><td class="num">14억 7,000만원</td><td class="num">15억원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aptmodal__col">
+        <h4>최근 1년 가격 추이 <span>전용 3.3㎡당 월별 중앙값 · 4,201만~5,837만원</span></h4>
+        <div class="aptmodal__trend">
+          <svg class="spark" viewBox="0 0 260 64" preserveAspectRatio="none" role="img" aria-label="최근 1년 전용 3.3㎡당 가격 추이. 실선은 거래가 있는 달입니다. 거래 없는 달 2개월은 앞뒤 거래 사이만 점선.">
+            <path class="spark__area" d="M6.0,58.0 L28.5,53.2 L51.1,55.7 L73.6,50.5 L96.2,45.3 L118.7,21.8 L141.3,26.2 L141.3,64 L6.0,64 Z"></path><path class="spark__area" d="M208.9,9.7 L231.5,11.0 L254.0,6.0 L254.0,64 L208.9,64 Z"></path>
+            <path class="spark__line" d="M6.0,58.0 L28.5,53.2 L51.1,55.7 L73.6,50.5 L96.2,45.3 L118.7,21.8 L141.3,26.2"></path><path class="spark__line" d="M208.9,9.7 L231.5,11.0 L254.0,6.0"></path>
+            <path class="spark__gap" d="M141.3,26.2 L208.9,9.7"></path>
+            <circle class="spark__dot" cx="6.0" cy="58.0" r="1.7"></circle><circle class="spark__dot" cx="28.5" cy="53.2" r="1.7"></circle><circle class="spark__dot" cx="51.1" cy="55.7" r="1.7"></circle><circle class="spark__dot" cx="73.6" cy="50.5" r="1.7"></circle><circle class="spark__dot" cx="96.2" cy="45.3" r="1.7"></circle><circle class="spark__dot" cx="118.7" cy="21.8" r="1.7"></circle><circle class="spark__dot" cx="141.3" cy="26.2" r="1.7"></circle><circle class="spark__dot" cx="208.9" cy="9.7" r="1.7"></circle><circle class="spark__dot" cx="231.5" cy="11.0" r="1.7"></circle><circle class="spark__dot" cx="254.0" cy="6.0" r="1.7"></circle>
+          </svg>
+          <div class="aptmodal__trend-x"><span>2026.01</span><span>2026.12</span></div>
+          <p class="aptmodal__trend-note">실선 = 거래가 있는 달 · 점선 = 앞뒤 거래 사이의 거래 없는 달(2개월) · 거래 없는 달 값을 이어 그리지 않았습니다</p>
+        </div>
+      </div>
+    </div>
+    <div class="aptmodal__facts-block">
+      <h4>단지 특징 <span>2026.12.08 기준 · 공식 자료 우선</span></h4>
+      <dl class="aptmodal__facts">
+<div><dt>입주 연도 · 세대수</dt><dd><span>2015년 2월 입주</span><span>1,002세대 · 13개동 · 7~29층</span></dd></div>
+<div><dt>주요 평형 · 타입</dt><dd><span>전용 84.95~84.99㎡ 단일</span><span>공급 108~109㎡(32~33평) · 1,002세대</span></dd></div>
+<div><dt>초·중·고 학군</dt><dd><span>동탄중앙초 도보 1분 (24~33m)</span><span>청계중 383m · 동탄중 452m</span><span>동탄중앙고 468m · 도보 8분</span></dd></div>
+<div><dt>동탄역 도보 거리 · 시간</dt><dd><span>동탄역 1번 출구까지 실제 보행 약 1.2km</span><span>도보 약 20분</span></dd></div>
+<div><dt>주차 환경</dt><dd><span>총 1,328대 · 전부 지하</span><span>세대당 1.33대 (K-apt 기준)</span></dd></div>
+<div><dt>커뮤니티 시설</dt><dd><span>헬스장·골프연습장·독서실</span><span>어린이놀이터·유치원·경로당·문고</span><span>도보권 이음터 도서관·행정복지센터 수영장</span></dd></div>
+<div><dt>조경 · 생활환경</dt><dd><span>용적률 173% · 건폐율 15.7%</span><span>청계중앙공원 바로 옆 · 일부 동 리베라CC 조망</span><span>일부 동은 도로변 소음</span></dd></div>
+<div><dt>입주민 후기 장단점</dt><dd><span>후기 37건: 카림상가·학원·도서관·행정복지센터 도보권</span><span>초중고가 가깝고 조용 · 관리·조경·채광 만족</span><span>아쉬움은 밤 주차, 일부 동 도로 소음</span></dd></div>
+      </dl>
+    </div>
+    <p class="aptmodal__src">출처: 공동주택관리정보시스템(K-apt)·학구도안내서비스·국토교통부 실거래가 공개시스템 등 <b>공식 자료 우선 · 2026.12.08 기준</b>. 출처별로 수치가 다르면 공식 자료 값을 적용했습니다. 입주민 후기는 일부 후기 기반이며 전체 입주민의 만족도를 대표하지 않습니다. 학군·배정은 계약 전 교육지원청 확인이 필요합니다.</p>
+    <div class="aptmodal__cta">
+      <a class="btn btn--gold btn--emboss" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">이 단지 시세·매물 상담</a>
+      <a class="btn btn--outline" href="tel:0313787171">031-378-7171</a>
+    </div>
+  </div>
+</div>
+    <!-- TRADES-DASH:END -->
     </div>
   </section>
 
@@ -1125,6 +2645,73 @@
 </nav>
 
 <script src="assets/js/site.js" defer></script>
+
+<script src="assets/js/trades-preview.js" defer></script>
+<script>
+  /* 2026-12-08 (#57953) — 상단 고정 바 버튼형 칩: 부드러운 이동 + 현재 위치 강조 */
+  (function () {
+    var bar = document.querySelector('.apt-tabs');
+    if (!bar) { return; }
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('.apt-tabs__chip'));
+    var pairs = chips.map(function (a) {
+      return { a: a, el: document.getElementById((a.getAttribute('href') || '').replace(/^#/, '')) };
+    }).filter(function (p) { return p.el; });
+    if (!pairs.length) { return; }
+    var header = document.querySelector('.site-header');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hold = 0, settle = null, queued = false;
+
+    function offset() {
+      var h = header ? header.getBoundingClientRect().height : 0;
+      return h + bar.getBoundingClientRect().height + 10;
+    }
+    function setActive(id) {
+      pairs.forEach(function (p) {
+        var on = p.el.id === id;
+        p.a.classList.toggle('is-active', on);
+        if (on) { p.a.setAttribute('aria-current', 'true'); } else { p.a.removeAttribute('aria-current'); }
+      });
+    }
+    function spy() {
+      if (Date.now() < hold) { return; }
+      var line = window.pageYOffset + offset();
+      var cur = null;
+      pairs.forEach(function (p) {
+        if (p.el.getBoundingClientRect().top + window.pageYOffset <= line + 40) { cur = p.el.id; }
+      });
+      setActive(cur);
+    }
+    pairs.forEach(function (p) {
+      p.a.addEventListener('click', function (e) {
+        var y = p.el.getBoundingClientRect().top + window.pageYOffset - offset();
+        e.preventDefault();
+        hold = Date.now() + 2200;
+        setActive(p.el.id);
+        window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+        if (window.history && history.replaceState) { history.replaceState(null, '', '#' + p.el.id); }
+        if (reduce) { hold = 0; }
+      });
+    });
+    window.addEventListener('scroll', function () {
+      if (queued) { return; }
+      queued = true;
+      window.requestAnimationFrame(function () {
+        queued = false;
+        if (Date.now() < hold) {
+          window.clearTimeout(settle);
+          settle = window.setTimeout(function () { hold = 0; spy(); }, 160);
+          return;
+        }
+        spy();
+      });
+    }, { passive: true });
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { hold = 0; }, { passive: true });
+    });
+    window.addEventListener('resize', spy);
+    spy();
+  })();
+</script>
 </body>
 </html>
 
