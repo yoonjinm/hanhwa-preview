@@ -1762,9 +1762,6 @@ body.aptmodal-open {
  font-size: 0.78rem; line-height: 1.55; 
 }
 .trades-embed .news-head__sub .nws-full {
- display: none; 
-}
-.trades-embed .news-head__sub .nws-short {
  display: inline; 
 }
 }
@@ -1914,14 +1911,8 @@ body.aptmodal-open {
 
 
 /* 모바일: 히어로 설명은 한 줄로 줄여 지표 카드가 첫 화면에 더 빨리 보이게 */
-.trades-embed .page-head--market .lead-short {
- display: none; 
-}
 @media (max-width: 640px) {
 .trades-embed .page-head--market .lead-full {
- display: none; 
-}
-.trades-embed .page-head--market .lead-short {
  display: inline; 
 }
 }
@@ -2194,4 +2185,112 @@ body.aptmodal-open {
 /* '3.3㎡당' 같은 단위가 줄바꿈으로 갈라지지 않게 */
 .trades-embed .nowrap {
  white-space: nowrap; 
+}
+
+
+/* ==========================================================================
+   2026-12-08 #58050 — 우리 아파트 실거래가 확인 (평소 숨김 · 입력/칩 선택 때만 결과)
+   ========================================================================== */
+.trades-embed .apt-search-card {
+  margin-top: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #e6dcc8;
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf6ec 100%);
+  box-shadow: 0 1px 0 #fff inset, 0 18px 34px -32px rgba(96, 74, 42, 0.5);
+  padding: clamp(18px, 2.2vw, 26px) clamp(16px, 2.2vw, 26px);
+}
+.trades-embed .apt-search-card__eyebrow {
+ margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.04em; color: #9a8f7a; 
+}
+.trades-embed .apt-search-card__title {
+  margin: 0 0 6px; font-family: var(--font-serif); font-weight: 700;
+  font-size: clamp(1.12rem, 1.8vw, 1.34rem); letter-spacing: -0.015em; color: var(--navy);
+}
+.trades-embed .apt-search-card__desc {
+ margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--muted); word-break: keep-all; 
+}
+.trades-embed .apt-search__bar {
+ display: flex; align-items: center; gap: 8px; margin-top: 14px; 
+}
+.trades-embed .apt-search__label {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.trades-embed .apt-search__input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 14px;
+  border: 1px solid #d8c9ab; border-radius: 8px; background: #ffffff;
+  color: var(--navy); font: inherit; font-size: 0.95rem;
+}
+.trades-embed .apt-search__input::placeholder {
+ color: #a79f8f; 
+}
+.trades-embed .apt-search__input:focus {
+ outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.18); 
+}
+.trades-embed .apt-search__clear {
+  flex: none; height: 48px; padding: 0 16px; border: 1px solid #ded0b5; border-radius: 8px;
+  background: #fffdf8; color: #6d5836; font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+}
+.trades-embed .apt-search__clear:hover {
+ border-color: var(--gold); color: #8a6a3c; 
+}
+.trades-embed .apt-search__chips {
+ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; 
+}
+.trades-embed .apt-chip {
+  min-height: 38px; padding: 0 15px; border: 1px solid #ded0b5; border-radius: 999px;
+  background: #fffdf8; color: #33415a; font: inherit; font-size: 0.86rem; font-weight: 600;
+  cursor: pointer; transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.trades-embed .apt-chip:hover {
+ border-color: var(--gold); color: #8a6a3c; background: #fbf7ee; 
+}
+.trades-embed .apt-chip.is-active {
+ border-color: var(--navy); background: var(--navy); color: #f7f2e6; 
+}
+.trades-embed .apt-search__result {
+ margin-top: 16px; 
+}
+.trades-embed .apt-search__count {
+ margin: 0 0 8px; font-size: 0.8rem; color: #7d5c31; font-variant-numeric: tabular-nums; 
+}
+.trades-embed .apt-search__note {
+ margin: 8px 0 0; font-size: 0.72rem; line-height: 1.6; color: var(--muted); 
+}
+.trades-embed .apt-search__empty {
+ padding: 18px 8px; text-align: center; color: var(--muted); font-weight: 400; 
+}
+.trades-embed .aptmodal__unitnote {
+ margin: 8px 0 0; font-size: 0.7rem; line-height: 1.5; color: var(--muted); 
+}
+.trades-embed .apt-cards__cta {
+ display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(18px, 2.2vw, 26px); 
+}
+.trades-embed .apt-cards__cta .btn {
+ flex: 1 1 220px; justify-content: center; min-height: 50px; text-align: center; 
+}
+@media (max-width: 640px) {
+.trades-embed .apt-search__input {
+ height: 46px; font-size: 0.92rem; 
+}
+.trades-embed .apt-search__clear {
+ height: 46px; padding: 0 12px; 
+}
+.trades-embed .apt-chip {
+ min-height: 36px; padding: 0 12px; font-size: 0.82rem; 
+}
+.trades-embed .apt-cards__cta .btn {
+ flex: 1 1 100%; 
+}
+.trades-embed .apt-search-card {
+ padding: 16px 14px; 
+}
+}
+
+/* 카드 대표값 라벨 — 검색·순위·모달과 같은 '가운데 값'임을 밝힘 (2026-12-08 #58016) */
+.trades-embed .apt-card__label {
+  display: block; margin-top: 6px;
+  font-size: 0.7rem; letter-spacing: 0.04em; color: #8a8577;
+}
+.trades-embed .apt-card__label + .apt-card__price {
+ margin-top: 2px; 
 }

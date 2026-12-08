@@ -139,51 +139,81 @@
   });
   spyToc();
 
-  /* ---------------- 단지 검색 ---------------- */
-  var box = document.getElementById('aptSearchBox');
+  /* ---------------- 단지 검색 (평소 숨김 · 입력·칩 선택 때만 결과) ---------------- */
+  var card = document.querySelector('.apt-search-card');
   var input = document.getElementById('aptSearch');
-  var count = document.getElementById('aptCount');
-  var toggle = document.getElementById('aptToggle');
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#aptTable tbody tr'));
-  var VISIBLE = 5;
+  var countEl = document.getElementById('aptCount');
+  var resultBox = document.getElementById('aptSearchResult');
+  var clearBtn = document.getElementById('aptSearchClear');
+  var dataEl = document.getElementById('aptData');
+  var rows = [];
+  try { rows = JSON.parse(dataEl ? dataEl.textContent : '[]') || []; } catch (e) { rows = []; }
+  var LIMIT = 12;
 
-  rows.forEach(function (tr, i) {
-    if (i >= VISIBLE) { tr.classList.add('is-extra'); }
-  });
-
-  function render() {
-    if (!box) { return; }
-    var expanded = box.getAttribute('data-expanded') === 'true';
-    var q = input ? input.value.replace(/\s+/g, '').toLowerCase() : '';
-    var shown = 0;
-    var folded = !expanded && !q;
-    rows.forEach(function (tr, i) {
-      var name = (tr.getAttribute('data-name') || '').replace(/\s+/g, '').toLowerCase();
-      var hit = !q || name.indexOf(q) !== -1;
-      tr.classList.toggle('is-hidden', !hit);
-      tr.classList.toggle('is-extra', folded && i >= VISIBLE);
-      if (hit) { shown += 1; }
+  function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
-    if (count) {
-      if (q) {
-        count.textContent = shown + '개 단지 찾음 · 전체 ' + rows.length + '개';
-      } else {
-        count.textContent = expanded ? '전체 ' + rows.length + '개 단지' : '전체 ' + rows.length + '개 · ' + VISIBLE + '개만 표시';
-      }
+  }
+  function wonShort(m) {
+    m = Math.round(m);
+    if (m >= 10000) {
+      var e = Math.floor(m / 10000), rest = m % 10000;
+      return rest ? e + '억 ' + rest.toLocaleString('ko-KR') + '만원' : e + '억원';
     }
-    if (toggle) {
-      toggle.textContent = expanded ? '접기' : '전체 보기';
-      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    return m.toLocaleString('ko-KR') + '만원';
+  }
+
+  function renderSearch() {
+    if (!input || !resultBox) { return; }
+    var q = norm(input.value);
+    if (clearBtn) { clearBtn.hidden = !input.value; }
+    if (!q) { resultBox.hidden = true; return; }
+    var hits = rows.filter(function (r) { return norm(r.n).indexOf(q) !== -1; })
+      .sort(function (a, b) { return (b.n12 + b.n3) - (a.n12 + a.n3); });
+    var tbody = resultBox.querySelector('tbody');
+    resultBox.hidden = false;
+    if (!hits.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="apt-search__empty">해당 이름의 단지가 자료에 없습니다. 이름 일부만 입력해 보세요.</td></tr>';
+    } else {
+      tbody.innerHTML = hits.slice(0, LIMIT).map(function (r) {
+        return '<tr><th>' + escHtml(r.n) + '</th>' +
+          '<td class="hide-sm">' + escHtml(r.d) + '</td>' +
+          '<td class="num">' + r.n12 + '건</td>' +
+          '<td class="num">' + r.n3 + '건</td>' +
+          '<td class="num">' + wonShort(r.m) + '</td>' +
+          '<td class="num hide-sm">' + r.p.toLocaleString('ko-KR') + '만</td>' +
+          '<td class="num hide-sm">' + escHtml(r.l) + '</td></tr>';
+      }).join('');
+    }
+    if (countEl) {
+      countEl.textContent = hits.length
+        ? (hits.length + '곳 찾음' + (hits.length > LIMIT ? ' · ' + LIMIT + '곳 표시' : '') + ' · 전체 ' + rows.length + '곳 · ' + hits[0].n3 + '건(3개월) 기준 정렬')
+        : ('찾은 단지 없음 · 전체 ' + rows.length + '곳');
     }
   }
 
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var expanded = box.getAttribute('data-expanded') === 'true';
-      box.setAttribute('data-expanded', expanded ? 'false' : 'true');
-      render();
+  if (input) {
+    input.addEventListener('input', renderSearch);
+    input.addEventListener('search', renderSearch);
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      renderSearch();
+      input.focus();
     });
   }
-  if (input) { input.addEventListener('input', render); }
-  render();
+  if (card) {
+    Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.getAttribute('data-q') || chip.textContent;
+        Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (c) {
+          c.classList.toggle('is-active', c === chip);
+        });
+        renderSearch();
+      });
+    });
+  }
 })();
