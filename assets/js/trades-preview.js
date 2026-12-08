@@ -175,14 +175,14 @@
     var tbody = resultBox.querySelector('tbody');
     resultBox.hidden = false;
     if (!hits.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="apt-search__empty">해당 이름의 단지가 자료에 없습니다. 이름 일부만 입력해 보세요.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="apt-search__empty">해당 이름의 단지가 자료에 없습니다. 이름 일부만 입력해 보세요.</td></tr>';
     } else {
       tbody.innerHTML = hits.slice(0, LIMIT).map(function (r) {
-        return '<tr><th>' + escHtml(r.n) + '</th>' +
-          '<td class="hide-sm">' + escHtml(r.d) + '</td>' +
-          '<td class="num">' + r.n12 + '건</td>' +
-          '<td class="num">' + r.n3 + '건</td>' +
+        var sub = '12개월 ' + r.n12 + '건 · 3개월 ' + r.n3 + '건 · 3.3㎡당 ' + r.p.toLocaleString('ko-KR') + '만원';
+        return '<tr><th>' + escHtml(r.n) + '<span class="apt-row__sub">' + escHtml(sub) + '</span></th>' +
+          '<td class="num hide-sm">' + r.n3 + '건</td>' +
           '<td class="num">' + wonShort(r.m) + '</td>' +
+          '<td class="num hide-sm">' + r.n12 + '건</td>' +
           '<td class="num hide-sm">' + r.p.toLocaleString('ko-KR') + '만</td>' +
           '<td class="num hide-sm">' + escHtml(r.l) + '</td></tr>';
       }).join('');

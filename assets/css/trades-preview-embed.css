@@ -2209,7 +2209,7 @@ body.aptmodal-open {
  margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--muted); word-break: keep-all; 
 }
 .trades-embed .apt-search__bar {
- display: flex; align-items: center; gap: 8px; margin-top: 14px; 
+ display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 14px 0 0; 
 }
 .trades-embed .apt-search__label {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -2293,4 +2293,26 @@ body.aptmodal-open {
 }
 .trades-embed .apt-card__label + .apt-card__price {
  margin-top: 2px; 
+}
+
+/* 검색 결과 표 — 모바일은 단지명(건수·평당가 부기) + 가운데 값 2열로 */
+.trades-embed .apt-row__sub {
+ display: none; margin-top: 3px; font-weight: 400; font-size: 0.72rem; line-height: 1.5; color: #8a8577; 
+}
+@media (max-width: 640px) {
+.trades-embed .apt-search__result .tbl {
+ min-width: 0; 
+}
+.trades-embed .apt-search__result .tbl thead th, .trades-embed .apt-search__result .tbl tbody th, .trades-embed .apt-search__result .tbl tbody td {
+ padding: 10px 8px; 
+}
+.trades-embed .apt-search__result .tbl tbody th {
+ white-space: normal; 
+}
+.trades-embed .apt-row__sub {
+ display: block; 
+}
+.trades-embed .apt-search__result .table-wrap::after {
+ content: none; display: none; 
+}
 }
