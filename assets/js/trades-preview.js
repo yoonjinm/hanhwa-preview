@@ -167,17 +167,61 @@
 
   var chipQuery = null;   /* 칩을 누르면 짧은 라벨을 입력창에 보여주고, 검색은 원자료 단지명으로 */
 
+  /* ---------------- 고른 단지 카드 (평소 숨김 → 칩·검색 때만) ---------------- */
+  var pool = document.getElementById('aptPool');
+  var pickBox = document.getElementById('aptPick');
+  var pickCards = pickBox ? pickBox.querySelector('.apt-pick__cards') : null;
+  var poolCards = pool ? Array.prototype.slice.call(pool.querySelectorAll('.apt-card')) : [];
+  var currentPick = null;
+
+  function cardRank(card, q) {
+    var names = [norm(card.getAttribute('data-name')), norm(card.getAttribute('data-alt'))].filter(Boolean), best = 9;
+    names.forEach(function (n) {
+      var v = n === q ? 0 : (n.indexOf(q) === 0 ? 1 : (n.indexOf(q) !== -1 ? 2 : 9));
+      if (v < best) { best = v; }
+    });
+    return best;
+  }
+
+  function renderPick(q) {
+    if (!pickBox || !pool) { return; }
+    var best = null, bestRank = 9;
+    if (q) {
+      poolCards.forEach(function (c) {
+        var r = cardRank(c, q);
+        if (r < bestRank) { bestRank = r; best = c; }
+      });
+    }
+    if (best) {
+      if (currentPick !== best) {
+        if (currentPick && currentPick.parentNode === pickCards) { pool.appendChild(currentPick); }
+        pickCards.innerHTML = '';
+        pickCards.appendChild(best);
+        currentPick = best;
+      }
+      pickBox.hidden = false;
+    } else {
+      if (currentPick) { pool.appendChild(currentPick); currentPick = null; }
+      pickBox.hidden = true;
+    }
+  }
+
   function renderSearch() {
     if (!input || !resultBox) { return; }
     var q = norm(chipQuery || input.value);
     if (clearBtn) { clearBtn.hidden = !input.value; }
+    renderPick(q);
     if (!q) { resultBox.hidden = true; return; }
-    function rank(r) {           // 정확히 같은 이름 → 앞부분 일치 → 부분 일치 순
-      var n = norm(r.n);
-      return n === q ? 0 : (n.indexOf(q) === 0 ? 1 : 2);
+    function hitRank(r) {        // 정확히 같은 이름/별칭 → 앞부분 일치 → 부분 일치 순
+      var names = [norm(r.n), norm(r.al)].filter(Boolean), best = 9;
+      names.forEach(function (n) {
+        var v = n === q ? 0 : (n.indexOf(q) === 0 ? 1 : (n.indexOf(q) !== -1 ? 2 : 9));
+        if (v < best) { best = v; }
+      });
+      return best;
     }
-    var hits = rows.filter(function (r) { return norm(r.n).indexOf(q) !== -1; })
-      .sort(function (a, b) { return rank(a) - rank(b) || (b.n12 + b.n3) - (a.n12 + a.n3); });
+    var hits = rows.filter(function (r) { return hitRank(r) < 9; })
+      .sort(function (a, b) { return hitRank(a) - hitRank(b) || (b.n12 + b.n3) - (a.n12 + a.n3); });
     var tbody = resultBox.querySelector('tbody');
     resultBox.hidden = false;
     if (!hits.length) {

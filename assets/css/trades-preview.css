@@ -1294,3 +1294,16 @@ body.aptmodal-open { overflow: hidden; }
   .apt-row__sub { display: block; }
   .apt-search__result .table-wrap::after { content: none; display: none; }
 }
+/* ==========================================================================
+   2026-12-08 #58121 — 관심 6곳 카드는 평소 숨김, 칩·검색으로 고를 때만 이 자리에 펼침
+   ========================================================================== */
+.apt-pick { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #e6dcc8; }
+.apt-pick__title { margin: 0 0 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: #7d5c31; }
+.apt-pick__cards { display: grid; gap: 12px; }
+.apt-pick__cards .apt-card { width: 100%; max-width: 560px; }
+.apt-pick__cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.apt-pick__cta .btn { flex: 1 1 190px; justify-content: center; min-height: 48px; text-align: center; }
+.apt-pick__note { margin: 10px 0 0; font-size: 0.72rem; line-height: 1.6; color: var(--muted); }
+@media (max-width: 640px) {
+  .apt-pick__cta .btn { flex: 1 1 100%; }
+}
