@@ -2314,10 +2314,12 @@
 
     var SPEED = 38; /* px/초 — 천천히 자연스럽게 흐르는 속도 */
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var setW = 0, raf = null, lastTs = 0, acc = 0;
-    var paused = true, hovering = false, dragging = false, visible = false;
-    var resumeTimer = null, rt = null;
+    var dragging = false, visible = false, holdUntil = 0, rt = null;
     var startX = 0, startScroll = 0, moved = 0;
+
+    function hold(ms) { holdUntil = Date.now() + (ms || 0); }
 
     function measure() {
       var w = track.getBoundingClientRect().width;
@@ -2345,11 +2347,31 @@
       else if (mq.scrollLeft < 0) { mq.scrollLeft += setW; }
     }
 
+    /* 마우스 위치는 움직임이 있을 때만 갱신되므로, 지금 그 자리에 실제로 무엇이 있는지 매번 확인합니다.
+       (페이지가 스크롤돼 슬라이드가 커서 아래로 지나간 경우에도 정확히 판단) */
+    var px = -1, py = -1;
+    document.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+    document.addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+    function hoveredByPointer() {
+      if (!finePointer || px < 0) return false;
+      var el = document.elementFromPoint(px, py);
+      return !!(el && mq.contains(el));
+    }
+
+    /* 지금 흐르면 안 되는 조건을 매 프레임 다시 봅니다(마우스를 올려 두면 멈춤) */
+    function blocked() {
+      if (reduce || !visible || dragging) return true;
+      if (Date.now() < holdUntil) return true;
+      if (document.body.classList.contains('rv-lb-open')) return true;
+      if (hoveredByPointer()) return true;
+      return false;
+    }
+
     function tick(ts) {
       if (!lastTs) { lastTs = ts; }
       var dt = Math.min(0.06, (ts - lastTs) / 1000);
       lastTs = ts;
-      if (!paused && setW) {
+      if (!blocked() && setW) {
         /* 브라우저가 소수점 스크롤 위치를 정수로 맞추므로, 1px이 찰 때만 움직여 속도를 지킵니다 */
         acc += SPEED * dt;
         if (acc >= 1) {
@@ -2360,15 +2382,6 @@
         }
       }
       raf = window.requestAnimationFrame(tick);
-    }
-
-    function pause() { paused = true; }
-    function resume(delay) {
-      window.clearTimeout(resumeTimer);
-      if (reduce) { return; } /* 움직임 줄이기 설정이면 자동 흐름 없이 손으로만 넘깁니다 */
-      resumeTimer = window.setTimeout(function () {
-        if (!hovering && !dragging && visible) { paused = false; lastTs = 0; }
-      }, delay || 0);
     }
 
     build();
@@ -2393,25 +2406,18 @@
       window.removeEventListener('pointerup', endDrag);
       window.removeEventListener('pointercancel', endDrag);
       wrap();
-      resume(e && e.pointerType === 'mouse' ? 800 : 1400);
+      hold(e && e.pointerType === 'mouse' ? 800 : 1600);
     }
     mq.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) { return; }
       dragging = true; moved = 0; acc = 0;
       startX = e.clientX; startScroll = mq.scrollLeft;
-      pause();
       if (e.pointerType === 'mouse') { mq.classList.add('is-dragging'); }
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
     });
     mq.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-    /* PC: 마우스를 올려 둔 동안은 멈춤 */
-    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      mq.addEventListener('mouseenter', function () { hovering = true; pause(); });
-      mq.addEventListener('mouseleave', function () { hovering = false; resume(400); });
-    }
 
     /* 화면에 들어왔을 때만 흐르게 하고, 그때 15장을 바로 받아 둡니다(화면 밖 카드가 비지 않도록) */
     if ('IntersectionObserver' in window) {
@@ -2422,16 +2428,13 @@
             measure();
             var imgs = track.querySelectorAll('img');
             for (var k = 0; k < imgs.length; k++) { if (imgs[k].loading !== 'eager') { imgs[k].loading = 'eager'; } }
-            resume(600);
-          } else {
-            pause();
+            hold(400);
           }
         }
       }, { rootMargin: '240px 0px' });
       io.observe(mq);
     } else {
       visible = true;
-      resume(600);
     }
 
     window.addEventListener('resize', function () {
@@ -2456,10 +2459,9 @@
     function show(idx) {
       cur = (idx + items.length) % items.length;
       var el = items[cur];
-      var src = el.getAttribute('data-thanks-src');
       var w = el.getAttribute('data-thanks-w'), h = el.getAttribute('data-thanks-h');
       if (w && h) { lbImg.setAttribute('width', w); lbImg.setAttribute('height', h); }
-      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('src', el.getAttribute('data-thanks-src'));
       lbImg.setAttribute('alt', el.getAttribute('data-thanks-alt') || '');
       if (lbCount) { lbCount.textContent = (cur + 1) + ' / ' + items.length; }
     }
@@ -2469,7 +2471,6 @@
       lb.hidden = false;
       lb.setAttribute('aria-hidden', 'false');
       document.body.classList.add('rv-lb-open');
-      pause();
       if (lbX) { lbX.focus(); }
     }
     function close() {
@@ -2478,8 +2479,8 @@
       lb.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('rv-lb-open');
       lbImg.removeAttribute('src');
+      hold(900);
       if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
-      resume(900);
     }
 
     for (var n = 0; n < items.length; n++) {
