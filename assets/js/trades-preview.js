@@ -252,21 +252,25 @@
     clearBtn.addEventListener('click', function () {
       input.value = '';
       chipQuery = null;
-      Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (c) { c.classList.remove('is-active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.apt-chip'), function (c) { c.classList.remove('is-active'); });
       renderSearch();
       input.focus();
     });
   }
-  if (card) {
-    Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (chip) {
-      chip.addEventListener('click', function () {
-        chipQuery = chip.getAttribute('data-q') || chip.textContent.trim();
-        input.value = chip.textContent.trim();
-        Array.prototype.forEach.call(card.querySelectorAll('.apt-chip'), function (c) {
-          c.classList.toggle('is-active', c === chip);
-        });
-        renderSearch();
+  /* 칩은 상단 네이비 박스 안, 결과·카드는 아래 섹션에 있어 문서 전체에서 찾습니다(#58234) */
+  Array.prototype.forEach.call(document.querySelectorAll('.apt-chip'), function (chip) {
+    chip.addEventListener('click', function () {
+      chipQuery = chip.getAttribute('data-q') || chip.textContent.trim();
+      if (input) { input.value = chip.textContent.trim(); }
+      Array.prototype.forEach.call(document.querySelectorAll('.apt-chip'), function (c) {
+        c.classList.toggle('is-active', c === chip);
       });
+      renderSearch();
+      /* 결과가 화면 밖이면 바로 보이도록 이동 */
+      var target = (pickBox && !pickBox.hidden) ? pickBox : resultBox;
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
     });
-  }
+  });
 })();

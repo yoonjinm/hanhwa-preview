@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=20261204r">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261205b">
-<link rel="stylesheet" href="assets/css/trades-preview-embed.css?v=20261208k">
+<link rel="stylesheet" href="assets/css/trades-preview-embed.css?v=20261208p">
 <style>
   /* 히어로 — 아파트 전문 블로그 바로가기 (2026-12-03 #46176 · 상담 버튼 2개 바로 위) */
   .apt-hero__blog { margin: 0; }
@@ -818,45 +818,36 @@
 </section>
 
 
-<section class="page-head page-head--market">
+<section class="page-head page-head--market sise-hero">
   <div class="wrap">
-    <div class="page-head__box">
-      <div class="page-head__row">
-        <div class="page-head__text">
-          <h2 class="page-head__title">한눈에 보는 동탄 아파트 실거래·시세</h2>
-          <p class="page-head__sub"><span class="lead-full">국토교통부 실거래가 공개시스템에 신고된 동탄 아파트 매매를 직접 집계했습니다.</span></p>
-        </div>
-        <div class="page-head__meta">
-          <span class="tag">국토교통부 실거래 매매 · 신고 기준</span>
-        </div>
+    <div class="page-head__box sise-hero__box">
+      <h2 class="page-head__title sise-hero__title">한눈에 보는 동탄 아파트 실거래·시세</h2>
+      <p class="sise-hero__sub">국토교통부 실거래가 · 동탄 140개 단지</p>
+      <div class="sise-hero__search">
+        <svg class="sise-hero__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="aptSearch" class="sise-hero__input" type="search" placeholder="아파트 이름을 입력하세요" aria-label="아파트 이름 검색" autocomplete="off" enterkeyhint="search">
+        <button id="aptSearchClear" class="sise-hero__clear" type="button" hidden>지우기</button>
+      </div>
+      <p class="sise-hero__label">동탄역 주요 아파트</p>
+      <div class="sise-hero__chips" role="group" aria-label="동탄역 주요 아파트 빠른 선택">
+          <button type="button" class="apt-chip" data-q="동탄역 시범한화 꿈에그린 프레스티지"><span>시범한화</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" class="apt-chip" data-q="동탄역롯데캐슬"><span>롯데캐슬주상복합</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" class="apt-chip" data-q="더샵센트럴시티"><span>시범포스코</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" class="apt-chip" data-q="동탄역 시범우남퍼스트빌아파트"><span>시범우남</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" class="apt-chip" data-q="동탄역린스트라우스"><span>린스트라우스</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="button" class="apt-chip" data-q="동탄역시범호반써밋"><span>시범호반써밋</span><svg class="apt-chip__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <nav class="toc-dash" aria-label="페이지 목차">
-    <p class="toc-dash__label">원하시는 정보를 선택하세요.</p>
-    <div class="toc-dash__grid">
-      <a class="toc-btn is-active" href="#market" data-toc aria-current="true"><span class="toc-btn__text">실거래·시세</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
-      <a class="toc-btn" href="#rank" data-toc><span class="toc-btn__text">아파트 실거래 순위</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
-      <a class="toc-btn" href="#search" data-toc><span class="toc-btn__text">관심 아파트 6곳</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
-      <a class="toc-btn" href="#news" data-toc><span class="toc-btn__text">동탄 부동산 소식</span><svg class="toc-btn__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></a>
-    </div>
-  </nav>
-</div>
-
 
 <section class="section section--tight dash-section" id="market">
   <div class="wrap">
-    <div class="dash-basis">
-      <p class="dash-basis__stamp"><span>마지막 업데이트</span> <b>2026.12.08 06:15</b></p>
-      <ul class="dash-basis__list">
-        <li><span>계약일 기준</span> <b>2025.12.08 ~ 2026.12.08</b></li>
-        <li><span>국토부 공개시스템 조회일</span> <b>2026.12.08</b></li>
-        <li><span>집계</span> <b>해제 552건 제외 · 정정 반영(총 8,813건)</b></li>
-      </ul>
-    </div>
+    <p class="dash-updated">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 5v6h-6"/></svg>
+      <b>2026.12.08 06:15</b> 업데이트
+    </p>
 
     <div class="dash-kpis">
       <article class="kpi">
@@ -866,8 +857,8 @@
       </article>
       <article class="kpi">
         <p class="kpi__label">거래가격 중앙값</p>
-        <p class="kpi__num">8억 3,000<small>만원</small></p>
-        <p class="kpi__desc">최근 3개월 1,117건 기준 · 전용 3.3㎡당 3,592만원</p>
+        <p class="kpi__num">8억 3,000<small>만</small></p>
+        <p class="kpi__desc">최근 3개월 1,117건 기준</p>
       </article>
       <article class="kpi">
         <p class="kpi__label">최근 1개월 거래량</p>
@@ -875,31 +866,24 @@
         <p class="kpi__desc">2026.11.08~12.08 계약 · 해제 제외</p>
       </article>
       <article class="kpi">
-        <p class="kpi__label">최근 7일 내 최고가</p>
+        <p class="kpi__label">최근 7일 최고가</p>
         <p class="kpi__num">14<small>건</small></p>
-        <p class="kpi__desc">12.02~12.08 계약 중 같은 단지·전용면적의 <b>직전 최고가</b>를 넘은 거래</p>
+        <p class="kpi__desc">12.02~12.08 계약 중 <b>직전 최고가</b> 경신 거래</p>
       </article>
     </div>
 
+    <details class="dash-src">
+      <summary class="dash-src__summary">자료 출처 및 집계 기준</summary>
+      <div class="dash-src__body">
+        <p><b>자료 기준</b> 국토교통부 실거래가 공개시스템 아파트 매매 신고분 · <b>계약일 기준 2025.12.08~2026.12.08</b>(국토부 공개시스템 조회일 2026.12.08) · <b>해제 552건 제외 · 정정 반영(총 8,813건)</b> · 마지막 업데이트 <b>2026.12.08 06:15</b> · 12월 계약분은 12.01~12.07까지입니다.</p>
+        <p><b>지표 정의</b> 최근 3개월 거래량은 2026.09.08~12.08 계약분, 최근 1개월 거래량은 2026.11.08~12.08 계약분입니다. 거래가격 중앙값은 최근 3개월 거래 1,117건의 가운데 값이며, 최근 7일 최고가는 12.02~12.08 계약 중 같은 단지·전용면적의 직전 최고가를 넘은 거래 건수입니다.</p>
+        <p><b>평당가</b> 모든 평당가는 <b>전용면적 기준(전용 3.3㎡당)</b>으로, 거래금액을 전용면적(3.3㎡)으로 나눈 값입니다. 공급면적 기준이 아닙니다.</p>
+        <p><b>단지 대표값</b> 단지별 가운데 값은 <b>최근 3개월(2026.09.08~12.08)</b> 거래가 있으면 그 3개월, 없으면 <b>최근 12개월</b> 거래로 계산합니다. 3개월 거래가 없는 단지도 어느 표에서나 같은 12개월 기준값을 씁니다.</p>
+        <p><b>해제·정정</b> 계약 해제 신고분은 집계에서 빼고, 이후 정정 신고된 값은 반영했습니다. 신고는 계약 후 30일 안에 이뤄지므로 최근 달 거래는 다음 조회에서 늘어날 수 있습니다.</p>
+      </div>
+    </details>
+
     <div class="apt-search-card" id="search">
-      <div class="apt-search-card__head">
-        <p class="apt-search-card__eyebrow">국토교통부 실거래 신고분 · 2026.12.08 기준</p>
-        <h2 class="apt-search-card__title">우리 아파트 실거래가 확인하기</h2>
-        <p class="apt-search-card__desc">단지 이름을 입력하거나 관심 아파트 6곳 중에서 고르세요. 최근 3개월 거래가 없으면 최근 12개월 값으로, 카드·그래프까지 바로 보여드립니다.</p>
-      </div>
-      <div class="apt-search__bar">
-        <label class="apt-search__label" for="aptSearch">아파트 이름 검색</label>
-        <input id="aptSearch" class="apt-search__input" type="search" placeholder="아파트 이름을 입력하세요 (예: 시범한화)" autocomplete="off" enterkeyhint="search">
-        <button id="aptSearchClear" class="apt-search__clear" type="button" hidden>지우기</button>
-      </div>
-      <div class="apt-search__chips" role="group" aria-label="빠른 선택">
-        <button type="button" class="apt-chip" data-q="동탄역 시범한화 꿈에그린 프레스티지">시범한화</button>
-        <button type="button" class="apt-chip" data-q="동탄역롯데캐슬">롯데캐슬주상복합</button>
-        <button type="button" class="apt-chip" data-q="더샵센트럴시티">시범포스코</button>
-        <button type="button" class="apt-chip" data-q="동탄역 시범우남퍼스트빌아파트">시범우남</button>
-        <button type="button" class="apt-chip" data-q="동탄역린스트라우스">린스트라우스</button>
-        <button type="button" class="apt-chip" data-q="동탄역시범호반써밋">시범호반써밋</button>
-      </div>
       <div class="apt-search__result" id="aptSearchResult" hidden>
         <p class="apt-search__count" id="aptCount" aria-live="polite"></p>
         <div class="table-wrap">
@@ -1061,8 +1045,8 @@
     </div>
     </div>
     <script type="application/json" id="aptData">[{"n":"동탄2하우스디더레이크","d":"송동","n12":184,"n3":32,"m":95500,"p":5188,"s":"3개월","l":"2026-11-29","al":""},{"n":"동탄역포레너스","d":"영천동","n12":158,"n3":21,"m":85000,"p":3540,"s":"3개월","l":"2026-12-05","al":""},{"n":"그린힐 반도유보라 아이비파크 10(1단지)","d":"산척동","n12":145,"n3":21,"m":55000,"p":2998,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄역센트럴푸르지오","d":"청계동","n12":144,"n3":19,"m":107000,"p":5933,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄호수자이파밀리에","d":"장지동","n12":144,"n3":26,"m":64500,"p":3913,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄시범다은마을 월드메르디앙 반도유보라","d":"반송동","n12":143,"n3":29,"m":98000,"p":5317,"s":"3개월","l":"2026-12-02","al":""},{"n":"호반베르디움센트럴포레","d":"목동","n12":140,"n3":13,"m":80000,"p":3102,"s":"3개월","l":"2026-11-30","al":""},{"n":"동탄2디에트르포레","d":"신동","n12":136,"n3":17,"m":57000,"p":3367,"s":"3개월","l":"2026-12-03","al":""},{"n":"레이크힐 반도유보라 아이비파크 10.2","d":"산척동","n12":132,"n3":19,"m":63000,"p":2326,"s":"3개월","l":"2026-12-04","al":""},{"n":"자연앤데시앙","d":"능동","n12":130,"n3":17,"m":71000,"p":3058,"s":"3개월","l":"2026-12-05","al":""},{"n":"이편한세상동탄","d":"목동","n12":129,"n3":19,"m":75000,"p":2976,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄역 시범한화 꿈에그린 프레스티지","d":"청계동","n12":122,"n3":6,"m":187900,"p":6845,"s":"3개월","l":"2026-11-27","al":"시범한화"},{"n":"힐스테이트동탄","d":"목동","n12":120,"n3":16,"m":110000,"p":4520,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄역센트럴상록아파트","d":"영천동","n12":117,"n3":15,"m":119900,"p":6559,"s":"3개월","l":"2026-12-01","al":""},{"n":"산척동,동탄호수공원금강펜테리움센트럴파크Ⅱ","d":"산척동","n12":115,"n3":9,"m":69800,"p":2723,"s":"3개월","l":"2026-11-14","al":""},{"n":"푸르지오","d":"석우동","n12":111,"n3":22,"m":77000,"p":4149,"s":"3개월","l":"2026-11-27","al":""},{"n":"동탄금강펜테리움센트럴파크Ⅳ","d":"목동","n12":109,"n3":13,"m":74000,"p":3091,"s":"3개월","l":"2026-12-01","al":""},{"n":"동탄2신도시 베라체","d":"목동","n12":109,"n3":27,"m":67700,"p":3582,"s":"3개월","l":"2026-11-30","al":""},{"n":"푸른마을모아미래도","d":"능동","n12":107,"n3":15,"m":58500,"p":3264,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄역 시범우남퍼스트빌아파트","d":"청계동","n12":107,"n3":9,"m":154300,"p":8047,"s":"3개월","l":"2026-11-27","al":"시범우남"},{"n":"금호어울림레이크","d":"장지동","n12":107,"n3":22,"m":94750,"p":4578,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄2신도시호반베르디움22단지","d":"목동","n12":105,"n3":17,"m":79000,"p":4855,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄 더샵 레이크에듀타운","d":"산척동","n12":105,"n3":18,"m":118950,"p":4627,"s":"3개월","l":"2026-12-01","al":""},{"n":"더레이크시티부영6단지","d":"산척동","n12":103,"n3":11,"m":73500,"p":3857,"s":"3개월","l":"2026-12-07","al":""},{"n":"동탄파크한양수자인","d":"영천동","n12":103,"n3":15,"m":48000,"p":2936,"s":"3개월","l":"2026-12-03","al":""},{"n":"롯데캐슬 알바트로스","d":"청계동","n12":98,"n3":11,"m":124000,"p":4023,"s":"3개월","l":"2026-11-25","al":""},{"n":"호수공원역 센트럴시티","d":"산척동","n12":97,"n3":9,"m":108000,"p":4693,"s":"3개월","l":"2026-11-27","al":""},{"n":"더레이크시티부영1단지","d":"산척동","n12":96,"n3":14,"m":83750,"p":4257,"s":"3개월","l":"2026-11-30","al":""},{"n":"우미린제일풍경채","d":"석우동","n12":90,"n3":16,"m":83500,"p":3592,"s":"3개월","l":"2026-11-23","al":""},{"n":"반도유보라아이비파크3","d":"여울동","n12":88,"n3":6,"m":83650,"p":4610,"s":"3개월","l":"2026-11-30","al":""},{"n":"동탄숲속마을 모아미래도1단지","d":"능동","n12":86,"n3":16,"m":69250,"p":3593,"s":"3개월","l":"2026-11-26","al":""},{"n":"포스코더샵2차","d":"능동","n12":85,"n3":14,"m":72000,"p":2818,"s":"3개월","l":"2026-12-01","al":""},{"n":"더레이크시티부영5단지","d":"산척동","n12":81,"n3":9,"m":94000,"p":3782,"s":"3개월","l":"2026-11-26","al":""},{"n":"롯데캐슬","d":"석우동","n12":80,"n3":14,"m":95000,"p":3166,"s":"3개월","l":"2026-11-30","al":""},{"n":"제일풍경채에듀앤파크","d":"장지동","n12":80,"n3":21,"m":60000,"p":3218,"s":"3개월","l":"2026-11-23","al":""},{"n":"동탄역 호반 써밋","d":"청계동","n12":79,"n3":5,"m":100000,"p":5514,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄역반도유보라아이비파크2.0","d":"영천동","n12":78,"n3":3,"m":90000,"p":3645,"s":"3개월","l":"2026-11-11","al":""},{"n":"동탄역 더 힐","d":"청계동","n12":76,"n3":4,"m":85900,"p":3346,"s":"3개월","l":"2026-11-19","al":""},{"n":"동탄린스트라우스더레이크","d":"송동","n12":75,"n3":8,"m":156500,"p":4888,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄역이지더원","d":"영천동","n12":75,"n3":3,"m":82400,"p":4464,"s":"3개월","l":"2026-10-09","al":""},{"n":"동탄파크푸르지오","d":"영천동","n12":75,"n3":11,"m":70000,"p":2795,"s":"3개월","l":"2026-12-03","al":""},{"n":"푸른마을두산위브","d":"능동","n12":73,"n3":9,"m":66800,"p":2684,"s":"3개월","l":"2026-12-07","al":""},{"n":"동탄동원로얄듀크2차","d":"목동","n12":73,"n3":10,"m":83350,"p":3298,"s":"3개월","l":"2026-11-24","al":""},{"n":"동탄역푸르지오","d":"영천동","n12":72,"n3":10,"m":115000,"p":4817,"s":"3개월","l":"2026-11-28","al":""},{"n":"한화 포레나 동탄호수","d":"장지동","n12":70,"n3":7,"m":98000,"p":3920,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄푸른마을신일해피트리","d":"능동","n12":69,"n3":13,"m":56900,"p":3092,"s":"3개월","l":"2026-11-24","al":""},{"n":"동탄역신안인스빌리베라2차","d":"청계동","n12":69,"n3":2,"m":98500,"p":5430,"s":"3개월","l":"2026-11-07","al":""},{"n":"금호어울림레이크2차","d":"장지동","n12":69,"n3":9,"m":83500,"p":3346,"s":"3개월","l":"2026-11-23","al":""},{"n":"동탄역시범반도유보라아이비파크1.0","d":"청계동","n12":69,"n3":2,"m":145000,"p":5640,"s":"3개월","l":"2026-11-11","al":""},{"n":"동탄역반도유보라아이비파크7.0","d":"여울동","n12":68,"n3":3,"m":149000,"p":6465,"s":"3개월","l":"2026-11-23","al":""},{"n":"한신더휴","d":"목동","n12":67,"n3":9,"m":90000,"p":3592,"s":"3개월","l":"2026-11-27","al":""},{"n":"KCC스위첸아파트","d":"청계동","n12":67,"n3":7,"m":94800,"p":3726,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄역자이","d":"영천동","n12":67,"n3":4,"m":97750,"p":3241,"s":"3개월","l":"2026-10-26","al":""},{"n":"시범한빛마을동탄아이파크","d":"반송동","n12":67,"n3":9,"m":122500,"p":4883,"s":"3개월","l":"2026-11-23","al":""},{"n":"동탄2신도시금강펜테리움센트럴파크Ⅰ","d":"여울동","n12":66,"n3":13,"m":77500,"p":3057,"s":"3개월","l":"2026-11-29","al":""},{"n":"동탄역대방디엠시티더센텀","d":"영천동","n12":66,"n3":9,"m":93000,"p":5279,"s":"3개월","l":"2026-11-16","al":""},{"n":"시범반도유보라아이비파크4.0","d":"청계동","n12":64,"n3":5,"m":157500,"p":5810,"s":"3개월","l":"2026-12-04","al":""},{"n":"동탄역시범호반써밋","d":"청계동","n12":64,"n3":9,"m":147000,"p":5719,"s":"3개월","l":"2026-12-02","al":"시범호반써밋"},{"n":"동탄역동원로얄듀크1차","d":"영천동","n12":63,"n3":8,"m":93500,"p":5175,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄역신안인스빌리베라1차","d":"청계동","n12":63,"n3":5,"m":97000,"p":3618,"s":"3개월","l":"2026-11-06","al":""},{"n":"동탄역대원칸타빌포레지움","d":"청계동","n12":62,"n3":4,"m":95000,"p":3037,"s":"3개월","l":"2026-11-25","al":""},{"n":"동탄역센트럴자이(A-10)","d":"영천동","n12":61,"n3":7,"m":135000,"p":6033,"s":"3개월","l":"2026-11-18","al":""},{"n":"동탄레이크자연앤푸르지오","d":"장지동","n12":60,"n3":6,"m":110000,"p":4284,"s":"3개월","l":"2026-11-20","al":""},{"n":"힐스테이트동탄역","d":"영천동","n12":60,"n3":7,"m":70000,"p":4248,"s":"3개월","l":"2026-11-27","al":""},{"n":"동탄 더 레이크 팰리스","d":"산척동","n12":60,"n3":9,"m":129000,"p":4946,"s":"3개월","l":"2026-12-01","al":""},{"n":"중흥에스클래스에듀하이","d":"산척동","n12":59,"n3":12,"m":84750,"p":3375,"s":"3개월","l":"2026-11-24","al":""},{"n":"METAPOLIS","d":"반송동","n12":58,"n3":2,"m":131750,"p":3887,"s":"3개월","l":"2026-10-24","al":""},{"n":"동탄역 신미주","d":"여울동","n12":58,"n3":4,"m":72650,"p":2829,"s":"3개월","l":"2026-11-13","al":""},{"n":"더샵센트럴시티","d":"청계동","n12":57,"n3":3,"m":218000,"p":6949,"s":"3개월","l":"2026-11-26","al":"시범포스코"},{"n":"동탄역시범리슈빌아파트","d":"청계동","n12":57,"n3":1,"m":157000,"p":6125,"s":"3개월","l":"2026-12-03","al":""},{"n":"동탄역더샵센트럴시티2차","d":"여울동","n12":57,"n3":4,"m":98625,"p":3875,"s":"3개월","l":"2026-11-19","al":""},{"n":"동탄센트럴포레스트","d":"반송동","n12":56,"n3":5,"m":73000,"p":3099,"s":"3개월","l":"2026-11-11","al":""},{"n":"시범다은마을포스코더샵","d":"반송동","n12":56,"n3":7,"m":99500,"p":3716,"s":"3개월","l":"2026-11-17","al":""},{"n":"동탄역에일린의뜰","d":"여울동","n12":56,"n3":4,"m":88650,"p":3449,"s":"3개월","l":"2026-11-20","al":""},{"n":"시범다은마을우남퍼스트빌","d":"반송동","n12":54,"n3":8,"m":88500,"p":4214,"s":"3개월","l":"2026-11-26","al":""},{"n":"르파비스","d":"목동","n12":54,"n3":9,"m":70000,"p":3306,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄역 반도유보라 아이비파크5.0","d":"여울동","n12":54,"n3":4,"m":137000,"p":6249,"s":"3개월","l":"2026-11-16","al":""},{"n":"시범한빛마을삼부르네상스","d":"반송동","n12":53,"n3":9,"m":100000,"p":3900,"s":"3개월","l":"2026-11-16","al":""},{"n":"능동마을이지더원","d":"능동","n12":53,"n3":14,"m":72300,"p":2952,"s":"3개월","l":"2026-11-21","al":""},{"n":"동탄퍼스트파크","d":"영천동","n12":53,"n3":8,"m":57500,"p":2618,"s":"3개월","l":"2026-12-03","al":""},{"n":"동탄2아이파크2단지","d":"장지동","n12":52,"n3":19,"m":60000,"p":2217,"s":"3개월","l":"2026-11-23","al":""},{"n":"나루마을한화꿈에그린","d":"반송동","n12":52,"n3":3,"m":111000,"p":3229,"s":"3개월","l":"2026-12-05","al":""},{"n":"시범한빛마을케이씨씨스위첸","d":"반송동","n12":51,"n3":6,"m":97500,"p":3803,"s":"3개월","l":"2026-11-24","al":""},{"n":"동탄역롯데캐슬","d":"여울동","n12":50,"n3":0,"m":197750,"p":7177,"s":"12개월","l":"2026-08-28","al":"롯데캐슬주상복합"},{"n":"동탄숲속마을자연앤경남아너스빌(1115-0)","d":"능동","n12":49,"n3":4,"m":79000,"p":3264,"s":"3개월","l":"2026-10-19","al":""},{"n":"엔에이치에프경남아너스빌","d":"목동","n12":49,"n3":8,"m":60350,"p":3315,"s":"3개월","l":"2026-11-20","al":""},{"n":"더레이크시티부영2단지","d":"산척동","n12":48,"n3":2,"m":95500,"p":3658,"s":"3개월","l":"2026-11-27","al":""},{"n":"레이크반도유보라아이비파크9.0","d":"장지동","n12":47,"n3":13,"m":75000,"p":2415,"s":"3개월","l":"2026-12-01","al":""},{"n":"동탄역 반도유보라 아이비파크6.0","d":"여울동","n12":46,"n3":4,"m":149000,"p":6952,"s":"3개월","l":"2026-11-11","al":""},{"n":"동탄역 반도유보라 아이비파크 8.0","d":"여울동","n12":46,"n3":4,"m":149400,"p":6487,"s":"3개월","l":"2026-11-21","al":""},{"n":"시범한빛마을금호어울림","d":"반송동","n12":45,"n3":4,"m":110000,"p":4299,"s":"3개월","l":"2026-10-31","al":""},{"n":"동탄역예미지시그너스","d":"여울동","n12":45,"n3":3,"m":160000,"p":6247,"s":"3개월","l":"2026-11-27","al":""},{"n":"동탄숲속마을 능동역 리체 더 포레스트","d":"능동","n12":45,"n3":7,"m":65000,"p":2196,"s":"3개월","l":"2026-11-27","al":""},{"n":"동탄2아이파크1단지","d":"장지동","n12":45,"n3":15,"m":65000,"p":2337,"s":"3개월","l":"2026-12-05","al":""},{"n":"동탄역센트럴예미지","d":"영천동","n12":44,"n3":1,"m":128000,"p":4979,"s":"3개월","l":"2026-10-28","al":""},{"n":"동탄역중흥에스클래스","d":"여울동","n12":43,"n3":5,"m":80000,"p":3186,"s":"3개월","l":"2026-11-12","al":""},{"n":"시범다은마을삼성래미안","d":"반송동","n12":42,"n3":3,"m":104000,"p":4063,"s":"3개월","l":"2026-11-03","al":""},{"n":"시범한빛마을한화꿈에그린","d":"반송동","n12":42,"n3":9,"m":111000,"p":4327,"s":"3개월","l":"2026-11-20","al":""},{"n":"동탄역린스트라우스","d":"여울동","n12":42,"n3":3,"m":152500,"p":5963,"s":"3개월","l":"2026-11-12","al":"린스트라우스"},{"n":"동탄2신도시호반베르디움33단지","d":"장지동","n12":41,"n3":5,"m":59000,"p":2461,"s":"3개월","l":"2026-11-30","al":""},{"n":"동탄숲속마을자연앤경남아너스빌(1124-0)","d":"능동","n12":41,"n3":8,"m":72850,"p":3100,"s":"3개월","l":"2026-11-19","al":""},{"n":"동탄역모아미래도","d":"청계동","n12":41,"n3":3,"m":111500,"p":4337,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄2엘에이치26단지아파트(에이65블록)","d":"송동","n12":41,"n3":4,"m":91000,"p":3541,"s":"3개월","l":"2026-11-17","al":""},{"n":"동탄호수하우스디","d":"장지동","n12":38,"n3":6,"m":78500,"p":3283,"s":"3개월","l":"2026-11-13","al":""},{"n":"솔빛마을쌍용예가","d":"반송동","n12":38,"n3":8,"m":98900,"p":3887,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄역시범예미지아파트","d":"청계동","n12":38,"n3":1,"m":130000,"p":5732,"s":"3개월","l":"2026-09-08","al":""},{"n":"동탄역헤리엇","d":"여울동","n12":37,"n3":2,"m":108250,"p":3498,"s":"3개월","l":"2026-12-03","al":""},{"n":"솔빛마을신도브래뉴","d":"반송동","n12":37,"n3":5,"m":102000,"p":4174,"s":"3개월","l":"2026-11-13","al":""},{"n":"신일유토빌","d":"석우동","n12":36,"n3":3,"m":97000,"p":2768,"s":"3개월","l":"2026-11-21","al":""},{"n":"서희스타힐스엔에이치에프","d":"산척동","n12":36,"n3":7,"m":75000,"p":3015,"s":"3개월","l":"2026-11-19","al":""},{"n":"동탄역유림노르웨이숲","d":"여울동","n12":35,"n3":2,"m":144000,"p":5634,"s":"3개월","l":"2026-11-07","al":""},{"n":"나루마을한화꿈에그린우림필유","d":"반송동","n12":35,"n3":8,"m":96850,"p":3768,"s":"3개월","l":"2026-12-03","al":""},{"n":"나루마을월드메르디앙반도유보라","d":"반송동","n12":35,"n3":0,"m":80500,"p":2302,"s":"12개월","l":"2026-06-24","al":""},{"n":"나루마을신도브래뉴","d":"반송동","n12":35,"n3":2,"m":106000,"p":2737,"s":"3개월","l":"2026-12-01","al":""},{"n":"솔빛마을경남아너스빌","d":"반송동","n12":35,"n3":2,"m":104000,"p":2970,"s":"3개월","l":"2026-10-29","al":""},{"n":"동탄시범다은마을센트럴파크뷰","d":"반송동","n12":33,"n3":1,"m":69000,"p":2857,"s":"3개월","l":"2026-09-18","al":""},{"n":"솔빛마을서해그랑블","d":"반송동","n12":32,"n3":6,"m":127500,"p":3553,"s":"3개월","l":"2026-11-26","al":""},{"n":"동탄나루마을동탄역U.BORA여울숲1.0","d":"반송동","n12":32,"n3":4,"m":86500,"p":3647,"s":"3개월","l":"2026-11-13","al":""},{"n":"동탄역시범대원칸타빌아파트","d":"청계동","n12":30,"n3":1,"m":151000,"p":5887,"s":"3개월","l":"2026-10-23","al":""},{"n":"동탄시범다은마을 메타역 롯데캐슬","d":"반송동","n12":29,"n3":4,"m":101500,"p":3652,"s":"3개월","l":"2026-12-01","al":""},{"n":"동탄역파라곤","d":"여울동","n12":29,"n3":2,"m":137500,"p":5755,"s":"3개월","l":"2026-11-24","al":""},{"n":"동탄역경남아너스빌","d":"영천동","n12":29,"n3":4,"m":108000,"p":4249,"s":"3개월","l":"2026-11-10","al":""},{"n":"엔에이치에프엘크루","d":"장지동","n12":26,"n3":14,"m":57250,"p":2810,"s":"3개월","l":"2026-12-05","al":""},{"n":"동탄역삼정그린코아","d":"여울동","n12":23,"n3":1,"m":153000,"p":6228,"s":"3개월","l":"2026-11-12","al":""},{"n":"동탄숲속마을모아미래도2단지","d":"능동","n12":23,"n3":4,"m":69000,"p":2253,"s":"3개월","l":"2026-11-25","al":""},{"n":"화성동탄2센트럴힐즈동탄아파트","d":"여울동","n12":23,"n3":1,"m":69000,"p":3042,"s":"3개월","l":"2026-10-10","al":""},{"n":"동탄숲속마을 광명메이루즈","d":"능동","n12":21,"n3":1,"m":80000,"p":3140,"s":"3개월","l":"2026-11-11","al":""},{"n":"동탄역동원로얄듀크비스타3차","d":"여울동","n12":20,"n3":1,"m":140000,"p":4872,"s":"3개월","l":"2026-10-23","al":""},{"n":"동탄역시범금강펜테리움센트럴파크3","d":"청계동","n12":19,"n3":0,"m":135700,"p":4830,"s":"12개월","l":"2026-06-06","al":""},{"n":"동탄플래티넘","d":"반송동","n12":15,"n3":1,"m":67000,"p":1808,"s":"3개월","l":"2026-11-18","al":""},{"n":"동탄2신도시4차동원로얄듀크포레","d":"영천동","n12":14,"n3":1,"m":55000,"p":3081,"s":"3개월","l":"2026-09-18","al":""},{"n":"동탄하이페리온","d":"반송동","n12":10,"n3":3,"m":65500,"p":2021,"s":"3개월","l":"2026-12-02","al":""},{"n":"동탄파라곤","d":"반송동","n12":7,"n3":0,"m":88000,"p":1725,"s":"12개월","l":"2026-06-24","al":""},{"n":"동탄파라곤II","d":"반송동","n12":6,"n3":2,"m":65000,"p":1858,"s":"3개월","l":"2026-10-26","al":""},{"n":"동탄위버폴리스","d":"반송동","n12":6,"n3":2,"m":72000,"p":1958,"s":"3개월","l":"2026-11-21","al":""},{"n":"서해더블루(90-2)","d":"반송동","n12":3,"n3":1,"m":58000,"p":1773,"s":"3개월","l":"2026-11-16","al":""},{"n":"서해더블루(106-7)","d":"반송동","n12":3,"n3":0,"m":60000,"p":1796,"s":"12개월","l":"2026-06-14","al":""},{"n":"서해더블루(93-8)","d":"반송동","n12":1,"n3":0,"m":59000,"p":1453,"s":"12개월","l":"2025-12-13","al":""},{"n":"동탄파크릭스A55BL아파트","d":"신동","n12":1,"n3":0,"m":77830,"p":2324,"s":"12개월","l":"2026-02-10","al":""},{"n":"풍림아이원THELAKE","d":"장지동","n12":1,"n3":1,"m":65000,"p":3603,"s":"3개월","l":"2026-11-06","al":""}]</script>
-
-
+  </div>
+</section>
     <div class="dash-grid">
     <section class="dash-col dash-rank" id="rank" aria-labelledby="rank-title">
       <div class="dash-col__head">
@@ -1229,56 +1213,6 @@
       </ol>
       <p class="dash-col__note">'최근 12개월 최고가'는 이 자료(계약일 2025.12.08 이후) 안에서 같은 단지·전용면적의 직전 최고가를 넘은 거래입니다. 12개월 이전과 비교한 역대 최고가가 아닙니다.</p>
     </section>
-    <section class="dash-col dash-supply" id="supply" aria-labelledby="supply-title">
-      <div class="dash-col__head">
-        <div>
-          <p class="dash-col__eyebrow">동탄·화성</p>
-          <h2 class="dash-col__title" id="supply-title">청약·당첨·계약 일정</h2>
-        </div>
-        <span class="dash-col__tag">2026.12.08</span>
-      </div>
-
-      <article class="supply-hit">
-        <div class="supply-hit__top">
-          <span class="tag">오늘 서류 접수</span>
-          <span class="supply-hit__left">계약 12.10</span>
-        </div>
-        <h3>금강펜테리움 7차 센트럴파크(2차)</h3>
-        <p class="supply-hit__where">화성시 동탄구 동탄신도시</p>
-        <dl class="supply-hit__data">
-          <div><dt>공급</dt><dd>4세대</dd></div>
-          <div><dt>서류 접수</dt><dd>12.08</dd></div>
-          <div><dt>분양가</dt><dd>5억 5,320만~5억 5,810만원</dd></div>
-          <div><dt>입주</dt><dd>2027년 1월 예정</dd></div>
-        </dl>
-        <a class="dash-col__link" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">공고 원문 확인하기 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <ul class="supply-list">
-        <li>
-          <span class="supply-list__body">
-            <b>아크메르 동탄 99</b>
-            <span>무순위 371세대 · 접수 마감 12.07</span>
-          </span>
-          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
-        </li>
-        <li>
-          <span class="supply-list__body">
-            <b>아크메르 동탄 95</b>
-            <span>무순위 182세대 · 접수 마감 12.07</span>
-          </span>
-          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
-        </li>
-        <li>
-          <span class="supply-list__body">
-            <b>동탄지역 LH 행복주택 8개 블록</b>
-            <span>당첨자 발표일</span>
-          </span>
-          <span class="supply-list__when">12.09</span>
-        </li>
-      </ul>
-      <p class="dash-col__note">청약홈(한국부동산원) 공고 기준입니다. 접수 마감 건은 발표·계약 일정만 남았습니다. 자격·금액은 공고문 원문을 다시 확인하세요.</p>
-    </section>
     <section class="dash-col dash-market" id="market-status" aria-labelledby="market-title">
       <div class="dash-col__head">
         <div>
@@ -1316,100 +1250,199 @@
       <p class="dash-col__note">해제 거래 제외. 신고는 계약 후 30일 안에 이뤄지므로 최근 달은 다음 조회에서 늘어날 수 있습니다.</p>
     </section>
     </div>
-    <div class="source source--block">
-      <p><b>자료 기준</b> 국토교통부 실거래가 공개시스템 아파트 매매 신고분 · <b>마지막 업데이트 2026.12.08 06:15</b> · <b>계약일 기준 2025.12.08~2026.12.08</b>(국토부 공개시스템 조회일 2026.12.08) · <b>해제 552건 제외 · 정정 반영(총 8,813건)</b> · 12월 계약분은 12.01~12.07까지.</p>
-      <p><b>평당가</b> 모든 평당가는 <b>전용면적 기준(전용 3.3㎡당)</b>으로, 거래금액을 전용면적(3.3㎡)으로 나눈 값입니다. 공급면적 기준이 아닙니다.</p>
-      <p><b>단지 대표값</b> 단지별 가운데 값은 <b>최근 3개월(2026.09.08~12.08)</b> 거래가 있으면 그 3개월, 없으면 <b>최근 12개월</b> 거래로 계산합니다. 3개월 거래가 없는 단지도 어느 표에서나 같은 12개월 기준값을 씁니다.</p>
-    </div>
-  </div>
-</section>
+    <section class="supply-section" id="supply" aria-labelledby="supply-title">
+      <div class="dash-col__head">
+        <div>
+          <p class="dash-col__eyebrow">청약·당첨·계약 일정</p>
+          <h2 class="dash-col__title" id="supply-title">동탄 청약 소식</h2>
+        </div>
+        <span class="dash-col__tag">2026.12.08</span>
+      </div>
+      <div class="supply-body">
+
+      <article class="supply-hit">
+        <div class="supply-hit__top">
+          <span class="tag">오늘 서류 접수</span>
+          <span class="supply-hit__left">계약 12.10</span>
+        </div>
+        <h3>금강펜테리움 7차 센트럴파크(2차)</h3>
+        <p class="supply-hit__where">화성시 동탄구 동탄신도시</p>
+        <dl class="supply-hit__data">
+          <div><dt>공급</dt><dd>4세대</dd></div>
+          <div><dt>서류 접수</dt><dd>12.08</dd></div>
+          <div><dt>분양가</dt><dd>5억 5,320만~5억 5,810만원</dd></div>
+          <div><dt>입주</dt><dd>2027년 1월 예정</dd></div>
+        </dl>
+        <a class="dash-col__link" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">공고 원문 확인하기 <span aria-hidden="true">→</span></a>
+      </article>
+      <div class="supply-side">
+      <ul class="supply-list">
+        <li>
+          <span class="supply-list__body">
+            <b>아크메르 동탄 99</b>
+            <span>무순위 371세대 · 접수 마감 12.07</span>
+          </span>
+          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
+        </li>
+        <li>
+          <span class="supply-list__body">
+            <b>아크메르 동탄 95</b>
+            <span>무순위 182세대 · 접수 마감 12.07</span>
+          </span>
+          <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
+        </li>
+        <li>
+          <span class="supply-list__body">
+            <b>동탄지역 LH 행복주택 8개 블록</b>
+            <span>당첨자 발표일</span>
+          </span>
+          <span class="supply-list__when">12.09</span>
+        </li>
+      </ul>
+        <p class="dash-col__note">청약홈(한국부동산원) 공고 기준입니다. 접수 마감 건은 발표·계약 일정만 남았습니다. 자격·금액은 공고문 원문을 다시 확인하세요.</p>
+      </div>
+    </section>
 
 <section class="section section--ivory" id="news">
   <div class="wrap">
     <div class="page-head__box news-head">
-      <p class="news-head__eyebrow">언론사 원문 · 최근 사흘 12.06~12.08</p>
-      <div class="page-head__row">
-        <div class="page-head__text">
-          <h2 class="news-head__title">동탄 부동산 소식</h2>
-          <p class="news-head__sub"><span class="nws-full">숫자로 확인되는 기사만 골랐습니다. 제목을 누르면 원문이 새 창으로 열립니다.</span></p>
-        </div>
-      </div>
+      <h2 class="news-head__title">동탄 부동산 소식</h2>
+      <p class="news-head__date">2026.12.08 업데이트</p>
     </div>
-    <div class="news-grid">
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.hankyung.com/article/2026120872491" target="_blank" rel="noopener" aria-label="토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다 — 한국경제 · 2026.12.08 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">실거래</span>
-            <span class="news-card__src">한국경제 · 2026.12.08</span>
-          </span>
-          <h3 class="news-card__title">토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">지난달 동탄 아파트 신고가 거래는 170건으로 10월(127건)을 넘어섰고, 7월 34건 → 11월 170건으로 넉 달 연속 늘었습니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.fnnews.com/news/202612080530542870" target="_blank" rel="noopener" aria-label="집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 — 뉴시스 · 파이낸셜뉴스 · 2026.12.08 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">거래 주의</span>
-            <span class="news-card__src">뉴시스 · 파이낸셜뉴스 · 2026.12.08</span>
-          </span>
-          <h3 class="news-card__title">집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">4~6월 계약된 동탄구 아파트 매매 4,122건 중 514건(12.47%)이 12월 3일까지 등기가 안 됐습니다. 경기 전체(2.96%)의 4배가 넘습니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.mt.co.kr/estate/2026/12/06/2026120410484167631" target="_blank" rel="noopener" aria-label="서울·경기 아파트값 상승세 둔화…동탄구는 0.45% 올라 — 머니투데이 · 2026.12.06 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">집값 지표</span>
-            <span class="news-card__src">머니투데이 · 2026.12.06</span>
-          </span>
-          <h3 class="news-card__title">서울·경기 아파트값 상승세 둔화…동탄구는 0.45% 올라</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">KB부동산 11월 5주차 조사에서 경기 아파트 매매가격은 0.12% 올랐고, 화성시 동탄구는 0.45%로 경기에서 가장 높은 상승률을 기록했습니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.hani.co.kr/arti/economy/property/1290863.html" target="_blank" rel="noopener" aria-label="서울 전세값 폭등 풍선효과…하남·구리 등 ‘전세 고점’ 돌파 — 한겨레 · 2026.12.07 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">전세</span>
-            <span class="news-card__src">한겨레 · 2026.12.07</span>
-          </span>
-          <h3 class="news-card__title">서울 전세값 폭등 풍선효과…하남·구리 등 ‘전세 고점’ 돌파</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">동탄 전세가격지수는 11월 다섯째 주 107.9로 화성 평균(105.8)을 웃돌며 화성 전체 전셋값 상승을 이끌었습니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.chosun.com/economy/real_estate/2026/12/06/ME4TMNBQMM3DAYZTMI4GGMJYMI/" target="_blank" rel="noopener" aria-label="전국 트램 개통 아직 0곳…동탄 트램은 우선 구간 착공 — 조선비즈 · 2026.12.06 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">교통</span>
-            <span class="news-card__src">조선비즈 · 2026.12.06</span>
-          </span>
-          <h3 class="news-card__title">전국 트램 개통 아직 0곳…동탄 트램은 우선 구간 착공</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">동탄 도시철도(34.4㎞)는 시공사 입찰이 거듭 유찰된 끝에 지난달 우선 시공 구간 공사에 들어갔고, 개통 목표는 2031년 12월입니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-      <article class="news-card">
-        <a class="news-card__hit" href="https://www.wikitree.co.kr/articles/1180933" target="_blank" rel="noopener" aria-label="실거주 의무 없는 ‘아크메르 동탄 99’ 무순위…분양가는 — 위키트리 · 2026.12.07 원문 새 창">
-          <span class="news-card__top">
-            <span class="tag">청약</span>
-            <span class="news-card__src">위키트리 · 2026.12.07</span>
-          </span>
-          <h3 class="news-card__title">실거주 의무 없는 ‘아크메르 동탄 99’ 무순위…분양가는</h3>
-          <span class="news-card__rule" aria-hidden="true"></span>
-          <p class="news-card__text">반송동 아크메르 동탄(996세대)이 잔여 371세대 무순위 공고를 냈습니다. 접수 12.07, 발표 12.10, 계약 12.12입니다.</p>
-          <span class="news-card__go" aria-hidden="true">기사 원문<span class="news-card__arrow">→</span></span>
-        </a>
-      </article>
-    </div>
-    <p class="source">기사에 적힌 수치는 각 언론사가 국토교통부 실거래가 공개시스템·한국부동산원 자료를 분석한 값입니다. 이 페이지의 표와 집계 기준이 달라 숫자가 다를 수 있습니다.</p>
+    <ul class="news-list">
+        <li>
+          <a class="news-row" href="https://www.hankyung.com/article/2026120872491" target="_blank" rel="noopener" aria-label="토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다 — 한국경제 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">실거래·시세</span>
+                <span class="news-row__src">한국경제 · 12.08</span>
+              </span>
+              <span class="news-row__title">토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다</span>
+              <span class="news-row__text">11월 동탄 신고가 거래 170건, 10월 127건을 넘어 4개월 연속 늘었습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.newsis.com/view/NISX20261204_0003896634" target="_blank" rel="noopener" aria-label="집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 왜? — 뉴시스 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">실거래·시세</span>
+                <span class="news-row__src">뉴시스 · 12.08</span>
+              </span>
+              <span class="news-row__title">집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 왜?</span>
+              <span class="news-row__text">4~6월 동탄 매매 514건(12.47%)이 등기 미기재, 경기 평균의 4배입니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://go.seoul.co.kr/news/newsView.php?id=20261208500034" target="_blank" rel="noopener" aria-label="동탄~청주공항 광역철도, 제5차 국가철도망 구축계획 반영 — 서울신문 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">교통</span>
+                <span class="news-row__src">서울신문 · 12.08</span>
+              </span>
+              <span class="news-row__title">동탄~청주공항 광역철도, 제5차 국가철도망 구축계획 반영</span>
+              <span class="news-row__text">제5차 국가철도망 계획(2026~2035) 반영. 착공까지 재원 확보가 남았습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.chosun.com/economy/real_estate/2026/12/06/ME4TMNBQMM3DAYZTMI4GGMJYMI/" target="_blank" rel="noopener" aria-label="전국 트램 개통 아직 ‘0’… 위례선 인근 아파트, 3.3㎡당 15% 높게 거래 — 조선비즈 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">교통</span>
+                <span class="news-row__src">조선비즈 · 12.06</span>
+              </span>
+              <span class="news-row__title">전국 트램 개통 아직 ‘0’… 위례선 인근 아파트, 3.3㎡당 15% 높게 거래</span>
+              <span class="news-row__text">동탄 트램은 우선 구간 공사에 들어갔고 개통 목표는 2031년 12월입니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.newsis.com/view/NISX20261202_0003892030" target="_blank" rel="noopener" aria-label="수도권 평균 아파트값 9억 돌파…‘반도체 벨트’ 상승 주도 — 뉴시스 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">실거래·시세</span>
+                <span class="news-row__src">뉴시스 · 12.02</span>
+              </span>
+              <span class="news-row__title">수도권 평균 아파트값 9억 돌파…‘반도체 벨트’ 상승 주도</span>
+              <span class="news-row__text">KB부동산 11월 조사에서 동탄구가 4.32% 올라 경기 상승률 1위였습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.yna.co.kr/view/AKR20261201049300061" target="_blank" rel="noopener" aria-label="내년 하반기 동탄·배곧신도시서 강남역행 광역버스 노선 신설 — 연합뉴스 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">교통</span>
+                <span class="news-row__src">연합뉴스 · 12.01</span>
+              </span>
+              <span class="news-row__title">내년 하반기 동탄·배곧신도시서 강남역행 광역버스 노선 신설</span>
+              <span class="news-row__text">동탄호수공원~강남역 확정. 버스 10대·하루 40회, 2027년 하반기 목표입니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.etoday.co.kr/news/view/2646874" target="_blank" rel="noopener" aria-label="동탄 아파트 거래 772건 줄 때 병점은 594건 늘었다 [규제가 바꾼 거래지도①] — 이투데이 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">실거래·시세</span>
+                <span class="news-row__src">이투데이 · 11.23</span>
+              </span>
+              <span class="news-row__title">동탄 아파트 거래 772건 줄 때 병점은 594건 늘었다 [규제가 바꾼 거래지도①]</span>
+              <span class="news-row__text">3분기 동탄 538건(772건↓), 병점구 1,060건(594건↑)으로 역전됐습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.newsis.com/view/NISX20261117_0003872151" target="_blank" rel="noopener" aria-label="“반도체 머니 효과”…사장님 증가 전국1위 ‘이곳’ — 뉴시스 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">상가·상권</span>
+                <span class="news-row__src">뉴시스 · 11.18</span>
+              </span>
+              <span class="news-row__title">“반도체 머니 효과”…사장님 증가 전국1위 ‘이곳’</span>
+              <span class="news-row__text">8월 동탄구 사업자는 1년 새 1만1,498명(12.82%) 늘어 전국 1위였습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://newspim.com/news/view/20261115000080" target="_blank" rel="noopener" aria-label="전용기 “GTX-A 삼성역 무정차 통과, 내년 상반기 가능성 확인” — 뉴스핌 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">교통</span>
+                <span class="news-row__src">뉴스핌 · 11.15</span>
+              </span>
+              <span class="news-row__title">전용기 “GTX-A 삼성역 무정차 통과, 내년 상반기 가능성 확인”</span>
+              <span class="news-row__text">국토부가 12월 방식을 정하면 내년 상반기 통과가 가능하다고 답했습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="news-row" href="https://www.kyeongin.com/article/1774632" target="_blank" rel="noopener" aria-label="동탄1신도시 중심부에 49층 주상복합… 아크메르 동탄 1808가구 착공 — 경인일보 원문 새 창">
+            <span class="news-row__body">
+              <span class="news-row__top">
+                <span class="news-row__tag">개발·호재</span>
+                <span class="news-row__src">경인일보 · 11.12</span>
+              </span>
+              <span class="news-row__title">동탄1신도시 중심부에 49층 주상복합… 아크메르 동탄 1808가구 착공</span>
+              <span class="news-row__text">반송동 49층 7개 동 1,808가구 아크메르 동탄이 11월 12일 착공했습니다.</span>
+            </span>
+            <span class="news-row__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+    </ul>
+    <p class="news-list__note">기사 제목을 누르면 언론사 원문으로 이동합니다.</p>
+    <p class="news-list__fine">기사에 적힌 수치는 각 언론사가 국토교통부 실거래가 공개시스템·한국부동산원 자료를 분석한 값으로, 이 페이지의 표와 집계 기준이 달라 다를 수 있습니다.</p>
   </div>
 </section>
 
