@@ -376,6 +376,8 @@
   #review .thanks { margin-top: clamp(18px, 2.2vw, 26px); }
   .review-cta--fold { margin-top: 0; margin-bottom: clamp(18px, 2.2vw, 26px); }
   .tr-all .video-review { margin-top: 0; }
+  /* 2026-12-09 #59142 — 제목 바로 아래 영상 후기 → 간격은 .thanks margin으로만 */
+  #review .thanks > .video-review { margin-top: 0; margin-bottom: clamp(18px, 2vw, 24px); }
   .tr-all .thanks__grid { margin-top: clamp(20px, 2.4vw, 28px); }
   .tr-slide { margin-top: clamp(12px, 1.6vw, 18px); }
   .tr-slide__viewport {
@@ -913,6 +915,21 @@
       <!-- 고객이 전해온 감사 메시지 (2026-12-02 신설 · 2026-12-03 6장 추가 · 익선다다 단체사진(thanks-42)은 sangga.html 중개사례 사진으로 이동하며 갤러리에서 제외 · 실제 카톡·문자·선물 65장 · 중복 제외)
            2026-12-09 #58897·#58911 — 화투장 그리드 → apartments.html과 같은 가로 자동 슬라이드(터치·드래그·확대 보기) + '후기 더보기'로 나머지 펼치기 -->
       <div class="thanks" id="thanks" data-tr-treasure data-thanks-total="65">
+
+        <!-- 영상 후기 (설화유수 동탄본점 대표님 인터뷰) — 2026-12-09 #59131·#59142 제목 바로 아래에 항상 노출 -->
+        <article class="video-review">
+          <div class="video-review__media">
+            <video controls playsinline preload="metadata" poster="assets/img/seolhwayusu-interview-poster.jpg" width="720" height="1280" aria-label="설화유수 동탄본점 대표님 영상 후기, 46초">
+              <source src="assets/media/seolhwayusu-interview.mp4" type="video/mp4">
+              영상을 재생할 수 없습니다. <a href="assets/media/seolhwayusu-interview.mp4">영상 파일 내려받기</a>
+            </video>
+          </div>
+          <div class="video-review__body">
+            <h3 class="video-review__label">영상 후기 · 설화유수 동탄본점 대표님</h3>
+            <p class="video-review__text">공실뿐이던 상가에 입지 선정부터 임대 조건 협의, 오픈 후 안착까지 함께한 설화유수(태백 한우 숯불구이) 대표님의 실제 추천 인터뷰입니다.</p>
+          </div>
+        </article>
+
         <div class="tr-slide">
           <div class="tr-slide__viewport" data-tr-viewport role="region" aria-label="고객 감사 메시지 10장 가로 슬라이드">
             <div class="tr-slide__strip" data-tr-strip>
@@ -942,20 +959,6 @@
           <div class="btn-row review-cta review-cta--fold">
             <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 플레이스 리뷰 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
           </div>
-
-          <!-- 영상 후기 (설화유수 동탄본점 대표님 인터뷰 · 46초) -->
-          <article class="video-review">
-            <div class="video-review__media">
-              <video controls playsinline preload="metadata" poster="assets/img/seolhwayusu-interview-poster.jpg" width="720" height="1280" aria-label="설화유수 동탄본점 대표님 영상 후기, 46초">
-                <source src="assets/media/seolhwayusu-interview.mp4" type="video/mp4">
-                영상을 재생할 수 없습니다. <a href="assets/media/seolhwayusu-interview.mp4">영상 파일 내려받기</a>
-              </video>
-            </div>
-            <div class="video-review__body">
-              <h3 class="video-review__label">영상 후기 · 설화유수 동탄본점 대표님</h3>
-              <p class="video-review__text">공실뿐이던 상가에 입지 선정부터 임대 조건 협의, 오픈 후 안착까지 함께한 설화유수(태백 한우 숯불구이) 대표님의 실제 추천 인터뷰입니다.</p>
-            </div>
-          </article>
 
           <ul class="thanks__grid tr-all__grid">
             <li class="thanks__item"><button type="button" class="thanks__card" data-tr-grid aria-label="고객이 보내온 감사 문자 캡처 크게 보기 (1/65)"><img src="assets/img/thanks-66.jpg" alt="고객이 보내온 감사 문자 캡처" width="911" height="536" loading="lazy" decoding="async"></button></li>
@@ -1357,7 +1360,8 @@
 /* 2026-12-09 (#58897) — 고객 후기 '대표님 보물창고'
    ① 감사 사진 10장이 천천히 흐르는 가로 슬라이드 (손가락 스와이프 · 마우스 드래그 · 휠 이동)
    ② 사진을 누르면 페이지 이동 없이 같은 화면에서 크게 보기
-   ③ '후기 더보기'를 누르면 네이버 리뷰·영상 후기·나머지 사진이 이 자리 아래로 펼쳐지고, 다시 누르면 접힘 */
+   ③ '후기 더보기'를 누르면 네이버 리뷰·나머지 사진이 이 자리 아래로 펼쳐지고, 다시 누르면 접힘
+      (영상 후기는 2026-12-09 #59131 — 접지 않고 슬라이드 바로 아래에 항상 보이게 이동) */
 (function () {
   var root = document.querySelector('[data-tr-treasure]');
   if (!root) return;
