@@ -260,8 +260,14 @@
     .idx-chips .apt-tabs__chip { padding: 0 6px; font-size: 0.8rem; letter-spacing: -0.02em; }
   }
 
-  /* ---------- ③ 간편 중개 신청 ---------- */
+  /* ---------- ③ 간편 신청 (2026-12-09 #59328·#59344 — 원본 카드 한 장, 가운데 정렬) ---------- */
   .idx-request { background: var(--ivory); padding: clamp(38px, 4.6vw, 66px) 0; }
+  .idx-request--solo { padding: clamp(30px, 3.6vw, 50px) 0; }
+  .idx-request__solo { display: flex; justify-content: center; }
+  .idx-request__solo .split__aside {
+    position: static; align-self: auto; width: min(100%, 400px); max-height: none; overflow: visible;
+  }
+  .idx-request__solo .request-set { width: 100%; }
   .idx-request__grid {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 452px);
     gap: clamp(24px, 3.4vw, 52px); align-items: start;
@@ -469,6 +475,17 @@
     #works .works-card__panel { padding: 22px 16px; }
   }
 
+  /* ---------- 히어로 '다루는 일' — 두 전문 분야 글씨·간격·정렬 통일 (2026-12-09 #59314) ---------- */
+  .hero .hero-panel__row--tracks { padding: 12px 0 13px; }
+  .hero .panel-track { padding: 10px 0; }
+  .hero .panel-track + .panel-track { padding-top: 12px; }
+  .hero .hero-panel p.panel-track__head {
+    margin: 0 0 4px; font-size: 0.92rem; line-height: 1.4; color: #fbf7ee;
+  }
+  .hero .hero-panel p.panel-track__sub {
+    margin: 0; font-size: 0.82rem; line-height: 1.5; color: #c4bcac;
+  }
+
 </style>
 </head>
 <body id="top">
@@ -589,9 +606,8 @@
               </span>
               <span class="panel-track__rule" aria-hidden="true"></span>
               <div class="panel-track__body">
-                <p class="panel-track__head">동탄 대형상가 전문 중개</p>
-                <p class="panel-track__sub">대형 상가 · 상가건물 · 개발부지<br>임대 · 매매부터 투자 상담까지</p>
-                <p class="panel-track__note">동탄 전지역 상권분석</p>
+                <p class="panel-track__head">동탄 대형 상가·<br>건물·부지</p>
+                <p class="panel-track__sub">임대·매매, 기업 유치 및<br>입점 상담</p>
               </div>
             </div>
             <div class="panel-track">
@@ -609,9 +625,8 @@
               </span>
               <span class="panel-track__rule" aria-hidden="true"></span>
               <div class="panel-track__body">
-                <p class="panel-track__head">동탄역 아파트 전문 중개</p>
-                <p class="panel-track__sub">한화꿈에그린 중심 주요 아파트<br>매매 · 전세 · 월세</p>
-                <p class="panel-track__note">동탄 전지역 갈아타기&nbsp;· <span class="note-tail">상급지 이동</span></p>
+                <p class="panel-track__head">동탄역 한화꿈에그린·<br>동탄 아파트</p>
+                <p class="panel-track__sub">매매·전세·월세,<br>갈아타기·상급지 이동</p>
               </div>
             </div>
           </div>
@@ -707,31 +722,16 @@
     </div>
   </section>
 
-  <!-- 3. 간편 중개 신청 (2026-12-08 #58652 — 첫 화면 바로 아래) -->
-  <section class="section idx-request" id="request" aria-labelledby="request-title">
-    <div class="wrap idx-request__grid">
-      <div class="idx-request__main">
-        <p class="eyebrow">CONTACT</p>
-        <h2 class="idx-request__title" id="request-title">간편 중개 신청</h2>
-        <p class="idx-request__lead">전화가 어려우시면 성함과 연락처, 궁금한 점 한 줄만 남겨 주세요.<br>확인 후 순서대로 연락드립니다.</p>
-        <ul class="idx-request__list">
-          <li>
-            <span class="idx-request__k">접수</span>
-            <span class="idx-request__v">24시간 접수<span class="idx-request__sub">영업시간에 순서대로 연락드립니다.</span></span>
-          </li>
-          <li>
-            <span class="idx-request__k">상담</span>
-            <span class="idx-request__v">예약제 운영<span class="idx-request__sub">예약시간엔 한 팀만 봅니다.</span></span>
-          </li>
-          <li>
-            <span class="idx-request__k">매물</span>
-            <span class="idx-request__v"><a href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매도·임대 매물 접수 폼 <span aria-hidden="true">→</span></a><span class="idx-request__sub">사진과 조건을 남겨 주시면 정리해 드립니다.</span></span>
-          </li>
-        </ul>
-      </div>
-      <div class="idx-request__card">
+  <!-- 3. 간편 신청 (2026-12-09 #59328·#59344 — 개편 전 원본(before-58652) CONTACT/간편 신청 폼 카드로 복원) -->
+  <section class="section idx-request idx-request--solo" id="request" aria-labelledby="request-title">
+    <div class="wrap idx-request__solo">
+      <aside class="split__aside" aria-label="간편 상담 신청">
         <div class="request-set">
-          <p class="idx-request__hint">성함과 연락처만 남기시면 확인 후 연락드리겠습니다.</p>
+          <div class="request-set__head">
+            <p class="request-set__eyebrow">CONTACT</p>
+            <h2 class="request-set__title" id="request-title">간편 신청</h2>
+            <p class="request-set__sub">빠른 시간 내 확인 후 연락드리겠습니다.</p>
+          </div>
           <div class="inquiry-card">
             <form class="inquiry-form" data-inquiry novalidate>
               <div class="field-row">
@@ -758,7 +758,7 @@
             </form>
           </div>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
