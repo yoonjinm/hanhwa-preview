@@ -475,15 +475,43 @@
     #works .works-card__panel { padding: 22px 16px; }
   }
 
-  /* ---------- 히어로 '다루는 일' — 두 전문 분야 글씨·간격·정렬 통일 (2026-12-09 #59314) ---------- */
+  /* ---------- 히어로 '다루는 일' — 제목 1줄 / 부제 1줄 / 골드 강조 1줄
+     (2026-12-09 #59408 시안 → #59480 라이브 반영. #59314의 글씨·간격 규칙은 이 블록 하나로 통합) ---------- */
   .hero .hero-panel__row--tracks { padding: 12px 0 13px; }
-  .hero .panel-track { padding: 10px 0; }
+  .hero .panel-track {
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 11px 0;
+  }
   .hero .panel-track + .panel-track { padding-top: 12px; }
+  .hero .panel-track__rule { display: none; }
+  .hero .panel-track__icon { width: 30px; height: 30px; color: #e2caa0; }
   .hero .hero-panel p.panel-track__head {
-    margin: 0 0 4px; font-size: 0.92rem; line-height: 1.4; color: #fbf7ee;
+    margin: 0 0 5px; font-size: 0.95rem; line-height: 1.35; font-weight: 700;
+    color: #fdfaf3; letter-spacing: -0.015em; white-space: nowrap;
   }
   .hero .hero-panel p.panel-track__sub {
-    margin: 0; font-size: 0.82rem; line-height: 1.5; color: #c4bcac;
+    margin: 0 0 6px; font-size: 0.85rem; line-height: 1.4; font-weight: 500;
+    color: #d5cebf; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .hero .hero-panel p.panel-track__note {
+    margin: 0; font-size: 0.9rem; line-height: 1.4; font-weight: 700;
+    color: #ddc08d; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  /* 좌우 두 칸이 좁아지는 중간 폭(881~1080)에서는 제목을 한 단계 줄이고,
+     그래도 자리가 모자라면 자연스럽게 두 줄로 접히게 둡니다(넘침 방지). */
+  @media (min-width: 881px) and (max-width: 1080px) {
+    .hero .panel-track { grid-template-columns: 26px minmax(0, 1fr); column-gap: 11px; }
+    .hero .panel-track__icon { width: 26px; height: 26px; }
+    .hero .hero-panel p.panel-track__head { font-size: 0.87rem; white-space: normal; }
+  }
+  @media (max-width: 420px) {
+    .hero .panel-track { grid-template-columns: 26px minmax(0, 1fr); column-gap: 11px; }
+    .hero .panel-track__icon { width: 26px; height: 26px; }
+    .hero .hero-panel p.panel-track__head { font-size: 0.875rem; }
+    .hero .hero-panel p.panel-track__sub { font-size: 0.8rem; }
+    .hero .hero-panel p.panel-track__note { font-size: 0.85rem; }
   }
 
 </style>
@@ -606,8 +634,9 @@
               </span>
               <span class="panel-track__rule" aria-hidden="true"></span>
               <div class="panel-track__body">
-                <p class="panel-track__head">동탄 대형 상가·<br>건물·부지</p>
-                <p class="panel-track__sub">임대·매매, 기업 유치 및<br>입점 상담</p>
+                <p class="panel-track__head">동탄 대형 상가·건물·부지</p>
+                <p class="panel-track__sub">임대·매매</p>
+                <p class="panel-track__note">기업 유치 및 입점 상담</p>
               </div>
             </div>
             <div class="panel-track">
@@ -625,8 +654,9 @@
               </span>
               <span class="panel-track__rule" aria-hidden="true"></span>
               <div class="panel-track__body">
-                <p class="panel-track__head">동탄역 한화꿈에그린·<br>동탄 아파트</p>
-                <p class="panel-track__sub">매매·전세·월세,<br>갈아타기·상급지 이동</p>
+                <p class="panel-track__head">동탄역 한화꿈에그린·동탄 아파트</p>
+                <p class="panel-track__sub">매매·전세·월세</p>
+                <p class="panel-track__note">갈아타기·상급지 이동</p>
               </div>
             </div>
           </div>
