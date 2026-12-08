@@ -2306,6 +2306,10 @@
         box.hidden = false;
         txt.textContent = '후기 접기';
         btn.setAttribute('aria-label', '고객 후기 접기');
+        /* 슬라이드는 transform 으로 흐르기 때문에 화면 밖 카드는 loading=lazy 로는 늦게 뜹니다.
+           펼치는 순간에만 eager 로 바꿔 15장이 바로 채워지게 합니다(처음 내려받는 양은 그대로). */
+        var imgs = box.querySelectorAll('img');
+        for (var i = 0; i < imgs.length; i++) { if (imgs[i].loading !== 'eager') imgs[i].loading = 'eager'; }
         window.dispatchEvent(new Event('resize'));
       }
     });
