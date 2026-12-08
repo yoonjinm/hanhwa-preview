@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   trades.html 시안 전용 스타일 (로컬 시안 · 운영 미반영)
+   site.css / v3.css 의 색·활자 체계를 그대로 쓰고, 이 페이지에서 새로 쓰는
+   구성(상단 소식방 배너 · 관심단지 탭 · 순위 탭 · 막대그래프 · 소식 카드)만 더합니다.
+   ========================================================================== */
+
+/* ---------- 상단: 동탄 실거래소식방 카드 ----------
+   2026-12-08 대표님 추가 지시 "아파트카테고리 메인과 연결이 매끄럽지 않아"에 맞춰,
+   딥네이비 박스를 걷어내고 동탄역아파트(apartments.html)의 아이보리 카드·얇은 골드
+   라인 톤으로 바꿨습니다. 참여코드는 샴페인 골드 배지, 버튼은 선명한 골드(btn--gold)입니다.
+   모바일 높이는 예전 배너보다 약 30% 줄여 첫 화면에서 히어로 제목이 바로 보이게 했습니다. */
+.room-banner {
+  background: linear-gradient(180deg, #f8f4ea 0%, #f5eee1 100%);
+  border-top: 1px solid rgba(195, 162, 115, 0.26);
+  border-bottom: 1px solid rgba(195, 162, 115, 0.18);
+  padding: clamp(22px, 2.6vw, 30px) 0;
+  color: var(--body);
+}
+.room-banner__inner {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 2.6vw, 44px); align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf8 58%, #fbf4e8 100%);
+  border: 1px solid #e6dcc8;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 16px 30px -30px rgba(96, 74, 42, 0.5);
+  padding: clamp(24px, 2.2vw, 30px) clamp(20px, 2.4vw, 32px);
+}
+/* 카드 상단 골드 포인트 라인 — apartments 시세 카드와 같은 결 */
+.room-banner__inner::before {
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(195, 162, 115, 0) 0%, rgba(191, 149, 86, 0.62) 12%, #bf9556 30%, #f0e2c4 50%, #bf9556 70%, rgba(191, 149, 86, 0.62) 88%, rgba(195, 162, 115, 0) 100%);
+  box-shadow: 0 3px 10px -3px rgba(190, 155, 98, 0.7);
+}
+.room-banner__eyebrow {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-size: 0.76rem; letter-spacing: 0.08em; color: #7d5c31; margin-bottom: 10px;
+}
+.room-banner__label {
+  display: inline-block; padding: 3px 10px;
+  background: #fbf7ee; border: 1px solid #d8c9ab;
+  color: #6d5836; font-weight: 700; letter-spacing: 0.06em;
+}
+.room-banner__title {
+  font-family: var(--font-serif); color: var(--navy);
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.34;
+  letter-spacing: -0.015em; margin-bottom: 0;
+}
+.room-banner__title em { font-style: normal; color: var(--gold); }
+.room-banner__title::after {
+  content: ""; display: block; width: 42px; height: 2px; margin-top: 9px;
+  background: linear-gradient(90deg, #c3a273, #e2cfa8);
+}
+.room-banner__desc { margin-top: 9px; font-size: 0.94rem; color: #4b5462; max-width: 46em; line-height: 1.75; }
+.room-banner__list { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 12px; }
+.room-banner__list li { position: relative; padding-left: 14px; font-size: 0.86rem; color: #6d6759; }
+.room-banner__list li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: #bf9556;
+}
+.room-banner__side {
+  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  min-width: 300px; padding-left: clamp(20px, 2.2vw, 34px);
+  border-left: 1px solid #ecdfc9;
+}
+/* 참여코드 — 샴페인 골드 배지 */
+.room-banner__code {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 7px 14px 8px; margin: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(180deg, #fdf8ee 0%, #f8efdd 52%, #f1e4c9 100%);
+  border: 1px solid #d6bd92;
+  color: #6d5836; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+  box-shadow: 0 1px 0 #fff inset, 0 2px 0 #e3d3b4, 0 10px 18px -16px rgba(120, 95, 55, 0.75);
+}
+.room-banner__code b {
+  font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy);
+  letter-spacing: 0.16em; margin-left: 2px; font-variant-numeric: tabular-nums;
+}
+.room-banner__btns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.room-banner__btns .btn { width: 100%; justify-content: center; text-align: center; }
+/* 선명한 골드 버튼 — v3의 btn--emboss.btn--gold 색을 그대로 쓰고 크기만 키웁니다 */
+.room-banner .btn--emboss.btn--gold {
+  gap: 10px; padding: 18px 24px; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.01em;
+  box-shadow:
+    0 4px 0 #6f5229,
+    0 14px 22px -16px rgba(111, 82, 41, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+.room-banner__arrow {
+  display: inline-block; font-size: 1.08em; line-height: 1;
+  transition: transform 0.18s ease;
+}
+.room-banner .btn--gold:hover .room-banner__arrow { transform: translateX(4px); }
+
+/* ---------- 앵커 이동 시 고정 헤더에 가리지 않게 ---------- */
+section[id], div[id^="apt-"] { scroll-margin-top: 96px; }
+
+/* ---------- 페이지 머리 (배너와 대비되게 밝은 아이보리로 정돈) ---------- */
+.page-head--market {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f6f1e5 58%, #f1ebdd 100%);
+  border-bottom: 1px solid var(--line-strong);
+  padding-top: clamp(38px, 4.6vw, 58px);
+  padding-bottom: clamp(40px, 4.8vw, 62px);
+}
+.page-head--market .crumb { color: #7f7867; }
+.page-head--market .crumb a { color: #7f7867; }
+.page-head--market .crumb a:hover { color: var(--gold); }
+.page-head--market h1 {
+  color: var(--navy); font-size: clamp(1.86rem, 3.5vw, 2.62rem);
+  letter-spacing: -0.02em; margin-bottom: 18px;
+}
+.page-head--market p { color: #4b5462; }
+.page-head--market .page-head__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px;
+}
+.page-head--market .tag {
+  margin: 0; color: #7d5c31; border-color: rgba(165, 128, 79, 0.34);
+  background: rgba(255, 255, 255, 0.72);
+}
+.page-head__count { font-size: 0.82rem; color: #7f7867; }
+
+/* ---------- 공통 블록 ---------- */
+.block { margin-top: clamp(42px, 5vw, 66px); }
+.block__head { margin-bottom: 20px; }
+.block__title {
+  font-family: var(--font-serif); color: var(--navy);
+  font-size: clamp(1.1rem, 1.7vw, 1.32rem); margin-bottom: 6px;
+}
+.block__desc { font-size: 0.88rem; color: var(--muted); max-width: 56em; }
+
+/* ---------- 관심단지 탭 ---------- */
+.apt-tabs {
+  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.apt-tab {
+  flex: 0 0 auto; min-width: 176px; text-align: left; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--line); padding: 12px 16px 13px;
+  font-family: inherit; transition: border-color 0.18s ease, background 0.18s ease;
+}
+.apt-tab:hover { border-color: var(--gold-2); }
+.apt-tab.is-active { border-color: var(--gold); background: var(--ivory); box-shadow: inset 0 -2px 0 var(--gold); }
+.apt-tab__name { display: block; font-family: var(--font-serif); font-size: 0.94rem; color: var(--navy); }
+.apt-tab__price {
+  display: block; margin-top: 6px; font-size: 1.02rem; font-weight: 600;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.apt-tab__meta { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--muted); }
+
+/* ---------- 관심단지 패널 ---------- */
+.apt-panels { margin-top: 16px; }
+.apt-panel {
+  display: none; gap: clamp(20px, 3vw, 44px);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  border: 1px solid var(--line); background: var(--paper);
+  padding: clamp(22px, 2.6vw, 34px);
+}
+.apt-panel.is-active { display: grid; }
+.apt-panel__loc { font-size: 0.79rem; color: var(--muted); }
+.apt-panel h3 { font-size: clamp(1.04rem, 1.6vw, 1.24rem); margin: 0.26em 0 0.2em; }
+.apt-panel__csv { font-size: 0.77rem; color: var(--muted); }
+.apt-panel__warn { margin-top: 8px; font-size: 0.8rem; color: #8a5a2b; }
+.apt-panel__latest {
+  margin-top: 18px; padding: 16px 18px;
+  background: var(--ivory); border-left: 2px solid var(--gold);
+}
+.apt-panel__label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); }
+.apt-panel__price {
+  display: block; margin-top: 4px; font-family: var(--font-serif);
+  font-size: clamp(1.44rem, 2.3vw, 1.86rem); color: var(--navy); line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+.apt-panel__meta { display: block; margin-top: 5px; font-size: 0.82rem; color: var(--body); }
+.apt-panel__stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); margin-top: 16px;
+}
+.apt-panel__stats div { background: var(--paper); padding: 12px 14px; }
+.apt-panel__stats dt { font-size: 0.74rem; color: var(--muted); }
+.apt-panel__stats dd {
+  margin: 4px 0 0; font-size: 0.95rem; font-weight: 600; color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.apt-panel__cta { display: inline-block; margin-top: 16px; font-size: 0.86rem; color: var(--gold); }
+.apt-panel__cta:hover { color: #8a6124; }
+.apt-panel__table { min-width: 0; }
+.apt-panel__table .tbl { min-width: 0; }
+.td-sub { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+
+/* ---------- 단지 검색 ---------- */
+.apt-search__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.apt-search__input {
+  flex: 1 1 260px; min-width: 0; padding: 11px 14px; font-family: inherit; font-size: 0.92rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 0;
+}
+.apt-search__input::placeholder { color: #a79f8f; }
+.apt-search__input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-soft); }
+.apt-search__count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.apt-search__list { max-height: 460px; overflow: auto; border: 1px solid var(--line); }
+.apt-search__list .tbl { min-width: 660px; }
+.apt-search__list thead th { position: sticky; top: 0; z-index: 2; }
+.apt-search__note { margin-top: 10px; font-size: 0.77rem; color: var(--muted); }
+#aptTable tbody tr.is-hidden { display: none; }
+
+/* ---------- 단지 순위 ---------- */
+.rank { background: var(--paper); border: 1px solid var(--line); }
+.rank__tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.rank__tab {
+  flex: 0 0 auto; padding: 15px 22px; background: none; border: 0; border-bottom: 2px solid transparent;
+  font-family: inherit; font-size: 0.92rem; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.rank__tab:hover { color: var(--navy); }
+.rank__tab.is-active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+.rank__panel { display: none; padding: clamp(16px, 2.4vw, 28px); }
+.rank__panel.is-active { display: block; }
+.rk {
+  display: inline-block; min-width: 22px; font-size: 0.75rem; color: var(--gold);
+  letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+}
+.tbl .up { color: #8a5a2b; font-weight: 600; }
+.tbl tbody td.money, .tbl tbody th { font-variant-numeric: tabular-nums; }
+
+/* ---------- 월별 막대그래프 ---------- */
+.chart {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(5px, 0.9vw, 14px); align-items: end; height: 232px;
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 0;
+}
+.chart__col {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  height: 100%; min-width: 0;
+}
+.chart__val { font-size: 0.7rem; color: var(--muted); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.chart__bar {
+  display: block; width: 100%; height: calc(var(--h) * 1px); min-height: 2px;
+  background: linear-gradient(180deg, #31486a 0%, #1a2b44 60%, #16263c 100%);
+}
+.chart__bar.is-partial {
+  background: repeating-linear-gradient(135deg, #c3a273 0 5px, #e8dcc6 5px 10px);
+}
+.chart__x { display: block; margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
+.chart__col:last-child .chart__x { color: var(--gold); }
+
+/* ---------- 청약 카드 ---------- */
+.supply-grid .supply-card { display: flex; flex-direction: column; }
+.supply-card__where { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; min-height: 3.4em; }
+.supply-card__data { display: grid; gap: 7px; }
+.supply-card__data div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: baseline; }
+.supply-card__data dt { font-size: 0.78rem; color: var(--muted); }
+.supply-card__data dd {
+  margin: 0; font-size: 0.88rem; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.block--chart { padding-bottom: 8px; }
+
+/* ---------- 소식 카드 ---------- */
+.news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 26px); }
+.news-card {
+  display: flex; flex-direction: column; background: var(--paper);
+  border: 1px solid var(--line); padding: clamp(20px, 2.4vw, 28px);
+  transition: border-color 0.18s ease;
+}
+.news-card:hover { border-color: var(--gold-2); }
+.news-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.news-card__top .tag { margin: 0; }
+.news-card__src { font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+.news-card h3 { font-size: 1rem; line-height: 1.55; margin-bottom: 0.55em; }
+.news-card h3 a { color: var(--navy); }
+.news-card h3 a:hover { color: var(--gold); }
+.news-card p { font-size: 0.89rem; color: var(--body); line-height: 1.74; }
+
+/* ---------- 조회 안내 ---------- */
+.guide { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(26px, 3.6vw, 54px); align-items: start; }
+.guide__main p { color: #c6bfaf; font-size: 0.95rem; }
+.guide__cta { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(232, 220, 198, 0.2); padding: clamp(22px, 2.6vw, 32px); }
+.guide__cta h3 { color: #f6f2e9; font-size: 1.08rem; margin-bottom: 0.5em; }
+.guide__cta p { color: #c6bfaf; font-size: 0.9rem; }
+.guide__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.guide__btns .btn { text-align: center; justify-content: center; }
+.guide__btns .btn:first-child { grid-column: 1 / -1; }
+.guide__note { margin-top: 14px; font-size: 0.79rem; color: #9a9384; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 980px) {
+  .apt-panel { grid-template-columns: minmax(0, 1fr); }
+  .room-banner__side { min-width: 264px; }
+}
+@media (max-width: 860px) {
+  .room-banner__inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .room-banner__side {
+    border-left: 0; padding-left: 0; border-top: 1px solid #ecdfc9;
+    padding-top: 12px; width: 100%; flex-direction: row; align-items: center;
+    justify-content: space-between; flex-wrap: nowrap; gap: 12px;
+  }
+  .room-banner__code { flex: 0 0 auto; }
+  .room-banner__btns { width: auto; min-width: 0; flex: 1 1 auto; flex-direction: row; flex-wrap: wrap; }
+  .room-banner__btns .btn { width: auto; flex: 1 1 auto; }
+  .guide { grid-template-columns: minmax(0, 1fr); }
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  /* 모바일에서는 탭을 2열로 접어 숨은 탭이 없게 합니다 */
+  .apt-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; padding-bottom: 0; }
+  .apt-tab { min-width: 0; padding: 10px 12px 11px; }
+  .apt-tab__name { font-size: 0.86rem; }
+  .apt-tab__price { font-size: 0.94rem; }
+  .apt-panel { padding: 18px 16px 22px; }
+  .apt-panel__stats { grid-template-columns: 1fr 1fr; }
+  .chart { height: 200px; gap: 4px; }
+  .chart__val { font-size: 0.62rem; }
+  .chart__x { font-size: 0.64rem; margin-top: 6px; }
+  .rank__tab { padding: 13px 15px; font-size: 0.86rem; }
+  .supply-card__data div { grid-template-columns: 68px 1fr; }
+  .apt-search__list .tbl { min-width: 0; font-size: 0.8rem; }
+  .apt-search__list thead th,
+  .apt-search__list tbody th,
+  .apt-search__list tbody td { padding: 10px 6px; }
+  .apt-search__list tbody th { white-space: normal; line-height: 1.4; }
+}
+@media (max-width: 420px) {
+  .chart { height: 180px; }
+  .chart__val { font-size: 0.56rem; }
+}
+
+/* ---------- 갱신 표시 ---------- */
+.update-stamp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin-top: 16px; font-size: 0.82rem; color: var(--muted);
+}
+.update-stamp b { color: var(--body); font-weight: 600; }
+.update-stamp__chip {
+  display: inline-block; padding: 3px 9px; font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--gold); background: #fffdf8; border: 1px solid var(--gold-soft);
+}
+
+/* 모바일: 패널 표가 페이지를 밀지 않도록 여백을 줄입니다 */
+@media (max-width: 640px) {
+  .apt-panel__table .tbl { min-width: 0; font-size: 0.82rem; }
+  .apt-panel__table .tbl thead th,
+  .apt-panel__table .tbl tbody th,
+  .apt-panel__table .tbl tbody td { padding: 9px 7px; }
+  .apt-panel__table .tbl caption { font-size: 0.76rem; }
+  .apt-panel__table .table-wrap::after { content: ""; padding: 0; }
+}
+
+/* 모바일 지표 띠는 2×2로 접어 세로 길이를 줄입니다 */
+@media (max-width: 560px) {
+  .stat-band ul { grid-template-columns: 1fr 1fr; }
+  .stat-band li { padding: 16px 12px; }
+  .stat-band li:nth-child(2) { border-top: 1px solid var(--line); }
+  .stat-band li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .stat-band li .num { font-size: 1.34rem; }
+  .stat-band li .desc { font-size: 0.76rem; }
+  .apt-search__list .tbl { font-size: 0.78rem; }
+  .apt-search__list thead th,
+  .apt-search__list tbody th,
+  .apt-search__list tbody td { padding: 9px 5px; }
+}
+
+/* 순위 표: 단지 이름 아래에 전용면적·계약일을 함께 (모바일에서 열 수 줄임) */
+.td-block { display: none; }
+.tbl-cap { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .td-block { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; }
+  .rank .tbl { min-width: 0; font-size: 0.82rem; }
+  .rank .tbl caption { white-space: normal; line-height: 1.5; }
+  .rank .tbl thead th, .rank .tbl tbody th, .rank .tbl tbody td { padding: 11px 6px; }
+  .rank .table-wrap::after { content: ""; padding: 0; }
+}
+
+@media (max-width: 640px) {
+  .rank .tbl { font-size: 0.78rem; }
+  .rank .tbl thead th, .rank .tbl tbody th, .rank .tbl tbody td { padding: 10px 4px; }
+  .rank .tbl .rk { min-width: 18px; }
+  .td-block { font-size: 0.72rem; white-space: normal; }
+}
+
+.up-m { display: none; }
+@media (max-width: 640px) {
+  .up-m { display: inline-block; margin-left: 8px; color: #8a5a2b; white-space: nowrap; }
+}
+
+/* 모바일 단지 검색 표: 열 폭을 고정해 넘침 없이 접습니다 */
+@media (max-width: 640px) {
+  .apt-search__list .tbl { table-layout: fixed; width: 100%; min-width: 0; }
+  .apt-search__list .tbl th, .apt-search__list .tbl td { white-space: normal; word-break: keep-all; }
+  .apt-search__list .tbl th:first-child { width: 44%; }
+  .apt-search__list .tbl thead th:nth-child(2), .apt-search__list .tbl tbody td:nth-child(2) { width: 18%; }
+}
+
+@media (max-width: 640px) {
+  .apt-search__bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .apt-search__input { flex: 1 1 auto; width: 100%; }
+  .apt-search__count { text-align: right; }
+}
+
+/* 월별 막대: 좁은 화면에서는 가로로 넘겨 보게 (숫자가 겹치지 않도록) */
+.chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+  .chart { min-width: 560px; height: 240px; gap: 10px; }
+  .chart__val { font-size: 0.7rem; }
+  .chart__x { font-size: 0.7rem; }
+  .chart-wrap::after { content: ""; }
+}
+
+/* 모바일: 12개월이 한 화면에 들어오는 가로 막대 목록 */
+.chart-list { display: none; }
+@media (max-width: 640px) {
+  .chart-list { display: grid; gap: 7px; margin: 6px 0 12px; }
+  .chart-list__row { display: grid; grid-template-columns: 34px 1fr 46px; align-items: center; gap: 10px; }
+  .chart-list__m { font-size: 0.74rem; color: var(--muted); }
+  .chart-list__track { height: 12px; background: #f2ece0; }
+  .chart-list__bar { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #31486a, #16263c); }
+  .chart-list__bar.is-partial { background: repeating-linear-gradient(45deg, #c3a273 0 4px, #e8dcc6 4px 8px); }
+  .chart-list__n { font-size: 0.76rem; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+  .chart-wrap { display: none; }
+}
+
+/* 모바일: 소식방 카드를 컴팩트하게 (예전 배너 높이의 약 30% 축소) */
+@media (max-width: 640px) {
+  .room-banner { padding: 10px 0; }
+  .room-banner__inner { padding: 14px 14px 14px; gap: 10px; }
+  .room-banner__eyebrow { font-size: 0.7rem; letter-spacing: 0.04em; gap: 7px; margin-bottom: 5px; }
+  .room-banner__label { padding: 2px 8px; }
+  .room-banner__title { font-size: 1.2rem; line-height: 1.3; }
+  .room-banner__title::after { width: 30px; height: 1px; margin-top: 6px; }
+  .room-banner__desc { margin-top: 6px; font-size: 0.82rem; line-height: 1.56; }
+  .room-banner__list { display: block; margin-top: 6px; font-size: 0.76rem; line-height: 1.55; }
+  .room-banner__list li { display: inline; padding-left: 0; font-size: 0.76rem; }
+  .room-banner__list li::before { display: none; }
+  .room-banner__list li + li::before {
+    content: "·"; display: inline; position: static; width: auto; height: auto;
+    background: none; color: #bf9556; margin: 0 5px;
+  }
+  .room-banner__side { flex-direction: column; align-items: stretch; padding-top: 8px; gap: 6px; }
+  .room-banner__code { width: 100%; padding: 5px 12px 6px; font-size: 0.74rem; }
+  .room-banner__code b { font-size: 1.16rem; }
+  .room-banner .btn--emboss.btn--gold { padding: 12px 16px; font-size: 0.94rem; }
+}
+
+/* 모바일: 이 페이지는 위에 소식방 배너가 있어 머리 블록을 화면 가득 채우지 않습니다 */
+@media (max-width: 640px) {
+  .page-head--market:not(.sng-hero):not(.apt-hero) {
+    min-height: 0; display: block; padding-top: 24px; padding-bottom: 32px;
+  }
+  .page-head--market:not(.sng-hero):not(.apt-hero) h1 { line-height: 1.4; margin-bottom: 14px; }
+  .page-head--market:not(.sng-hero):not(.apt-hero) p { line-height: 1.8; }
+}
+
+/* 막대 밑 기준선과 월 이름을 분리 */
+.chart { height: 206px; border-bottom: 1px solid var(--line-strong); }
+.chart-x {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(5px, 0.9vw, 14px); margin-top: 8px;
+}
+.chart-x__i { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.chart-x__i.is-last { color: var(--gold); }
+
+/* ==========================================================================
+   2026-12-08 보완 ② ③ — 머리 경로·자료 기준 박스·출처 블록
+   ========================================================================== */
+
+/* 동탄역아파트(apartments.html)에서 넘어온 흐름: 홈 / 동탄역아파트 / 실거래·시세 */
+.page-head--market .crumb { margin-bottom: 14px; }
+.page-head--market .crumb a { color: #7f7867; }
+.page-head--market .crumb a:hover { color: var(--gold); }
+.page-head--market .eyebrow { margin-bottom: 12px; }
+
+/* 자료 기준 박스 — 마지막 업데이트·계약일 기준·공개시스템 조회일·집계 */
+.basis {
+  margin-top: 20px; padding: 15px 18px 16px;
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(165, 128, 79, 0.28);
+  border-left: 2px solid var(--gold-2);
+}
+.basis__list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 22px; margin: 0;
+}
+.basis__list dt { font-size: 0.72rem; letter-spacing: 0.04em; color: #7d5c31; }
+.basis__list dd {
+  margin: 3px 0 0; font-size: 0.88rem; font-weight: 600; color: var(--navy);
+  font-variant-numeric: tabular-nums; line-height: 1.5;
+}
+.basis__note {
+  margin-top: 11px; padding-top: 10px; border-top: 1px dotted var(--line-strong);
+  font-size: 0.78rem; line-height: 1.68; color: #6d6759;
+}
+.basis__note b { color: #4b4234; font-weight: 600; }
+
+/* 출처·해석 주의 블록 */
+.source--block {
+  margin-top: 16px; padding: 14px 16px 15px;
+  background: #fffdf8; border: 1px solid var(--line); border-left: 2px solid var(--gold-2);
+  font-size: 0.79rem; line-height: 1.72; color: #5f5a4f;
+}
+.source--block p { margin: 0; }
+.source--block p + p { margin-top: 7px; }
+.source--block b { color: var(--navy); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .basis__list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .page-head--market .crumb { margin-bottom: 10px; font-size: 0.76rem; }
+  .page-head--market .eyebrow { margin-bottom: 9px; }
+  .basis { margin-top: 16px; padding: 12px 14px 13px; }
+  .basis__list { gap: 9px 14px; }
+  .basis__list dt { font-size: 0.68rem; }
+  .basis__list dd { font-size: 0.82rem; }
+  .basis__note { margin-top: 9px; padding-top: 8px; font-size: 0.74rem; line-height: 1.62; }
+  .source--block { padding: 12px 13px 13px; font-size: 0.76rem; }
+}
+
+/* ==========================================================================
+   2026-12-08 대시보드형 개편 — 지표 카드 · 3열 대시보드 · 관심단지 카드 · 모달
+   ========================================================================== */
+
+.dash-section { padding-top: clamp(24px, 3vw, 36px); }
+
+/* 기준 바 */
+.dash-basis {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
+  padding: 10px 14px; margin-bottom: 16px;
+  background: #fffdf8; border: 1px solid var(--line); border-left: 2px solid var(--gold-2);
+}
+.dash-basis__stamp { margin: 0; font-size: 0.78rem; color: #7d5c31; display: flex; align-items: baseline; gap: 8px; }
+.dash-basis__stamp b { font-size: 0.92rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+.dash-basis__list { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; }
+.dash-basis__list li { font-size: 0.76rem; color: var(--muted); }
+.dash-basis__list b { color: var(--body); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 지표 카드 4열 */
+.dash-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi {
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf8 62%, #fbf5ea 100%);
+  border: 1px solid #e6dcc8; padding: 16px 18px 17px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 24px -26px rgba(96, 74, 42, 0.5);
+}
+.kpi__label { margin: 0; font-size: 0.76rem; letter-spacing: 0.03em; color: #7d5c31; }
+.kpi__num {
+  margin: 6px 0 0; font-family: var(--font-serif); color: var(--navy);
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.2; font-variant-numeric: tabular-nums;
+}
+.kpi__num small { font-size: 0.5em; font-weight: 500; margin-left: 2px; color: #5f5a4f; }
+.kpi__num--up { color: #8a5a2b; }
+.kpi__desc { margin: 7px 0 0; font-size: 0.76rem; line-height: 1.6; color: var(--muted); }
+.kpi__flag {
+  margin: 8px 0 0; padding: 6px 8px; font-size: 0.72rem; line-height: 1.5;
+  color: #7a4a1f; background: #fdf6e8; border: 1px dashed #dcc091;
+}
+
+/* 3열 대시보드 */
+.dash-grid {
+  display: grid; grid-template-columns: 1.14fr 0.94fr 1fr; gap: 16px;
+  margin-top: 18px; align-items: stretch;
+}
+.dash-col {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--paper); border: 1px solid var(--line);
+  padding: 16px 16px 14px;
+}
+.dash-col__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dash-col__eyebrow { margin: 0 0 3px; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); }
+.dash-col__title {
+  margin: 0; font-family: var(--font-serif); color: var(--navy);
+  font-size: 1.06rem; line-height: 1.35; letter-spacing: -0.01em;
+}
+.dash-col__tag {
+  flex: none; padding: 3px 8px; font-size: 0.68rem; color: #6d5836;
+  background: #fbf7ee; border: 1px solid #d8c9ab; white-space: nowrap;
+}
+.dash-col__note { margin: auto 0 0; padding-top: 10px; font-size: 0.7rem; line-height: 1.55; color: var(--muted); }
+.dash-col__link { display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+
+/* 순위 */
+.drank__tabs { display: flex; gap: 4px; margin: 10px 0 4px; overflow-x: auto; scrollbar-width: none; }
+.drank__tabs::-webkit-scrollbar { display: none; }
+.drank__tab {
+  flex: 0 0 auto; padding: 6px 9px; background: #f7f4ed; border: 1px solid transparent;
+  font-family: inherit; font-size: 0.73rem; color: #6d6759; cursor: pointer; white-space: nowrap;
+}
+.drank__tab.is-active { background: var(--navy); color: #fdfaf2; border-color: var(--navy); }
+.drank__list { display: none; margin: 4px 0 0; padding: 0; list-style: none; }
+.drank__list.is-active { display: block; }
+.drank__list li {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: start;
+  padding: 9px 0 8px; border-top: 1px solid #f0ebe1;
+}
+.drank__list li:first-child { border-top: 0; }
+.drank__no { font-size: 0.7rem; color: var(--gold-2); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.drank__body { min-width: 0; }
+.drank__name { display: block; font-size: 0.86rem; font-weight: 600; color: var(--navy); line-height: 1.35; word-break: keep-all; }
+.drank__sub { display: block; margin-top: 2px; font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+.drank__val {
+  font-size: 0.84rem; font-weight: 600; color: var(--navy); text-align: right;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.drank__up { display: block; font-style: normal; font-size: 0.68rem; color: #8a5a2b; margin-top: 2px; }
+.drank__side { display: block; font-style: normal; font-size: 0.64rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+/* 청약 */
+.supply-hit {
+  margin-top: 10px; padding: 12px 13px 13px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf4e8 100%);
+  border: 1px solid #e6dcc8; border-left: 2px solid var(--gold);
+}
+.supply-hit__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.supply-hit__top .tag { margin: 0; font-size: 0.66rem; }
+.supply-hit__left { font-size: 0.68rem; color: #8a5a2b; font-weight: 600; }
+.supply-hit h3 { margin: 7px 0 2px; font-size: 0.92rem; color: var(--navy); line-height: 1.4; word-break: keep-all; }
+.supply-hit__where { margin: 0; font-size: 0.7rem; color: var(--muted); }
+.supply-hit__data { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; margin: 8px 0 0; }
+.supply-hit__data div { display: flex; gap: 6px; align-items: baseline; }
+.supply-hit__data dt { font-size: 0.68rem; color: var(--muted); flex: none; }
+.supply-hit__data dd { margin: 0; font-size: 0.74rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.supply-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.supply-list li {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 8px 0; border-top: 1px solid #f0ebe1;
+}
+.supply-list__body b { display: block; font-size: 0.82rem; color: var(--navy); font-weight: 600; line-height: 1.4; }
+.supply-list__body span { display: block; margin-top: 2px; font-size: 0.68rem; color: var(--muted); }
+.supply-list__when { flex: none; font-size: 0.68rem; color: #6d6759; text-align: right; line-height: 1.5; }
+
+/* 시장 현황 */
+.dash-market__lead { margin: 8px 0 0; font-size: 0.76rem; line-height: 1.6; color: var(--body); }
+.mchart {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px;
+  align-items: end; height: 132px; margin-top: 10px; padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.mchart__col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+.mchart__bar { display: block; width: 100%; height: calc(var(--h) * 1%); min-height: 2px; background: linear-gradient(180deg, #31486a 0%, #16263c 100%); }
+.mchart__bar.is-partial { background: repeating-linear-gradient(135deg, #c3a273 0 4px, #e8dcc6 4px 8px); }
+.mchart__val { font-size: 0.56rem; color: var(--muted); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+.mchart__m { font-size: 0.62rem; color: var(--muted); margin-top: 4px; }
+.dash-market__tbl { margin-top: 10px; overflow: visible; }
+.dash-market__tbl .tbl { min-width: 0; font-size: 0.76rem; }
+.dash-market__tbl .tbl th, .dash-market__tbl .tbl td { padding: 6px 4px; }
+.tbl-sub { font-size: 0.66rem; color: var(--muted); font-weight: 400; }
+
+/* 관심 아파트 카드 */
+.apt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.apt-card {
+  display: flex; flex-direction: column; text-align: left; cursor: pointer;
+  font-family: inherit; background: var(--paper); border: 1px solid #e6dcc8;
+  padding: 16px 16px 14px; color: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.apt-card:hover, .apt-card:focus-visible {
+  border-color: var(--gold-2); outline: none;
+  box-shadow: 0 14px 26px -24px rgba(96, 74, 42, 0.65); transform: translateY(-1px);
+}
+.apt-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.apt-card__where { font-size: 0.7rem; color: var(--muted); }
+.apt-card__warn { font-size: 0.64rem; color: #8a5a2b; }
+.apt-card__name { margin-top: 5px; font-family: var(--font-serif); font-size: 0.98rem; color: var(--navy); line-height: 1.4; word-break: keep-all; }
+.apt-card__price { margin-top: 7px; font-family: var(--font-serif); font-size: 1.3rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+.apt-card__meta { margin-top: 2px; font-size: 0.7rem; color: var(--muted); }
+.apt-card__spark { display: block; margin-top: 10px; }
+.spark { display: block; width: 100%; height: 56px; }
+.spark__area { fill: rgba(165, 128, 79, 0.12); }
+.spark__line { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.spark__dot { fill: #fffdf8; stroke: var(--gold); stroke-width: 1.2; }
+.apt-card__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px; padding-top: 9px; border-top: 1px solid #f0ebe1;
+  font-size: 0.7rem; color: var(--muted);
+}
+.apt-card__more { color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+/* 모달 */
+.aptmodal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
+.aptmodal[hidden] { display: none; }
+.aptmodal__backdrop { position: absolute; inset: 0; background: rgba(10, 20, 33, 0.58); }
+.aptmodal__panel {
+  position: relative; width: min(980px, 100%); max-height: 88vh; overflow: auto;
+  background: var(--paper); border: 1px solid #e6dcc8;
+  box-shadow: 0 40px 80px -30px rgba(10, 20, 33, 0.6);
+  padding: clamp(22px, 3vw, 34px);
+}
+.aptmodal__close {
+  position: absolute; top: 10px; right: 12px; width: 34px; height: 34px;
+  border: 1px solid var(--line); background: #fffdf8; color: var(--navy);
+  font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.aptmodal__close:hover { border-color: var(--gold); color: var(--gold); }
+.aptmodal__loc { margin: 0 0 4px; font-size: 0.76rem; color: var(--muted); padding-right: 40px; }
+.aptmodal__title { margin: 0; font-size: clamp(1.16rem, 2vw, 1.4rem); color: var(--navy); }
+.aptmodal__warn { margin: 6px 0 0; font-size: 0.78rem; color: #8a5a2b; }
+.aptmodal__price { margin-top: 14px; padding: 12px 16px; background: var(--ivory); border-left: 2px solid var(--gold); }
+.aptmodal__price span { display: block; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+.aptmodal__price strong { display: block; margin-top: 2px; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--navy); font-variant-numeric: tabular-nums; }
+.aptmodal__price em { display: block; margin-top: 3px; font-style: normal; font-size: 0.8rem; color: var(--body); }
+.aptmodal__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0 0; }
+.aptmodal__stats div { background: var(--paper); padding: 9px 11px; }
+.aptmodal__stats dt { font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+.aptmodal__stats dd { margin: 3px 0 0; font-size: 0.86rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+.aptmodal__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.6vw, 30px); margin-top: 20px; }
+.aptmodal__col h4 {
+  margin: 0 0 8px; font-size: 0.88rem; color: var(--navy);
+  padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.aptmodal__col h4 span { font-size: 0.68rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.aptmodal__col .tbl { min-width: 0; font-size: 0.8rem; }
+.aptmodal__col .tbl th, .aptmodal__col .tbl td { padding: 8px 6px; }
+.aptmodal__facts { margin: 0; display: grid; gap: 8px; }
+.aptmodal__facts div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
+.aptmodal__facts dt { font-size: 0.72rem; color: #7d5c31; font-weight: 600; line-height: 1.5; }
+.aptmodal__facts dd { margin: 0; font-size: 0.8rem; color: var(--body); line-height: 1.62; word-break: keep-all; }
+.aptmodal__src { margin: 16px 0 0; padding-top: 10px; border-top: 1px dotted var(--line-strong); font-size: 0.7rem; line-height: 1.6; color: var(--muted); }
+.aptmodal__cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+body.aptmodal-open { overflow: hidden; }
+
+/* 단지 검색 접힘 */
+.apt-search__toggle {
+  flex: none; padding: 10px 14px; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+  color: var(--navy); background: #fffdf8; border: 1px solid var(--line-strong); cursor: pointer;
+}
+.apt-search__toggle:hover { border-color: var(--gold); color: var(--gold); }
+.apt-search__list .tbl tbody tr.is-extra { display: none; }
+.apt-search[data-expanded="true"] .apt-search__list .tbl tbody tr.is-extra { display: table-row; }
+#aptTable tbody tr.is-hidden { display: none; }
+
+/* 소식 3열 */
+.news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.news-card { padding: 18px 18px 20px; }
+.news-card h3 { font-size: 0.94rem; }
+.news-card p { font-size: 0.84rem; }
+
+/* 반응형 */
+@media (max-width: 1080px) {
+  .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-grid { grid-template-columns: 1fr 1fr; }
+  .dash-market { grid-column: 1 / -1; }
+  .apt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash-market { grid-column: auto; }
+  .aptmodal__cols { grid-template-columns: minmax(0, 1fr); }
+  .aptmodal__stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .dash-section { padding-top: 18px; }
+  .dash-basis { gap: 6px 14px; padding: 9px 12px; margin-bottom: 12px; }
+  .dash-basis__stamp { font-size: 0.72rem; }
+  .dash-basis__stamp b { font-size: 0.84rem; }
+  .dash-basis__list { gap: 4px 14px; }
+  .dash-basis__list li { font-size: 0.7rem; }
+  .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 12px 12px 13px; }
+  .kpi__label { font-size: 0.7rem; }
+  .kpi__num { font-size: 1.3rem; }
+  .kpi__desc { font-size: 0.7rem; }
+  .kpi__flag { font-size: 0.68rem; }
+  .dash-grid { gap: 12px; margin-top: 14px; }
+  .dash-col { padding: 14px 13px 13px; }
+  .apt-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+  .aptmodal { padding: 0; }
+  .aptmodal__panel { width: 100%; max-height: 94vh; padding: 18px 16px 22px; }
+  .aptmodal__facts div { grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
+  .aptmodal__facts dd { font-size: 0.78rem; }
+  .apt-search__bar { flex-direction: row; flex-wrap: wrap; }
+  .apt-search__toggle { width: 100%; }
+}
+
+/* ---------- 2026-12-08 대시보드 마감 보정 ---------- */
+.page-head--market { padding-top: clamp(30px, 3.4vw, 42px); padding-bottom: clamp(30px, 3.6vw, 46px); }
+.page-head--market h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 14px; }
+#apts, #search, #news { padding-top: clamp(30px, 3.6vw, 48px); padding-bottom: clamp(30px, 3.6vw, 48px); }
+#apts .head, #search .head, #news .head { margin-bottom: clamp(20px, 2.4vw, 30px); }
+@media (max-width: 640px) {
+  .page-head--market { padding-top: 18px !important; padding-bottom: 24px !important; }
+  .page-head--market .crumb { margin-bottom: 8px; }
+  .page-head--market .eyebrow { margin-bottom: 7px; font-size: 0.66rem; }
+  .page-head--market h1 { font-size: 1.42rem !important; line-height: 1.36 !important; margin-bottom: 9px !important; }
+  .page-head--market p { font-size: 0.88rem !important; line-height: 1.7 !important; }
+  .page-head--market .page-head__meta { margin-top: 12px; gap: 6px; }
+  .page-head--market .tag { font-size: 0.66rem; }
+  .drank__tabs { flex-wrap: wrap; overflow: visible; }
+  .drank__tab { font-size: 0.7rem; padding: 6px 8px; }
+  #apts, #search, #news { padding-top: 24px; padding-bottom: 26px; }
+  #apts .head, #search .head, #news .head { margin-bottom: 16px; }
+}
+
+/* 모바일 첫 화면: 목차는 한 줄 가로 스크롤, 기준 표기는 두 줄로 압축 */
+@media (max-width: 640px) {
+  .page-toc--dash {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    padding: 9px 0; gap: 18px;
+  }
+  .page-toc--dash::-webkit-scrollbar { display: none; }
+  .page-toc--dash a { font-size: 0.78rem; }
+  .dash-basis { display: block; padding: 8px 11px; }
+  .dash-basis__stamp { display: block; margin: 0 0 3px; font-size: 0.7rem; }
+  .dash-basis__stamp b { font-size: 0.82rem; }
+  .dash-basis__list { display: block; font-size: 0.68rem; line-height: 1.55; }
+  .dash-basis__list li { display: inline; font-size: 0.68rem; }
+  .dash-basis__list li + li::before { content: " · "; color: #b9ad97; }
+  .dash-basis__list b { font-size: 0.68rem; }
+}
+
+/* 모바일: 지표를 먼저 보여 주고 기준 표기는 바로 아래에 (첫 화면에서 시세가 보이도록) */
+@media (max-width: 640px) {
+  #market > .wrap { display: flex; flex-direction: column; }
+  #market .dash-kpis { order: 1; }
+  #market .dash-basis { order: 2; margin: 10px 0 0; }
+  #market .dash-grid { order: 3; }
+  #market .source--block { order: 4; }
+  .page-head--market .eyebrow { display: none; }
+}
+
+/* 모바일: 소식방 카드는 제목·목록·코드·버튼만 남겨 더 얇게 */
+@media (max-width: 640px) {
+  .room-banner__desc { display: none; }
+  .room-banner__list { margin-top: 7px; }
+}
+
+/* 모달 안 표는 넘길 필요 없으므로 안내 문구·스크롤 제거 */
+.aptmodal .table-wrap { overflow: visible; }
+.aptmodal .table-wrap::after { content: none; display: none; }
+@media (max-width: 640px) {
+  .aptmodal__panel { padding-bottom: 26px; }
+}
+
+/* 대시보드 제목 줄 */
+.dash-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.dash-head__title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.16rem, 1.9vw, 1.42rem); color: var(--navy); letter-spacing: -0.01em; }
+.dash-head__tag { font-size: 0.72rem; color: #7d5c31; white-space: nowrap; }
+@media (max-width: 640px) {
+  .dash-head { margin-bottom: 9px; }
+  .dash-head__title { font-size: 1.06rem; }
+  .dash-head__tag { font-size: 0.66rem; }
+}
+
+/* 2026-12-08 대표님 지정 제목 */
+@media (max-width: 640px) {
+  .page-head--market h1 { font-size: 1.3rem !important; }
+}
+
+/* 모달 왼쪽: 평형별 표 아래 1년 가격 추이 */
+.aptmodal__trend { margin-top: 16px; }
+.aptmodal__trend > p { margin: 0 0 6px; font-size: 0.72rem; color: var(--muted); }
+.aptmodal__trend > p span { color: #7d5c31; margin-left: 6px; }
+.aptmodal__trend .spark { height: 88px; }
+.aptmodal__trend-x { display: flex; justify-content: space-between; margin-top: 3px; font-size: 0.64rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   2026-12-08 히어로 2차 수정 — 전폭 띠 → 본문 폭(1180px) 둥근 네이비 박스·컴팩트
+   대표님 지시: "이칸이 너무커 두번째 사진 느낌처럼 박스라운딩하고 제목은
+   또박또박크게쓰되 폭을 좀줄여" (두 번째 사진 = check.html '전세 안전도 점검'
+   카드 헤더의 둥근 남색 헤더) — 아래 화이트 본문이 이어지는 결까지 맞췄습니다.
+   ========================================================================== */
+/* 소식방 배너는 살구/아이보리 흐름 유지 */
+.room-banner { border-bottom: 0; padding-bottom: clamp(16px, 2vw, 24px); }
+.room-banner .btn--emboss.btn--gold { gap: 8px; }
+
+/* 섹션 바탕은 화이트 — 네이비는 안쪽 둥근 박스에만 (띠로 꽉 차지 않게) */
+.page-head--market {
+  background: #ffffff !important;
+  color: var(--body) !important;
+  border: 0 !important;
+  padding: clamp(18px, 2.2vw, 28px) 0 clamp(12px, 1.6vw, 18px) !important;
+}
+
+/* 둥근 네이비 박스 — check.html 카드 헤더와 같은 결(그라데이션·골드 라인) */
+.page-head__box {
+  position: relative; overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(17px, 1.8vw, 22px) clamp(20px, 2.4vw, 32px) clamp(17px, 2vw, 24px);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(201, 166, 107, 0.16) 0%, rgba(201, 166, 107, 0) 60%),
+    linear-gradient(150deg, #13243d 0%, #0c192b 100%);
+  box-shadow: 0 24px 42px -34px rgba(12, 24, 42, 0.8);
+}
+/* 카드 헤더의 2px 골드 라인을 박스 아래 모서리에 얇게 */
+.page-head__box::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(201, 166, 107, 0) 0%, rgba(201, 166, 107, 0.78) 16%, #e8d3a8 50%, rgba(201, 166, 107, 0.78) 84%, rgba(201, 166, 107, 0) 100%);
+}
+
+/* 경로는 박스 안에 아주 얇게 */
+.page-head--market .crumb {
+  color: #9a9384; margin: 0 0 7px; font-size: 0.72rem; letter-spacing: 0.03em;
+}
+.page-head--market .crumb a { color: #9a9384; }
+.page-head--market .crumb a:hover { color: var(--gold-2); }
+
+/* 제목 줄 — 왼쪽 제목, 오른쪽 기준 배지 */
+.page-head__row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 28px;
+}
+.page-head__text { min-width: 0; }
+.page-head--market h1 {
+  color: #fdfaf3 !important;
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: clamp(1.58rem, 2.7vw, 2.2rem) !important;
+  line-height: 1.3 !important; letter-spacing: -0.028em !important;
+  margin: 0 0 6px !important; max-width: 24em;
+  word-break: keep-all; text-wrap: balance;
+}
+.page-head--market p { color: #cba86d !important; max-width: none; }
+.page-head--market .page-head__sub {
+  margin: 0; font-size: 0.88rem; line-height: 1.6; letter-spacing: 0.005em;
+}
+.page-head--market .page-head__meta { margin: 0 0 2px; gap: 8px; }
+.page-head--market .tag {
+  color: #e8c98d !important; border-color: rgba(232, 220, 198, 0.34) !important;
+  background: rgba(255, 255, 255, 0.05) !important; font-size: 0.72rem;
+}
+
+/* 히어로 아래 본문은 깨끗한 화이트 — 카드 안쪽만 은은한 아이보리로 구분 */
+#market, #apts { background: #ffffff; }
+#apts .apt-card { background: #fffdf8; }
+
+/* 동탄 부동산 소식(#news)도 같은 둥근 네이비 헤더로 구간을 나눕니다 */
+.news-head { margin-bottom: clamp(18px, 2.2vw, 26px); }
+.news-head__eyebrow {
+  margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.03em; color: #9a9384;
+}
+.news-head__title {
+  margin: 0 0 6px; font-family: var(--font-serif); font-weight: 700;
+  font-size: clamp(1.42rem, 2.2vw, 1.85rem); line-height: 1.32;
+  letter-spacing: -0.028em; color: #fdfaf3;
+  word-break: keep-all; text-wrap: balance;
+}
+.news-head__sub { margin: 0; font-size: 0.88rem; line-height: 1.6; color: #cba86d; }
+.news-head__sub .nws-short { display: none; }
+
+@media (max-width: 640px) {
+  .news-head { margin-bottom: 16px; }
+  .news-head__title { font-size: 1.24rem; margin-bottom: 4px; }
+  .news-head__sub { font-size: 0.78rem; line-height: 1.55; }
+  .news-head__sub .nws-full { display: none; }
+  .news-head__sub .nws-short { display: inline; }
+}
+
+@media (max-width: 640px) {
+  .room-banner { padding: 8px 0 10px; }
+  .page-head--market { padding: 10px 0 6px !important; }
+  .page-head__box { border-radius: 14px; padding: 13px 15px 15px; }
+  .page-head--market .crumb { margin-bottom: 5px; font-size: 0.66rem; }
+  .page-head--market h1 {
+    font-size: 1.52rem !important; line-height: 1.32 !important;
+    letter-spacing: -0.03em !important; margin-bottom: 4px !important;
+  }
+  .page-head--market .page-head__sub { font-size: 0.78rem; line-height: 1.55; }
+  .page-head--market .page-head__meta { display: none !important; }
+  #market.section--tight { padding-top: 14px; }
+}
+
+/* ==========================================================================
+   2026-12-08 최종 보완 4 — 거래가 없는 달은 점선(빈 구간), 실제 거래만 실선·점
+   ========================================================================== */
+.spark__gap {
+  fill: none; stroke: var(--gold-2); stroke-width: 1.2;
+  stroke-dasharray: 3 3.6; stroke-linecap: round; opacity: 0.85;
+}
+.spark-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
+  margin-top: 14px; padding: 10px 12px; font-size: 0.76rem; color: #6c7583;
+  background: #fffdf8; border: 1px solid var(--line); border-left: 2px solid var(--gold-2);
+}
+.spark-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.spark-legend__solid { display: inline-block; width: 24px; height: 0; border-top: 2px solid var(--gold); }
+.spark-legend__dash { display: inline-block; width: 24px; height: 0; border-top: 2px dashed var(--gold-2); opacity: 0.85; }
+.apt-card__gapnote { display: block; margin-top: 6px; font-size: 0.66rem; line-height: 1.5; color: #8a5a2b; }
+.apt-card__gap {
+  display: inline-block; margin-right: 5px; padding: 1px 6px;
+  font-size: 0.64rem; color: #7a4a1f; background: #fdf6e8; border: 1px dashed #dcc091;
+}
+.aptmodal__trend-note { margin: 6px 0 0; font-size: 0.66rem; line-height: 1.5; color: #8a5a2b; }
+
+/* ==========================================================================
+   2026-12-08 최종 보완 5·6 — 본문에 담는 단지 상세 정보(검색엔진·낭독기용)
+   ========================================================================== */
+.apt-detail-list { display: grid; gap: 10px; }
+.apt-detail {
+  background: #fffdf8; border: 1px solid #e6dcc8; border-left: 2px solid var(--gold-2);
+}
+.apt-detail[open] { border-left-color: var(--gold); }
+.apt-detail summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  padding: 13px 16px; cursor: pointer; list-style: none;
+}
+.apt-detail summary::-webkit-details-marker { display: none; }
+.apt-detail summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.apt-detail__no { font-size: 0.72rem; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.apt-detail__name { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--navy); }
+.apt-detail__meta { font-size: 0.76rem; color: var(--muted); }
+.apt-detail__more { margin-left: auto; font-size: 0.74rem; font-weight: 600; color: var(--gold); }
+.apt-detail__more .when-open { display: none; }
+.apt-detail[open] .apt-detail__more .when-open { display: inline; }
+.apt-detail[open] .apt-detail__more .when-closed { display: none; }
+.apt-detail__body {
+  display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px 26px;
+  padding: 4px 16px 18px; border-top: 1px dashed #e6dcc8;
+}
+.apt-detail__col h3 { margin: 10px 0 8px; font-size: 0.9rem; color: var(--navy); }
+.apt-detail__col h3 span { margin-left: 6px; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+.apt-detail__stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  margin: 10px 0 0; background: var(--line); border: 1px solid var(--line);
+}
+.apt-detail__stats div { background: #fffdf8; padding: 8px 10px; }
+.apt-detail__stats dt { font-size: 0.68rem; color: var(--muted); }
+.apt-detail__stats dd { margin: 2px 0 0; font-size: 0.82rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+.apt-detail__note { margin: 10px 0 0; font-size: 0.7rem; line-height: 1.6; color: var(--muted); }
+.apt-detail__btn { margin-top: 10px; padding: 9px 12px; font-size: 0.78rem; }
+@media (max-width: 760px) {
+  .apt-detail__body { grid-template-columns: minmax(0, 1fr); padding: 4px 13px 16px; }
+  .apt-detail__meta { width: 100%; }
+}
+
+/* 모바일: 히어로 설명은 한 줄로 줄여 지표 카드가 첫 화면에 더 빨리 보이게 */
+.page-head--market .lead-short { display: none; }
+@media (max-width: 640px) {
+  .page-head--market .lead-full { display: none; }
+  .page-head--market .lead-short { display: inline; }
+}
+
+/* 모바일: 단지 상세 블록의 평형별 표가 잘리지 않게 폭을 맞춥니다 */
+@media (max-width: 640px) {
+  .apt-detail .table-wrap { overflow: visible; }
+  .apt-detail .table-wrap::after { content: none; display: none; }
+  .apt-detail .tbl { width: 100%; min-width: 0; font-size: 0.74rem; }
+  .apt-detail .tbl th, .apt-detail .tbl td { padding: 8px 4px; white-space: normal; word-break: keep-all; }
+  .apt-detail .tbl td.num { white-space: nowrap; }
+  .apt-detail .tbl thead th:first-child, .apt-detail .tbl tbody th { width: 30%; }
+  .apt-detail .tbl .tbl-sub { display: none; }
+}
+
+/* ==========================================================================
+   2026-12-08 최종 보완(v4)
+   ④ 실거래·시세 목차 버튼형 · ② 소식 카드 정돈 · ① 모바일 기준 바
+   ========================================================================== */
+
+/* ---------- ④ 목차 버튼형 ---------- */
+.toc-dash { margin: 0 0 clamp(18px, 2.2vw, 26px); }
+.toc-dash__label {
+  margin: 0 0 11px; font-size: 0.86rem; letter-spacing: 0.01em; color: var(--muted);
+}
+.toc-dash__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.toc-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 58px; padding: 12px 14px;
+  background: #fdf9f0; border: 1px solid #d9c39c; border-radius: 12px;
+  color: var(--navy); font-size: 0.85rem; font-weight: 600; letter-spacing: -0.01em;
+  line-height: 1.34; text-decoration: none; word-break: keep-all;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.18s ease, transform 0.18s ease;
+}
+.toc-btn__text { min-width: 0; }
+.toc-btn__chev { flex: none; color: #b28c53; transition: transform 0.18s ease, color 0.18s ease; }
+.toc-btn:hover { background: #fbf1dd; border-color: var(--gold); }
+.toc-btn:hover .toc-btn__chev { transform: translateX(2px); }
+.toc-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.toc-btn.is-active {
+  background: var(--navy); border-color: #c9a86a; color: #fffdf8;
+  box-shadow: 0 14px 26px -20px rgba(9, 21, 38, 0.85);
+}
+.toc-btn.is-active .toc-btn__chev { color: #e0c28c; }
+
+@media (max-width: 1080px) {
+  .toc-dash__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .toc-dash { margin: 0 0 12px; }
+  .toc-dash__label { margin: 0 0 8px; font-size: 0.78rem; }
+  .toc-dash__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .toc-btn { min-height: 50px; padding: 10px 12px; font-size: 0.83rem; border-radius: 11px; }
+  .toc-btn__chev { width: 16px; height: 16px; }
+}
+
+/* 목차에서 이동한 섹션이 상단 고정 헤더에 가리지 않게 (JS 없는 해시 이동 대비) */
+#market, #rank, #apts, #apt-details, #search, #news { scroll-margin-top: 100px; }
+@media (max-width: 640px) {
+  #market, #rank, #apts, #apt-details, #search, #news { scroll-margin-top: 86px; }
+}
+
+/* ---------- ② 동탄 부동산 소식 카드 ---------- */
+.news-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr; align-items: stretch;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.news-card {
+  display: flex; align-items: stretch; min-width: 0; padding: 0;
+  background: #ffffff; border: 1px solid var(--line);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.news-card:hover { border-color: var(--gold-2); box-shadow: 0 18px 32px -28px rgba(96, 74, 42, 0.6); }
+.news-card__hit {
+  display: flex; flex-direction: column; align-self: stretch; flex: 1 1 auto; width: 100%;
+  padding: 20px 20px 16px; color: inherit; text-decoration: none;
+}
+.news-card__top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 24px; margin-bottom: 12px;
+}
+.news-card__top .tag { margin: 0; flex: none; }
+.news-card__src {
+  font-size: 0.73rem; color: var(--muted); line-height: 1.4; text-align: right;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.news-card .news-card__title {
+  margin: 0 0 11px; font-size: 1.02rem; line-height: 1.52; letter-spacing: -0.01em;
+  color: var(--navy); word-break: keep-all;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  /* 제목이 한 줄인 카드도 구분선 위치가 같도록 두 줄 높이를 확보 */
+  min-height: calc(2 * 1.52em);
+}
+.news-card__rule {
+  display: block; flex: 0 0 auto; height: 1px; margin: -2px 0 12px;
+  background: #c9a86a;
+  background-image: linear-gradient(90deg, #c09a5e 0%, #d9bf92 46%, rgba(217, 191, 146, 0.15) 100%);
+}
+.news-card .news-card__text {
+  margin: 0; font-size: 0.88rem; line-height: 1.78; color: var(--body);
+  word-break: keep-all;
+}
+.news-card__go {
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+  margin-top: auto; padding-top: 14px;
+  font-size: 0.75rem; letter-spacing: 0.02em; color: #8a6a37;
+}
+.news-card__arrow {
+  font-size: 1rem; line-height: 1; transition: transform 0.2s ease;
+}
+.news-card:hover .news-card__go { color: var(--gold); }
+.news-card:hover .news-card__arrow { transform: translateX(3px); }
+.news-card__hit:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 1080px) {
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .news-card__hit { padding: 17px 16px 13px; }
+  .news-card__top { margin-bottom: 10px; }
+  .news-card__src { font-size: 0.7rem; }
+  .news-card .news-card__title {
+    font-size: 0.98rem; line-height: 1.5; margin-bottom: 10px;
+    min-height: calc(2 * 1.5em);
+  }
+  .news-card__rule { margin: -2px 0 11px; }
+  .news-card .news-card__text { font-size: 0.87rem; line-height: 1.76; }
+  .news-card__go { padding-top: 12px; }
+}
+
+/* ---------- ① 기준 바 — 모바일에서도 잘리지 않고 선명하게 ---------- */
+@media (max-width: 640px) {
+  .dash-section { padding-top: 14px; }
+ /* 기준 바를 지표 카드 위에 두어 모바일 첫 화면에서 바로 보이게 */
+  #market .dash-basis { order: 1; margin: 0 0 11px; }
+  #market .dash-kpis { order: 2; }
+  #market .dash-grid { order: 3; }
+  #market .source--block { order: 4; }
+
+  .dash-basis {
+    display: block; padding: 10px 12px 11px;
+    background: #fffdf8; border: 1px solid var(--line);
+    border-left: 3px solid var(--gold-2); border-radius: 2px;
+  }
+  .dash-basis__stamp {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px;
+    margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px dashed #e4d8c1;
+    font-size: 0.76rem; color: #7d5c31;
+  }
+  .dash-basis__stamp b { font-size: 0.9rem; color: var(--navy); letter-spacing: 0.01em; }
+  .dash-basis__list { display: block; margin: 0; }
+  .dash-basis__list li {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px;
+    padding: 2px 0; font-size: 0.74rem; line-height: 1.5; color: var(--muted);
+  }
+  .dash-basis__list li + li { border-top: 1px solid #f3ede1; }
+  .dash-basis__list li + li::before { content: none; display: none; }
+  .dash-basis__list b { font-size: 0.78rem; color: var(--body); font-weight: 600; }
+}
+
+/* ③ 지표 카드 설명문이 '3.3㎡당' 같은 단위에서 어색하게 끊기지 않게 */
+.kpi__desc, .kpi__flag { word-break: keep-all; }
+
+/* '3.3㎡당' 같은 단위가 줄바꿈으로 갈라지지 않게 */
+.nowrap { white-space: nowrap; }

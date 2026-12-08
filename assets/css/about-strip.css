@@ -1,0 +1,288 @@
+/* ==========================================================================
+   메인 하단 ABOUT US 축약 섹션 (2026-12-08 시안 · 2차 보완)
+   위치: 공공 부동산 정보 바로가기 띠 아래 · 1:1 상담 띠(kakao-strip) 위
+   톤: 딥네이비 · 골드 · 아이보리 (site.css :root 변수 그대로 사용)
+   ========================================================================== */
+
+.about-strip {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: clamp(44px, 5.4vw, 74px) 0;
+}
+
+.about-strip__card {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 46px) clamp(22px, 4vw, 48px) clamp(26px, 4vw, 40px);
+  background: #fffdfa;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(15, 28, 46, 0.03);
+}
+
+/* ── 제목 ──────────────────────────────────────────────────── */
+.about-strip .eyebrow { margin-bottom: 14px; }
+
+.about-strip__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.44rem, 3.2vw, 2.04rem);
+  line-height: 1.44;
+  letter-spacing: -0.018em;
+  color: var(--navy);
+  margin: 0;
+  word-break: keep-all;
+}
+
+.about-strip__rule {
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px 0 clamp(20px, 2.6vw, 26px);
+}
+
+/* ── 대표 사진 + 소개 문구 ─────────────────────────────────── */
+.about-strip__bio {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.about-strip__profile {
+  flex: none;
+  width: clamp(104px, 11vw, 128px);
+  margin: 0;
+  line-height: 0;
+}
+
+.about-strip__profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+.about-strip__profile figcaption {
+  margin-top: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.about-strip__profile strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.about-strip__profile span {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.about-strip__body {
+  min-width: 0;
+  margin: 0;
+  color: var(--body);
+  font-size: clamp(0.96rem, 1.5vw, 1.01rem);
+  line-height: 1.9;
+}
+
+.about-strip__body p { margin: 0; }
+.about-strip__body p + p { margin-top: 0.9em; }
+
+.about-strip__body .about-strip__strong {
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ── 구분선 ────────────────────────────────────────────────── */
+.about-strip__divider {
+  height: 1px;
+  background: var(--line);
+  margin: clamp(22px, 3vw, 30px) 0 clamp(20px, 2.6vw, 26px);
+}
+
+/* ── 사무소 정보 ───────────────────────────────────────────── */
+.about-strip__office {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.about-strip__thumb {
+  flex: none;
+  width: clamp(100px, 16vw, 128px);
+  margin: 0;
+  line-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+}
+
+.about-strip__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-strip__info { min-width: 0; }
+
+.about-strip__name {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px dotted var(--gold-2);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.14rem);
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+
+.about-strip__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: clamp(0.84rem, 1.5vw, 0.92rem);
+  line-height: 1.72;
+}
+
+.about-strip__lines li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+.about-strip__lines li + li { margin-top: 4px; }
+
+.about-strip__k {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding-top: 0.15em;
+}
+
+.about-strip__closed { color: var(--muted); opacity: 0.9; }
+
+/* ── 버튼 · 상세 안내 ──────────────────────────────────────── */
+.about-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: clamp(22px, 3vw, 28px);
+}
+
+.about-strip__btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 420px);
+}
+
+.about-strip__btns .btn {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.about-strip__btns .btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.about-strip__btns .btn--parking {
+  border-color: var(--gold-2);
+  color: var(--navy);
+  background: transparent;
+}
+.about-strip__btns .btn--parking:hover,
+.about-strip__btns .btn--parking:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #fdf9f2;
+}
+
+.about-strip__more {
+  flex: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+  border-bottom: 1px solid var(--gold-soft);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.about-strip__more span { color: var(--gold); }
+.about-strip__more:hover,
+.about-strip__more:focus-visible { color: var(--gold); border-color: var(--gold); }
+
+/* ── 좁은 화면 ─────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .about-strip__card { border-radius: 2px; }
+  .about-strip__rule { margin: 16px 0 18px; }
+
+  /* 사진은 이름·직함과 한 줄에 두고, 문구는 그 아래로 */
+  .about-strip__bio {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .about-strip__profile {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .about-strip__profile img { width: 62px; border-radius: 8px; }
+  .about-strip__profile figcaption { margin: 0; text-align: left; }
+
+  .about-strip__body { line-height: 1.88; }
+
+  .about-strip__office { gap: 14px; align-items: flex-start; }
+  .about-strip__thumb { width: 104px; border-radius: 8px; }
+
+  /* 좁은 화면에서는 라벨을 값 위에 두어 주소·영업시간이 잘게 끊기지 않게 한다 */
+  .about-strip__lines li { display: block; }
+  .about-strip__lines li + li { margin-top: 9px; }
+  .about-strip__k {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1px;
+    padding-top: 0;
+  }
+
+  .about-strip__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .about-strip__btns { width: 100%; gap: 10px; }
+  .about-strip__btns .btn { padding: 13px 10px; font-size: 0.9rem; }
+  .about-strip__btns .btn svg { width: 16px; height: 16px; }
+  .about-strip__more { align-self: center; margin-top: 2px; }
+}
+
+@media (max-width: 360px) {
+  .about-strip__thumb { width: 92px; }
+  .about-strip__lines { font-size: 0.8rem; }
+}
