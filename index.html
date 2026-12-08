@@ -431,6 +431,35 @@
   .tr-toggle[aria-expanded="true"] { border-color: var(--navy); background: var(--navy); color: #f7f2e6; }
   .tr-toggle[aria-expanded="true"]:hover, .tr-toggle[aria-expanded="true"]:focus-visible { background: var(--navy); color: #ffffff; border-color: var(--gold-2); }
 
+  /* ---------- 중개 전문 분야 카드 2장 — 제목/소제목/본문/버튼 1개 (2026-12-09 #59069) ---------- */
+  #works .works-grid { gap: clamp(18px, 2.2vw, 28px); }
+  #works .works-card__panel { padding: clamp(26px, 2.8vw, 34px); }
+  #works .works-card__title {
+    margin: 0 0 10px; font-family: var(--font-serif); font-weight: 700;
+    font-size: clamp(1.42rem, 2vw, 1.78rem); line-height: 1.34;
+    letter-spacing: -0.02em; color: var(--navy); word-break: keep-all;
+  }
+  #works .works-card__sub {
+    margin: 0 0 clamp(18px, 2vw, 22px); font-size: clamp(1rem, 1.2vw, 1.08rem);
+    font-weight: 700; color: var(--navy); letter-spacing: -0.01em; word-break: keep-all;
+  }
+  #works .works-card__body { margin: 0 0 clamp(24px, 2.6vw, 30px); display: grid; gap: 10px; }
+  #works .works-card__body p {
+    margin: 0; font-size: clamp(0.92rem, 1.05vw, 0.97rem); line-height: 1.85;
+    color: var(--body); word-break: keep-all;
+  }
+  #works .works-card__actions { gap: 0; }
+  #works .works-card__btn { min-height: 58px; font-size: 1rem; font-weight: 700; }
+  @media (max-width: 760px) {
+    #works .works-card__panel { padding: 26px 20px; }
+    #works .works-card__title { font-size: 1.32rem; }
+    #works .works-card__sub { font-size: 1rem; margin-bottom: 16px; }
+    #works .works-card__btn { min-height: 54px; font-size: 0.96rem; }
+  }
+  @media (max-width: 420px) {
+    #works .works-card__panel { padding: 22px 16px; }
+  }
+
 </style>
 </head>
 <body id="top">
@@ -809,31 +838,31 @@
         <h2>동탄 부동산, 한 곳에서 상담하세요</h2>
         <p class="sub">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, <span class="hl-gold-line">한화명성이 함께합니다</span>.</p>
       </div>
+      <!-- 2026-12-09 #59069 — 번호·부가 태그줄·버튼 3개를 정리하고 제목/소제목/본문/버튼 1개로 -->
       <div class="works-grid">
         <article class="works-card">
-          <p class="works-card__label">1. 동탄 아파트</p>
           <div class="works-card__panel">
-            <h3 class="works-card__title">더 좋은 집, 더 나은 선택</h3>
-            <p class="works-card__sub">매매 · 전세 · 월세 · 갈아타기</p>
-            <p class="works-card__desc">동탄역 한화꿈에그린을 중심으로 동탄 전 지역 아파트를 중개합니다.<br>내 집 마련부터 갈아타기, 상급지 이동까지 함께하고, 매도 시기와 자금 계획도 같이 살펴드립니다.</p>
+            <h3 class="works-card__title">동탄 아파트</h3>
+            <p class="works-card__sub">더 좋은 집, 더 나은 선택</p>
+            <div class="works-card__body">
+              <p>동탄역 한화꿈에그린부터 동탄 전 지역까지.</p>
+              <p>내 집 마련부터 갈아타기까지, 매도 시기와 자금 계획, 이사 일정도 함께 챙겨드릴게요.</p>
+            </div>
             <div class="works-card__actions">
-              <a class="works-card__btn" href="consult.html?type=시세&amp;prop=아파트"><span>아파트 매물 및 시세 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="consult.html#buy"><span>아파트 갈아타기 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="apartments.html"><span>아파트 매매·전월세·갈아타기 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
 
         <article class="works-card">
-          <p class="works-card__label">2. 동탄 상가 · 건물 · 부지</p>
           <div class="works-card__panel">
-            <h3 class="works-card__title">사업의 시작과 성장을 함께</h3>
-            <p class="works-card__sub">임대 · 매매 · 상가건물 · 부지</p>
-            <p class="works-card__desc">대형 상가 임대·매매부터 상가건물, 개발부지까지 중개합니다. 업종에 맞는 입지 선정과 임대 조건 협의, 투자 목적에 맞는 부동산 탐색을 함께합니다.</p>
+            <h3 class="works-card__title">동탄 상가·건물·부지</h3>
+            <p class="works-card__sub">사업의 시작과 성장을 함께할게요</p>
+            <div class="works-card__body">
+              <p>좋은 입지를 찾고, 좋은 조건으로 성사되도록 정성을 다하겠습니다.</p>
+            </div>
             <div class="works-card__actions">
-              <a class="works-card__btn" href="sangga.html#listings"><span>상가 매물 및 입점 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="consult.html?type=매수&amp;prop=건물"><span>대형상가·건물 맞춤 브리핑</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="sangga.html"><span>상가·건물·부지 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
