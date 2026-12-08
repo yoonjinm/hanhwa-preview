@@ -384,7 +384,7 @@
   .tr-all .video-review { margin-top: 0; }
   /* 2026-12-09 #59142 — 제목 바로 아래 영상 후기 → 간격은 .thanks margin으로만 */
   #review .thanks > .video-review { margin-top: 0; margin-bottom: clamp(18px, 2vw, 24px); }
-  /* 2026-12-09 #59184 — 후기 하단 버튼 2개 (네이버 리뷰 바로가기 / 보물창고 바로가기) 나란히 */
+  /* 2026-12-09 #59184 — 후기 하단 버튼 2개 (네이버 리뷰 바로가기 / 대표님 보물창고) 나란히 */
   #review .thanks__more { gap: 10px; flex-wrap: wrap; }
   #review .thanks__more > * { flex: 1 1 0; min-width: 0; max-width: 320px; min-height: 54px; white-space: nowrap; }
   #review .thanks__more .btn { padding-left: 18px; padding-right: 18px; }
@@ -649,6 +649,19 @@
         #media .media-single__head h2 { font-size: 1.42rem; letter-spacing: -0.028em; }
         #media .media-single__lead { font-size: 1.02rem; }
         #media .media-single__head .sub { font-size: 0.92rem; }
+      }
+      /* ---------- #59890 — 모바일에서 KB부동산 출연 영상까지 한 화면에 들어오도록 여백만 축소
+         (문구·색·글꼴·영상 불변 / PC·태블릿 레이아웃 불변, ≤640px 전용) ---------- */
+      @media (max-width: 640px) {
+        #media.media-feature--single { padding: 26px 0 30px; }
+        #media .media-single { padding: 16px 16px 22px; }
+        #media .media-single__head .eyebrow { margin-bottom: 8px; }
+        #media .media-single__head h2 { margin-bottom: 7px; }
+        #media .media-single__lead { margin-bottom: 7px; }
+        #media .media-quote-clean { margin-top: 10px; padding-top: 8px; }
+        #media .media-quote-clean p { margin-bottom: 6px; }
+        #media .media-shot--single { margin-top: 9px; padding: 4px; }
+        #media .media-feature__foot { margin-top: 10px; }
       }
 
   /* ---------- 히어로 '다루는 일' — 제목 1줄 / 부제 1줄 / 골드 강조 1줄
@@ -1162,11 +1175,12 @@
           </div>
         </div>
 
-        <!-- 하단 버튼 2개 (2026-12-09 #59184) — 네이버 리뷰 바로가기 · 보물창고 65장 펼치기/접기 -->
+        <!-- 하단 버튼 2개 (2026-12-09 #59184) — 네이버 리뷰 바로가기 · 대표님 보물창고 65장 펼치기/접기
+             (2026-12-09 #59790 — 버튼 문구 '보물창고 바로가기' → '대표님 보물창고', 펼침은 '대표님 보물창고 접기') -->
         <div class="thanks__more">
           <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 리뷰 바로가기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
           <button type="button" class="btn btn--outline thanks__toggle tr-toggle" data-tr-toggle aria-expanded="false" aria-controls="reviewMore">
-            <span data-tr-toggle-label>보물창고 바로가기</span>
+            <span data-tr-toggle-label>대표님 보물창고</span>
           </button>
         </div>
 
@@ -1825,7 +1839,7 @@
     } else {
       toggle.setAttribute('aria-expanded', 'true');
       gridBox.hidden = false;
-      if (toggleLabel) { toggleLabel.textContent = '보물창고 접기'; }
+      if (toggleLabel) { toggleLabel.textContent = '대표님 보물창고 접기'; }
       window.dispatchEvent(new Event('resize'));
     }
   });
