@@ -378,6 +378,13 @@
   .tr-all .video-review { margin-top: 0; }
   /* 2026-12-09 #59142 — 제목 바로 아래 영상 후기 → 간격은 .thanks margin으로만 */
   #review .thanks > .video-review { margin-top: 0; margin-bottom: clamp(18px, 2vw, 24px); }
+  /* 2026-12-09 #59184 — 후기 하단 버튼 2개 (네이버 리뷰 바로가기 / 보물창고 바로가기) 나란히 */
+  #review .thanks__more { gap: 10px; flex-wrap: wrap; }
+  #review .thanks__more > * { flex: 1 1 0; min-width: 0; max-width: 320px; white-space: nowrap; }
+  #review .thanks__more .btn { padding-left: 18px; padding-right: 18px; }
+  @media (max-width: 620px) {
+    #review .thanks__more > * { flex: 1 1 100%; max-width: none; }
+  }
   .tr-all .thanks__grid { margin-top: clamp(20px, 2.4vw, 28px); }
   .tr-slide { margin-top: clamp(12px, 1.6vw, 18px); }
   .tr-slide__viewport {
@@ -949,17 +956,15 @@
           </div>
         </div>
 
+        <!-- 하단 버튼 2개 (2026-12-09 #59184) — 네이버 리뷰 바로가기 · 보물창고 65장 펼치기/접기 -->
         <div class="thanks__more">
+          <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 리뷰 바로가기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
           <button type="button" class="btn btn--outline thanks__toggle tr-toggle" data-tr-toggle aria-expanded="false" aria-controls="reviewMore">
-            <span data-tr-toggle-label>후기 더보기</span>
+            <span data-tr-toggle-label>보물창고 바로가기</span>
           </button>
         </div>
 
         <div class="tr-all" id="reviewMore" data-tr-all hidden>
-          <div class="btn-row review-cta review-cta--fold">
-            <a class="btn btn--gold btn--motion" href="https://m.place.naver.com/place/1551930094/review/visitor" target="_blank" rel="noopener">네이버 플레이스 리뷰 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
-          </div>
-
           <ul class="thanks__grid tr-all__grid">
             <li class="thanks__item"><button type="button" class="thanks__card" data-tr-grid aria-label="고객이 보내온 감사 문자 캡처 크게 보기 (1/65)"><img src="assets/img/thanks-66.jpg" alt="고객이 보내온 감사 문자 캡처" width="911" height="536" loading="lazy" decoding="async"></button></li>
             <li class="thanks__item"><button type="button" class="thanks__card" data-tr-grid aria-label="고객이 보내온 감사 선물 사진 크게 보기 (2/65)"><img src="assets/img/thanks-3.jpg" alt="고객이 보내온 감사 선물 사진" width="1080" height="816" loading="lazy" decoding="async"></button></li>
@@ -1614,7 +1619,7 @@
     } else {
       toggle.setAttribute('aria-expanded', 'true');
       gridBox.hidden = false;
-      if (toggleLabel) { toggleLabel.textContent = '접기'; }
+      if (toggleLabel) { toggleLabel.textContent = '보물창고 접기'; }
       window.dispatchEvent(new Event('resize'));
     }
   });
