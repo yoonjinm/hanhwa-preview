@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=20261208">
 <link rel="stylesheet" href="assets/css/v3.css?v=20261208">
-<link rel="stylesheet" href="assets/css/trades-preview.css?v=20261208p">
+<link rel="stylesheet" href="assets/css/trades-preview.css?v=20261208v7">
 <script type="application/ld+json" data-trades-schema>
 {
   "@context": "https://schema.org",
@@ -702,13 +702,14 @@
 </section>
     <div class="dash-grid">
     <section class="dash-col dash-rank" id="rank" aria-labelledby="rank-title">
-      <div class="dash-col__head">
-        <div>
-          <p class="dash-col__eyebrow">국토부 실거래 신고 기준</p>
-          <h2 class="dash-col__title" id="rank-title">동탄 아파트 실거래 순위</h2>
+        <div class="sec-head">
+          <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 4h9v4.6a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 5.4H5.6a1.9 1.9 0 0 0 0 3.8h1.2"/><path d="M16.5 5.4h1.9a1.9 1.9 0 0 1 0 3.8h-1.2"/><path d="M12 13.1v3.1"/><path d="M9.6 19.4h4.8"/><path d="M10.3 16.2h3.4l.5 3.2h-4.4l.5-3.2Z"/></svg></span>
+          <div class="sec-head__body">
+            <h2 class="sec-head__title" id="rank-title">동탄 아파트 실거래 순위</h2>
+            <p class="sec-head__sub">최고가 · 거래량 · 평당가</p>
+          </div>
+        <p class="sec-head__meta">동탄구</p>
         </div>
-        <span class="dash-col__tag">동탄구</span>
-      </div>
       <div class="drank__tabs" role="tablist" aria-label="순위 기준">
         <button class="drank__tab is-active" type="button" role="tab" aria-selected="true" data-rtab="sigo">최근 12개월 최고가</button>
         <button class="drank__tab" type="button" role="tab" aria-selected="false" data-rtab="many">거래 많은</button>
@@ -720,48 +721,54 @@
           <span class="drank__body">
             <b class="drank__name">나루마을한화꿈에그린</b>
             <span class="drank__sub">전용 113.61㎡ · 12.05 계약</span>
+            <em class="drank__up">직전 최고가 대비 +2억 3,000만</em>
           </span>
-          <span class="drank__val">11억 4,000만원<em class="drank__up">+2억 3,000만</em></span>
+          <span class="drank__val">11억 4,000만원</span>
         </li>
         <li>
           <span class="drank__no">02</span>
           <span class="drank__body">
             <b class="drank__name">동탄역포레너스</b>
             <span class="drank__sub">전용 60.38㎡ · 12.05 계약</span>
+            <em class="drank__up">직전 최고가 대비 +500만원</em>
           </span>
-          <span class="drank__val">7억 9,500만원<em class="drank__up">+500만원</em></span>
+          <span class="drank__val">7억 9,500만원</span>
         </li>
         <li>
           <span class="drank__no">03</span>
           <span class="drank__body">
             <b class="drank__name">자연앤데시앙</b>
             <span class="drank__sub">전용 74.60㎡ · 12.05 계약</span>
+            <em class="drank__up">직전 최고가 대비 +500만원</em>
           </span>
-          <span class="drank__val">7억 1,500만원<em class="drank__up">+500만원</em></span>
+          <span class="drank__val">7억 1,500만원</span>
         </li>
         <li>
           <span class="drank__no">04</span>
           <span class="drank__body">
             <b class="drank__name">동탄2아이파크1단지</b>
             <span class="drank__sub">전용 96.95㎡ · 12.05 계약</span>
+            <em class="drank__up">직전 최고가 대비 +500만원</em>
           </span>
-          <span class="drank__val">6억 9,500만원<em class="drank__up">+500만원</em></span>
+          <span class="drank__val">6억 9,500만원</span>
         </li>
         <li>
           <span class="drank__no">05</span>
           <span class="drank__body">
             <b class="drank__name">엔에이치에프엘크루</b>
             <span class="drank__sub">전용 84.90㎡ · 12.05 계약</span>
+            <em class="drank__up">직전 최고가 대비 +400만원</em>
           </span>
-          <span class="drank__val">6억 3,000만원<em class="drank__up">+400만원</em></span>
+          <span class="drank__val">6억 3,000만원</span>
         </li>
         <li>
           <span class="drank__no">06</span>
           <span class="drank__body">
             <b class="drank__name">동탄역시범리슈빌아파트</b>
             <span class="drank__sub">전용 84.74㎡ · 12.03 계약</span>
+            <em class="drank__up">직전 최고가 대비 +8,000만원</em>
           </span>
-          <span class="drank__val">15억 7,000만원<em class="drank__up">+8,000만원</em></span>
+          <span class="drank__val">15억 7,000만원</span>
         </li>
       </ol>
       <ol class="drank__list" id="drank-many" role="tabpanel">
@@ -867,13 +874,14 @@
       <p class="dash-col__note">'최근 12개월 최고가'는 이 자료(계약일 2025.12.08 이후) 안에서 같은 단지·전용면적의 직전 최고가를 넘은 거래입니다. 12개월 이전과 비교한 역대 최고가가 아닙니다.</p>
     </section>
     <section class="dash-col dash-market" id="market-status" aria-labelledby="market-title">
-      <div class="dash-col__head">
-        <div>
-          <p class="dash-col__eyebrow">2026년 계약일 기준</p>
-          <h2 class="dash-col__title" id="market-title">동탄 시장 현황</h2>
+        <div class="sec-head">
+          <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5h16"/><rect x="5.2" y="12.4" width="3.4" height="5.2" rx="0.7"/><rect x="10.3" y="8.6" width="3.4" height="9" rx="0.7"/><rect x="15.4" y="4.8" width="3.4" height="12.8" rx="0.7"/></svg></span>
+          <div class="sec-head__body">
+            <h2 class="sec-head__title" id="market-title">동탄 시세 현황</h2>
+            <p class="sec-head__sub">월별 거래량 및 가격 변화</p>
+          </div>
+        <p class="sec-head__meta">2026년 계약 기준</p>
         </div>
-        <span class="dash-col__tag">월별 거래</span>
-      </div>
       <p class="dash-market__lead">9월 246건 → 10월 366건 → 11월 509건으로 석 달 연속 늘었습니다. 12월은 12.01~12.07 계약분만 들어 있습니다.</p>
       <div class="mchart" role="img" aria-label="2026년 1월 961건에서 12월 44건까지 월별 거래 건수 막대그래프">
 <div class="mchart__col"><span class="mchart__val">961</span><span class="mchart__bar" style="--h:50.3"></span><span class="mchart__m">1</span></div>
@@ -889,6 +897,7 @@
 <div class="mchart__col"><span class="mchart__val">509</span><span class="mchart__bar" style="--h:26.6"></span><span class="mchart__m">11</span></div>
 <div class="mchart__col"><span class="mchart__val">44</span><span class="mchart__bar is-partial" style="--h:2.3"></span><span class="mchart__m">12</span></div>
       </div>
+      <p class="dash-market__why"><b>6월 1,911건 → 7월 153건</b>으로 급감한 구간입니다. 2026.07.01 투기과열지구·조정대상지역 지정, 07.05 토지거래허가구역(아파트) 시행 이후 거래량이 줄었습니다.</p>
       <div class="table-wrap dash-market__tbl">
         <table class="tbl tbl--compact">
           <thead><tr><th>달</th><th class="num">거래</th><th class="num">가운데 값</th><th class="num">전용 3.3㎡당</th></tr></thead>
@@ -904,26 +913,27 @@
     </section>
     </div>
     <section class="supply-section" id="supply" aria-labelledby="supply-title">
-      <div class="dash-col__head">
-        <div>
-          <p class="dash-col__eyebrow">청약·당첨·계약 일정</p>
-          <h2 class="dash-col__title" id="supply-title">동탄 청약 소식</h2>
+        <div class="sec-head">
+          <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.4" width="16" height="14.6" rx="2.2"/><path d="M8 3.6v3.4M16 3.6v3.4M4 9.6h16"/><path d="M8.4 13h.02M12 13h.02M15.6 13h.02M8.4 16.4h.02M12 16.4h.02M15.6 16.4h.02"/></svg></span>
+          <div class="sec-head__body">
+            <h2 class="sec-head__title" id="supply-title">동탄 청약 소식</h2>
+            <p class="sec-head__sub">분양 일정 및 청약 정보</p>
+          </div>
+        <p class="sec-head__meta">청약홈 2026.12.08</p>
         </div>
-        <span class="dash-col__tag">2026.12.08</span>
-      </div>
       <div class="supply-body">
 
-      <article class="supply-hit">
+      <article class="supply-hit" data-supply-hit data-docs="2026-12-08" data-contract="2026-12-10">
         <div class="supply-hit__top">
-          <span class="tag">오늘 서류 접수</span>
-          <span class="supply-hit__left">계약 12.10</span>
+          <span class="tag is-today" data-supply-tag data-docs="2026-12-08" data-contract="2026-12-10">오늘 서류 접수</span>
+          <span class="supply-hit__left" data-supply-contract data-docs="2026-12-08" data-contract="2026-12-10">계약 12.10</span>
         </div>
         <h3>금강펜테리움 7차 센트럴파크(2차)</h3>
         <p class="supply-hit__where">화성시 동탄구 동탄신도시</p>
         <dl class="supply-hit__data">
           <div><dt>공급</dt><dd>4세대</dd></div>
           <div><dt>서류 접수</dt><dd>12.08</dd></div>
-          <div><dt>분양가</dt><dd>5억 5,320만~5억 5,810만원</dd></div>
+          <div class="is-wide"><dt>분양가</dt><dd><span class="amt">5억 4,700만</span>~<wbr><span class="amt">5억 5,810만원</span></dd></div>
           <div><dt>입주</dt><dd>2027년 1월 예정</dd></div>
         </dl>
         <a class="dash-col__link" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">공고 원문 확인하기 <span aria-hidden="true">→</span></a>
@@ -933,14 +943,14 @@
         <li>
           <span class="supply-list__body">
             <b>아크메르 동탄 99</b>
-            <span>무순위 371세대 · 접수 마감 12.07</span>
+            <span>996세대 중 잔여 371세대 · 접수 마감 12.07</span>
           </span>
           <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
         </li>
         <li>
           <span class="supply-list__body">
             <b>아크메르 동탄 95</b>
-            <span>무순위 182세대 · 접수 마감 12.07</span>
+            <span>812세대 중 잔여 182세대 · 접수 마감 12.07</span>
           </span>
           <span class="supply-list__when">발표 12.10<br>계약 12.12</span>
         </li>
@@ -958,142 +968,152 @@
 
 <section class="section section--ivory" id="news">
   <div class="wrap">
-    <div class="page-head__box news-head">
-      <h2 class="news-head__title">동탄 부동산 소식</h2>
-      <p class="news-head__date">2026.12.08 업데이트</p>
+    <div class="sec-head">
+      <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5.2h11.4v14.2H7.2A2.2 2.2 0 0 1 5 17.2V5.2Z"/><path d="M16.4 9h1.4a1.8 1.8 0 0 1 1.8 1.8v6.8a1.8 1.8 0 0 1-1.8 1.8"/><path d="M7.8 8.6h5.6M7.8 11.6h5.6M7.8 14.6h3.4"/></svg></span>
+      <div class="sec-head__body">
+        <h2 class="sec-head__title" id="news-title">동탄 부동산 소식</h2>
+        <p class="sec-head__sub">교통 · 실거래·시세 · 개발·호재 · 상가·상권</p>
+      </div>
+      <p class="sec-head__meta">2026.12.08 업데이트</p>
     </div>
-    <ul class="news-list">
+    <ul class="news-list" id="newsList">
         <li>
           <a class="news-row" href="https://www.hankyung.com/article/2026120872491" target="_blank" rel="noopener" aria-label="토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다 — 한국경제 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">실거래·시세</span>
-                <span class="news-row__src">한국경제 · 12.08</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">실거래·시세</span>
+                  <span class="news-row__src">한국경제 · 12.08</span>
+                </span>
+                <span class="news-row__title">토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다</span>
+                <span class="news-row__text">11월 동탄 신고가 거래 170건, 10월 127건을 넘어 4개월 연속 늘었습니다.</span>
               </span>
-              <span class="news-row__title">토허제에 주춤했던 동탄·기흥·구리…지난달 신고가 늘었다</span>
-              <span class="news-row__text">11월 동탄 신고가 거래 170건, 10월 127건을 넘어 4개월 연속 늘었습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.newsis.com/view/NISX20261204_0003896634" target="_blank" rel="noopener" aria-label="집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 왜? — 뉴시스 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">실거래·시세</span>
-                <span class="news-row__src">뉴시스 · 12.08</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">실거래·시세</span>
+                  <span class="news-row__src">뉴시스 · 12.08</span>
+                </span>
+                <span class="news-row__title">집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 왜?</span>
+                <span class="news-row__text">4~6월 동탄 매매 514건(12.47%)이 등기 미기재, 경기 평균의 4배입니다.</span>
               </span>
-              <span class="news-row__title">집값 급등한 동탄 ‘미등기 거래’ 속출…경기 평균의 4배 왜?</span>
-              <span class="news-row__text">4~6월 동탄 매매 514건(12.47%)이 등기 미기재, 경기 평균의 4배입니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://go.seoul.co.kr/news/newsView.php?id=20261208500034" target="_blank" rel="noopener" aria-label="동탄~청주공항 광역철도, 제5차 국가철도망 구축계획 반영 — 서울신문 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">교통</span>
-                <span class="news-row__src">서울신문 · 12.08</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">교통</span>
+                  <span class="news-row__src">서울신문 · 12.08</span>
+                </span>
+                <span class="news-row__title">동탄~청주공항 광역철도, 제5차 국가철도망 구축계획 반영</span>
+                <span class="news-row__text">제5차 국가철도망 계획(2026~2035) 반영. 착공까지 재원 확보가 남았습니다.</span>
               </span>
-              <span class="news-row__title">동탄~청주공항 광역철도, 제5차 국가철도망 구축계획 반영</span>
-              <span class="news-row__text">제5차 국가철도망 계획(2026~2035) 반영. 착공까지 재원 확보가 남았습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.chosun.com/economy/real_estate/2026/12/06/ME4TMNBQMM3DAYZTMI4GGMJYMI/" target="_blank" rel="noopener" aria-label="전국 트램 개통 아직 ‘0’… 위례선 인근 아파트, 3.3㎡당 15% 높게 거래 — 조선비즈 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">교통</span>
-                <span class="news-row__src">조선비즈 · 12.06</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">교통</span>
+                  <span class="news-row__src">조선비즈 · 12.06</span>
+                </span>
+                <span class="news-row__title">전국 트램 개통 아직 ‘0’… 위례선 인근 아파트, 3.3㎡당 15% 높게 거래</span>
+                <span class="news-row__text">동탄 트램은 우선 구간 공사에 들어갔고 개통 목표는 2031년 12월입니다.</span>
               </span>
-              <span class="news-row__title">전국 트램 개통 아직 ‘0’… 위례선 인근 아파트, 3.3㎡당 15% 높게 거래</span>
-              <span class="news-row__text">동탄 트램은 우선 구간 공사에 들어갔고 개통 목표는 2031년 12월입니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.newsis.com/view/NISX20261202_0003892030" target="_blank" rel="noopener" aria-label="수도권 평균 아파트값 9억 돌파…‘반도체 벨트’ 상승 주도 — 뉴시스 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">실거래·시세</span>
-                <span class="news-row__src">뉴시스 · 12.02</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">실거래·시세</span>
+                  <span class="news-row__src">뉴시스 · 12.02</span>
+                </span>
+                <span class="news-row__title">수도권 평균 아파트값 9억 돌파…‘반도체 벨트’ 상승 주도</span>
+                <span class="news-row__text">KB부동산 11월 조사에서 동탄구가 4.32% 올라 경기 상승률 1위였습니다.</span>
               </span>
-              <span class="news-row__title">수도권 평균 아파트값 9억 돌파…‘반도체 벨트’ 상승 주도</span>
-              <span class="news-row__text">KB부동산 11월 조사에서 동탄구가 4.32% 올라 경기 상승률 1위였습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.yna.co.kr/view/AKR20261201049300061" target="_blank" rel="noopener" aria-label="내년 하반기 동탄·배곧신도시서 강남역행 광역버스 노선 신설 — 연합뉴스 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">교통</span>
-                <span class="news-row__src">연합뉴스 · 12.01</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">교통</span>
+                  <span class="news-row__src">연합뉴스 · 12.01</span>
+                </span>
+                <span class="news-row__title">내년 하반기 동탄·배곧신도시서 강남역행 광역버스 노선 신설</span>
+                <span class="news-row__text">동탄호수공원~강남역 확정. 버스 10대·하루 40회, 2027년 하반기 목표입니다.</span>
               </span>
-              <span class="news-row__title">내년 하반기 동탄·배곧신도시서 강남역행 광역버스 노선 신설</span>
-              <span class="news-row__text">동탄호수공원~강남역 확정. 버스 10대·하루 40회, 2027년 하반기 목표입니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.etoday.co.kr/news/view/2646874" target="_blank" rel="noopener" aria-label="동탄 아파트 거래 772건 줄 때 병점은 594건 늘었다 [규제가 바꾼 거래지도①] — 이투데이 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">실거래·시세</span>
-                <span class="news-row__src">이투데이 · 11.23</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">실거래·시세</span>
+                  <span class="news-row__src">이투데이 · 11.23</span>
+                </span>
+                <span class="news-row__title">동탄 아파트 거래 772건 줄 때 병점은 594건 늘었다 [규제가 바꾼 거래지도①]</span>
+                <span class="news-row__text">3분기 동탄 538건(772건↓), 병점구 1,060건(594건↑)으로 역전됐습니다.</span>
               </span>
-              <span class="news-row__title">동탄 아파트 거래 772건 줄 때 병점은 594건 늘었다 [규제가 바꾼 거래지도①]</span>
-              <span class="news-row__text">3분기 동탄 538건(772건↓), 병점구 1,060건(594건↑)으로 역전됐습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.newsis.com/view/NISX20261117_0003872151" target="_blank" rel="noopener" aria-label="“반도체 머니 효과”…사장님 증가 전국1위 ‘이곳’ — 뉴시스 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">상가·상권</span>
-                <span class="news-row__src">뉴시스 · 11.18</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">상가·상권</span>
+                  <span class="news-row__src">뉴시스 · 11.18</span>
+                </span>
+                <span class="news-row__title">“반도체 머니 효과”…사장님 증가 전국1위 ‘이곳’</span>
+                <span class="news-row__text">8월 동탄구 사업자는 1년 새 1만1,498명(12.82%) 늘어 전국 1위였습니다.</span>
               </span>
-              <span class="news-row__title">“반도체 머니 효과”…사장님 증가 전국1위 ‘이곳’</span>
-              <span class="news-row__text">8월 동탄구 사업자는 1년 새 1만1,498명(12.82%) 늘어 전국 1위였습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://newspim.com/news/view/20261115000080" target="_blank" rel="noopener" aria-label="전용기 “GTX-A 삼성역 무정차 통과, 내년 상반기 가능성 확인” — 뉴스핌 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">교통</span>
-                <span class="news-row__src">뉴스핌 · 11.15</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">교통</span>
+                  <span class="news-row__src">뉴스핌 · 11.15</span>
+                </span>
+                <span class="news-row__title">전용기 “GTX-A 삼성역 무정차 통과, 내년 상반기 가능성 확인”</span>
+                <span class="news-row__text">국토부가 12월 방식을 정하면 내년 상반기 통과가 가능하다고 답했습니다.</span>
               </span>
-              <span class="news-row__title">전용기 “GTX-A 삼성역 무정차 통과, 내년 상반기 가능성 확인”</span>
-              <span class="news-row__text">국토부가 12월 방식을 정하면 내년 상반기 통과가 가능하다고 답했습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
         <li>
           <a class="news-row" href="https://www.kyeongin.com/article/1774632" target="_blank" rel="noopener" aria-label="동탄1신도시 중심부에 49층 주상복합… 아크메르 동탄 1808가구 착공 — 경인일보 원문 새 창">
-            <span class="news-row__body">
-              <span class="news-row__top">
-                <span class="news-row__tag">개발·호재</span>
-                <span class="news-row__src">경인일보 · 11.12</span>
+              <span class="news-row__body">
+                <span class="news-row__top">
+                  <span class="news-row__tag">개발·호재</span>
+                  <span class="news-row__src">경인일보 · 11.12</span>
+                </span>
+                <span class="news-row__title">동탄1신도시 중심부에 49층 주상복합… 아크메르 동탄 1808가구 착공</span>
+                <span class="news-row__text">반송동 7개 동 1,808세대(95블록 812·99블록 996세대) 아크메르 동탄이 11월 12일 착공했습니다.</span>
               </span>
-              <span class="news-row__title">동탄1신도시 중심부에 49층 주상복합… 아크메르 동탄 1808가구 착공</span>
-              <span class="news-row__text">반송동 49층 7개 동 1,808가구 아크메르 동탄이 11월 12일 착공했습니다.</span>
-            </span>
-            <span class="news-row__arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
+              <span class="news-row__arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
     </ul>
+    <div class="news-more-wrap">
+      <button class="news-more" id="newsMore" type="button" aria-expanded="false" aria-controls="newsList" hidden>
+        <span class="news-more__label">소식 더보기</span> <span class="news-more__cnt">(7건)</span>
+        <span class="news-more__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+    </div>
     <p class="news-list__note">기사 제목을 누르면 언론사 원문으로 이동합니다.</p>
     <p class="news-list__fine">기사에 적힌 수치는 각 언론사가 국토교통부 실거래가 공개시스템·한국부동산원 자료를 분석한 값으로, 이 페이지의 표와 집계 기준이 달라 다를 수 있습니다.</p>
   </div>

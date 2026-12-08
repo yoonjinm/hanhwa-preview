@@ -273,4 +273,65 @@
       }
     });
   });
+  /* ---------------- 동탄 부동산 소식: 3건 + 더보기 (2026-12-08 v7 · #58318) ---------------- */
+  var newsList = document.getElementById('newsList');
+  var newsMore = document.getElementById('newsMore');
+  if (newsList && newsMore) {
+    var newsItems = Array.prototype.filter.call(newsList.children, function (el) {
+      return el.tagName === 'LI';
+    });
+    if (newsItems.length > 3) {
+      var moreLabel = newsMore.querySelector('.news-more__label');
+      var newsHead = document.querySelector('#news .sec-head') || newsList;
+      newsList.classList.add('is-collapsed');
+      newsMore.hidden = false;
+      newsMore.addEventListener('click', function () {
+        var collapsed = newsList.classList.toggle('is-collapsed');
+        var expanded = !collapsed;
+        newsMore.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        if (moreLabel) { moreLabel.textContent = expanded ? '소식 접기' : '소식 더보기'; }
+        if (collapsed && newsHead && newsHead.scrollIntoView) {
+          var top = newsHead.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+          window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      });
+    }
+  }
+
+  /* ---------------- 동탄 청약 소식: 날짜가 지나면 라벨 자동 마감 (2026-12-08 v7 · #58318) ----------------
+     서버(생성기)가 만든 라벨을 그대로 두지 않고, 페이지를 연 날짜로 다시 계산합니다.
+     날짜가 바뀌어도 화면에 틀린 '오늘 서류 접수'가 남지 않게 하기 위함입니다. */
+  var supplyHit = document.querySelector('[data-supply-hit]');
+  if (supplyHit) {
+    var supplyTag = supplyHit.querySelector('[data-supply-tag]');
+    var contractEl = supplyHit.querySelector('[data-supply-contract]');
+    function parseDay(s) {
+      var p = String(s || '').split('-');
+      return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null;
+    }
+    var docsDay = parseDay(supplyHit.getAttribute('data-docs'));
+    var contractDay = parseDay(supplyHit.getAttribute('data-contract'));
+    if (docsDay && contractDay && supplyTag) {
+      var nowD = new Date();
+      var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+      var label, isClosed = false, isToday = false;
+      if (todayD < docsDay) {
+        label = '서류 접수 D-' + Math.round((docsDay - todayD) / 86400000);
+      } else if (todayD.getTime() === docsDay.getTime()) {
+        label = '오늘 서류 접수';
+        isToday = true;
+      } else if (todayD <= contractDay) {
+        var leftD = Math.round((contractDay - todayD) / 86400000);
+        label = leftD > 0 ? '서류 접수 마감 · 계약 D-' + leftD : '오늘 계약';
+      } else {
+        label = '모집 마감';
+        isClosed = true;
+      }
+      supplyTag.textContent = label;
+      supplyTag.classList.toggle('is-today', isToday);
+      supplyTag.classList.toggle('is-closed', isClosed);
+      supplyHit.classList.toggle('is-closed', isClosed);
+      if (contractEl && isClosed) { contractEl.textContent = '계약 마감'; }
+    }
+  }
 })();

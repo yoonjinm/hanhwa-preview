@@ -1508,3 +1508,107 @@ body.aptmodal-open { overflow: hidden; }
 
 /* v5 보정3 — 모바일 제목 줄바꿈을 자연스러운 greedy 로(양쪽 페이지 동일) */
 .page-head--market .sise-hero__title, .sise-hero .page-head__title { text-wrap: wrap; }
+
+/* ==========================================================================
+   2026-12-08 v7 — 대표님 지시 #58330
+   ① 5개 주요 섹션 제목을 첨부 시안대로 통일: 낮은 높이의 둥근 네이비 배너
+      (#0f1c2e) + 좌측 작은 골드 선형 아이콘 + 흰색 굵은 제목 + 밝은 골드 부제
+   ② 명암 대비·여백 정리: 본문 화이트 중심, 숫자는 진한 네이비, 흐린 회색·골드 글씨는
+      더 진한 색으로. 중복 테두리·설명 문구는 줄입니다.
+   ========================================================================== */
+
+/* ---------- ① 공통 섹션 제목 배너 ---------- */
+.sec-head {
+  display: flex; align-items: center; gap: 13px;
+  margin: 0 0 12px; padding: 11px 16px 12px;
+  background: #0f1c2e; border: 1px solid #16263c; border-radius: 12px;
+}
+.sec-head__ico { flex: none; width: 26px; height: 26px; color: #d9b97a; }
+.sec-head__ico svg { display: block; width: 100%; height: 100%; }
+.sec-head__body { min-width: 0; flex: 1 1 auto; }
+.sec-head__title {
+  margin: 0; font-family: var(--font-serif); font-weight: 700;
+  font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.015em;
+  color: #ffffff; word-break: keep-all;
+}
+.sec-head__sub {
+  margin: 2px 0 0; font-size: 0.78rem; line-height: 1.45;
+  letter-spacing: 0.005em; color: #d8bb85; word-break: keep-all;
+}
+.sec-head__meta {
+  flex: none; margin-left: auto; font-size: 0.72rem; letter-spacing: 0.02em;
+  color: #cfb689; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .sec-head { gap: 11px; padding: 10px 13px 11px; border-radius: 10px; margin-bottom: 11px; }
+  .sec-head__ico { width: 22px; height: 22px; }
+  .sec-head__title { font-size: 1rem; }
+  .sec-head__sub { font-size: 0.74rem; }
+  .sec-head__meta { font-size: 0.68rem; }
+}
+/* 모바일에서도 기준 표기는 제목과 같은 줄에 둡니다(부제가 길면 부제만 줄바꿈) */
+@media (max-width: 430px) {
+  .sec-head { gap: 10px; }
+  .sec-head__title { font-size: 0.95rem; }
+  .sec-head__meta { font-size: 0.64rem; letter-spacing: 0; }
+}
+
+/* 대시보드 카드 안에서는 배너가 카드 머리 역할을 하므로 위 여백을 없앱니다 */
+.dash-col > .sec-head { margin-bottom: 10px; }
+
+/* ---------- ② 소식 3건 + 더보기 ---------- */
+.news-list.is-collapsed > li:nth-child(n + 4) { display: none; }
+.news-more-wrap { display: flex; justify-content: center; margin: 14px 0 0; }
+.news-more {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 20px 10px; font-family: inherit; font-size: 0.86rem; font-weight: 600;
+  color: #0f1c2e; background: #ffffff; border: 1px solid #c9aa76; border-radius: 999px;
+  cursor: pointer; letter-spacing: 0.01em;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.news-more:hover, .news-more:focus-visible { background: #fbf6ec; border-color: #a5804f; outline: none; }
+.news-more[hidden] { display: none; }
+.news-more__ico { display: inline-flex; transition: transform 0.2s ease; }
+.news-more[aria-expanded="true"] .news-more__ico { transform: rotate(180deg); }
+.news-more__cnt { color: #8a6636; font-weight: 700; }
+
+/* ---------- ③ 청약 카드 — 날짜가 지나면 마감 표시 ---------- */
+.supply-hit__top .tag { letter-spacing: 0.06em; }
+.supply-hit__top .tag.is-today {
+  background: #0f1c2e; color: #f6e6c4; border-color: #0f1c2e;
+}
+.supply-hit__top .tag.is-closed { background: #f2f0ea; color: #6b6459; border-color: #ded7c9; }
+.supply-hit.is-closed { background: #fbfaf6; border-left-color: #cfc4ad; }
+.supply-hit.is-closed h3 { color: #35404f; }
+.supply-hit__data div.is-wide { grid-column: 1 / -1; }
+.supply-hit__data dd .amt, .supply-hit__data dd .nw { white-space: nowrap; }
+
+/* ---------- ④ 명암 대비·화이트 중심 정리 ---------- */
+#news.section--ivory { background: #ffffff; border-top: 1px solid var(--line); }
+.dash-col__note { color: #4b5564; }
+.dash-col__eyebrow { color: #8a6636; }
+.kpi__desc { color: #4f5966; }
+.dash-basis__list li { color: #4f5966; }
+.dash-basis__list b, .kpi__num, .drank__val, .supply-hit h3, .supply-list__body b { color: #0f1c2e; }
+.drank__val { font-weight: 700; }
+.drank__sub, .drank__side { color: #4f5966; }
+.drank__up { color: #8a5a2b; font-weight: 600; }
+.supply-hit__where, .supply-hit__data dt, .supply-list__body span { color: #4f5966; }
+.supply-list__when { color: #4b5564; }
+.mchart__val, .mchart__m { color: #4b5564; }
+.dash-market__lead { color: #333c48; }
+.tbl-sub { color: #4f5966; }
+.source--block { color: #4a4640; }
+.news-row__tag { color: #8a6636; }
+.news-row__src { color: #5b6472; }
+.news-row__text { color: #44505f; }
+.news-list__note { color: #5b6472; }
+.news-list__fine { color: #6b6459; }
+
+/* 그래프 아래 한 줄 설명(2026.07.01 규제지역 · 07.05 토허구역) */
+.dash-market__why {
+  margin: 9px 0 0; padding: 8px 10px 9px;
+  background: #f8f6f1; border-left: 2px solid #c9aa76;
+  font-size: 0.72rem; line-height: 1.6; color: #3c4553; word-break: keep-all;
+}
+.dash-market__why b { color: #0f1c2e; font-weight: 700; font-variant-numeric: tabular-nums; }
