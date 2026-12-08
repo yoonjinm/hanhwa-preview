@@ -226,6 +226,165 @@
     border-bottom: 1px solid rgba(138, 104, 53, 0.4); padding-bottom: 2px;
   }
   .media-blog-link:hover { color: #101c2d; border-bottom-color: #101c2d; }
+  /* ==========================================================================
+     2026-12-08 (#58652) — 메인 최종 배치·디자인 정리
+     ① 첫 화면 여백 축소 ② 상단 바로가기 4개 ③ 간편 신청 섹션
+     ④ 중개 사례 3건 + 더보기 ⑤ 전문 분야 통합 ⑥ 문구·명암 정리
+     ========================================================================== */
+
+  /* ---------- ① 첫 화면: 불필요한 여백을 줄여 간편 신청이 최대한 위로 ---------- */
+  .hero .eyebrow { margin-bottom: clamp(14px, 2.2vh, 22px); }
+  .hero h1 { margin-bottom: clamp(14px, 2.6vh, 24px); }
+  .hero-copy p.hero-copy__motto { margin: 0 0 clamp(10px, 1.8vh, 16px); }
+  .hero-copy p.hero-copy__line { margin: 0; }
+  .hero-main .hero-pick { margin-top: clamp(20px, 3.2vh, 32px); }
+  .hero .hero-grid { padding-top: clamp(18px, 2.2vw, 30px); padding-bottom: clamp(18px, 2.4vw, 32px); }
+  .hero .hero-main { min-height: 0; padding-bottom: 58px; }
+  .hero-scroll { bottom: 14px; }
+  .hero-panel__hours { display: block; margin-top: 6px; font-size: 0.82rem; line-height: 1.5; color: #b6ae9f; }
+  @media (max-width: 880px) {
+    .hero .hero-main { min-height: 0; padding-bottom: 36px; }
+    .hero .hero-grid { gap: 26px; padding-top: 24px; padding-bottom: 22px; }
+    .hero-scroll { bottom: -12px; }
+  }
+  @media (max-width: 640px) {
+    .hero .hero-main { min-height: 0; padding-bottom: 26px; }
+    .hero .hero-grid { padding-top: 22px; padding-bottom: 16px; }
+    .hero-copy p.hero-copy__motto { margin-bottom: 12px; }
+    .hero-copy p.hero-copy__line { margin: 18px 0 0; }
+    .hero-main .hero-pick { margin-top: 20px; }
+    .hero .eyebrow { margin-bottom: 14px; }
+  }
+  /* ---------- ② 상단 바로가기 4개 (헤더 아래 고정 · 44px 버튼형 칩) ---------- */
+  .idx-chips .wrap { display: flex; gap: 8px; padding-top: 9px; padding-bottom: 9px; overflow-x: auto; scrollbar-width: none; }
+  .idx-chips .wrap::-webkit-scrollbar { display: none; }
+  .idx-chips .apt-tabs__chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 20px;
+    border: 1px solid #ded0b5; border-radius: 999px; background: #fffdf8; color: #33415a;
+    font-size: 0.94rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    text-decoration: none; border-bottom-width: 1px; -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .idx-chips .apt-tabs__chip:hover { border-color: var(--gold); background: #fbf7ee; color: #8a6a3c; }
+  .idx-chips .apt-tabs__chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); color: #8a6a3c; }
+  .idx-chips .apt-tabs__chip.is-active { border-color: var(--navy); background: var(--navy); color: #f7f2e6; }
+  .idx-chips ~ section[id] { scroll-margin-top: 156px; }
+  @media (max-width: 960px) {
+    .idx-chips .wrap { gap: 7px; }
+    .idx-chips .apt-tabs__chip { padding: 0 16px; font-size: 0.9rem; }
+    .idx-chips ~ section[id] { scroll-margin-top: 140px; }
+  }
+  @media (max-width: 560px) {
+    .idx-chips .wrap { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+    .idx-chips .apt-tabs__chip { flex: 1 1 auto; padding: 0 8px; font-size: 0.85rem; }
+  }
+  @media (max-width: 390px) {
+    .idx-chips .apt-tabs__chip { padding: 0 6px; font-size: 0.8rem; letter-spacing: -0.02em; }
+  }
+
+  /* ---------- ③ 간편 중개 신청 ---------- */
+  .idx-request { background: var(--ivory); padding: clamp(38px, 4.6vw, 66px) 0; }
+  .idx-request__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 452px);
+    gap: clamp(24px, 3.4vw, 52px); align-items: start;
+  }
+  .idx-request__title {
+    font-family: var(--font-serif); font-weight: 600; color: var(--navy);
+    font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.36; letter-spacing: -0.018em;
+    margin: 0 0 12px;
+  }
+  .idx-request__lead { margin: 0; font-size: 0.97rem; line-height: 1.78; color: var(--body); }
+  .idx-request__list { margin: clamp(18px, 2.2vw, 26px) 0 0; border-top: 1px solid var(--line-strong); }
+  .idx-request__list li {
+    display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: baseline;
+    padding: 13px 0; border-bottom: 1px solid var(--line);
+  }
+  .idx-request__k { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #8a6835; }
+  .idx-request__v { font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.6; }
+  .idx-request__v a { color: var(--navy); border-bottom: 1px solid var(--gold-soft); }
+  .idx-request__v a:hover { color: #8a6835; border-bottom-color: var(--gold); }
+  .idx-request__sub { display: block; margin-top: 2px; font-size: 0.82rem; font-weight: 400; color: #6b7280; letter-spacing: 0; }
+  .idx-request__card .request-set { border-radius: 4px; overflow: hidden; }
+  .idx-request__hint {
+    margin: 0; padding: 14px 20px; border-bottom: 1px solid #ece3d3;
+    background: linear-gradient(180deg, #fffdf7 0%, #fbf6ec 100%);
+    font-size: 0.86rem; font-weight: 500; color: #4d5563; text-align: center;
+  }
+  .idx-request__card .inquiry-card { padding: clamp(16px, 1.8vw, 22px) clamp(16px, 1.8vw, 22px) clamp(16px, 1.8vw, 20px); gap: 9px; }
+  .idx-request__card .inquiry-form { gap: 8px; }
+  .idx-request__card .inquiry-submit { padding: 13px 16px; font-size: 0.96rem; }
+  @media (max-width: 900px) {
+    .idx-request__grid { grid-template-columns: 1fr; gap: 22px; }
+    .idx-request__title { font-size: clamp(1.4rem, 5.4vw, 1.72rem); }
+    .idx-request__list li { grid-template-columns: 54px minmax(0, 1fr); gap: 10px; }
+  }
+
+  /* ---------- ④ 주요 중개 사례: 3건 먼저 + 더보기(접힌 본문도 HTML에 그대로) ---------- */
+  #cases .sngc-card__body { padding: clamp(16px, 1.7vw, 22px); }
+  #cases .sngc-card__cat { margin-bottom: 8px; color: #8a6835; font-size: 0.72rem; }
+  #cases .sngc-card__t { margin-bottom: 9px; }
+  #cases .sngc-card__num { margin-bottom: 7px; font-size: clamp(1.02rem, 1.28vw, 1.16rem); }
+  #cases .sngc-card__lead { margin-bottom: 12px; color: #7d6849; }
+  .sngc-card__fold { margin: 0 0 14px; padding-top: 0; border-top: 0; }
+  .sngc-card__fold-btn {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    list-style: none; font-size: 0.82rem; font-weight: 600; color: #8a6835;
+  }
+  .sngc-card__fold-btn::-webkit-details-marker { display: none; }
+  .sngc-card__fold-btn::marker { content: ""; }
+  .sngc-card__fold-btn:hover { color: var(--navy); }
+  .sngc-card__fold-btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+  .sngc-card__fold-btn svg { transition: transform 0.2s ease; }
+  .sngc-card__fold[open] .sngc-card__fold-btn svg { transform: rotate(180deg); }
+  .sngc-card__fold-close { display: none; }
+  .sngc-card__fold[open] .sngc-card__fold-close { display: inline; }
+  .sngc-card__fold[open] .sngc-card__fold-open { display: none; }
+  .sngc-card__fold .sngc-card__desc { margin: 10px 0 0; }
+  .sngc-more { margin-top: clamp(14px, 1.8vw, 22px); }
+  .sngc-more__btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 340px; min-height: 50px; margin: 0 auto; padding: 0 22px;
+    list-style: none; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: #fffdfa;
+    font-size: 0.94rem; font-weight: 600; color: var(--navy);
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  }
+  .sngc-more__btn::-webkit-details-marker { display: none; }
+  .sngc-more__btn::marker { content: ""; }
+  .sngc-more__btn:hover { border-color: var(--gold); color: #8a6835; }
+  .sngc-more__btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+  .sngc-more__close { display: none; }
+  .sngc-more[open] .sngc-more__btn { border-color: var(--navy); background: var(--navy); color: #f7f2e6; }
+  .sngc-more[open] .sngc-more__open { display: none; }
+  .sngc-more[open] .sngc-more__close { display: inline; }
+  .sngc-more[open] .sngc-more__btn svg { transform: rotate(180deg); }
+  .sngc-more__btn svg { transition: transform 0.2s ease; }
+  .sngc__grid--more { margin-top: clamp(18px, 2.2vw, 26px); }
+  .cases-morelink { margin: 14px 0 0; text-align: center; font-size: 0.86rem; }
+  .cases-morelink a { color: #7a6135; border-bottom: 1px solid var(--gold-soft); padding-bottom: 2px; }
+  .cases-morelink a:hover { color: var(--navy); border-bottom-color: var(--gold); }
+
+  /* ---------- ⑤ 중개 전문 분야 (다루는 일 통합) ---------- */
+  .works-card__note {
+    margin: 0 0 16px; padding: 9px 0 9px 12px; border-left: 2px solid var(--gold-2);
+    font-size: 0.84rem; font-weight: 600; line-height: 1.62; color: #6f5a38; word-break: keep-all;
+  }
+
+  /* ---------- ⑥ 하단 외부 검색 ---------- */
+  .idx-search { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(24px, 3vw, 38px) 0; }
+  .idx-search .search-card { max-width: 480px; margin: 0 auto; padding: 14px 16px 15px; }
+
+  /* ---------- ⑦ 섹션 여백·명암 통일 ---------- */
+  #request.section, #cases.section, #works.section, #review.section {
+    padding-top: clamp(44px, 5vw, 74px); padding-bottom: clamp(44px, 5vw, 74px);
+  }
+  #request.section { padding-top: clamp(38px, 4.6vw, 66px); padding-bottom: clamp(38px, 4.6vw, 66px); }
+  .thanks__hint { color: #7a7365; }
+  .media-quote-clean { color: #26303e; }
+  .thanks__desc { color: #5c636e; }
+  .case-note { color: #5f6673; }
+
 </style>
 </head>
 <body id="top">
@@ -285,7 +444,7 @@
 
 <main id="main">
 
-  <!-- 히어로 -->
+  <!-- 1. 첫 화면 (2026-12-08 #58652 — 다루는 일 패널은 중개 전문 분야로 통합 · 길찾기는 하단 소개로) -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-main">
@@ -321,73 +480,23 @@
             </span>
           </a>
         </div>
-        <a class="hero-scroll" href="#works" aria-label="아래로 내려서 더 보기">
+        <a class="hero-scroll" href="#request" aria-label="아래로 내려서 간편 신청 보기">
           <span class="hero-scroll__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4.6v14.2"/><path d="M6.3 13.3 12 19l5.7-5.7"/></svg>
           </span>
         </a>
       </div>
       <aside class="hero-panel" aria-label="상담 안내 요약">
-        <div class="hero-panel__row hero-panel__row--tracks">
-          <span class="hero-panel__label">다루는 일</span>
-          <div class="panel-tracks">
-            <div class="panel-track">
-              <span class="panel-track__icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M3.5 27h25"/>
-                  <path d="M5.5 27v-6.2h21V27"/>
-                  <path d="M9.5 20.8V7h13v13.8"/>
-                  <path d="M9.5 10.4h13"/>
-                  <path d="M13.2 10.4v10.4M18.8 10.4v10.4" opacity="0.55"/>
-                  <path d="M9.5 15.6h13" opacity="0.55"/>
-                  <path d="M14.2 27v-3.9h3.6V27"/>
-                  <path d="M7.6 23.3h2.8M21.6 23.3h2.8" opacity="0.55"/>
-                </svg>
-              </span>
-              <span class="panel-track__rule" aria-hidden="true"></span>
-              <div class="panel-track__body">
-                <p class="panel-track__head">동탄 대형상가 전문 중개</p>
-                <p class="panel-track__sub">대형 상가 · 상가건물 · 개발부지<br>임대 · 매매부터 투자 상담까지</p>
-                <p class="panel-track__note">동탄 전지역 상권분석</p>
-              </div>
-            </div>
-            <div class="panel-track">
-              <span class="panel-track__icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M3.5 27h25"/>
-                  <path d="M5.5 27V16.5h7V27"/>
-                  <path d="M12.5 27V6.8h7V27"/>
-                  <path d="M11.7 6.8h8.6"/>
-                  <path d="M19.5 27V12.5h7V27"/>
-                  <path d="M7.4 19.6h2.4M7.4 22.4h2.4" opacity="0.55"/>
-                  <path d="M14.7 10.6h2.6M14.7 13.8h2.6M14.7 17h2.6M14.7 20.2h2.6" opacity="0.55"/>
-                  <path d="M21.6 15.5h2.6M21.6 18.5h2.6M21.6 21.5h2.6" opacity="0.55"/>
-                </svg>
-              </span>
-              <span class="panel-track__rule" aria-hidden="true"></span>
-              <div class="panel-track__body">
-                <p class="panel-track__head">동탄역 아파트 전문 중개</p>
-                <p class="panel-track__sub">한화꿈에그린 중심 주요 아파트<br>매매 · 전세 · 월세</p>
-                <p class="panel-track__note">동탄 전지역 갈아타기&nbsp;· <span class="note-tail">상급지 이동</span></p>
-              </div>
-            </div>
-          </div>
+        <div class="hero-panel__row">
+          <span class="hero-panel__label">상담 안내</span>
+          <p><a class="tel" href="tel:0313787171">031-378-7171</a><span class="hero-panel__hours">월~토 09:00~20:00 · 예약제</span></p>
         </div>
         <div class="hero-panel__row">
           <p class="panel-book"><strong class="panel-book__em" style="display:inline-flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:.92;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24시간 예약 접수 중</strong><br><span class="sub">예약시간엔 한 팀만 봅니다.</span></p>
         </div>
-        <div class="hero-panel__row">
-          <span class="hero-panel__label">상담 안내</span>
-          <p><a class="tel" href="tel:0313787171">031-378-7171</a><br><span class="sub">월~토 09:00~20:00<br>일요일 · 매월 둘째 주 월요일<br>넷째 주 토요일 휴무</span></p>
-          <a class="hero-route-btn" href="about.html#way">
-            <svg class="hero-panel__ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#e2ba6e" fill-rule="evenodd" clip-rule="evenodd" d="M12 1.9c-3.9 0-7.1 3.2-7.1 7.1 0 5.24 6.28 11.98 6.56 12.28.3.32.78.32 1.08 0 .28-.3 6.56-7.04 6.56-12.28 0-3.9-3.2-7.1-7.1-7.1zm0 9.86a2.76 2.76 0 1 1 0-5.52 2.76 2.76 0 0 1 0 5.52z"/></svg>
-            <span>길찾기</span>
-          </a>
-        </div>
       </aside>
     </div>
   </section>
-
 
   <dialog class="modal" data-consent-modal aria-labelledby="consent-title">
     <div class="modal__head">
@@ -422,61 +531,41 @@
     </div>
   </dialog>
 
-  <!-- 하는 일 (2026-12-02 메인 축소: 2열 핵심만 · 아파트·상가 카드 각각 독립) -->
-  <div class="split wrap">
-    <div class="split__main">
-
-  <section class="section section--works" id="works">
+  <!-- 상단 바로가기 (2026-12-08 #58652) — 고정 헤더+칩 바에 제목이 가리지 않게 scroll-margin 보정 -->
+  <nav class="apt-tabs idx-chips" aria-label="페이지 안 바로가기">
     <div class="wrap">
-      <div class="head head--wide">
-        <p class="eyebrow">중개 전문 분야</p>
-        <h2>동탄 부동산, 한 곳에서 상담하세요</h2>
-        <p class="sub">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, <span class="hl-gold-line">한화명성이 함께합니다</span>.</p>
-      </div>
-      <div class="works-grid">
-        <article class="works-card">
-          <p class="works-card__label">1. 동탄 아파트</p>
-          <div class="works-card__panel">
-            <h3 class="works-card__title">더 좋은 집, 더 나은 선택</h3>
-            <p class="works-card__sub">매매 · 전세 · 월세 · 갈아타기</p>
-            <p class="works-card__desc">동탄역 한화꿈에그린을 중심으로 동탄 전 지역 아파트를 중개합니다.<br>내 집 마련부터 갈아타기, 상급지 이동까지 함께하고, 매도 시기와 자금 계획도 같이 살펴드립니다.</p>
-            <div class="works-card__actions">
-              <a class="works-card__btn" href="consult.html?type=시세&amp;prop=아파트"><span>아파트 매물 및 시세 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="consult.html#buy"><span>아파트 갈아타기 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="works-card">
-          <p class="works-card__label">2. 동탄 상가 · 건물 · 부지</p>
-          <div class="works-card__panel">
-            <h3 class="works-card__title">사업의 시작과 성장을 함께</h3>
-            <p class="works-card__sub">임대 · 매매 · 상가건물 · 부지</p>
-            <p class="works-card__desc">대형 상가 임대·매매부터 상가건물, 개발부지까지 중개합니다. 업종에 맞는 입지 선정과 임대 조건 협의, 투자 목적에 맞는 부동산 탐색을 함께합니다.</p>
-            <div class="works-card__actions">
-              <a class="works-card__btn" href="sangga.html#listings"><span>상가 매물 및 입점 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-              <a class="works-card__btn" href="consult.html?type=매수&amp;prop=건물"><span>대형상가·건물 맞춤 브리핑</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <a class="apt-tabs__chip" href="#cases">중개 사례</a>
+      <a class="apt-tabs__chip" href="#works">전문 분야</a>
+      <a class="apt-tabs__chip" href="#review">고객 후기</a>
+      <a class="apt-tabs__chip" href="#request">중개 의뢰</a>
     </div>
-  </section>
+  </nav>
 
-  <!-- 사무소 안내(정보표·길찾기·주차)는 about.html(소개)에서 전담 — 2026-12-02 대표님 지시로 메인에서 삭제 -->
-
-
-    </div>
-
-    <aside class="split__aside" id="request" aria-label="간편 상담 신청">
+  <!-- 2. 간편 중개 신청 (2026-12-08 #58652 — 첫 화면 바로 아래) -->
+  <section class="section idx-request" id="request" aria-labelledby="request-title">
+    <div class="wrap idx-request__grid">
+      <div class="idx-request__main">
+        <p class="eyebrow">CONTACT</p>
+        <h2 class="idx-request__title" id="request-title">간편 중개 신청</h2>
+        <p class="idx-request__lead">전화가 어려우시면 성함과 연락처, 궁금한 점 한 줄만 남겨 주세요.<br>확인 후 순서대로 연락드립니다.</p>
+        <ul class="idx-request__list">
+          <li>
+            <span class="idx-request__k">접수</span>
+            <span class="idx-request__v">24시간 접수<span class="idx-request__sub">영업시간에 순서대로 연락드립니다.</span></span>
+          </li>
+          <li>
+            <span class="idx-request__k">상담</span>
+            <span class="idx-request__v">예약제 운영<span class="idx-request__sub">예약시간엔 한 팀만 봅니다.</span></span>
+          </li>
+          <li>
+            <span class="idx-request__k">매물</span>
+            <span class="idx-request__v"><a href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener">매도·임대 매물 접수 폼 <span aria-hidden="true">→</span></a><span class="idx-request__sub">사진과 조건을 남겨 주시면 정리해 드립니다.</span></span>
+          </li>
+        </ul>
+      </div>
+      <div class="idx-request__card">
         <div class="request-set">
-          <div class="request-set__head">
-            <p class="request-set__eyebrow">CONTACT</p>
-            <h3 class="request-set__title">간편 신청</h3>
-            <p class="request-set__sub">성함과 연락처만 남기시면 확인 후 연락드리겠습니다.</p>
-          </div>
+          <p class="idx-request__hint">성함과 연락처만 남기시면 확인 후 연락드리겠습니다.</p>
           <div class="inquiry-card">
             <form class="inquiry-form" data-inquiry novalidate>
               <div class="field-row">
@@ -503,33 +592,172 @@
             </form>
           </div>
         </div>
-
-      <div class="search-card">
-        <div class="search-card__logos" aria-hidden="true">
-          <span class="s-logo s-logo--naver">NAVER</span>
-          <span class="s-logo s-logo--daum">Daum</span>
-        </div>
-        <a class="search-card__field" href="https://search.naver.com/search.naver?query=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버에서 한화명성부동산 검색 (새 창)">
-          <span class="search-card__word">한화명성부동산</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
-        </a>
-        <div class="search-card__foot">
-          <p>한화명성부동산을 검색하세요!</p>
-          <a href="https://search.daum.net/search?q=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">Daum에서 보기 →</a>
-        </div>
       </div>
-    </aside>
-  </div>
+    </div>
+  </section>
 
-  <!-- 미디어 출연 · KB부동산 대장부 동탄편 (대표 이미지 1장 · 간결한 문구) -->
+  <!-- 3. 주요 중개 사례 (2026-12-02 · 대표 계약 스토리 6건 / 2026-12-03 · 머리 문구 개편·홈페이지 안 중개 사례로 연결) -->
+  <section class="section" id="cases">
+    <div class="wrap">
+      <div class="head head--wide cases-head">
+        <p class="eyebrow">주요 중개 사례</p>
+        <h2>정직한 과정, 중개에 진심!</h2>
+        <p class="cases-goal"><u>동탄에 유의미한 기업과 브랜드를 유치하는 것이 한화명성의 목표입니다.</u></p>
+        <p class="cases-intro">좋은 자리를 찾는 일부터 계약 조건을 조율하는 일까지, 고객의 사업 성공을 위해 정성을 다한 중개 이야기입니다.</p>
+      </div>
+      <ol class="sngc__grid">
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-01.jpg" alt="동탄역 1층 공실상가 상권 활성화 현장" width="1032" height="673" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">상권 활성화</p>
+            <h3 class="sngc-card__t">동탄역 1층 공실상가 상권 만들기</h3>
+            <p class="sngc-card__num">4개 브랜드 입점</p>
+            <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">불도 꺼져 있던 오래된 상가에 로컬크리에이터를 유치했습니다. 동선과 매장 구성, 계약 조건을 하나씩 조율하며 실제 계약으로 이어지도록 성사시켰습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/224055739120" target="_blank" rel="noopener" aria-label="동탄역 1층 공실상가 상권 만들기 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-02.jpg?v=20261208blur" alt="대형 찜질방 건축부지 현장" width="1200" height="392" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">건축부지 매매</p>
+            <h3 class="sngc-card__t">대형 찜질방 건축부지</h3>
+            <p class="sngc-card__num">대지 약 1,000평</p>
+            <p class="sngc-card__lead">6개월 이상의 부지 선정 과정</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">고객이 가장 중요하게 생각하신 넉넉한 주차 공간을 확보하기 위해 여러 후보지를 함께 다녔습니다. 사업 규모와 입지, 건축 여건을 살펴보고 매매가격과 잔금 일정까지 세심하게 조율했습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223732227104" target="_blank" rel="noopener" aria-label="대형 찜질방 건축부지 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-03.jpg?v=20261208blur" alt="화장품 연구소가 입주한 동탄테크노밸리 상가 건물" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">기업 유치</p>
+            <h3 class="sngc-card__t">화장품 연구소 유치</h3>
+            <p class="sngc-card__num">동탄테크노밸리 입점</p>
+            <p class="sngc-card__lead">대전 소재 기업의 이전 · 조건에 맞춘 입지 선정</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 관계자들과 여러 공간을 비교하며 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223732183634" target="_blank" rel="noopener" aria-label="화장품 연구소 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ol>
+
+      <details class="sngc-more" id="cases-more">
+        <summary class="sngc-more__btn">
+          <span class="sngc-more__open">중개 사례 더보기 (3건)</span>
+          <span class="sngc-more__close">중개 사례 접기</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ol class="sngc__grid sngc__grid--more">
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-04.jpg?v=20261208blur" alt="동탄 대형 펜싱클럽이 들어선 운동시설 현장" width="1200" height="1136" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">스포츠·문화시설</p>
+            <h3 class="sngc-card__t">동탄 대형 펜싱클럽 유치</h3>
+            <p class="sngc-card__num">체육·운동시설 입점</p>
+            <p class="sngc-card__lead">첫 상담부터 약 1년간의 중개</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">선수들이 훈련에 집중할 수 있는 환경과 방문객의 편의, 주차 여건을 중요하게 살폈습니다. 고객이 만족할 수 있는 공간을 찾기 위해 여러 층과 입지를 비교하며 계약까지 함께했습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223739338377" target="_blank" rel="noopener" aria-label="동탄 대형 펜싱클럽 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-05.jpg?v=20261208blur2" alt="동탄역 롯데백화점 앞 1층 코너 상가" width="899" height="1200" loading="lazy" decoding="async" style="object-position:50% 58%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">메디컬 상가</p>
+            <h3 class="sngc-card__t">동물의료센터 유치</h3>
+            <p class="sngc-card__num">동탄역 롯데백화점 앞 1층 코너</p>
+            <p class="sngc-card__lead">방문객의 편의를 고려한 입지 선정</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">보호자들의 입장에서 접근성과 주차 편의, 진료 시간에 따른 여건까지 살펴봤습니다. 운영에 적합한 자리를 골라 개원 준비까지 함께했습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223739549711" target="_blank" rel="noopener" aria-label="동물의료센터 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="sngc-card">
+          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-06.jpg" alt="대형 입시·재수학원이 들어선 상가 강의실" width="748" height="1200" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+          <div class="sngc-card__body">
+            <p class="sngc-card__cat">대형 교육시설</p>
+            <h3 class="sngc-card__t">유명 대형 입시·재수학원 유치</h3>
+            <p class="sngc-card__num">약 200평 입점</p>
+            <p class="sngc-card__lead">인허가 검토 및 임대 조건 협의</p>
+            <details class="sngc-card__fold">
+              <summary class="sngc-card__fold-btn"><span class="sngc-card__fold-open">설명 더보기</span><span class="sngc-card__fold-close">설명 접기</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p class="sngc-card__desc">학원 운영에 필요한 건축물 용도와 소방시설, 주차, 층고, 인허가 요건을 계약 전에 살펴봤습니다. 시설공사와 개원 준비 기간을 고려한 렌트프리 조건까지 임대인과 임차인 사이에서 세심하게 조율했습니다.</p>
+            </details>
+            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/224424514126" target="_blank" rel="noopener" aria-label="유명 대형 입시·재수학원 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        </ol>
+      </details>
+
+      <p class="cases-morelink"><a href="sangga.html#sangga-cases">동탄 상가·건축부지 중개 사례 전체 보기 <span aria-hidden="true">→</span></a></p>
+
+      <p class="tiny case-note">동탄상가블로그(myeongseong23)의 상가·건축부지 성공사례 게시판이 새 창으로 열립니다.</p>
+    </div>
+  </section>
+
+  <!-- 4. 중개 전문 분야 (히어로 '다루는 일' 패널을 이 섹션으로 통합 · 2026-12-08 #58652) -->
+  <section class="section section--ivory section--works" id="works">
+    <div class="wrap">
+      <div class="head head--wide">
+        <p class="eyebrow">중개 전문 분야</p>
+        <h2>동탄 부동산, 한 곳에서 상담하세요</h2>
+        <p class="sub">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, <span class="hl-gold-line">한화명성이 함께합니다</span>.</p>
+      </div>
+      <div class="works-grid">
+        <article class="works-card">
+          <p class="works-card__label">동탄역 아파트 전문 중개</p>
+          <div class="works-card__panel">
+            <h3 class="works-card__title">더 좋은 집, 더 나은 선택</h3>
+            <p class="works-card__sub">매매 · 전세 · 월세 · 갈아타기</p>
+            <p class="works-card__desc">동탄역 한화꿈에그린을 중심으로 동탄 전 지역 아파트를 중개합니다.<br>내 집 마련부터 갈아타기, 상급지 이동까지 함께하고, 매도 시기와 자금 계획도 같이 살펴드립니다.</p>
+            <p class="works-card__note">한화꿈에그린 중심 주요 아파트 · 동탄 전지역 갈아타기 · 상급지 이동</p>
+            <div class="works-card__actions">
+              <a class="works-card__btn" href="consult.html?type=시세&amp;prop=아파트"><span>아파트 매물 및 시세 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="consult.html#buy"><span>아파트 갈아타기 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="works-card">
+          <p class="works-card__label">동탄 대형상가 전문 중개</p>
+          <div class="works-card__panel">
+            <h3 class="works-card__title">사업의 시작과 성장을 함께</h3>
+            <p class="works-card__sub">임대 · 매매 · 상가건물 · 부지</p>
+            <p class="works-card__desc">대형 상가 임대·매매부터 상가건물, 개발부지까지 중개합니다. 업종에 맞는 입지 선정과 임대 조건 협의, 투자 목적에 맞는 부동산 탐색을 함께합니다.</p>
+            <p class="works-card__note">대형 상가 · 상가건물 · 개발부지 · 동탄 전지역 상권분석 · 투자 상담</p>
+            <div class="works-card__actions">
+              <a class="works-card__btn" href="sangga.html#listings"><span>상가 매물 및 입점 문의</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="https://junggae-nalgae.kr/in/KC1s3YYxEMwhLRsINW29RAYJhMeOVXQd" target="_blank" rel="noopener" aria-label="매도·임대 매물 접수 폼 열기 (새 창)"><span>매도·임대 의뢰하기</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="consult.html?type=매수&amp;prop=건물"><span>대형상가·건물 맞춤 브리핑</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KB부동산 출연 (2026-12-08 #58652 — 중복 소개 문구 삭제) -->
   <section class="section media-belt media-feature media-feature--single" id="media">
     <div class="wrap">
       <div class="media-single">
         <div class="media-single__head">
           <p class="eyebrow">MEDIA &amp; INTERVIEW</p>
           <h2>KB부동산 대장부 동탄편 출연</h2>
-          <p class="media-single__lead">동탄을 잘 아는 중개사, 한화명성부동산</p>
-          <p class="sub">동탄역 아파트의 입지와 시세, 생활환경을<br>현장에서 직접 소개했습니다.</p>
+          <p class="sub">동탄역 아파트의 입지와 시세, 생활환경을 현장에서 직접 소개했습니다.</p>
           <div class="media-quote-clean">
             <p>평소 고객님들과 집을 보며<br>이야기 나누는 일은 익숙한데,<br>카메라 앞에서는 제법 긴장되더군요.</p>
             <p>20년 넘게 살아온 동탄 이야기를<br>직접 전할 수 있어 감사한 시간이었습니다.</p>
@@ -554,12 +782,11 @@
     </div>
   </section>
 
-  <!-- 고객 후기 (영상 후기 → 네이버 리뷰 → 대표님 보물창고 순) -->
+  <!-- 6. 고객 후기 (영상 후기 → 네이버 리뷰 → 대표님 보물창고 순) -->
   <section class="section section--ivory" id="review">
     <div class="wrap">
       <div class="head head--review">
-        <p class="eyebrow">고객 후기</p>
-        <h2>계약 후기</h2>
+        <h2>고객 후기</h2>
         <p class="sub">실제 계약과 상담을 함께하신 분들의 생생한 후기</p>
       </div>
 
@@ -664,92 +891,59 @@
     </div>
   </section>
 
-  <!-- 주요 중개 사례 (2026-12-02 · 대표 계약 스토리 6건 / 2026-12-03 · 머리 문구 개편·홈페이지 안 중개 사례로 연결) -->
-  <section class="section" id="cases">
+</main>
+
+  <!-- ABOUT US 축약 (2026-12-08 시안 · 공공기관 띠 아래 / 1:1 상담 띠 위) -->
+  <section class="about-strip" id="about-us" aria-labelledby="about-us-title">
     <div class="wrap">
-      <div class="head head--wide cases-head">
-        <p class="eyebrow">주요 중개 사례</p>
-        <h2>정직한 과정, 중개에 진심!</h2>
-        <p class="sub">동탄 상가와 건물, 한화명성이 잘합니다.</p>
-        <p class="cases-goal"><u>동탄에 유의미한 기업과 브랜드를 유치하는 것이 한화명성의 목표입니다.</u></p>
-        <p class="cases-intro">좋은 자리를 찾는 일부터 계약 조건을 조율하는 일까지, 고객의 사업 성공을 위해 정성을 다한 중개 이야기입니다.</p>
-        <div class="btn-row mt-2 cases-cta">
-          <a class="btn btn--gold btn--motion" href="sangga.html#sangga-cases">동탄 상가·건축부지 중개 사례 보기 <span class="btn-arrow" aria-hidden="true"><svg class="btn-arrow__svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 19 Q5.8 10.8 10.8 9.4 T19 9.2"/><path d="m14.7 5 4.4 4.2-4.4 4.2"/></svg></span></a>
+      <div class="about-strip__card">
+        <p class="eyebrow">한화명성 소개</p>
+        <h2 class="about-strip__title" id="about-us-title">동탄을 잘 아는 중개사,<br>한화명성부동산</h2>
+        <span class="about-strip__rule" aria-hidden="true"></span>
+
+        <div class="about-strip__bio">
+          <figure class="about-strip__profile">
+            <img src="assets/img/profile-ym.jpg" width="480" height="617" alt="동탄역한화명성부동산 대표 엄윤진 공인중개사" loading="lazy" decoding="async">
+            <figcaption><strong>엄윤진</strong><span>대표공인중개사</span></figcaption>
+          </figure>
+          <div class="about-strip__body">
+            <p>동탄에서 20년 넘게 살며 도시의 성장과 변화를 지켜봤습니다.<br>제가 살고 있는 동네이기에 더욱 애정을 가지고 중개합니다.</p>
+            <p class="about-strip__strong">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, 한화명성이 함께합니다.</p>
+          </div>
+        </div>
+
+        <div class="about-strip__divider" aria-hidden="true"></div>
+
+        <div class="about-strip__office">
+          <figure class="about-strip__thumb">
+            <img src="assets/img/office-exterior.jpg" width="900" height="980" alt="동탄역한화명성부동산 사무소 정면 — 한화상가 1동 1층 104호" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-strip__info">
+            <p class="about-strip__name">동탄역 한화명성부동산</p>
+            <ul class="about-strip__lines">
+              <li><span class="about-strip__k">주소</span><span>경기 화성시 동탄대로시범길 20, 한화상가 1동 104호</span></li>
+              <li><span class="about-strip__k">영업시간</span><span>월~토 09:00~20:00<br><span class="about-strip__closed">휴무: 일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일</span></span></li>
+              <li><span class="about-strip__k">주차</span><span>사무실 뒤편 상가주차장 무료 이용</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="about-strip__actions">
+          <div class="about-strip__btns">
+            <a class="btn btn--navy" href="about.html#way">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4s6.2-5.5 6.2-9.9a6.2 6.2 0 1 0-12.4 0C5.8 14.9 12 20.4 12 20.4z"/><circle cx="12" cy="10.3" r="2.1"/></svg>
+              오시는 길
+            </a>
+            <a class="btn btn--outline btn--parking" href="about.html#parking">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 16.4v-2c0-.5.2-.9.6-1.2l1.6-1.1.9-2.5c.2-.5.7-.8 1.2-.8h8.2c.5 0 1 .3 1.2.8l.9 2.5 1.6 1.1c.4.3.6.7.6 1.2v2"/><path d="M4.6 12.9h14.8"/><circle cx="7.6" cy="16.6" r="1.7"/><circle cx="16.4" cy="16.6" r="1.7"/></svg>
+              주차 안내
+            </a>
+          </div>
+          <a class="about-strip__more" href="about.html">사무소 상세 안내 <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <ol class="sngc__grid">
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-01.jpg" alt="동탄역 1층 공실상가 상권 활성화 현장" width="1032" height="673" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">상권 활성화</p>
-            <h3 class="sngc-card__t">동탄역 1층 공실상가 상권 만들기</h3>
-            <p class="sngc-card__num">4개 브랜드 입점</p>
-            <p class="sngc-card__lead">로컬크리에이터 유치 · 임대인 19명과 1년 이상의 협의</p>
-            <p class="sngc-card__desc">불도 꺼져 있던 오래된 상가에 로컬크리에이터를 유치했습니다. 동선과 매장 구성, 계약 조건을 하나씩 조율하며 실제 계약으로 이어지도록 성사시켰습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/224055739120" target="_blank" rel="noopener" aria-label="동탄역 1층 공실상가 상권 만들기 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-02.jpg?v=20261208blur" alt="대형 찜질방 건축부지 현장" width="1200" height="392" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">건축부지 매매</p>
-            <h3 class="sngc-card__t">대형 찜질방 건축부지</h3>
-            <p class="sngc-card__num">대지 약 1,000평</p>
-            <p class="sngc-card__lead">6개월 이상의 부지 선정 과정</p>
-            <p class="sngc-card__desc">고객이 가장 중요하게 생각하신 넉넉한 주차 공간을 확보하기 위해 여러 후보지를 함께 다녔습니다. 사업 규모와 입지, 건축 여건을 살펴보고 매매가격과 잔금 일정까지 세심하게 조율했습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223732227104" target="_blank" rel="noopener" aria-label="대형 찜질방 건축부지 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-03.jpg?v=20261208blur" alt="화장품 연구소가 입주한 동탄테크노밸리 상가 건물" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">기업 유치</p>
-            <h3 class="sngc-card__t">화장품 연구소 유치</h3>
-            <p class="sngc-card__num">동탄테크노밸리 입점</p>
-            <p class="sngc-card__lead">대전 소재 기업의 이전 · 조건에 맞춘 입지 선정</p>
-            <p class="sngc-card__desc">업무 환경뿐 아니라 직원 채용과 출퇴근, 복지 여건까지 고려했습니다. 관계자들과 여러 공간을 비교하며 운영에 적합한 매입 조건을 찾아드렸습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223732183634" target="_blank" rel="noopener" aria-label="화장품 연구소 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-04.jpg?v=20261208blur" alt="동탄 대형 펜싱클럽이 들어선 운동시설 현장" width="1200" height="1136" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">스포츠·문화시설</p>
-            <h3 class="sngc-card__t">동탄 대형 펜싱클럽 유치</h3>
-            <p class="sngc-card__num">체육·운동시설 입점</p>
-            <p class="sngc-card__lead">첫 상담부터 약 1년간의 중개</p>
-            <p class="sngc-card__desc">선수들이 훈련에 집중할 수 있는 환경과 방문객의 편의, 주차 여건을 중요하게 살폈습니다. 고객이 만족할 수 있는 공간을 찾기 위해 여러 층과 입지를 비교하며 계약까지 함께했습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223739338377" target="_blank" rel="noopener" aria-label="동탄 대형 펜싱클럽 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-05.jpg?v=20261208blur2" alt="동탄역 롯데백화점 앞 1층 코너 상가" width="899" height="1200" loading="lazy" decoding="async" style="object-position:50% 58%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">메디컬 상가</p>
-            <h3 class="sngc-card__t">동물의료센터 유치</h3>
-            <p class="sngc-card__num">동탄역 롯데백화점 앞 1층 코너</p>
-            <p class="sngc-card__lead">방문객의 편의를 고려한 입지 선정</p>
-            <p class="sngc-card__desc">보호자들의 입장에서 접근성과 주차 편의, 진료 시간에 따른 여건까지 살펴봤습니다. 운영에 적합한 자리를 골라 개원 준비까지 함께했습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/223739549711" target="_blank" rel="noopener" aria-label="동물의료센터 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="sngc-card">
-          <figure class="sngc-card__media" aria-hidden="true"><img src="assets/img/sangga-case-06.jpg" alt="대형 입시·재수학원이 들어선 상가 강의실" width="748" height="1200" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-          <div class="sngc-card__body">
-            <p class="sngc-card__cat">대형 교육시설</p>
-            <h3 class="sngc-card__t">유명 대형 입시·재수학원 유치</h3>
-            <p class="sngc-card__num">약 200평 입점</p>
-            <p class="sngc-card__lead">인허가 검토 및 임대 조건 협의</p>
-            <p class="sngc-card__desc">학원 운영에 필요한 건축물 용도와 소방시설, 주차, 층고, 인허가 요건을 계약 전에 살펴봤습니다. 시설공사와 개원 준비 기간을 고려한 렌트프리 조건까지 임대인과 임차인 사이에서 세심하게 조율했습니다.</p>
-            <a class="sngc-card__link" href="https://blog.naver.com/myeongseong23/224424514126" target="_blank" rel="noopener" aria-label="유명 대형 입시·재수학원 유치 중개 이야기 자세히 보기 (새 창)">중개 이야기 자세히 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-      </ol>
-      <p class="tiny case-note">동탄상가블로그(myeongseong23)의 상가·건축부지 성공사례 게시판이 새 창으로 열립니다.</p>
     </div>
   </section>
-
-</main>
 
   <section class="public-links" aria-label="공공 부동산 정보 바로가기">
     <div class="wrap">
@@ -828,53 +1022,21 @@
     </div>
   </section>
 
-  <!-- ABOUT US 축약 (2026-12-08 시안 · 공공기관 띠 아래 / 1:1 상담 띠 위) -->
-  <section class="about-strip" id="about-us" aria-labelledby="about-us-title">
+  <!-- 8. 기타 안내 — 외부 검색 (2026-12-08 #58652 · 네이버·다음 검색창을 페이지 맨 아래로) -->
+  <section class="idx-search" aria-label="외부 검색">
     <div class="wrap">
-      <div class="about-strip__card">
-        <p class="eyebrow">한화명성 소개</p>
-        <h2 class="about-strip__title" id="about-us-title">동탄을 잘 아는 중개사,<br>한화명성부동산</h2>
-        <span class="about-strip__rule" aria-hidden="true"></span>
-
-        <div class="about-strip__bio">
-          <figure class="about-strip__profile">
-            <img src="assets/img/profile-ym.jpg" width="480" height="617" alt="동탄역한화명성부동산 대표 엄윤진 공인중개사" loading="lazy" decoding="async">
-            <figcaption><strong>엄윤진</strong><span>대표공인중개사</span></figcaption>
-          </figure>
-          <div class="about-strip__body">
-            <p>동탄에서 20년 넘게 살며 도시의 성장과 변화를 지켜봤습니다.<br>제가 살고 있는 동네이기에 더욱 애정을 가지고 중개합니다.</p>
-            <p class="about-strip__strong">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, 한화명성이 함께합니다.</p>
-          </div>
+      <div class="search-card">
+        <div class="search-card__logos" aria-hidden="true">
+          <span class="s-logo s-logo--naver">NAVER</span>
+          <span class="s-logo s-logo--daum">Daum</span>
         </div>
-
-        <div class="about-strip__divider" aria-hidden="true"></div>
-
-        <div class="about-strip__office">
-          <figure class="about-strip__thumb">
-            <img src="assets/img/office-exterior.jpg" width="900" height="980" alt="동탄역한화명성부동산 사무소 정면 — 한화상가 1동 1층 104호" loading="lazy" decoding="async">
-          </figure>
-          <div class="about-strip__info">
-            <p class="about-strip__name">동탄역 한화명성부동산</p>
-            <ul class="about-strip__lines">
-              <li><span class="about-strip__k">주소</span><span>경기 화성시 동탄대로시범길 20, 한화상가 1동 104호</span></li>
-              <li><span class="about-strip__k">영업시간</span><span>월~토 09:00~20:00<br><span class="about-strip__closed">휴무: 일요일 · 매월 둘째 주 월요일 · 넷째 주 토요일</span></span></li>
-              <li><span class="about-strip__k">주차</span><span>사무실 뒤편 상가주차장 무료 이용</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="about-strip__actions">
-          <div class="about-strip__btns">
-            <a class="btn btn--navy" href="about.html#way">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4s6.2-5.5 6.2-9.9a6.2 6.2 0 1 0-12.4 0C5.8 14.9 12 20.4 12 20.4z"/><circle cx="12" cy="10.3" r="2.1"/></svg>
-              오시는 길
-            </a>
-            <a class="btn btn--outline btn--parking" href="about.html#parking">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 16.4v-2c0-.5.2-.9.6-1.2l1.6-1.1.9-2.5c.2-.5.7-.8 1.2-.8h8.2c.5 0 1 .3 1.2.8l.9 2.5 1.6 1.1c.4.3.6.7.6 1.2v2"/><path d="M4.6 12.9h14.8"/><circle cx="7.6" cy="16.6" r="1.7"/><circle cx="16.4" cy="16.6" r="1.7"/></svg>
-              주차 안내
-            </a>
-          </div>
-          <a class="about-strip__more" href="about.html">사무소 상세 안내 <span aria-hidden="true">→</span></a>
+        <a class="search-card__field" href="https://search.naver.com/search.naver?query=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버에서 한화명성부동산 검색 (새 창)">
+          <span class="search-card__word">한화명성부동산</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
+        </a>
+        <div class="search-card__foot">
+          <p>한화명성부동산을 검색하세요!</p>
+          <a href="https://search.daum.net/search?q=%ED%95%9C%ED%99%94%EB%AA%85%EC%84%B1%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">Daum에서 보기 →</a>
         </div>
       </div>
     </div>
@@ -889,6 +1051,7 @@
       <a class="btn-kakao" href="https://open.kakao.com/o/sZyjerOf" target="_blank" rel="noopener">1:1 중개 상담하기</a>
     </div>
   </section>
+
 
 <footer class="site-footer">
   <div class="wrap">
@@ -934,6 +1097,42 @@
     <span class="mobile-bar__label">카카오톡</span>
   </a>
 </nav>
+
+<script>
+/* 상단 바로가기 — 스크롤 위치에 맞춰 현재 영역 강조 (2026-12-08 #58652) */
+(function () {
+  var nav = document.querySelector('.idx-chips');
+  if (!nav) return;
+  var chips = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var targets = [];
+  chips.forEach(function (a) {
+    var el = document.querySelector(a.getAttribute('href'));
+    if (el) targets.push({ chip: a, el: el });
+  });
+  function offset() {
+    var hh = document.querySelector('.site-header');
+    return (hh ? hh.offsetHeight : 88) + nav.offsetHeight + 12;
+  }
+  function sync() {
+    var y = window.scrollY + offset() + 4, cur = null;
+    targets.forEach(function (t) {
+      var top = t.el.getBoundingClientRect().top + window.scrollY;
+      if (top <= y && (!cur || top > cur.top)) cur = { top: top, chip: t.chip };
+    });
+    chips.forEach(function (a) { a.classList.remove('is-active'); });
+    if (cur) cur.chip.classList.add('is-active');
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; sync(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  sync();
+})();
+</script>
 
 <script src="assets/js/site.js" defer></script>
 <script>
