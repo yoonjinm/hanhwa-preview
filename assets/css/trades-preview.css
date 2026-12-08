@@ -57,25 +57,23 @@
   content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: #bf9556;
 }
 .room-banner__side {
-  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 10px;
   min-width: 300px; padding-left: clamp(20px, 2.2vw, 34px);
   border-left: 1px solid #ecdfc9;
 }
-/* 참여코드 — 샴페인 골드 배지 */
+/* 2026-12-08 #58502 — 참여코드는 누를 수 있는 배지가 아니라 골드 버튼 아래 작은 안내 글씨
+   (입체 배경·테두리·그림자를 모두 걷어냈습니다) */
 .room-banner__code {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  padding: 7px 14px 8px; margin: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 48%),
-    linear-gradient(180deg, #fdf8ee 0%, #f8efdd 52%, #f1e4c9 100%);
-  border: 1px solid #d6bd92;
-  color: #6d5836; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
-  box-shadow: 0 1px 0 #fff inset, 0 2px 0 #e3d3b4, 0 10px 18px -16px rgba(120, 95, 55, 0.75);
+  display: block; margin: 0; padding: 0;
+  background: none; border: 0; box-shadow: none;
+  color: #7c6b50; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
+  line-height: 1.4; text-align: center;
 }
 .room-banner__code b {
-  font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy);
-  letter-spacing: 0.16em; margin-left: 2px; font-variant-numeric: tabular-nums;
+  font-family: inherit; font-size: 0.94rem; font-weight: 700; color: var(--navy);
+  letter-spacing: 0.08em; margin-left: 3px; font-variant-numeric: tabular-nums;
 }
+.room-banner__meta { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 1px; }
 .room-banner__btns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .room-banner__btns .btn { width: 100%; justify-content: center; text-align: center; }
 /* 선명한 골드 버튼 — v3의 btn--emboss.btn--gold 색을 그대로 쓰고 크기만 키웁니다 */
@@ -316,12 +314,10 @@ section[id], div[id^="apt-"] { scroll-margin-top: 96px; }
   .room-banner__inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .room-banner__side {
     border-left: 0; padding-left: 0; border-top: 1px solid #ecdfc9;
-    padding-top: 12px; width: 100%; flex-direction: row; align-items: center;
-    justify-content: space-between; flex-wrap: nowrap; gap: 12px;
+    padding-top: 12px; width: 100%; flex-direction: column; align-items: stretch;
+    gap: 8px;
   }
-  .room-banner__code { flex: 0 0 auto; }
-  .room-banner__btns { width: auto; min-width: 0; flex: 1 1 auto; flex-direction: row; flex-wrap: wrap; }
-  .room-banner__btns .btn { width: auto; flex: 1 1 auto; }
+  .room-banner__btns { width: 100%; }
   .guide { grid-template-columns: minmax(0, 1fr); }
   .news-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -460,8 +456,8 @@ section[id], div[id^="apt-"] { scroll-margin-top: 96px; }
     background: none; color: #bf9556; margin: 0 5px;
   }
   .room-banner__side { flex-direction: column; align-items: stretch; padding-top: 8px; gap: 6px; }
-  .room-banner__code { width: 100%; padding: 5px 12px 6px; font-size: 0.74rem; }
-  .room-banner__code b { font-size: 1.16rem; }
+  .room-banner__code { width: 100%; padding: 0; font-size: 0.76rem; }
+  .room-banner__code b { font-size: 0.9rem; }
   .room-banner .btn--emboss.btn--gold { padding: 12px 16px; font-size: 0.94rem; }
 }
 
@@ -1572,23 +1568,26 @@ body.aptmodal-open { overflow: hidden; }
 .news-more[aria-expanded="true"] .news-more__ico { transform: rotate(180deg); }
 .news-more__cnt { color: #8a6636; font-weight: 700; }
 
-/* ---------- ②-1 단톡방 배너 안 '아파트 전문 블로그 바로가기' (2026-12-08 #58372) ----------
-   히어로에서 빼고 단톡방 배너 아래쪽으로 옮긴 보조 버튼. 배너 톤(아이보리·골드 테두리) 유지. */
+/* ---------- ②-1 단톡방 배너 안 '아파트 전문 블로그 바로가기' (2026-12-08 #58372 · #58502) ----------
+   히어로에서 빼고 단톡방 배너 아래쪽으로 옮긴 보조 링크. #58502 에서 큰 테두리 버튼을 걷어내고
+   골드 참여 버튼에 시선이 모이도록 작은 글자 밑줄 링크로 낮췄습니다. */
 .room-banner__blog {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  width: 100%; min-height: 38px; padding: 8px 14px;
-  background: #fffdf8; border: 1px solid #d6bd92; border-radius: 2px;
-  color: #6d5836; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.01em;
-  text-decoration: none; white-space: nowrap;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  align-self: center; width: auto; min-height: 0; padding: 0;
+  background: none; border: 0; border-radius: 0;
+  color: #7c6b50; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.01em;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: rgba(165, 128, 79, 0.5);
+  white-space: nowrap;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 .room-banner__blog:hover, .room-banner__blog:focus-visible {
-  background: #fbf4e6; border-color: #a5804f; color: #5a4526; outline: none;
+  color: #8a6a3c; text-decoration-color: currentColor; outline: none;
 }
-.room-banner__blog-ext { display: inline-flex; align-items: center; color: #a5804f; }
-.room-banner__blog-ext svg { display: block; }
+.room-banner__blog-ext { display: inline-flex; align-items: center; color: currentColor; }
+.room-banner__blog-ext svg { display: block; width: 11px; height: 11px; }
 @media (max-width: 640px) {
-  .room-banner__blog { min-height: 40px; font-size: 0.82rem; }
+  .room-banner__blog { font-size: 0.76rem; }
 }
 
 /* ---------- ③ 청약 카드 — 날짜가 지나면 마감 표시 ---------- */
