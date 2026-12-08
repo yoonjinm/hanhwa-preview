@@ -249,36 +249,80 @@
   .review-head--eyebrow { margin-bottom: clamp(16px, 2vw, 22px); }
   .review-treasure { margin-top: 0; }
   .review-treasure__head { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
-  .review-treasure__label { margin: 0; font-family: var(--font-serif); color: var(--navy); font-size: clamp(1.24rem, 2.2vw, 1.48rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.36; }
+  .review-treasure__label { margin: 0; font-family: var(--font-serif); color: var(--navy); font-size: clamp(1.02rem, 1.6vw, 1.16rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
   .review-treasure__desc { margin: 0; font-size: 0.87rem; line-height: 1.7; color: var(--muted); word-break: keep-all; }
   .review-lede { margin-top: clamp(30px, 3.6vw, 44px); padding-top: clamp(22px, 2.6vw, 30px); border-top: 1px solid var(--line); margin-bottom: clamp(6px, 1vw, 10px); }
 
-  /* 무한 루프 가로 슬라이드 — 카드 한 벌을 복제해 두 벌로 두고 -50%(정확히 한 벌 폭)까지 흐르면 끊김 없이 이어짐 */
+  /* ===== 2026-12-08 (#58748) — 감사 카톡·문자 가로 슬라이드: 실제 가로 스크롤 + 자동 흐름 =====
+     CSS 애니메이션 대신 overflow-x 스크롤 컨테이너를 씁니다. 손가락 스와이프·마우스 드래그·휠 이동이 그대로 동작하고,
+     한 벌을 복제해 두 벌로 둔 뒤 스크롤 위치가 한 벌 폭을 넘으면 되돌려 끊김 없이 이어집니다(아래 스크립트). */
   .review-treasure__marquee {
     --tw: clamp(238px, 23vw, 336px);
     --tg: clamp(10px, 1.2vw, 16px);
-    margin-top: clamp(14px, 1.8vw, 20px);
-    overflow: hidden; /* 가로 넘침 0 — 컨테이너 밖으로 카드가 새지 않게 클리핑 */
+    margin-top: clamp(12px, 1.6vw, 18px);
+    overflow-x: auto; overflow-y: hidden; /* 가로 넘침 0 — 컨테이너 밖으로 카드가 새지 않음 */
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    cursor: grab;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
   }
+  .review-treasure__marquee::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  .review-treasure__marquee.is-dragging { cursor: grabbing; }
   .review-treasure__strip { display: flex; width: max-content; }
-  .review-treasure__strip[data-ready] { animation: treasure-scroll var(--tdur, 70s) linear infinite; will-change: transform; }
   .review-treasure__track { display: flex; flex: none; gap: var(--tg); margin: 0; padding: 0 var(--tg) 0 0; list-style: none; }
   .review-treasure__track li { display: flex; flex: none; width: var(--tw); }
-  .review-treasure__track a {
-    display: block; box-sizing: border-box; width: 100%; padding: 12px; overflow: hidden;
+  .review-treasure__item {
+    display: block; box-sizing: border-box; width: 100%; padding: 11px; overflow: hidden;
     border: 1px solid #e7dfd1; border-radius: 12px; background: #ffffff;
-    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.04); transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 1px 2px rgba(15, 28, 46, 0.04);
+    cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .review-treasure__track a:hover, .review-treasure__track a:focus-visible { border-color: var(--gold-2); box-shadow: 0 6px 16px rgba(15, 28, 46, 0.08); }
-  .review-treasure__track a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
-  .review-treasure__track img { display: block; width: 100%; height: auto; aspect-ratio: 1.72 / 1; object-fit: contain; object-position: center; border-radius: 4px; background: #ffffff; }
-  @keyframes treasure-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  /* PC: 마우스를 올리면 멈춤 / 모바일: 손가락을 대고 있는 동안만 멈추고 떼면 바로 재개 */
-  .review-treasure__marquee.is-paused .review-treasure__strip { animation-play-state: paused; }
-  @media (hover: hover) and (pointer: fine) {
-    .review-treasure__marquee:hover .review-treasure__strip { animation-play-state: paused; }
+  .review-treasure__item:hover, .review-treasure__item:focus-visible { border-color: var(--gold-2); box-shadow: 0 8px 18px -12px rgba(15, 28, 46, 0.35); }
+  .review-treasure__item:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .review-treasure__item img {
+    display: block; width: 100%; height: auto; aspect-ratio: 1.72 / 1;
+    object-fit: contain; object-position: center; border-radius: 4px; background: #ffffff;
+    pointer-events: none; -webkit-user-drag: none; user-select: none;
+  }
+
+  /* 같은 화면에서 크게 보기(확대 뷰) — 페이지 이동 없이 열리고 닫힘 */
+  body.rv-lb-open { overflow: hidden; }
+  .rv-lb { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: clamp(6px, 1.8vw, 32px); }
+  .rv-lb[hidden] { display: none; }
+  .rv-lb__scrim { position: absolute; inset: 0; background: rgba(9, 16, 27, 0.88); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .rv-lb__box { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 100%; max-height: 100%; }
+  .rv-lb__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.4vw, 14px); min-height: 0; }
+  .rv-lb__img {
+    display: block; width: auto; height: auto; max-width: min(100%, 900px); max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px);
+    border-radius: 10px; background: #ffffff; box-shadow: 0 26px 60px -26px rgba(0, 0, 0, 0.75);
+  }
+  .rv-lb__cap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .rv-lb__nav { display: flex; align-items: center; gap: 14px; }
+  .rv-lb__nav-btn {
+    display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08); color: #f4efe4; cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .rv-lb__nav-btn:hover, .rv-lb__nav-btn:focus-visible { background: rgba(165, 128, 79, 0.85); border-color: rgba(255, 255, 255, 0.55); }
+  .rv-lb__count { font-size: 0.84rem; letter-spacing: 0.05em; color: #d8bb85; font-variant-numeric: tabular-nums; }
+  .rv-lb__all { font-size: 0.82rem; color: #f1ebe0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(216, 187, 133, 0.65); }
+  .rv-lb__all:hover, .rv-lb__all:focus-visible { color: #ffffff; text-decoration-color: #d8bb85; }
+  .rv-lb__x {
+    position: fixed; top: clamp(10px, 1.6vw, 18px); right: clamp(10px, 1.6vw, 18px);
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 999px;
+    background: rgba(15, 28, 46, 0.6); color: #ffffff; cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .rv-lb__x:hover, .rv-lb__x:focus-visible { background: rgba(165, 128, 79, 0.9); border-color: rgba(255, 255, 255, 0.6); }
+  .rv-lb__nav-btn:focus-visible, .rv-lb__x:focus-visible, .rv-lb__all:focus-visible { outline: 2px solid #d8bb85; outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .rv-lb__img { max-height: calc(100vh - 215px); max-height: calc(100dvh - 215px); border-radius: 8px; }
+    .rv-lb__nav-btn { width: 38px; height: 38px; }
   }
 
   /* ===== 실제 중개 후기 안 방송 출연 띠 (기존 #media) ===== */
@@ -308,33 +352,32 @@
   .sise-cards .tag { color: #6d5836; border-color: #d8c9ab; background: #fbf7ee; }
   /* 섹션 사이 여백 축소 */
   #faq { padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 72px); }
-  #review { padding-top: clamp(44px, 5vw, 72px); }
+  /* 2026-12-08 #58765 — '고객 후기' 바로가기로 들어왔을 때 첫 후기가 한참 아래로 밀리지 않도록 위 여백을 절반 이하로 */
+  #review { padding-top: clamp(12px, 1.2vw, 20px); }
   /* ===== 2026-12-04 — 하단 마무리: 본문 2문단 구성 (문단 사이 한 줄 띄움 / 마지막 문단 아래 여백 없음) ===== */
   .sise-close__note + .sise-close__note { margin-top: 0; }
   .sise-close__note:last-child { margin-bottom: 0; }
 
-  /* ===== 2026-12-04 — 네이버 플레이스 실제 방문자 리뷰 3건: 화투장 펴놓듯 부채꼴 3장 =====
-     리뷰 원문은 2026-12-02 메인(index.html)에 실렸던 네이버 플레이스 방문자 리뷰 그대로 — 문구·방문일·거래 종류를 바꾸지 않았습니다. */
-  .place-fan { margin: clamp(24px, 2.8vw, 32px) 0 clamp(26px, 3vw, 34px); }
-  .place-fan__label {
-    margin: 0 0 14px; text-align: center;
-    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: #6d5836;
-  }
+  /* ===== 2026-12-08 (#58748) — 네이버 플레이스 실제 방문자 리뷰 3건: 기울기·겹칩 없이 반듯한 3단 수평 정렬 =====
+     리뷰 원문은 네이버 플레이스 방문자 리뷰 원문(전문) 그대로 — 문구·방문일·거래 종류를 바꾸지 않았습니다. */
+  .place-fan { margin: clamp(18px, 2.2vw, 26px) 0 clamp(20px, 2.4vw, 28px); }
   .place-fan__list {
-    display: flex; justify-content: center; align-items: stretch;
-    margin: 0; padding: 0 6px; list-style: none;
-    perspective: 900px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    margin: 0; padding: 0; list-style: none; align-items: stretch;
   }
   .place-card {
-    position: relative; display: flex; flex-direction: column;
-    width: clamp(230px, 25vw, 312px); padding: 18px 18px 15px;
-    border: 1px solid #e6dcc8; border-radius: 10px;
+    position: relative; display: flex; flex-direction: column; min-width: 0;
+    width: auto; margin: 0; padding: 20px 19px 16px;
+    border: 1px solid #e8dcc4; border-radius: 12px;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 46%),
-      linear-gradient(168deg, #fffdf9 0%, #faf5ec 62%, #f4ecdd 100%);
-    box-shadow: 0 1px 0 #fff inset, 0 18px 30px -24px rgba(15, 28, 46, 0.55);
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
+      linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 44%),
+      linear-gradient(172deg, #fffefb 0%, #fbf7ee 66%, #f7f1e4 100%);
+    box-shadow: 0 1px 0 #fff inset, 0 10px 24px -22px rgba(15, 28, 46, 0.5);
+    transform: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
+  .place-card:hover { border-color: #ddcba9; box-shadow: 0 1px 0 #fff inset, 0 16px 30px -24px rgba(15, 28, 46, 0.55); }
   /* 맨 위 얇은 금선 — 카드마다 같은 자리에 */
   .place-card::before {
     content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 2px; border-radius: 2px;
@@ -351,41 +394,26 @@
   }
   .place-card blockquote {
     flex: 1 1 auto; margin: 0;
-    color: #39434f; font-size: 0.88rem; line-height: 1.68; letter-spacing: -0.01em; word-break: keep-all;
+    color: #39434f; font-size: 0.88rem; line-height: 1.72; letter-spacing: -0.01em; word-break: keep-all;
   }
+  .place-card blockquote p { margin: 0; }
+  .place-card blockquote p + p { margin-top: 0.62em; }
   .place-card__foot {
-    margin: 12px 0 0; padding-top: 9px; border-top: 1px dashed #e7dfd1;
+    margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed #e7dfd1;
     font-size: 0.7rem; letter-spacing: 0.01em; color: #8a8577;
   }
-  .place-fan__note { margin: clamp(34px, 3.4vw, 44px) 0 0; text-align: center; font-size: 0.74rem; color: var(--muted); }
+  .place-fan__note { margin: clamp(20px, 2.2vw, 26px) 0 0; text-align: center; font-size: 0.74rem; color: var(--muted); }
   /* 박스가 이제 섹션 맨 끝(다짐 밴드 위)에 서므로 아래 숨쉬기 */
   #review .review-card { margin-bottom: clamp(26px, 3.2vw, 40px); }
 
-  /* PC — 3장을 살짝 물리고 각도를 엇갈려 부채처럼 */
-  @media (min-width: 861px) {
-    .place-fan__list { gap: 0; }
-    .place-card { flex: none; }
-    .place-card--1 { z-index: 1; transform: rotate(-4deg) translateY(14px); }
-    .place-card--2 { z-index: 2; margin: 0 -12px; transform: rotate(1deg) translateY(-8px); }
-    .place-card--3 { z-index: 1; transform: rotate(4deg) translateY(14px); }
-    .place-card:hover, .place-card:focus-within {
-      z-index: 5; transform: rotate(0deg) translateY(-8px);
-      box-shadow: 0 1px 0 #fff inset, 0 26px 40px -26px rgba(15, 28, 46, 0.6);
-    }
-  }
-
-  /* 모바일 — 3장이 다 읽히도록 세로로 살짝 물린 카드 패 (겹치는 곳은 위 테두리 여백뿐, 글자는 가리지 않음) */
+  /* 좁은 화면 — 한 줄에 하나씩, 기울기 없이 가지런하게 */
   @media (max-width: 860px) {
-    .place-fan__list { flex-direction: column; align-items: stretch; padding: 2px 2px 6px; }
-    .place-card { width: auto; padding: 16px 16px 13px; }
-    .place-card--1 { z-index: 1; transform: rotate(-2deg) translateX(3px); }
-    .place-card--2 { z-index: 2; margin-top: -10px; transform: rotate(0.6deg) translateX(-4px); }
-    .place-card--3 { z-index: 3; margin-top: -10px; transform: rotate(2deg) translateX(5px); }
-    .place-card blockquote { font-size: 0.87rem; line-height: 1.66; }
-    .place-fan__note { margin-top: 12px; }
+    .place-fan__list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .place-card { padding: 17px 16px 14px; }
+    .place-card blockquote { font-size: 0.87rem; line-height: 1.7; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .place-card { transition: none; }
+    .place-card, .review-treasure__item { transition: none; }
   }
 
   /* ===== 2026-12-04 — 마무리 다짐 밴드: 딥 네이비 임팩트 (후기 아래 · 대표님 지시 "요걸 좀 임팩트있게끊어가자" / "리뷰를 먼저올려") ===== */
@@ -586,13 +614,13 @@
   #review .sec-head__sub {
     margin: 2px 0 0; font-size: 0.78rem; line-height: 1.45; color: #d8bb85; word-break: keep-all;
   }
-  #review .place-fan { margin: clamp(8px, 1.2vw, 12px) 0 clamp(2px, 0.8vw, 6px); }
+  #review .place-fan { margin: clamp(20px, 2.4vw, 28px) 0 clamp(10px, 1.4vw, 16px); }
   #review .place-fan__note a {
     color: #6d5836; text-decoration: underline;
     text-decoration-color: #c9b48d; text-underline-offset: 3px;
   }
   #review .place-fan__note a:hover, #review .place-fan__note a:focus-visible { color: var(--navy); }
-  .review-more__act { margin: clamp(22px, 2.6vw, 30px) 0 0; text-align: center; }
+  .review-more__act { margin: clamp(18px, 2vw, 24px) 0 0; text-align: center; }
   .review-more__btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 48px; padding: 0 24px;
@@ -610,9 +638,9 @@
   }
   .review-more__chev { transition: transform 0.2s ease; }
   .review-more__btn[aria-expanded="true"] .review-more__chev { transform: rotate(180deg); }
-  .review-more { margin-top: clamp(20px, 2.4vw, 28px); }
+  .review-more { margin-top: clamp(14px, 1.6vw, 18px); }
   .review-more .review-treasure { margin-top: 0; }
-  .review-more .review-card { margin-top: clamp(26px, 3.2vw, 34px); }
+  .review-more .review-card { margin-top: 0; }
   @media (max-width: 640px) {
     #review .sec-head { gap: 11px; padding: 10px 13px 11px; border-radius: 10px; }
     #review .sec-head__ico { width: 22px; height: 22px; }
@@ -883,31 +911,62 @@
     </div>
   </section>
 
-  <!-- 3. 고객 후기 — 보물창고·계약 후기 통합 (2026-12-08 #58436) -->
+  <!-- 3. 고객 후기 — 보물창고·계약 후기 통합 (2026-12-08 #58436 / 2026-12-08 #58748 개편) -->
   <section class="section" id="review">
     <div class="wrap">
-      <!-- 2026-12-08 #58436 — 각각 따로 있던 보물창고·계약 후기를 한 영역으로 통합.
-           제목·설명은 한 번만 두고, 대표 후기 3건만 먼저 보인 뒤 나머지는 '후기 더보기'로 접습니다. -->
+      <!-- 2026-12-08 #58748 — 제목 아래에 감사 카톡·문자 가로 자동 슬라이드, 그 아래 대표 리뷰 3건(반듯한 3단 정렬).
+           리뷰 원문은 work/place-check/rev_visitor.html 캐처의 네이버 플레이스 방문자 리뷰(body) 전문 그대로입니다. -->
       <div class="sec-head">
         <span class="sec-head__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.4l2.34 4.74 5.23.76-3.78 3.69.89 5.21L12 16.34l-4.68 2.46.89-5.21-3.78-3.69 5.23-.76z"/></svg></span>
         <div class="sec-head__body">
-          <h2 class="sec-head__title">한화명성을 찾아주신 고객님들의 후기</h2>
-          <p class="sec-head__sub">네이버 플레이스 방문자 리뷰 · 계약 후 보내주신 감사 카톡</p>
+          <h2 class="sec-head__title">고객님이 남겨주신 후기</h2>
+          <p class="sec-head__sub">네이버 플레이스 방문자 리뷰 · 계약 후 감사 메시지</p>
         </div>
       </div>
 
-      <!-- 2026-12-05 — 대표님 지시("이박스위에")로 화투장 3장 리뷰를 '네이버 플레이스 · 방문자 리뷰' 박스 아래에서 박스 위(제목·부제 바로 아래)로 이동.
-           가운데 카드는 대표님 지시("왜 아파트에서 상가입점후기를 얘기하냐" · "매매후기로")로 상가 입점 후기를 빼고, 네이버 플레이스 방문자 리뷰 중 아파트 매물 상담·계약 후기(방문 2025.10.24) 원문 그대로 교체.
-           리뷰 문구·방문일은 네이버 플레이스 방문자 리뷰 원문(work/place-check/rev_visitor.html 캐처)과 글자 단위로 맞췄습니다. -->
+      <!-- ① 감사 카톡·문자 15장 — 가로 자동 슬라이드 (제목 바로 아래) -->
+      <div class="review-treasure">
+        <div class="review-treasure__head">
+          <p class="review-treasure__label">고객님이 보내주신 감사 카톡 · 문자</p>
+          <p class="review-treasure__desc">15장 — 옆으로 넘겨 보시고, 사진을 누르면 크게 보실 수 있습니다.</p>
+        </div>
+        <div class="review-treasure__marquee" data-treasure-marquee role="region" aria-label="고객님이 보내주신 감사 카톡·문자 15장 가로 슬라이드">
+          <div class="review-treasure__strip" data-treasure-strip>
+          <ul class="review-treasure__track" data-treasure-track>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-66.jpg" data-thanks-w="911" data-thanks-h="536" data-thanks-alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡" aria-label="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡 — 크게 보기 (1/15)"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-63.jpg" data-thanks-w="1080" data-thanks-h="617" data-thanks-alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡" aria-label="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡 — 크게 보기 (2/15)"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-23.jpg" data-thanks-w="886" data-thanks-h="518" data-thanks-alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡" aria-label="'사장님 전문성에 놀랍이요' 고객 감사 카톡 — 크게 보기 (3/15)"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-39.jpg" data-thanks-w="866" data-thanks-h="512" data-thanks-alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡" aria-label="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡 — 크게 보기 (4/15)"><img src="assets/img/thanks-39.jpg" width="866" height="512" loading="lazy" decoding="async" alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-33.jpg" data-thanks-w="806" data-thanks-h="467" data-thanks-alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡" aria-label="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡 — 크게 보기 (5/15)"><img src="assets/img/thanks-33.jpg" width="806" height="467" loading="lazy" decoding="async" alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-6.jpg" data-thanks-w="1080" data-thanks-h="671" data-thanks-alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡" aria-label="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡 — 크게 보기 (6/15)"><img src="assets/img/thanks-6.jpg" width="1080" height="671" loading="lazy" decoding="async" alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-24.jpg" data-thanks-w="787" data-thanks-h="419" data-thanks-alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡" aria-label="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡 — 크게 보기 (7/15)"><img src="assets/img/thanks-24.jpg" width="787" height="419" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-31.jpg" data-thanks-w="789" data-thanks-h="430" data-thanks-alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡" aria-label="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡 — 크게 보기 (8/15)"><img src="assets/img/thanks-31.jpg" width="789" height="430" loading="lazy" decoding="async" alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-50.jpg" data-thanks-w="1079" data-thanks-h="527" data-thanks-alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡" aria-label="'역시 사장님 센스 짱이시요' 고객 감사 카톡 — 크게 보기 (9/15)"><img src="assets/img/thanks-50.jpg" width="1079" height="527" loading="lazy" decoding="async" alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-28.jpg" data-thanks-w="935" data-thanks-h="681" data-thanks-alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡" aria-label="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡 — 크게 보기 (10/15)"><img src="assets/img/thanks-28.jpg" width="935" height="681" loading="lazy" decoding="async" alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-17.jpg" data-thanks-w="994" data-thanks-h="529" data-thanks-alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡" aria-label="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡 — 크게 보기 (11/15)"><img src="assets/img/thanks-17.jpg" width="994" height="529" loading="lazy" decoding="async" alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-21.jpg" data-thanks-w="759" data-thanks-h="476" data-thanks-alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡" aria-label="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡 — 크게 보기 (12/15)"><img src="assets/img/thanks-21.jpg" width="759" height="476" loading="lazy" decoding="async" alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-34.jpg" data-thanks-w="747" data-thanks-h="465" data-thanks-alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡" aria-label="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡 — 크게 보기 (13/15)"><img src="assets/img/thanks-34.jpg" width="747" height="465" loading="lazy" decoding="async" alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-61.jpg" data-thanks-w="1080" data-thanks-h="436" data-thanks-alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡" aria-label="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡 — 크게 보기 (14/15)"><img src="assets/img/thanks-61.jpg" width="1080" height="436" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡" draggable="false"></button></li>
+            <li><button type="button" class="review-treasure__item" data-thanks-src="assets/img/thanks-52.jpg" data-thanks-w="739" data-thanks-h="599" data-thanks-alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡" aria-label="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡 — 크게 보기 (15/15)"><img src="assets/img/thanks-52.jpg" width="739" height="599" loading="lazy" decoding="async" alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡" draggable="false"></button></li>
+          </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 대표 리뷰 3건 — 기울기·겹침 없이 반듯하게 -->
       <div class="place-fan">
-        <p class="place-fan__label">대표 후기 3건</p>
         <ul class="place-fan__list">
           <li class="place-card place-card--1">
             <p class="place-card__top">
               <span class="place-card__src">네이버 방문자 리뷰</span>
               <span class="place-card__deal">아파트 매수</span>
             </p>
-            <blockquote>네이버 리뷰 보고 예약하고 방문 했습니다! … 조건이 좀 까다로웠는데, 잘 맞춰주시고, … 덕분에 좋은 아파트 찾을 수 있었고 계약때까지 신경써주시고 집 하자도 먼저 찾아서 사진 보내주시는 적극적이신 모습도 보기 좋았습니다!</blockquote>
+            <blockquote>
+              <p>네이버 리뷰 보고 예약하고 방문 했습니다!</p>
+              <p>친절하게 동탄 주변 지도로 동네에 대해서 친절하게 설명해주셨고, 저희가 보고 싶은 아파트에 물건들도 세심하게 찾아서 보여주셨어요! 조건이 좀 까다로웠는데, 잘 맞춰주시고, 멀리서 왔다고 하나라도 더 물건 보여주려고 노력해 주셔서 감동이었습니다!</p>
+              <p>덕분에 좋은 아파트 찾을 수 있었고 계약때까지 신경써주시고 집 하자도 먼저 찾아서 사진 보내주시는 적극적이신 모습도 보기 좋았습니다!</p>
+              <p>사업 언제나 번창하시길 바랄께요!</p>
+            </blockquote>
             <p class="place-card__foot">방문 2025.11.04 · 네이버 플레이스</p>
           </li>
           <li class="place-card place-card--2">
@@ -915,7 +974,9 @@
               <span class="place-card__src">네이버 방문자 리뷰</span>
               <span class="place-card__deal">아파트 매매</span>
             </p>
-            <blockquote>사장님께서 좋은 매물 잘 찾아주시고, 신중하게 선택을 할 수 있도록 다양한 시각에서의 정보를 주셨습니다. 좋은 매물 계약할 수 있어서 감사했습니다.</blockquote>
+            <blockquote>
+              <p>사장님께서 좋은 매물 잘 찾아주시고, 신중하게 선택을 할 수 있도록 다양한 시각에서의 정보를 주셨습니다. 좋은 매물 계약할 수 있어서 감사했습니다.</p>
+            </blockquote>
             <p class="place-card__foot">방문 2025.10.24 · 네이버 플레이스</p>
           </li>
           <li class="place-card place-card--3">
@@ -923,7 +984,10 @@
               <span class="place-card__stars" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><b>5.0</b></span>
               <span class="place-card__deal">매도 · 전세</span>
             </p>
-            <blockquote>매수 매도자가 걱정할 부분을 미리 캐치하시고 중간에서 적정한 조율을 잘해주셔서 … 사정상 매도와 전세거래를 함께 진행하게 됐는데 두 건 다 잡음없이 깔끔하게 마무리해주셔서 대만족이었습니다.</blockquote>
+            <blockquote>
+              <p>부동산거래를 할때 어느 부동산에 가야하나가 항상 고민이 되는 부분일텐데 이번에 진행한 명성부동산사장님은 매수 매도자가 걱정할 부분을 미리 캐치하시고 중간에서 적정한 조율을 잘해주셔서 어려운 거래를 불쾌하지 않게 이끌어내신다는 인상을 받았습니다. 부동산거래는 사실 계약서 작성이 어렵다기 보다 날짜나 여타 부수조건등 당사자간의 중간 조율과정이 참 어렵고 힘든건데 이런 걱정되는 요소들을 저희 못지않게 챙겨주셔서 안심하고 거래할수 있었습니다 ^^ 사정상 매도와 전세거래를 함께 진행하게 됐는데 두 건 다 잡음없이 깔끔하게 마무리해주셔서 대만족이었습니다.</p>
+              <p>저도 주변지인소개로 알게된 부동산이고 거래했던 지인분들이 좋아서 많이 소개하시는걸로 압니다. 이 주변에 부동산이 많지만 한화명성에 오시면 정말 후회없는 거래 하실수 있으리라 생각합니다. 사장님께서도 어려운 거래 풀어내시느라 그동안 고생많으셨고 감사합니다! 항상 좋은일만 있으시길 바라겠습니다.</p>
+            </blockquote>
             <p class="place-card__foot">방문 2026.11.06 · 네이버 플레이스</p>
           </li>
         </ul>
@@ -938,44 +1002,13 @@
       </div>
 
       <div class="review-more" id="reviewMore" hidden>
-      <!-- 대표님 보물창고 자동 슬라이드 (2026-12-03 #46057)
-           2026-12-03 #45976의 정지 3장 배치를 대표님 지시("보물창고 슬라이드로 돌아가면 안 돼?")로 무한 루프 가로 슬라이드로 교체.
-           글씨가 선명하고 하단 잘림이 없는 감사 카톡만 골라 15장 — 직전 3장(thanks-66·63·23) 포함, 카드 틀은 12px 흰 매트·1px #e7dfd1 테두리·12px 라운드·이미지 칸 1.72 그대로 -->
-      <div class="review-treasure">
-        <div class="review-treasure__head">
-          <p class="review-treasure__label">대표님 보물창고</p>
-          <p class="review-treasure__desc">고객님이 보내주신 감사 카톡 15장입니다. 사진을 누르면 전체 보기로 이동합니다.</p>
-        </div>
-        <div class="review-treasure__marquee" data-treasure-marquee role="region" aria-label="대표님 보물창고 — 고객 감사 카톡 15장 자동 슬라이드">
-          <div class="review-treasure__strip" data-treasure-strip>
-          <ul class="review-treasure__track" data-treasure-track>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-66.jpg" width="911" height="536" loading="lazy" decoding="async" alt="'대표님같은 부동산 전문가분은 처음이에요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-63.jpg" width="1080" height="617" loading="lazy" decoding="async" alt="'친절하게 안내해 주셔서 다시 한번 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-23.jpg" width="886" height="518" loading="lazy" decoding="async" alt="'사장님 전문성에 놀랍이요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-39.jpg" width="866" height="512" loading="lazy" decoding="async" alt="'좋은 자리 찾아주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-33.jpg" width="806" height="467" loading="lazy" decoding="async" alt="'이사하는 날 너무 감동이 감사드립니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-6.jpg" width="1080" height="671" loading="lazy" decoding="async" alt="'따뜻한 문자 감사드립니다. 늘 번창하시길' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-24.jpg" width="787" height="419" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 거래 잘 마쳤습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-31.jpg" width="789" height="430" loading="lazy" decoding="async" alt="'대표님 열정이 참으로 뜨거우시네요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-50.jpg" width="1079" height="527" loading="lazy" decoding="async" alt="'역시 사장님 센스 짱이시요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-28.jpg" width="935" height="681" loading="lazy" decoding="async" alt="'신경 써서 다변해 주셔서 너무 감사드립니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-17.jpg" width="994" height="529" loading="lazy" decoding="async" alt="'결국 계약치르게 해주셔서 너무 감사합니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-21.jpg" width="759" height="476" loading="lazy" decoding="async" alt="'좋은 소식 전하러 연락드렸습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-34.jpg" width="747" height="465" loading="lazy" decoding="async" alt="'사장님 진짜 열정 넘치셔요' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-61.jpg" width="1080" height="436" loading="lazy" decoding="async" alt="'사장님 덕분에 좋은 계약했습니다' 고객 감사 카톡"></a></li>
-            <li><a href="index.html#thanks" aria-label="고객 감사 카톡 — 보물창고 전체 보기"><img src="assets/img/thanks-52.jpg" width="739" height="599" loading="lazy" decoding="async" alt="'부동산에서 잘 챙겨주고 친절하게 해주니 고맙습니다' 고객 감사 카톡"></a></li>
-          </ul>
-          </div>
-        </div>
-      </div>
-
       <div class="review-card">
         <div class="review-card__main">
           <span class="review-card__ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9.5h8M8 13h5"/></svg></span>
           <div class="review-card__body">
             <p class="review-card__label">네이버 플레이스 · 방문자 리뷰</p>
             <p class="review-card__stars" aria-label="네이버 플레이스 방문자 리뷰"><span aria-hidden="true">★★★★★</span> <span class="review-card__stars-txt">방문자 리뷰</span></p>
-            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점은 네이버 플레이스에서, 계약 후 보내주신 감사 문자는 위 보물창고에서 보실 수 있습니다.</p>
+            <p class="review-card__desc">실제 방문 고객님들의 생생한 중개 후기와 평점은 네이버 플레이스에서, 계약 후 보내주신 감사 카톡·문자는 위 슬라이드에서 보실 수 있습니다.</p>
           </div>
         </div>
         <div class="review-card__actions">
@@ -983,9 +1016,31 @@
           <a class="btn btn--outline" href="index.html#thanks">카톡·문자 후기</a>
         </div>
       </div>
+      </div>
+    </div>
 
-
-
+    <!-- 2026-12-08 #58748 — 사진을 누르면 페이지 이동 없이 이 자리에서 크게 봅니다(확대 뷰). -->
+    <div class="rv-lb" id="rvLightbox" hidden aria-hidden="true">
+      <div class="rv-lb__scrim" data-rv-close></div>
+      <div class="rv-lb__box" role="dialog" aria-modal="true" aria-label="고객 감사 카톡·문자 크게 보기">
+        <button type="button" class="rv-lb__x" data-rv-close aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <figure class="rv-lb__fig">
+          <img class="rv-lb__img" alt="" width="911" height="536" decoding="async">
+          <figcaption class="rv-lb__cap">
+            <div class="rv-lb__nav">
+              <button type="button" class="rv-lb__nav-btn" data-rv-prev aria-label="이전 사진">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg>
+              </button>
+              <span class="rv-lb__count">1 / 15</span>
+              <button type="button" class="rv-lb__nav-btn" data-rv-next aria-label="다음 사진">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <a class="rv-lb__all" href="index.html#thanks">감사 메시지 전체 보기 · 보물창고 65장</a>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -2246,46 +2301,221 @@
 </footer>
 
 <script>
-  /* 보물창고 자동 슬라이드 (#46057) — 카드 한 벌을 복제해 두 벌로 흐르고(끊김 없는 무한 루프),
-     폭에 맞춰 속도를 약 55px/초로 고정. PC는 호버 시 정지, 모바일은 손가락을 대고 있을 때만 멈춤. */
+  /* 2026-12-08 (#58748) — 감사 카톡·문자 가로 슬라이드
+     CSS 애니메이션 대신 실제 가로 스크롤 컨테이너를 씁니다: 손가락 스와이프·마우스 드래그·휠 이동이 그대로 동작합니다.
+     한 벌을 복제해 두 벌로 두고, 스크롤 위치가 한 벌 폭을 넘으면 되돌려 끊김 없이 이어집니다.
+     사진을 누르면 같은 화면에서 크게 보는 확대 뷰가 열립니다(페이지 이동 없음). */
   (function () {
     var mq = document.querySelector('[data-treasure-marquee]');
     if (!mq) return;
+    var strip = mq.querySelector('[data-treasure-strip]');
     var track = mq.querySelector('[data-treasure-track]');
-    var strip = track.parentElement;
-    var timer, rt;
+    if (!strip || !track) return;
 
-    function setSpeed() {
+    var SPEED = 38; /* px/초 — 천천히 자연스럽게 흐르는 속도 */
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var setW = 0, raf = null, lastTs = 0, acc = 0;
+    var paused = true, hovering = false, dragging = false, visible = false;
+    var resumeTimer = null, rt = null;
+    var startX = 0, startScroll = 0, moved = 0;
+
+    function measure() {
       var w = track.getBoundingClientRect().width;
-      if (w > 0) strip.style.setProperty('--tdur', Math.max(30, Math.round(w / 55)) + 's');
+      setW = w > 0 ? Math.round(w) : 0;
     }
+
     function build() {
       var clone = strip.querySelector('[data-treasure-clone]');
       if (!clone) {
         clone = track.cloneNode(true);
         clone.setAttribute('data-treasure-clone', '');
         clone.setAttribute('aria-hidden', 'true');
-        var links = clone.querySelectorAll('a');
-        for (var i = 0; i < links.length; i++) links[i].tabIndex = -1;
+        var els = clone.querySelectorAll('button, a');
+        for (var i = 0; i < els.length; i++) { els[i].tabIndex = -1; els[i].setAttribute('aria-hidden', 'true'); }
         var imgs = clone.querySelectorAll('img');
-        for (var j = 0; j < imgs.length; j++) imgs[j].alt = '';
+        for (var j = 0; j < imgs.length; j++) { imgs[j].alt = ''; }
         strip.appendChild(clone);
       }
-      setSpeed();
-      strip.setAttribute('data-ready', '');
+      measure();
     }
-    build();
 
-    function pause() { clearTimeout(timer); mq.classList.add('is-paused'); }
-    function resume(delay) {
-      clearTimeout(timer);
-      timer = setTimeout(function () { mq.classList.remove('is-paused'); }, delay || 0);
+    function wrap() {
+      if (!setW) return;
+      if (mq.scrollLeft >= setW) { mq.scrollLeft -= setW; }
+      else if (mq.scrollLeft < 0) { mq.scrollLeft += setW; }
     }
-    mq.addEventListener('pointerdown', pause, { passive: true });
-    mq.addEventListener('pointerup', function (e) { resume(e.pointerType === 'mouse' ? 0 : 800); }, { passive: true });
-    mq.addEventListener('pointercancel', function () { resume(800); }, { passive: true });
-    mq.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') resume(0); }, { passive: true });
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setSpeed, 200); });
+
+    function tick(ts) {
+      if (!lastTs) { lastTs = ts; }
+      var dt = Math.min(0.06, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (!paused && setW) {
+        /* 브라우저가 소수점 스크롤 위치를 정수로 맞추므로, 1px이 찰 때만 움직여 속도를 지킵니다 */
+        acc += SPEED * dt;
+        if (acc >= 1) {
+          var step = Math.floor(acc);
+          acc -= step;
+          mq.scrollLeft += step;
+          wrap();
+        }
+      }
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function pause() { paused = true; }
+    function resume(delay) {
+      window.clearTimeout(resumeTimer);
+      if (reduce) { return; } /* 움직임 줄이기 설정이면 자동 흐름 없이 손으로만 넘깁니다 */
+      resumeTimer = window.setTimeout(function () {
+        if (!hovering && !dragging && visible) { paused = false; lastTs = 0; }
+      }, delay || 0);
+    }
+
+    build();
+    raf = window.requestAnimationFrame(tick);
+
+    /* 손가락·마우스 모두: 누르고 있는 동안 멈추고, 끌면 그대로 따라갑니다.
+       (포인터 캡처는 쓰지 않습니다 — 캡처를 걸면 사진 클릭이 버튼까지 전달되지 않습니다.) */
+    function onMove(e) {
+      if (!dragging) { return; }
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > moved) { moved = Math.abs(dx); }
+      if (e.pointerType === 'mouse' && Math.abs(dx) > 3) {
+        mq.scrollLeft = startScroll - dx;
+        wrap();
+      }
+    }
+    function endDrag(e) {
+      if (!dragging) { return; }
+      dragging = false;
+      mq.classList.remove('is-dragging');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+      wrap();
+      resume(e && e.pointerType === 'mouse' ? 800 : 1400);
+    }
+    mq.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+      dragging = true; moved = 0; acc = 0;
+      startX = e.clientX; startScroll = mq.scrollLeft;
+      pause();
+      if (e.pointerType === 'mouse') { mq.classList.add('is-dragging'); }
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    });
+    mq.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* PC: 마우스를 올려 둔 동안은 멈춤 */
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      mq.addEventListener('mouseenter', function () { hovering = true; pause(); });
+      mq.addEventListener('mouseleave', function () { hovering = false; resume(400); });
+    }
+
+    /* 화면에 들어왔을 때만 흐르게 하고, 그때 15장을 바로 받아 둡니다(화면 밖 카드가 비지 않도록) */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          visible = entries[i].isIntersecting;
+          if (visible) {
+            measure();
+            var imgs = track.querySelectorAll('img');
+            for (var k = 0; k < imgs.length; k++) { if (imgs[k].loading !== 'eager') { imgs[k].loading = 'eager'; } }
+            resume(600);
+          } else {
+            pause();
+          }
+        }
+      }, { rootMargin: '240px 0px' });
+      io.observe(mq);
+    } else {
+      visible = true;
+      resume(600);
+    }
+
+    window.addEventListener('resize', function () {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(function () {
+        var keep = setW ? mq.scrollLeft / setW : 0;
+        measure();
+        if (setW) { mq.scrollLeft = keep * setW; }
+      }, 200);
+    });
+    window.addEventListener('load', measure);
+
+    /* ===== 확대 뷰(라이트박스) — 현재 화면 위에서 크게 보고, 닫기/이전·다음 ===== */
+    var items = track.querySelectorAll('.review-treasure__item');
+    var lb = document.getElementById('rvLightbox');
+    if (!lb || !items.length) { return; }
+    var lbImg = lb.querySelector('.rv-lb__img');
+    var lbCount = lb.querySelector('.rv-lb__count');
+    var lbX = lb.querySelector('.rv-lb__x');
+    var cur = 0, lastFocus = null;
+
+    function show(idx) {
+      cur = (idx + items.length) % items.length;
+      var el = items[cur];
+      var src = el.getAttribute('data-thanks-src');
+      var w = el.getAttribute('data-thanks-w'), h = el.getAttribute('data-thanks-h');
+      if (w && h) { lbImg.setAttribute('width', w); lbImg.setAttribute('height', h); }
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', el.getAttribute('data-thanks-alt') || '');
+      if (lbCount) { lbCount.textContent = (cur + 1) + ' / ' + items.length; }
+    }
+    function open(idx) {
+      lastFocus = document.activeElement;
+      show(idx);
+      lb.hidden = false;
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('rv-lb-open');
+      pause();
+      if (lbX) { lbX.focus(); }
+    }
+    function close() {
+      if (lb.hidden) { return; }
+      lb.hidden = true;
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('rv-lb-open');
+      lbImg.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+      resume(900);
+    }
+
+    for (var n = 0; n < items.length; n++) {
+      (function (idx) {
+        items[idx].addEventListener('click', function (e) {
+          if (moved > 8) { e.preventDefault(); return; } /* 넘기려고 끈 것이면 확대를 열지 않음 */
+          open(idx);
+        });
+      })(n);
+    }
+
+    lb.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest && t.closest('[data-rv-close]')) { close(); return; }
+      if (t.closest && t.closest('[data-rv-prev]')) { show(cur - 1); return; }
+      if (t.closest && t.closest('[data-rv-next]')) { show(cur + 1); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) { return; }
+      if (e.key === 'Escape') { close(); }
+      else if (e.key === 'ArrowLeft') { show(cur - 1); }
+      else if (e.key === 'ArrowRight') { show(cur + 1); }
+    });
+
+    /* 확대 뷰 안에서도 좌우로 넘겨 다음 사진 */
+    var swX = 0, swY = 0, swOn = false;
+    lb.addEventListener('pointerdown', function (e) { swOn = true; swX = e.clientX; swY = e.clientY; });
+    lb.addEventListener('pointerup', function (e) {
+      if (!swOn) { return; }
+      swOn = false;
+      var dx = e.clientX - swX, dy = e.clientY - swY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) { show(cur + 1); } else { show(cur - 1); }
+      }
+    });
   })();
 </script>
 
@@ -2308,10 +2538,6 @@
         box.hidden = false;
         txt.textContent = '후기 접기';
         btn.setAttribute('aria-label', '고객 후기 접기');
-        /* 슬라이드는 transform 으로 흐르기 때문에 화면 밖 카드는 loading=lazy 로는 늦게 뜹니다.
-           펼치는 순간에만 eager 로 바꿔 15장이 바로 채워지게 합니다(처음 내려받는 양은 그대로). */
-        var imgs = box.querySelectorAll('img');
-        for (var i = 0; i < imgs.length; i++) { if (imgs[i].loading !== 'eager') imgs[i].loading = 'eager'; }
         window.dispatchEvent(new Event('resize'));
       }
     });
