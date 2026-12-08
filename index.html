@@ -446,34 +446,210 @@
   .tr-toggle[aria-expanded="true"] { border-color: var(--navy); background: var(--navy); color: #f7f2e6; }
   .tr-toggle[aria-expanded="true"]:hover, .tr-toggle[aria-expanded="true"]:focus-visible { background: var(--navy); color: #ffffff; border-color: var(--gold-2); }
 
-  /* ---------- 중개 전문 분야 카드 2장 — 제목/소제목/본문/버튼 1개 (2026-12-09 #59069) ---------- */
-  #works .works-grid { gap: clamp(18px, 2.2vw, 28px); }
-  #works .works-card__panel { padding: clamp(26px, 2.8vw, 34px); }
+  /* ---------- 중개 전문 분야 카드 2장 — #59531 레퍼런스(제목·소제목·본문 2줄·샴페인골드 채움 버튼)
+       + #59554 입체 엣지·버튼 뾰로롱 골드 스윕 + #59565 그라데이션 음각/양각 ---------- */
+  #works .head { margin-bottom: clamp(24px, 2.8vw, 34px); }
+  #works .works-grid { gap: clamp(16px, 2vw, 26px); }
+
+  #works .works-card__panel {
+    position: relative;
+    padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 34px) clamp(26px, 2.8vw, 34px);
+    background: linear-gradient(180deg, #fffefa 0%, #fdfaf2 54%, #f8f2e4 100%);
+    border: 1px solid #d9c8a8;
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.92),      /* 안쪽 흰 헤어라인 — 이중 보더 */
+      inset 0 1px 0 #ffffff,
+      0 3px 0 #ece2cf,                                /* 카드 하단 립 */
+      0 26px 40px -30px rgba(15, 23, 42, 0.42);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  }
+  #works .works-card:hover .works-card__panel,
+  #works .works-card:focus-within .works-card__panel {
+    border-color: #cbae7c;
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.96),
+      inset 0 1px 0 #ffffff,
+      0 3px 0 #e7dcc5,
+      0 30px 46px -28px rgba(15, 23, 42, 0.46);
+  }
+
   #works .works-card__title {
-    margin: 0 0 10px; font-family: var(--font-serif); font-weight: 700;
-    font-size: clamp(1.42rem, 2vw, 1.78rem); line-height: 1.34;
-    letter-spacing: -0.02em; color: var(--navy); word-break: keep-all;
+    margin: 0 0 clamp(14px, 1.6vw, 18px);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.1vw, 1.86rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    word-break: keep-all;
   }
   #works .works-card__sub {
-    margin: 0 0 clamp(18px, 2vw, 22px); font-size: clamp(1rem, 1.2vw, 1.08rem);
-    font-weight: 700; color: var(--navy); letter-spacing: -0.01em; word-break: keep-all;
+    margin: 0 0 clamp(14px, 1.8vw, 20px);
+    font-family: var(--font-sans);
+    font-size: clamp(1.02rem, 1.25vw, 1.16rem);
+    font-weight: 700;
+    color: #12171f;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
   }
-  #works .works-card__body { margin: 0 0 clamp(24px, 2.6vw, 30px); display: grid; gap: 10px; }
+  #works .works-card__body { margin: 0 0 clamp(22px, 2.6vw, 30px); display: grid; gap: 0; }
   #works .works-card__body p {
-    margin: 0; font-size: clamp(0.92rem, 1.05vw, 0.97rem); line-height: 1.85;
-    color: var(--body); word-break: keep-all;
+    margin: 0;
+    font-size: clamp(0.95rem, 1.1vw, 1rem);
+    line-height: 1.66;
+    color: #3b4551;
+    word-break: keep-all;
   }
-  #works .works-card__actions { gap: 0; }
-  #works .works-card__btn { min-height: 58px; font-size: 1rem; font-weight: 700; }
+
+  #works .works-card__actions { margin-top: auto; gap: 0; }
+  #works .works-card__btn {
+    position: relative;
+    overflow: hidden;
+    min-height: 58px;
+    padding: 16px 20px;
+    border: 1px solid #c9b184;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #fcf8f0 0%, #f6eeda 46%, #f0e3c9 100%);
+    color: #7d5d28;
+    font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),          /* 상단 안쪽 하이라이트 */
+      inset 0 -2px 4px rgba(145, 112, 56, 0.14),       /* 하단 안쪽 음각 */
+      0 3px 0 #d6c39d,                                 /* 하단 립 */
+      0 8px 18px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease,
+      box-shadow 0.16s ease, transform 0.12s ease;
+  }
+  #works .works-card__btn:hover,
+  #works .works-card__btn:focus-visible {
+    color: #6b4c1c;
+    border-color: #c19f68;
+    background: linear-gradient(180deg, #fdfaf4 0%, #f8f1e0 45%, #f2e7cf 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -2px 4px rgba(145, 112, 56, 0.12),
+      0 4px 0 #d2bd93,
+      0 12px 22px rgba(15, 23, 42, 0.1);
+  }
+  #works .works-card__btn:active {
+    transform: translateY(3px);
+    background: linear-gradient(180deg, #f4ecdb 0%, #eddfc4 100%);
+    box-shadow:
+      inset 0 2px 5px rgba(145, 112, 56, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+      0 0 0 #d6c39d,
+      0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+  #works .works-card__arrow { transition: transform 0.2s ease; }
+  #works .works-card__btn:hover .works-card__arrow,
+  #works .works-card__btn:focus-visible .works-card__arrow { transform: translateX(3px); }
+
+  /* 뾰로롱 — 골드 광택 스윕 (5.6초 주기 중 한 번, 버튼을 가로질러 흐름) */
+  #works .works-card__btn::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 26%;
+    background: linear-gradient(100deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 232, 170, 0.38) 30%,
+      rgba(255, 252, 236, 0.62) 50%,
+      rgba(255, 232, 170, 0.38) 70%,
+      rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 0 18px rgba(255, 232, 176, 0.55);
+    filter: blur(0.6px);
+    transform: skewX(-18deg) translateX(-180%);
+    opacity: 0;
+    pointer-events: none;
+    animation: works-btn-sheen 5.6s cubic-bezier(0.36, 0.05, 0.3, 1) infinite;
+  }
+  #works .works-card:nth-child(2) .works-card__btn::after { animation-delay: 1.1s; }
+  @keyframes works-btn-sheen {
+    0%, 40% { transform: skewX(-18deg) translateX(-180%); opacity: 0; }
+    46% { opacity: 1; }
+    78% { transform: skewX(-18deg) translateX(380%); opacity: 0.8; }
+    84%, 100% { transform: skewX(-18deg) translateX(380%); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #works .works-card__btn::after { animation: none; opacity: 0; }
+    #works .works-card:hover .works-card__panel { transform: none; }
+    #works .works-card__btn:hover { transform: none; }
+  }
+
   @media (max-width: 760px) {
-    #works .works-card__panel { padding: 26px 20px; }
-    #works .works-card__title { font-size: 1.32rem; }
-    #works .works-card__sub { font-size: 1rem; margin-bottom: 16px; }
-    #works .works-card__btn { min-height: 54px; font-size: 0.96rem; }
+    #works .works-card__panel { padding: 24px 20px 22px; border-radius: 15px; }
+    #works .works-card__title { font-size: 1.46rem; }
+    #works .works-card__sub { font-size: 1.04rem; }
+    #works .works-card__btn { min-height: 56px; font-size: 0.98rem; }
   }
   @media (max-width: 420px) {
-    #works .works-card__panel { padding: 22px 16px; }
+    #works .works-card__panel { padding: 22px 17px 20px; }
+    #works .works-card__title { font-size: 1.38rem; }
+    #works .works-card__btn { font-size: 0.94rem; }
   }
+
+      /* ---------- #59586 — KB부동산 출연 카드: 네이비 굵은 2줄 제목 + 브라운골드 부제 + 작은 2줄 설명 ---------- */
+      #media.media-feature--single { padding: clamp(40px, 4.6vw, 62px) 0; }
+      #media .media-single {
+        max-width: 780px;
+        padding: clamp(28px, 3.4vw, 44px) clamp(20px, 3.4vw, 42px);
+        background: linear-gradient(180deg, #fffefa 0%, #fbf7ee 100%);
+        border: 1px solid #dbcaa9;
+        border-radius: 18px;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          inset 0 1px 0 #ffffff,
+          0 3px 0 #ece2cf,
+          0 26px 42px -34px rgba(15, 23, 42, 0.4);
+      }
+      #media .media-single__head .eyebrow {
+        text-align: left;
+        color: #a2824f;
+        letter-spacing: 0.16em;
+        font-size: 0.8rem;
+        margin-bottom: clamp(14px, 1.6vw, 20px);
+      }
+      #media .media-single__head h2 {
+        margin: 0 0 clamp(12px, 1.4vw, 16px);
+        font-family: var(--font-sans);
+        font-weight: 800;
+        font-size: clamp(1.5rem, 2.7vw, 2rem);
+        line-height: 1.34;
+        letter-spacing: -0.03em;
+        color: var(--navy);
+        word-break: keep-all;
+      }
+      #media .media-single__lead {
+        margin: 0 0 clamp(12px, 1.4vw, 16px);
+        font-size: clamp(1.06rem, 1.6vw, 1.26rem);
+        font-weight: 700;
+        color: #8b6b3a;
+        letter-spacing: -0.01em;
+        word-break: keep-all;
+      }
+      #media .media-single__head .sub {
+        max-width: 560px;
+        margin: 0 auto;
+        font-size: clamp(0.93rem, 1.1vw, 0.98rem);
+        line-height: 1.78;
+        color: #6a6a62;
+        word-break: keep-all;
+      }
+      @media (max-width: 760px) {
+        #media .media-single { padding: 26px 18px 30px; border-radius: 16px; }
+        #media .media-single__head h2 { font-size: 1.42rem; letter-spacing: -0.028em; }
+        #media .media-single__lead { font-size: 1.02rem; }
+        #media .media-single__head .sub { font-size: 0.92rem; }
+      }
 
   /* ---------- 히어로 '다루는 일' — 제목 1줄 / 부제 1줄 / 골드 강조 1줄
      (2026-12-09 #59408 시안 → #59480 라이브 반영. #59314의 글씨·간격 규칙은 이 블록 하나로 통합) ---------- */
@@ -725,9 +901,9 @@
       <div class="media-single">
         <div class="media-single__head">
           <p class="eyebrow">MEDIA &amp; INTERVIEW</p>
-          <h2>KB부동산 대장부 동탄편 출연</h2>
-          <p class="media-single__lead">동탄을 잘 아는 중개사, 한화명성부동산</p>
-          <p class="sub">동탄역 아파트의 입지와 시세, 생활환경을 현장에서 직접 소개했습니다.</p>
+          <h2>동탄을 잘 아는 중개사,<br>한화명성부동산</h2>
+          <p class="media-single__lead">KB부동산 대장부 동탄편 출연</p>
+          <p class="sub">동탄역 아파트의 입지와 시세, 생활환경을<br>현장에서 직접 소개했습니다.</p>
           <div class="media-quote-clean">
             <p>평소 고객님들과 집을 보며<br>이야기 나누는 일은 익숙한데,<br>카메라 앞에서는 제법 긴장되더군요.</p>
             <p>20년 넘게 살아온 동탄 이야기를<br>직접 전할 수 있어 감사한 시간이었습니다.</p>
@@ -908,20 +1084,19 @@
       <div class="head head--wide">
         <p class="eyebrow">중개 전문 분야</p>
         <h2>동탄 부동산, 한 곳에서 상담하세요</h2>
-        <p class="sub">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, <span class="hl-gold-line">한화명성이 함께합니다</span>.</p>
       </div>
-      <!-- 2026-12-09 #59069 — 번호·부가 태그줄·버튼 3개를 정리하고 제목/소제목/본문/버튼 1개로 -->
+      <!-- 2026-12-09 #59531 레퍼런스 시안 — 제목/소제목/본문 2줄/샴페인골드 채움 버튼 1개 -->
       <div class="works-grid">
         <article class="works-card">
           <div class="works-card__panel">
             <h3 class="works-card__title">동탄 아파트</h3>
             <p class="works-card__sub">더 좋은 집, 더 나은 선택</p>
             <div class="works-card__body">
-              <p>동탄역 한화꿈에그린부터 동탄 전 지역까지.</p>
-              <p>내 집 마련부터 갈아타기까지, 매도 시기와 자금 계획, 이사 일정도 함께 챙겨드릴게요.</p>
+              <p>내 집 마련부터 갈아타기까지,</p>
+              <p>자금 계획과 이사 일정도 챙겨드립니다.</p>
             </div>
             <div class="works-card__actions">
-              <a class="works-card__btn" href="apartments.html"><span>아파트 매매·전월세·갈아타기 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="apartments.html"><span>아파트 매매·전월세 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
@@ -929,12 +1104,13 @@
         <article class="works-card">
           <div class="works-card__panel">
             <h3 class="works-card__title">동탄 상가·건물·부지</h3>
-            <p class="works-card__sub">사업의 시작과 성장을 함께할게요</p>
+            <p class="works-card__sub">사업의 시작과 성장을 함께합니다.</p>
             <div class="works-card__body">
-              <p>좋은 입지를 찾고, 좋은 조건으로 성사되도록 정성을 다하겠습니다.</p>
+              <p>좋은 입지를 찾고,</p>
+              <p>좋은 조건으로 성사되도록 정성을 다합니다.</p>
             </div>
             <div class="works-card__actions">
-              <a class="works-card__btn" href="sangga.html"><span>상가·건물·부지 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
+              <a class="works-card__btn" href="sangga.html"><span>입점 제안 및 상권 상담</span><span class="works-card__arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
@@ -1085,8 +1261,8 @@
             <figcaption><strong>엄윤진</strong><span>대표공인중개사</span></figcaption>
           </figure>
           <div class="about-strip__body">
-            <p>동탄에서 20년 넘게 살며 도시의 성장과 변화를 지켜봤습니다.<br>제가 살고 있는 동네이기에 더욱 애정을 가지고 중개합니다.</p>
-            <p class="about-strip__strong">동탄 아파트 갈아타기부터 대형 상가·건물·부지까지, 한화명성이 함께합니다.</p>
+            <p>20년 넘게 동탄에 살며<br>도시가 자리 잡고 변화하는 모습을<br>가까이에서 지켜봐왔습니다.<br><br>제가 사는 동네이기에<br>더욱 애정을 가지고 중개합니다.</p>
+            <p class="about-strip__strong">오래 이어지는 인연을 소중히 여기며,<br>다시 찾고 싶은 중개사가 되겠습니다.</p>
           </div>
         </div>
 
