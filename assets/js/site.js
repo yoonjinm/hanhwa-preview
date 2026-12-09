@@ -124,7 +124,7 @@
 
 /* ==========================================================================
    v3 보강 (2026-12-02) — 영업 상태 배지 · 중개보수 계산기 · 전세 위험 점검
-   · 간편 상담 문의(복사 후 카카오톡 1:1 대화 열기)
+   · 간편 상담 문의(메일 접수 — FormSubmit AJAX)
    서버 없이 브라우저에서만 계산합니다. 입력값은 어디에도 저장·전송하지 않습니다.
    ========================================================================== */
 (function () {
@@ -586,8 +586,8 @@
   }
 
   /* ---------- 4) 간편 상담 문의 ----------------------------------------
-     입력 내용을 복사한 뒤 카카오톡 1:1 대화를 새 창으로 엽니다.
-     서버 전송은 하지 않습니다(정적 사이트). */
+     작성한 내용을 FormSubmit(AJAX)으로 메일 접수합니다(2026-12-09).
+     서버를 두지 않고 정적 사이트에서 바로 발송합니다. */
   function copyText(text) {
     var ok = false;
     try {
@@ -608,11 +608,33 @@
     return ok;
   }
 
+  /* 접수 일시 — 한국 시간 기준 'YYYY-MM-DD HH:MM' */
+  function seoulStamp() {
+    try {
+      return new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date()).replace(/\s+/g, ' ').trim();
+    } catch (e) {
+      var d = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate())
+        + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    }
+  }
+
   var form = document.querySelector('[data-inquiry]');
   if (form) {
     var toast = form.querySelector('[data-inquiry-toast]');
+    var submitBtn = form.querySelector('.inquiry-submit');
+    var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/myeongseong23@naver.com';
+    var sending = false;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) { return; }
+
       var nameEl = form.querySelector('[name="name"]');
       var telEl = form.querySelector('[name="tel"]');
       var msgEl = form.querySelector('[name="message"]');
@@ -622,39 +644,91 @@
       var msg = (msgEl.value || '').trim();
       var digits = tel.replace(/[^0-9]/g, '');
 
-      function warn(text) {
-        if (!toast) { return; }
-        toast.textContent = text;
-        toast.className = 'inquiry-toast is-visible is-error';
+      function warn(text, el) {
+        if (toast) {
+          toast.textContent = text;
+          toast.className = 'inquiry-toast is-visible is-error';
+        }
+        if (el && el.focus) { el.focus(); }
       }
 
-      if (!name) { warn('이름을 적어 주세요.'); nameEl.focus(); return; }
-      if (digits.length < 9) { warn('연락처를 정확히 적어 주세요. (예: 010-0000-0000)'); telEl.focus(); return; }
-      if (!msg) { warn('상담 내용을 적어 주세요. 단지·상가 이름이나 궁금한 점 한 줄이면 됩니다.'); msgEl.focus(); return; }
-      if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.'); agreeEl.focus(); return; }
+      if (!name) { warn('이름을 적어 주세요.', nameEl); return; }
+      if (digits.length < 9) { warn('연락처를 정확히 적어 주세요. (예: 010-0000-0000)', telEl); return; }
+      if (!msg) { warn('상담 내용을 적어 주세요. 단지·상가 이름이나 궁금한 점 한 줄이면 됩니다.', msgEl); return; }
+      if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
 
+      var subject = '[한화명성부동산] 간편 상담 - ' + name;
       var body = '[동탄역한화명성부동산 간편 상담 문의]\n'
         + '이름 : ' + name + '\n'
         + '연락처 : ' + tel + '\n'
         + '내용 : ' + msg;
+      var mailHref = 'mailto:myeongseong23@naver.com?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
 
-      // 팝업 차단을 피하려고 클릭 처리 안에서 먼저 창을 엽니다.
-      // 'noopener'를 세 번째 인자로 넘기면 Chrome이 null을 돌려주며 현재 탭까지 이동하므로,
-      // 창을 연 뒤 opener만 끊습니다.
-      var win = window.open('https://open.kakao.com/o/sZyjerOf', '_blank');
-      if (win) { win.opener = null; }
-      var copied = copyText(body);
+      var payload = {
+        '_subject': subject,
+        '_template': 'table',
+        '_captcha': 'false',
+        '접수 구분': '간편 상담 문의',
+        '성함': name,
+        '연락처': tel,
+        '상담 내용': msg,
+        '개인정보 수집·이용 동의': '동의함',
+        '접수 일시': seoulStamp()
+      };
 
-      if (toast) {
-        toast.className = 'inquiry-toast is-visible';
-        toast.textContent = copied
-          ? '입력하신 내용을 복사했습니다. 열린 카카오톡 대화창에서 붙여넣어 보내 주세요.'
-          : '카카오톡 대화창을 열었습니다. 아래 내용을 복사해 붙여넣어 보내 주세요.';
+      sending = true;
+      var original = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '전송 중...'; }
+      if (toast) { toast.className = 'inquiry-toast'; toast.textContent = ''; }
+
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) { settled = true; fail(); }
+      }, 15000);
+
+      function restore() {
+        sending = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = original; }
       }
-      if (!win && toast) {
-        toast.textContent = '팝업이 막혀 카카오톡 대화창을 열지 못했습니다. 내용은 복사해 두었으니 카카오톡에서 붙여넣어 보내 주세요.';
+      function done() {
+        if (settled) { return; }
+        settled = true;
+        clearTimeout(timer);
+        restore();
+        form.reset();
+        if (toast) {
+          toast.className = 'inquiry-toast is-visible';
+          toast.textContent = '상담 신청이 접수되었습니다. 빠른 시간 내 연락드리겠습니다.';
+        }
       }
+      function fail() {
+        if (settled) { return; }
+        settled = true;
+        clearTimeout(timer);
+        restore();
+        copyText(body);
+        if (toast) {
+          toast.className = 'inquiry-toast is-visible is-error';
+          toast.innerHTML = '지금은 신청을 보내지 못했습니다. 작성하신 내용은 복사해 두었습니다. '
+            + '<a href="' + mailHref + '" style="color:inherit;text-decoration:underline">메일로 보내기</a>'
+            + '를 눌러 보내 주시거나 전화 031-378-7171로 연락 주세요.';
+        }
+      }
+
+      fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; })
+          .catch(function () { return { ok: res.ok, data: {} }; });
+      }).then(function (r) {
+        var ok = r.ok && r.data && (r.data.ok === true || String(r.data.success).toLowerCase() === 'true');
+        if (ok) { done(); } else { fail(); }
+      })['catch'](function () { fail(); });
     });
+
 
     var openBtn = form.querySelector('[data-consent-open]');
     var modal = document.querySelector('[data-consent-modal]');
