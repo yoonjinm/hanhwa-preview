@@ -654,6 +654,34 @@
     .cons-chips--gala4 .cons-chip span,
     .cons-chips--gala5 .cons-chip span { font-size: 0.81rem; }
   }
+
+  /* ===== 상담 신청 위 안내 박스라인 (2026-12-10 · 시안 A) ===== */
+  .nbox { margin: 0 0 30px; }
+  .nbox p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    letter-spacing: -0.005em;
+    color: #3d4653;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .nbox strong { font-weight: 600; color: #8a6435; }
+
+  .nbox--a {
+    padding: 19px 24px 20px 23px;
+    border: 1px solid #eae2d3;
+    border-left: 2px solid var(--gold-2);
+    background: linear-gradient(180deg, #fdfbf6 0%, #f8f5ee 100%);
+    box-shadow: 0 18px 28px -28px rgba(15, 28, 46, 0.3);
+  }
+
+  @media (max-width: 640px) {
+    .nbox { margin-bottom: 24px; }
+    .nbox p { font-size: 0.9rem; line-height: 1.92; }
+    .nbox--a { padding: 16px 17px 17px 16px; }
+  }
 </style>
 
 
@@ -735,6 +763,10 @@
   <!-- ===== 단일 통합 접수창 (2026-12-03) ===== -->
   <section class="section section--tight cons-main" id="sng-form">
     <div class="wrap cons-inner">
+
+      <div class="nbox nbox--a" role="note">
+        <p>부동산은 개별적인 특성이 있어 여러 조건을 종합적으로 고려해야 합니다.<br>신중한 의사결정과 안전한 거래를 위해 <strong>전문 공인중개사와 충분히 상담하세요.</strong></p>
+      </div>
 
       <div class="head head--wide cons-head">
         <p class="eyebrow">상담 신청</p>
