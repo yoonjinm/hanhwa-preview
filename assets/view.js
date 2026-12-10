@@ -92,6 +92,13 @@
     return kstDateLabel(share && share.expiresAt);
   }
 
+  /* 작성일도 같은 검사를 거칩니다 — 옛 스냅샷의 깨진 라벨을 화면에 그대로 쓰지 않습니다. */
+  function createdLabel(share) {
+    var raw = String((share && share.dateLabel) || '').trim();
+    if (LABEL_OK.test(raw)) return raw;
+    return kstDateLabel(share && share.createdAt);
+  }
+
   /* CTA 아래 작은 안내 — 만료일 + 개별 제공 안내(대표님 지정 문구) */
   function expireNoteEl(share) {
     var label = expiresLabel(share);
@@ -315,7 +322,8 @@
     }
 
     var meta = el('div', { cls: 'hero-meta' });
-    if (share.dateLabel) meta.appendChild(el('span', { text: share.dateLabel }));
+    var dl = createdLabel(share);
+    if (dl) meta.appendChild(el('span', { text: dl }));
     if (typeof share.count === 'number' && share.count > 0) {
       var c = el('span', { cls: 'count' });
       c.appendChild(document.createTextNode((share.countUnit || '매물') + ' '));
@@ -360,7 +368,8 @@
 
   function pzHero(share, title) {
     var meta = el('div', { cls: 'hero-meta' });
-    if (share.dateLabel) meta.appendChild(el('span', { text: share.dateLabel }));
+    var dl = createdLabel(share);
+    if (dl) meta.appendChild(el('span', { text: dl }));
     if (typeof share.count === 'number') {
       var c = el('span', { cls: 'count' });
       c.appendChild(document.createTextNode((share.countUnit || '집') + ' '));
