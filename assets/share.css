@@ -706,6 +706,18 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 
 .pz-fine { margin-top: 18px; }
 
+/* 맨 아래 — 공식 홈페이지 작은 텍스트 링크 (강조 버튼 아님) */
+.pz-home { margin: 24px 0 2px; text-align: center; }
+.pz-home a {
+  display: inline-block; padding: 3px 2px;
+  font-size: .8rem; line-height: 1.6; color: #6f6a60; letter-spacing: .01em;
+  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(111, 106, 96, .5); text-decoration-thickness: 1px;
+  transition: color .16s ease, text-decoration-color .16s ease;
+}
+.pz-home a:hover, .pz-home a:focus-visible { color: var(--navy-700); text-decoration-color: currentColor; }
+@media (max-width: 640px) { .pz-home { margin: 22px 0 2px; } .pz-home a { font-size: .82rem; } }
+
 @media print {
   .pz-card, .pz-sec, .pz-check, .pz-final, .pz-toc { box-shadow: none; break-inside: avoid; }
   .pz-card .pz-detail { display: block !important; }

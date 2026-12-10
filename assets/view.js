@@ -18,6 +18,7 @@
   var PHONE = '031-378-7171';
   var TEL = 'tel:0313787171';
   var KAKAO = 'https://open.kakao.com/o/sZyjerOf';
+  var HOME = 'https://hanhwamyeongseong.com/';
   var DEFAULT_TITLE = '한화명성과 함께 보신 실매물';
   var OFFICE = '동탄역한화명성부동산공인중개사사무소';
 
@@ -257,6 +258,8 @@
         ]));
       }
     }
+
+    shell.appendChild(homeLinkEl());
 
     main.appendChild(shell);
     app.appendChild(main);
@@ -719,6 +722,19 @@
     return box;
   }
 
+  /* ── 맨 아래 공식 홈페이지 링크 ───────────────────────────
+     · 제안서 코드(?c=)·개인정보가 붙지 않도록 주소는 고정값만 씁니다.
+     · target=_blank + rel=noopener noreferrer, view.html meta referrer=no-referrer 로
+       Referer·window.opener 로도 식별코드가 넘어가지 않습니다. */
+  function homeLinkEl() {
+    return el('p', { cls: 'pz-home' }, [
+      el('a', {
+        text: '한화명성부동산 공식 홈페이지 둘러보기',
+        attrs: { href: HOME, target: '_blank', rel: 'noopener noreferrer' }
+      })
+    ]);
+  }
+
   function renderProposal(share) {
     var app = document.getElementById('app');
     app.removeAttribute('aria-busy');
@@ -785,6 +801,8 @@
         ]));
       }
     }
+
+    shell.appendChild(homeLinkEl());
 
     main.appendChild(shell);
     app.appendChild(main);
