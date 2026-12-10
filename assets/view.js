@@ -64,6 +64,42 @@
     clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2'
   };
 
+  /* ── 만료일 표기 ────────────────────────────────────────────
+     서버가 내려준 expiresAtLabel 을 그대로 쓰지 않고 한 번 검사합니다.
+       · 정상    : '2026. 12. 24. (목)'  → 그대로 사용
+       · 비정상  : '2026. M. d. (E)' 같은 포맷 문자열, 'Thu' 같은 영어 요일,
+                   빈 값 → expiresAt(ISO)에서 한국 시간 기준으로 다시 만듭니다.
+       · 둘 다 못 읽으면 날짜 없이 안내 문구만 보여 줍니다. */
+  var KST = 'Asia/Seoul';
+  var WEEK_KO = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' };
+  var LABEL_OK = /^\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.\s*\([일월화수목금토]\)$/;
+
+  function kstDateLabel(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime()) || typeof Intl === 'undefined') return '';
+    var p = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: KST, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short'
+    }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    var wd = WEEK_KO[p.weekday];
+    if (!p.year || !p.month || !p.day || !wd) return '';
+    return p.year + '. ' + Number(p.month) + '. ' + Number(p.day) + '. (' + wd + ')';
+  }
+
+  function expiresLabel(share) {
+    var raw = String((share && share.expiresAtLabel) || '').trim();
+    if (LABEL_OK.test(raw)) return raw;
+    return kstDateLabel(share && share.expiresAt);
+  }
+
+  /* CTA 아래 작은 안내 — 만료일 + 개별 제공 안내(대표님 지정 문구) */
+  function expireNoteEl(share) {
+    var label = expiresLabel(share);
+    var text = (label ? '이 링크는 ' + label + '까지 열립니다 · ' : '') +
+      '고객님께 개별 제공하는 링크입니다. 다른 사람에게 전달하지 않도록 부탁드립니다.';
+    return el('p', { cls: 'expire-note' }, [svg(ICON.clock), el('span', { text: text })]);
+  }
+
   /* ── 데이터 ───────────────────────────────────────────────── */
   /* 캐시 방지 — 같은 링크를 다시 열어도 브라우저·중간 캐시의 옛 응답을 쓰지 않습니다.
      (수정·폐기가 손님 링크에 바로 반영되도록 매 요청마다 _ts 를 붙입니다) */
@@ -251,12 +287,7 @@
         ])
       ]));
 
-      if (share.expiresAtLabel) {
-        shell.appendChild(el('p', { cls: 'expire-note' }, [
-          svg(ICON.clock),
-          el('span', { text: '이 링크는 ' + share.expiresAtLabel + '까지 열립니다 · 링크를 받은 분만 볼 수 있습니다' })
-        ]));
-      }
+      shell.appendChild(expireNoteEl(share));
     }
 
     shell.appendChild(homeLinkEl());
@@ -794,12 +825,7 @@
           el('span', { text: share.notice })
         ]));
       }
-      if (share.expiresAtLabel) {
-        shell.appendChild(el('p', { cls: 'expire-note' }, [
-          svg(ICON.clock),
-          el('span', { text: '이 링크는 ' + share.expiresAtLabel + '까지 열립니다 · 링크를 받은 분만 볼 수 있습니다' })
-        ]));
-      }
+      shell.appendChild(expireNoteEl(share));
     }
 
     shell.appendChild(homeLinkEl());
