@@ -64,9 +64,13 @@
   };
 
   /* ── 데이터 ───────────────────────────────────────────────── */
+  /* 캐시 방지 — 같은 링크를 다시 열어도 브라우저·중간 캐시의 옛 응답을 쓰지 않습니다.
+     (수정·폐기가 손님 링크에 바로 반영되도록 매 요청마다 _ts 를 붙입니다) */
   function apiUrl(code) {
-    if (API_BASE) return API_BASE + '?action=shareGet&code=' + encodeURIComponent(code) + (IS_PREVIEW ? '&p=1' : '');
-    return '/api/share/' + encodeURIComponent(code) + (IS_PREVIEW ? '?p=1' : '');
+    var url = API_BASE
+      ? API_BASE + '?action=shareGet&code=' + encodeURIComponent(code) + (IS_PREVIEW ? '&p=1' : '')
+      : '/api/share/' + encodeURIComponent(code) + (IS_PREVIEW ? '?p=1' : '');
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + '_ts=' + Date.now();
   }
 
   function jsonp(url, ms) {
@@ -96,7 +100,7 @@
         return body.share;
       });
     }
-    return fetch(apiUrl(code), { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    return fetch(apiUrl(code), { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
           return { ok: res.ok && body.ok !== false, status: res.status, body: body };
@@ -201,6 +205,10 @@
   }
 
   function render(share) {
+    if (share && (share.layout === 'proposal' || Number(share.v) >= 2 || Array.isArray(share.blocks))) {
+      renderProposal(share);
+      return;
+    }
     var app = document.getElementById('app');
     app.removeAttribute('aria-busy');
     app.textContent = '';
@@ -296,6 +304,497 @@
       kids.push(el('p', { cls: 'hero-note' }, [el('b', { text: share.intro })]));
     }
     return el('header', { cls: 'hero' }, [el('div', { cls: 'shell' }, kids)]);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     매물제안서(v2) — 블로그형 손님 화면
+     · share.layout === 'proposal' 일 때만 이 경로로 들어옵니다.
+     · v1(매물공유장) JSON 은 위의 기존 render() 가 그대로 그립니다(하위 호환).
+     ══════════════════════════════════════════════════════════ */
+
+  function pzLines(text) {
+    return String(text || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function pzPara(text, cls) {
+    var lines = pzLines(text);
+    if (!lines.length) return null;
+    var box = el('div', { cls: cls || 'pz-para' });
+    lines.forEach(function (ln) { box.appendChild(el('p', { text: ln })); });
+    return box;
+  }
+
+  function pzHero(share, title) {
+    var meta = el('div', { cls: 'hero-meta' });
+    if (share.dateLabel) meta.appendChild(el('span', { text: share.dateLabel }));
+    if (typeof share.count === 'number') {
+      var c = el('span', { cls: 'count' });
+      c.appendChild(document.createTextNode((share.countUnit || '집') + ' '));
+      c.appendChild(el('b', { text: String(share.count) }));
+      c.appendChild(document.createTextNode('곳'));
+      meta.appendChild(c);
+    }
+    if (share.agentLabel) meta.appendChild(el('span', { text: share.agentLabel }));
+
+    var kids = [
+      el('div', { cls: 'hero-top' }, [
+        el('div', { cls: 'office' }, [el('span', { cls: 'dot', attrs: { 'aria-hidden': 'true' } }), el('b', { text: OFFICE })]),
+        el('span', { cls: 'private-badge' }, [svg(ICON.lock), document.createTextNode('비공개 · 검색 비노출')])
+      ]),
+      el('p', { cls: 'pz-pill', text: share.eyebrow || '고객님 전용 매물제안서' }),
+      el('h1', { text: title }),
+      meta
+    ];
+    var greet = pzPara(share.greeting, 'hero-note pz-greet');
+    if (greet) kids.push(greet);
+    else if (share.intro) kids.push(el('p', { cls: 'hero-note' }, [el('b', { text: share.intro })]));
+    return el('header', { cls: 'hero hero--pz' }, [el('div', { cls: 'shell' }, kids)]);
+  }
+
+  /* 거래 상태 배지 — 정상(진행중)은 표시하지 않습니다 */
+  function stateClass(state) {
+    if (state === '가격 변경') return 'price';
+    if (state === '계약 완료') return 'done';
+    if (state === '거래 불가') return 'off';
+    return '';
+  }
+
+  /* 요약에 보일 핵심 가격 한 줄 (매매가 / 보증금·월세) */
+  function priceAtGlance(item) {
+    var p = item.price || {};
+    if (!p.value && !p.note) return '';
+    if (p.label === '보증금') return '보증금 ' + (p.value || '') + (p.note ? ' · ' + p.note : '');
+    return (p.label ? p.label + ' ' : '') + (p.value || '') + (p.unit || '');
+  }
+
+  function scrollToId(id) {
+    var t = document.getElementById(id);
+    if (!t) return;
+    try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { t.scrollIntoView(); }
+  }
+
+  /* 상단 요약·목차 — 매물 이름과 핵심 가격을 한눈에, 누르면 그 카드로 이동 */
+  function pzToc(share, listings, hasCompare) {
+    var box = el('nav', { cls: 'pz-toc', attrs: { 'aria-label': '오늘 함께 본 집' } });
+    var head = el('div', { cls: 'pz-toc-head' }, [
+      el('span', { cls: 'pz-toc-lab', text: '오늘 함께 본 집' }),
+      el('span', { cls: 'pz-toc-count', text: listings.length + '곳' })
+    ]);
+    if (share.compose) head.appendChild(el('span', { cls: 'pz-toc-mode', text: share.compose }));
+    box.appendChild(head);
+
+    var row = el('div', { cls: 'pz-toc-row' });
+    listings.forEach(function (l, i) {
+      var anchor = 'prop-' + (l.id || i);
+      var a = el('a', {
+        cls: 'pz-toc-item' + (i === 0 ? ' is-pick' : ''),
+        attrs: { href: '#' + anchor },
+        on: { click: function (e) { e.preventDefault(); scrollToId(anchor); } }
+      });
+      var body = el('span', { cls: 'pz-toc-body' });
+      var nameRow = el('span', { cls: 'pz-toc-name' });
+      nameRow.appendChild(el('span', { cls: 't', text: l.title || '매물' }));
+      if (i === 0) nameRow.appendChild(el('span', { cls: 'star', text: '⭐ 대표 추천' }));
+      if (l.state) nameRow.appendChild(el('span', { cls: 'st st--' + stateClass(l.state), text: l.state }));
+      body.appendChild(nameRow);
+      var pt = priceAtGlance(l);
+      if (pt) body.appendChild(el('span', { cls: 'p', text: pt }));
+      a.appendChild(el('span', { cls: 'n', text: String(i + 1) }));
+      a.appendChild(body);
+      row.appendChild(a);
+    });
+    box.appendChild(row);
+
+    if (hasCompare) {
+      box.appendChild(el('button', {
+        cls: 'pz-toc-cmp',
+        text: '📊 매물 비교표 바로가기',
+        attrs: { type: 'button' },
+        on: { click: function () { scrollToId('pz-compare'); } }
+      }));
+    }
+    return box;
+  }
+
+  function pzListing(item, n, total, expanded) {
+    var st = stateClass(item.state);
+    var card = el('article', {
+      cls: 'pz-card' + (st ? ' pz-card--' + st : ''),
+      attrs: { id: 'prop-' + (item.id || n) }
+    });
+
+    var top = el('div', { cls: 'pz-card-top' }, [
+      el('span', { cls: 'pz-num', text: '매물 ' + n })
+    ]);
+    if (st) top.appendChild(el('span', { cls: 'pz-state pz-state--' + st, text: item.state }));
+    if (n === 1) top.appendChild(el('span', { cls: 'pz-pick', text: '⭐ 대표 추천' }));
+    if (item.sub) top.appendChild(el('span', { cls: 'pz-top-sub', text: item.sub }));
+    if (total > 1) top.appendChild(el('span', { cls: 'pz-top-total', text: total + '곳 중 ' + n }));
+    card.appendChild(top);
+
+    if (item.state && item.stateNote) {
+      card.appendChild(el('p', { cls: 'pz-state-note pz-state-note--' + st, text: item.stateNote }));
+    }
+
+    var head = el('div', { cls: 'pz-card-head' }, [el('h2', { cls: 'pz-title', text: item.title || '매물' })]);
+    var pt = priceAtGlance(item);
+    if (pt) head.appendChild(el('p', { cls: 'pz-card-price', text: pt }));
+    card.appendChild(head);
+
+    card.appendChild(galleryEl(item));
+
+    var open = expanded !== false;
+    card.classList.toggle('is-open', open);
+
+    if (total > 1) {
+      var label = el('span', { text: open ? '상세 내용 접기' : '상세 내용 펼치기' });
+      var chev = el('span', { cls: 'chev', text: open ? '▲' : '▼', attrs: { 'aria-hidden': 'true' } });
+      var btn = el('button', {
+        cls: 'pz-toggle',
+        attrs: { type: 'button', 'aria-expanded': open ? 'true' : 'false' },
+        on: {
+          click: function () {
+            open = !open;
+            card.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            label.textContent = open ? '상세 내용 접기' : '상세 내용 펼치기';
+            chev.textContent = open ? '▲' : '▼';
+          }
+        }
+      });
+      btn.appendChild(label);
+      btn.appendChild(chev);
+      card.appendChild(btn);
+    }
+
+    var detail = el('div', { cls: 'pz-detail' });
+
+    var tags = el('div', { cls: 'pz-tags' }, []);
+    [item.deal, item.typeLine, item.cat].forEach(function (t) {
+      if (t) tags.appendChild(el('span', { cls: 'pz-chip', text: t }));
+    });
+    if (n === 1) tags.appendChild(el('span', { cls: 'pz-chip pz-chip--gold', text: '먼저 추천' }));
+    detail.appendChild(tags);
+
+    if (item.unit && item.unit.display) {
+      var unit = el('p', { cls: 'pz-unit' }, [
+        el('span', { cls: 'ic', text: '⟡', attrs: { 'aria-hidden': 'true' } }),
+        el('span', { text: item.unit.display })
+      ]);
+      if (item.unit.open === false) unit.appendChild(el('span', { cls: 'pz-mask', text: '동·호수 비공개' }));
+      detail.appendChild(unit);
+    }
+
+    if (item.line) detail.appendChild(el('p', { cls: 'pz-line', text: item.line }));
+
+    if (item.highlight) {
+      detail.appendChild(el('div', { cls: 'pz-highlight' }, [
+        el('span', { cls: 'ic', text: '💡', attrs: { 'aria-hidden': 'true' } }),
+        el('div', { cls: 'tx' }, [el('b', { text: '이 집에서 먼저 보실 점' }), el('p', { text: item.highlight })])
+      ]));
+    }
+
+    var desc = pzPara(item.desc, 'pz-desc');
+    if (desc) detail.appendChild(desc);
+
+    if ((item.pros && item.pros.length) || (item.cautions && item.cautions.length)) {
+      var grid = el('div', { cls: 'pz-pros' });
+      if (item.pros && item.pros.length) {
+        var good = el('div', { cls: 'pz-pros-col' }, [el('h3', { text: '좋았던 점' })]);
+        var ul = el('ul', {});
+        item.pros.forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+        good.appendChild(ul);
+        grid.appendChild(good);
+      }
+      if (item.cautions && item.cautions.length) {
+        var warn = el('div', { cls: 'pz-pros-col pz-pros-col--warn' }, [el('h3', { text: '미리 말씀드릴 점' })]);
+        var ul2 = el('ul', {});
+        item.cautions.forEach(function (t) { ul2.appendChild(el('li', { text: t })); });
+        warn.appendChild(ul2);
+        grid.appendChild(warn);
+      }
+      detail.appendChild(grid);
+    }
+
+    if (item.specs && item.specs.length) {
+      var spec = el('div', { cls: 'pz-spec' }, [el('h3', { text: '집 정보' })]);
+      var dl = el('dl', {});
+      item.specs.forEach(function (s) {
+        dl.appendChild(el('div', {}, [el('dt', { text: s.k }), el('dd', { text: s.v })]));
+      });
+      spec.appendChild(dl);
+      detail.appendChild(spec);
+    }
+
+    if (item.agentNote) {
+      detail.appendChild(el('blockquote', { cls: 'pz-agent' }, [
+        el('b', { text: '중개사 추천 의견' }),
+        el('p', { text: item.agentNote }),
+        el('cite', { text: '동탄역 한화명성부동산 · 엄윤진 대표' })
+      ]));
+    }
+
+    if (item.map && (item.map.label || item.map.url)) {
+      var mapUrl = item.map.url || ('https://map.kakao.com/link/search/' + encodeURIComponent(item.map.label || item.title || ''));
+      var mapBox = el('div', { cls: 'pz-map' }, [
+        el('div', { cls: 'pz-map-canvas', attrs: { 'aria-hidden': 'true' } }, [
+          el('span', { cls: 'pin', text: '📍' }),
+          el('span', { cls: 'grid', attrs: { 'aria-hidden': 'true' } })
+        ]),
+        el('div', { cls: 'pz-map-foot' }, [
+          el('span', { cls: 'lab', text: item.map.label || item.title || '위치' }),
+          el('a', { cls: 'pz-map-link', text: '카카오맵으로 열기', attrs: { href: mapUrl, target: '_blank', rel: 'noopener noreferrer' } })
+        ])
+      ]);
+      detail.appendChild(mapBox);
+    }
+
+    card.appendChild(detail);
+    return card;
+  }
+
+  /* ── 본문 블록 ─────────────────────────────────────────── */
+  function pzBlock(b) {
+    var type = String(b.type || '');
+    if (type === 'text') {
+      var sec = el('section', { cls: 'pz-sec' + (b.bold ? ' is-bold' : '') + (b.size === 'big' ? ' is-big' : '') + (b.size === 'small' ? ' is-small' : '') + (b.color ? ' c-' + b.color : '') + (b.align ? ' a-' + b.align : '') });
+      if (b.title) sec.appendChild(el('h2', { cls: 'pz-sec-title', text: b.title }));
+      var body = pzPara(b.text);
+      if (body) sec.appendChild(body);
+      return sec;
+    }
+    if (type === 'highlight') {
+      return el('section', { cls: 'pz-quote' }, [
+        (b.title ? el('span', { cls: 'lab', text: b.title }) : null),
+        el('p', { text: b.text || '' })
+      ]);
+    }
+    if (type === 'table') {
+      var wrap = el('div', { cls: 'pz-table-wrap' });
+      var table = el('table', { cls: 'pz-table' });
+      if (b.head && b.head.length) {
+        var thead = el('thead', {});
+        var tr = el('tr', {});
+        b.head.forEach(function (c) { tr.appendChild(el('th', { text: c })); });
+        thead.appendChild(tr);
+        table.appendChild(thead);
+      }
+      var tbody = el('tbody', {});
+      (b.rows || []).forEach(function (r) {
+        var row = el('tr', {});
+        (r || []).forEach(function (c) { row.appendChild(el('td', { text: c })); });
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      if (b.title) return el('section', { cls: 'pz-sec' }, [el('h2', { cls: 'pz-sec-title', text: b.title }), wrap]);
+      return wrap;
+    }
+    if (type === 'checklist') {
+      var cl = el('section', { cls: 'pz-check' });
+      if (b.title) cl.appendChild(el('h2', { cls: 'pz-sec-title', text: b.title }));
+      var ul = el('ul', {});
+      (b.items || []).forEach(function (x) {
+        ul.appendChild(el('li', {}, [el('span', { cls: 'box', attrs: { 'aria-hidden': 'true' } }), el('span', { text: x.text || '' })]));
+      });
+      cl.appendChild(ul);
+      return cl;
+    }
+    if (type === 'divider') return el('hr', { cls: 'pz-hr' });
+    if (type === 'photos') {
+      var sec2 = el('section', { cls: 'pz-sec' });
+      if (b.title) sec2.appendChild(el('h2', { cls: 'pz-sec-title', text: b.title }));
+      sec2.appendChild(galleryEl({ title: b.title || '사진', photos: b.photos || [] }));
+      return sec2;
+    }
+    if (type === 'video') {
+      return el('section', { cls: 'pz-sec' }, [
+        (b.title ? el('h2', { cls: 'pz-sec-title', text: b.title }) : null),
+        el('a', { cls: 'pz-linkbox', attrs: { href: b.url, target: '_blank', rel: 'noopener noreferrer' } }, [
+          el('span', { cls: 'ic', text: '▶', attrs: { 'aria-hidden': 'true' } }),
+          el('span', { text: b.label || '영상으로 보기' })
+        ])
+      ]);
+    }
+    if (type === 'floorplan') {
+      var sec3 = el('section', { cls: 'pz-sec' });
+      sec3.appendChild(el('h2', { cls: 'pz-sec-title', text: b.title || '평면도' }));
+      if (b.photos && b.photos.length) sec3.appendChild(galleryEl({ title: b.title || '평면도', photos: b.photos }));
+      if (b.url) sec3.appendChild(el('a', { cls: 'pz-linkbox', attrs: { href: b.url, target: '_blank', rel: 'noopener noreferrer' } }, [
+        el('span', { cls: 'ic', text: '📐', attrs: { 'aria-hidden': 'true' } }),
+        el('span', { text: '평면도 크게 보기' })
+      ]));
+      return sec3;
+    }
+    if (type === 'map') {
+      var mUrl = b.url || ('https://map.kakao.com/link/search/' + encodeURIComponent(b.label || b.title || ''));
+      return el('section', { cls: 'pz-sec' }, [
+        el('h2', { cls: 'pz-sec-title', text: b.title || '위치' }),
+        el('div', { cls: 'pz-map' }, [
+          el('div', { cls: 'pz-map-canvas', attrs: { 'aria-hidden': 'true' } }, [el('span', { cls: 'pin', text: '📍' }), el('span', { cls: 'grid' })]),
+          el('div', { cls: 'pz-map-foot' }, [
+            el('span', { cls: 'lab', text: b.label || '' }),
+            el('a', { cls: 'pz-map-link', text: '카카오맵으로 열기', attrs: { href: mUrl, target: '_blank', rel: 'noopener noreferrer' } })
+          ])
+        ])
+      ]);
+    }
+    return null;
+  }
+
+  /* ── 비교표 ─────────────────────────────────────────────── */
+  function pzCompare(cmp) {
+    var sec = el('section', { cls: 'pz-compare', attrs: { id: 'pz-compare' } });
+    sec.appendChild(el('div', { cls: 'pz-sec-head' }, [
+      el('h2', { text: cmp.title || '두 집 한눈에 비교' }),
+      el('span', { text: '가격 · 조건 비교' })
+    ]));
+    var wrap = el('div', { cls: 'pz-table-wrap' });
+    var table = el('table', { cls: 'pz-table pz-table--compare' });
+    var thead = el('thead', {});
+    var tr = el('tr', {}, [el('th', { attrs: { scope: 'col' }, text: '' })]);
+    (cmp.cols || []).forEach(function (c) { tr.appendChild(el('th', { attrs: { scope: 'col' }, text: c })); });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = el('tbody', {});
+    (cmp.rows || []).forEach(function (r) {
+      var vals = r.values || [];
+      var uniq = {};
+      vals.forEach(function (v) { uniq[String(v || '')] = true; });
+      var row = el('tr', { cls: Object.keys(uniq).length > 1 ? 'is-diff' : '' });
+      row.appendChild(el('th', { attrs: { scope: 'row' }, text: r.label || '' }));
+      vals.forEach(function (v) { row.appendChild(el('td', { text: v || '—' })); });
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    sec.appendChild(wrap);
+    sec.appendChild(el('p', { cls: 'pz-compare-note', text: '두 집에서 달라지는 부분만 바탕을 넣었습니다. 표는 옆으로 넘겨 볼 수 있습니다.' }));
+    return sec;
+  }
+
+  /* ── 계약 전 안내(아코디언) ─────────────────────────────── */
+  function pzNotices(notices, title) {
+    var sec = el('section', { cls: 'pz-notice' });
+    sec.appendChild(el('div', { cls: 'pz-sec-head' }, [
+      el('h2', { text: title || '계약 전에 챙기실 것' }),
+      el('span', { text: '보관함에서 고른 안내' })
+    ]));
+    notices.forEach(function (g, i) {
+      var d = el('details', { cls: 'pz-acc', attrs: i === 0 ? { open: 'open' } : {} }, [
+        el('summary', {}, [
+          el('span', { cls: 'cat', text: g.cat }),
+          el('span', { cls: 'n', text: String((g.items || []).length) })
+        ])
+      ]);
+      var ul = el('ul', {});
+      (g.items || []).forEach(function (x) {
+        var li = el('li', {}, [el('span', { cls: 'dot', attrs: { 'aria-hidden': 'true' } })]);
+        li.appendChild(el('span', { text: x.text }));
+        if (x.link) {
+          li.appendChild(el('a', {
+            cls: 'pz-inline-link', text: x.linkLabel || '자세히 보기',
+            attrs: { href: x.link, target: '_blank', rel: 'noopener noreferrer' }
+          }));
+        }
+        ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      sec.appendChild(d);
+    });
+    return sec;
+  }
+
+  function pzCta(share) {
+    var box = el('section', { cls: 'pz-final' }, [
+      el('p', { cls: 'eyebrow', text: '다음 결과 확인' }),
+      el('h2', { text: '두 집 중 어디가 더 마음에 드셨는지 알려 주세요' }),
+      el('p', { cls: 'pz-final-note', text: '더 맞는 매물이 나오면 같은 방식으로 정리해 보내드립니다.' }),
+      el('div', { cls: 'pz-final-btns' }, [
+        el('a', { cls: 'btn btn--gold', attrs: { href: share.kakao || KAKAO, target: '_blank', rel: 'noopener noreferrer' } }, [svg(ICON.chat), document.createTextNode('1:1 카카오 상담')]),
+        el('a', { cls: 'btn btn--line', attrs: { href: TEL } }, [svg(ICON.phone), document.createTextNode('전화 ' + PHONE)])
+      ])
+    ]);
+    return box;
+  }
+
+  function renderProposal(share) {
+    var app = document.getElementById('app');
+    app.removeAttribute('aria-busy');
+    app.textContent = '';
+
+    var title = share.title || DEFAULT_TITLE;
+    document.title = title + ' | 동탄역 한화명성부동산';
+    app.appendChild(pzHero(share, title));
+
+    var listings = Array.isArray(share.listings) ? share.listings : [];
+    var blocks = Array.isArray(share.blocks) ? share.blocks : [];
+    var byId = {};
+    listings.forEach(function (l) { byId[l.id] = l; });
+
+    var main = el('main', { attrs: { id: 'main' } });
+    var shell = el('div', { cls: 'shell' });
+
+    if (!listings.length && !blocks.length) {
+      shell.appendChild(el('div', { cls: 'state state--inline' }, [
+        el('h2', { text: '정리 중입니다' }),
+        el('p', { text: '아직 담긴 내용이 없습니다. 잠시 뒤 다시 열어 주세요.' })
+      ]));
+    } else {
+      var hasCompare = !!(share.comparisons && share.comparisons.on && listings.length >= 2);
+      if (listings.length) shell.appendChild(pzToc(share, listings, hasCompare));
+
+      var flow = el('div', { cls: 'pz-flow' });
+      var n = 0;
+      blocks.forEach(function (b) {
+        if (!b) return;
+        if (b.type === 'listing') {
+          var item = byId[b.id];
+          if (!item) return;
+          n += 1;
+          flow.appendChild(pzListing(item, n, listings.length, listings.length === 1 || n === 1));
+          return;
+        }
+        var node = pzBlock(b);
+        if (node) flow.appendChild(node);
+      });
+      if (!blocks.length && listings.length) {
+        listings.forEach(function (it) { n += 1; flow.appendChild(pzListing(it, n, listings.length, listings.length === 1 || n === 1)); });
+      }
+      shell.appendChild(flow);
+
+      if (share.comparisons && share.comparisons.on && listings.length >= 2) {
+        shell.appendChild(pzCompare(share.comparisons));
+      }
+      if (share.notices && share.notices.length) {
+        shell.appendChild(pzNotices(share.notices, share.noticeTitle));
+      }
+      shell.appendChild(pzCta(share));
+
+      if (share.notice) {
+        shell.appendChild(el('p', { cls: 'notice pz-fine' }, [
+          el('span', { cls: 'mark', text: '※', attrs: { 'aria-hidden': 'true' } }),
+          el('span', { text: share.notice })
+        ]));
+      }
+      if (share.expiresAtLabel) {
+        shell.appendChild(el('p', { cls: 'expire-note' }, [
+          svg(ICON.clock),
+          el('span', { text: '이 링크는 ' + share.expiresAtLabel + '까지 열립니다 · 링크를 받은 분만 볼 수 있습니다' })
+        ]));
+      }
+    }
+
+    main.appendChild(shell);
+    app.appendChild(main);
+
+    if (listings.length) {
+      app.appendChild(el('div', { cls: 'mobile-cta' }, [
+        el('a', { cls: 'btn btn--line', attrs: { href: TEL } }, [svg(ICON.phone), document.createTextNode('전화')]),
+        el('a', { cls: 'btn btn--gold', attrs: { href: share.kakao || KAKAO, target: '_blank', rel: 'noopener noreferrer' } }, [svg(ICON.chat), document.createTextNode('1:1 카톡 상담')])
+      ]));
+    }
   }
 
   /* ── 매물 카드 ────────────────────────────────────────────── */
