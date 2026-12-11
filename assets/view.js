@@ -249,6 +249,10 @@
   }
 
   function render(share) {
+    if (share && (share.layout === 'guide' || Array.isArray(share.chips) || Array.isArray(share.sections))) {
+      renderGuide(share);
+      return;
+    }
     if (share && (share.layout === 'proposal' || Number(share.v) >= 2 || Array.isArray(share.blocks))) {
       renderProposal(share);
       return;
@@ -578,6 +582,16 @@
       ]));
     }
 
+    if (item.video) {
+      detail.appendChild(el('a', {
+        cls: 'pz-inline-link', text: '🎬 영상으로 보기',
+        attrs: { href: item.video, target: '_blank', rel: 'noopener noreferrer' }
+      }));
+    }
+    if (item.floorplan) {
+      detail.appendChild(el('img', { cls: 'pz-floorplan', attrs: { src: item.floorplan, alt: '평면도', loading: 'lazy' } }));
+    }
+
     if (item.map && (item.map.label || item.map.url)) {
       var mapUrl = item.map.url || ('https://map.kakao.com/link/search/' + encodeURIComponent(item.map.label || item.title || ''));
       var mapBox = el('div', { cls: 'pz-map' }, [
@@ -773,6 +787,122 @@
         attrs: { href: HOME, target: '_blank', rel: 'noopener noreferrer' }
       })
     ]);
+  }
+
+  /* ── 고객 안내문 (v3) ────────────────────────────────────── */
+  function renderGuide(share) {
+    var app = document.getElementById('app');
+    app.removeAttribute('aria-busy');
+    app.textContent = '';
+
+    var title = share.title || '상담 및 매물 안내';
+    document.title = title + ' | 동탄역 한화명성부동산';
+
+    var meta = el('div', { cls: 'hero-meta' });
+    var dl = createdLabel(share);
+    if (dl) meta.appendChild(el('span', { text: dl }));
+    if (typeof share.count === 'number') {
+      meta.appendChild(el('span', { cls: 'count' }, [document.createTextNode('안내 '), el('b', { text: String(share.count) }), document.createTextNode('건')]));
+    }
+    if (share.agentLabel) meta.appendChild(el('span', { text: share.agentLabel }));
+
+    var kids = [
+      el('div', { cls: 'hero-top' }, [
+        el('div', { cls: 'office' }, [el('span', { cls: 'dot', attrs: { 'aria-hidden': 'true' } }), el('b', { text: OFFICE })]),
+        el('span', { cls: 'private-badge' }, [svg(ICON.lock), document.createTextNode('고객님께만 보내드린 안내문')])
+      ]),
+      el('p', { cls: 'pz-pill', text: share.eyebrow || '고객님께 드리는 안내문' }),
+      el('h1', { text: title }),
+      meta
+    ];
+    if (share.toName) kids.push(el('p', { cls: 'hero-note gd-to', text: share.toName + ' 님께' }));
+    if (share.greeting) {
+      var greet = pzPara(share.greeting, 'hero-note pz-greet');
+      if (greet) kids.push(greet);
+    }
+    app.appendChild(el('header', { cls: 'hero hero--pz' }, [el('div', { cls: 'shell' }, kids)]));
+
+    var main = el('main', { attrs: { id: 'main' } });
+    var shell = el('div', { cls: 'shell' });
+
+    var chips = Array.isArray(share.chips) ? share.chips : [];
+    if (chips.length) {
+      var cbox = el('section', { cls: 'gd-chips', attrs: { 'aria-label': '상담 문구' } });
+      chips.forEach(function (c) {
+        cbox.appendChild(el('div', { cls: 'gd-chip' }, [
+          el('b', { text: c.label || '' }), el('p', { text: c.text || '' })
+        ]));
+      });
+      shell.appendChild(cbox);
+    }
+
+    var sections = Array.isArray(share.sections) ? share.sections : [];
+    if (!sections.length && !chips.length && !share.greeting) {
+      shell.appendChild(el('div', { cls: 'state state--inline' }, [
+        el('h2', { text: '정리 중입니다' }),
+        el('p', { text: '아직 담긴 안내가 없습니다. 잠시 뒤 다시 열어 주세요.' })
+      ]));
+    }
+    sections.forEach(function (sec) {
+      var box = el('section', { cls: 'gd-sec' });
+      var head = el('div', { cls: 'gd-sec-head' }, [el('h2', { text: sec.cat || '안내' })]);
+      if (sec.sub) head.appendChild(el('span', { cls: 'gd-sec-sub', text: sec.sub }));
+      box.appendChild(head);
+      var ul = el('ul', { cls: 'gd-list' });
+      (sec.items || []).forEach(function (it) {
+        var li = el('li', { cls: 'gd-item' });
+        li.appendChild(el('p', { cls: 'gd-text', text: it.text || '' }));
+        if (it.link) {
+          li.appendChild(el('a', {
+            cls: 'gd-link', text: it.linkLabel || '자세히 보기',
+            attrs: { href: it.link, target: '_blank', rel: 'noopener noreferrer' }
+          }));
+        }
+        (it.companies || []).forEach(function (co) {
+          if (!co || !co.name) return;
+          var line = el('div', { cls: 'gd-co' + (co.main ? ' gd-co--main' : '') });
+          line.appendChild(el('span', { cls: 'nm', text: co.name + (co.main ? ' · 대표' : '') }));
+          if (co.person) line.appendChild(el('span', { cls: 'ps', text: co.person }));
+          if (co.phone) {
+            line.appendChild(el('a', { cls: 'tel', text: co.phone, attrs: { href: 'tel:' + String(co.phone).replace(/[^0-9]/g, '') } }));
+          }
+          li.appendChild(line);
+        });
+        (it.photos || []).forEach(function (ph) {
+          var src = ph && (ph.url || ph.thumb);
+          if (!src) return;
+          li.appendChild(el('img', { cls: 'gd-photo', attrs: { src: src, alt: ph.cap || '', loading: 'lazy' } }));
+        });
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      shell.appendChild(box);
+    });
+
+    if (share.notice) {
+      shell.appendChild(el('p', { cls: 'notice pz-fine' }, [
+        el('span', { cls: 'mark', text: '※', attrs: { 'aria-hidden': 'true' } }),
+        el('span', { text: share.notice })
+      ]));
+    }
+    shell.appendChild(el('div', { cls: 'pz-final' }, [
+      el('p', { cls: 'eyebrow', text: '상담 안내' }),
+      el('h2', { text: '궁금한 점은 편하게 연락 주세요' }),
+      el('p', { cls: 'pz-final-note', text: '전화·카톡으로 바로 답 드리고, 필요하면 같은 방식으로 다시 정리해 보내드립니다.' }),
+      el('div', { cls: 'pz-final-btns' }, [
+        el('a', { cls: 'btn btn--gold', attrs: { href: share.kakao || KAKAO, target: '_blank', rel: 'noopener noreferrer' } }, [svg(ICON.chat), document.createTextNode('1:1 카톡 상담')]),
+        el('a', { cls: 'btn btn--line', attrs: { href: TEL } }, [svg(ICON.phone), document.createTextNode('전화 ' + PHONE)])
+      ])
+    ]));
+    shell.appendChild(expireNoteEl(share));
+    shell.appendChild(homeLinkEl());
+    main.appendChild(shell);
+    app.appendChild(main);
+
+    app.appendChild(el('div', { cls: 'mobile-cta' }, [
+      el('a', { cls: 'btn btn--line', attrs: { href: TEL } }, [svg(ICON.phone), document.createTextNode('전화')]),
+      el('a', { cls: 'btn btn--gold', attrs: { href: share.kakao || KAKAO, target: '_blank', rel: 'noopener noreferrer' } }, [svg(ICON.chat), document.createTextNode('1:1 카톡 상담')])
+    ]));
   }
 
   function renderProposal(share) {
