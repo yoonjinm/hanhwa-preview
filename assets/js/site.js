@@ -639,6 +639,7 @@
       var telEl = form.querySelector('[name="tel"]');
       var msgEl = form.querySelector('[name="message"]');
       var agreeEl = form.querySelector('[name="agree"]');
+      var agreeIntlEl = form.querySelector('[name="agree_intl"]');
       var name = (nameEl.value || '').trim();
       var tel = (telEl.value || '').trim();
       var msg = (msgEl.value || '').trim();
@@ -656,6 +657,7 @@
       if (digits.length < 9) { warn('연락처를 정확히 적어 주세요. (예: 010-0000-0000)', telEl); return; }
       if (!msg) { warn('상담 내용을 적어 주세요. 단지·상가 이름이나 궁금한 점 한 줄이면 됩니다.', msgEl); return; }
       if (agreeEl && !agreeEl.checked) { warn('개인정보 수집·이용에 동의해 주세요.', agreeEl); return; }
+      if (agreeIntlEl && !agreeIntlEl.checked) { warn('개인정보 국외 이전(상담 내용 전달)에 동의해 주세요.', agreeIntlEl); return; }
 
       var subject = '[한화명성부동산] 간편 상담 - ' + name;
       var body = '[동탄역한화명성부동산 간편 상담 문의]\n'
@@ -674,6 +676,7 @@
         '연락처': tel,
         '상담 내용': msg,
         '개인정보 수집·이용 동의': '동의함',
+        '개인정보 국외 이전 동의': '동의함',
         '접수 일시': seoulStamp()
       };
 
@@ -730,13 +733,15 @@
     });
 
 
-    var openBtn = form.querySelector('[data-consent-open]');
+    var openBtns = form.querySelectorAll('[data-consent-open]');
     var modal = document.querySelector('[data-consent-modal]');
-    if (openBtn && modal) {
-      openBtn.addEventListener('click', function () {
-        if (modal.showModal) { modal.showModal(); }
-        else { modal.setAttribute('open', 'open'); }
-      });
+    if (openBtns.length && modal) {
+      for (var ob = 0; ob < openBtns.length; ob++) {
+        openBtns[ob].addEventListener('click', function () {
+          if (modal.showModal) { modal.showModal(); }
+          else { modal.setAttribute('open', 'open'); }
+        });
+      }
       var closeBtns = modal.querySelectorAll('[data-consent-close]');
       for (var c = 0; c < closeBtns.length; c++) {
         closeBtns[c].addEventListener('click', function () {

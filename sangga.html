@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQQEKZFGML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  /* 주소에 붙은 쿼리·해시는 GA4로 보내지 않는다.
+     매물공유장 인증코드(view.html?c=...)나 검색어가 유입 경로에 남아도 전송되지 않는다. */
+  var ga4Config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  (function () {
+    function clean(u) {
+      if (!u) { return ''; }
+      var a = document.createElement('a');
+      a.href = u;
+      return a.host ? a.protocol + '//' + a.host + a.pathname : '';
+    }
+    var here = clean(window.location.href);
+    var from = clean(document.referrer);
+    if (here) { gtag('set', 'page_location', here); ga4Config.page_location = here; }
+    if (from) { gtag('set', 'page_referrer', from); ga4Config.page_referrer = from; }
+  })();
+
+  gtag('js', new Date());
+  gtag('config', 'G-QQQEKZFGML', ga4Config);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동탄상가·동탄역상가·동탄상가건물·동탄건축부지 | 동탄상가전문부동산 동탄역한화명성부동산</title>
 <meta name="description" content="동탄상가와 동탄역상가, 단지 내 상가, 동탄상가건물과 동탄건축부지를 층·평당 임대료·환산보증금·권리금 기준으로 비교합니다. 동탄상가전문부동산을 찾을 때 먼저 볼 비교 기준과 상가 예상 수익률 점검, 계약 전 확인 서류를 정리했습니다. 예약제 상담.">
@@ -2201,7 +2226,8 @@
   </a>
 </nav>
 
-<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/ga4-events.js?v=20261212" defer></script>
 <script>
 (function () {
   var root = document.getElementById('tools');

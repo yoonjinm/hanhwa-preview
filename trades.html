@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQQEKZFGML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  /* 주소에 붙은 쿼리·해시는 GA4로 보내지 않는다.
+     매물공유장 인증코드(view.html?c=...)나 검색어가 유입 경로에 남아도 전송되지 않는다. */
+  var ga4Config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  (function () {
+    function clean(u) {
+      if (!u) { return ''; }
+      var a = document.createElement('a');
+      a.href = u;
+      return a.host ? a.protocol + '//' + a.host + a.pathname : '';
+    }
+    var here = clean(window.location.href);
+    var from = clean(document.referrer);
+    if (here) { gtag('set', 'page_location', here); ga4Config.page_location = here; }
+    if (from) { gtag('set', 'page_referrer', from); ga4Config.page_referrer = from; }
+  })();
+
+  gtag('js', new Date());
+  gtag('config', 'G-QQQEKZFGML', ga4Config);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한눈에 보는 동탄 아파트 실거래·시세 — 단지별 실거래가·최근 12개월 최고가·청약 | 동탄역한화명성부동산</title>
 <meta name="description" content="국토교통부 실거래 신고분으로 정리한 동탄 아파트 실거래·시세. 최근 3개월·1개월 거래량과 거래가격 중앙값, 최근 7일 최고가, 단지별 실거래 순위, 청약·당첨·계약 일정, 관심 아파트 6곳의 평형별 실거래와 단지 특징을 2026.12.12 기준으로 정리했습니다. 031-378-7171.">
@@ -1666,7 +1691,8 @@
   </a>
 </nav>
 
-<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/ga4-events.js?v=20261212" defer></script>
 
 <script src="assets/js/trades-preview.js" defer></script>
 </body>

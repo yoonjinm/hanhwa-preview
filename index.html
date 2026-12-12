@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQQEKZFGML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  /* 주소에 붙은 쿼리·해시는 GA4로 보내지 않는다.
+     매물공유장 인증코드(view.html?c=...)나 검색어가 유입 경로에 남아도 전송되지 않는다. */
+  var ga4Config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  (function () {
+    function clean(u) {
+      if (!u) { return ''; }
+      var a = document.createElement('a');
+      a.href = u;
+      return a.host ? a.protocol + '//' + a.host + a.pathname : '';
+    }
+    var here = clean(window.location.href);
+    var from = clean(document.referrer);
+    if (here) { gtag('set', 'page_location', here); ga4Config.page_location = here; }
+    if (from) { gtag('set', 'page_referrer', from); ga4Config.page_referrer = from; }
+  })();
+
+  gtag('js', new Date());
+  gtag('config', 'G-QQQEKZFGML', ga4Config);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동탄역 한화명성부동산 | 동탄역한화꿈에그린·동탄아파트·동탄상가 전문</title>
 <meta name="description" content="한화꿈에그린 단지 안 상가 104호에서 동탄 아파트 매매와 갈아타기, 매도·임대 의뢰, 상가·건물·부지 상담을 예약제로 합니다. 동탄부동산·동탄역부동산·청계동부동산·동탄구부동산 상담 031-378-7171.">
@@ -885,7 +910,7 @@
 
   <dialog class="modal" data-consent-modal aria-labelledby="consent-title">
     <div class="modal__head">
-      <h3 id="consent-title">개인정보 수집·이용 동의</h3>
+      <h3 id="consent-title">개인정보 수집·이용 및 국외 이전 동의</h3>
       <button class="link-btn" type="button" data-consent-close>닫기</button>
     </div>
     <div class="modal__body">
@@ -905,9 +930,14 @@
       <ul>
         <li>동의하지 않으시면 온라인 문의 접수가 어렵습니다. 전화 031-378-7171로 상담하실 수 있습니다.</li>
       </ul>
-      <h4>입력값 처리</h4>
+      <h4>처리 위탁 및 국외 이전</h4>
       <ul>
-        <li>이 페이지는 입력값을 서버로 보내지 않습니다. 버튼을 누르면 내용이 복사되어 카톡 대화로 전달됩니다.</li>
+        <li>위탁·이전받는 자 : FormSubmit(formsubmit.co, 운영 Devro LABS) — 문의 support@formsubmit.co</li>
+        <li>이전 국가·시기·방법 : 미국 등 / 신청서를 보낼 때마다 / HTTPS 암호화 전송</li>
+        <li>이전 항목 : 성함, 연락처, 상담 내용</li>
+        <li>이전 목적 : 상담 내용을 대표 메일(myeongseong23@naver.com)로 전달</li>
+        <li>이전받는 자의 보유 기간 : 자사 서버 접수 보관(자사 방침에 기간 미공개), 대표 메일 수신분은 상담 종료 후 3개월 이내 파기</li>
+        <li>국외 이전에 동의하지 않으시면 온라인 신청 대신 전화 031-378-7171 또는 카카오톡으로 상담하실 수 있습니다.</li>
       </ul>
       <p class="tiny mb-0">개인정보 관련 문의 : 동탄역한화명성부동산공인중개사사무소 031-378-7171</p>
     </div>
@@ -987,7 +1017,12 @@
               </div>
               <div class="consent-row">
                 <input id="inq-agree" name="agree" type="checkbox">
-                <label for="inq-agree">개인정보 수집·이용 동의</label>
+                <label for="inq-agree">개인정보 수집·이용에 동의</label>
+                <button class="link-btn" type="button" data-consent-open>내용 보기</button>
+              </div>
+              <div class="consent-row" style="margin-top:6px;">
+                <input id="inq-agree-intl" name="agree_intl" type="checkbox">
+                <label for="inq-agree-intl">개인정보 국외 이전에 동의 (FormSubmit · 미국 등)</label>
                 <button class="link-btn" type="button" data-consent-open>내용 보기</button>
               </div>
               <button class="inquiry-submit" type="submit">상담문의 남기기<span class="btn-arrow" aria-hidden="true">›</span></button>
@@ -1526,7 +1561,8 @@
 })();
 </script>
 
-<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/ga4-events.js?v=20261212" defer></script>
 <script>
 (function () {
   var box = document.getElementById('kb-video-frame');

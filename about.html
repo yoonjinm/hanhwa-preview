@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQQEKZFGML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  /* 주소에 붙은 쿼리·해시는 GA4로 보내지 않는다.
+     매물공유장 인증코드(view.html?c=...)나 검색어가 유입 경로에 남아도 전송되지 않는다. */
+  var ga4Config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  (function () {
+    function clean(u) {
+      if (!u) { return ''; }
+      var a = document.createElement('a');
+      a.href = u;
+      return a.host ? a.protocol + '//' + a.host + a.pathname : '';
+    }
+    var here = clean(window.location.href);
+    var from = clean(document.referrer);
+    if (here) { gtag('set', 'page_location', here); ga4Config.page_location = here; }
+    if (from) { gtag('set', 'page_referrer', from); ga4Config.page_referrer = from; }
+  })();
+
+  gtag('js', new Date());
+  gtag('config', 'G-QQQEKZFGML', ga4Config);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사무소 소개 | 동탄역한화명성부동산 대표 엄윤진 · 오시는 길 · 무료 주차</title>
 <meta name="description" content="동탄역한화명성부동산공인중개사사무소. 대표 공인중개사 엄윤진, 중개등록 41590-2023-20149. 경기 화성시 동탄대로시범길 20 한화상가 1동 104호. 동탄역 2번 출구 737m, 사무실 뒤편 상가주차장 무료. 상담은 예약제 031-378-7171.">
@@ -453,7 +478,8 @@
   </a>
 </nav>
 
-<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/ga4-events.js?v=20261212" defer></script>
 </body>
 </html>
 

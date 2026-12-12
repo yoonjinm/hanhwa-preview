@@ -2,6 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQQEKZFGML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  /* 주소에 붙은 쿼리·해시는 GA4로 보내지 않는다.
+     매물공유장 인증코드(view.html?c=...)나 검색어가 유입 경로에 남아도 전송되지 않는다. */
+  var ga4Config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  (function () {
+    function clean(u) {
+      if (!u) { return ''; }
+      var a = document.createElement('a');
+      a.href = u;
+      return a.host ? a.protocol + '//' + a.host + a.pathname : '';
+    }
+    var here = clean(window.location.href);
+    var from = clean(document.referrer);
+    if (here) { gtag('set', 'page_location', here); ga4Config.page_location = here; }
+    if (from) { gtag('set', 'page_referrer', from); ga4Config.page_referrer = from; }
+  })();
+
+  gtag('js', new Date());
+  gtag('config', 'G-QQQEKZFGML', ga4Config);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동탄역한화꿈에그린(동탄역한화) 단지 정보와 토허제 이후 실거래 5건 | 동탄역한화명성부동산</title>
 <meta name="description" content="동탄역한화꿈에그린(동탄역한화, 정식 명칭 동탄역시범한화꿈에그린프레스티지) 1,817세대 25개동. 사무소가 단지 안 상가 104호에 있습니다. 토지거래허가구역 지정 이후 계약된 매매 5건과 33·39·44평 조건을 계약일까지 적었습니다.">
@@ -669,6 +694,7 @@
   </a>
 </nav>
 
-<script src="assets/js/site.js?v=20261209b" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/ga4-events.js?v=20261212" defer></script>
 </body>
 </html>
