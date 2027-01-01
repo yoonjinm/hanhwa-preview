@@ -3,3 +3,4 @@ Allow: /
 Disallow: /view.html
 
 Sitemap: https://hanhwamyeongseong.com/sitemap.xml
+#DaumWebMasterTool:6ebfe7228b033d9baa475c2cd565f58e40ee8afe5aeeb9fa9384590dd4ea4c36:gD6Qq02aVyM6vn8lYCkg4g==
